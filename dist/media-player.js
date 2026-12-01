@@ -87,14 +87,26 @@
     box.append(node('br'), a);
     return box;
   }
-  fetch('/data/editorial.json').then(r => {
-    if (!r.ok) throw Error();
-    return r.json()
-  }).then(release => {
+  async function read(url, optional = false) {
+    const response = await fetch(url);
+    if (optional && response.status === 404) return {episodes: []};
+    if (!response.ok) throw Error();
+    return response.json();
+  }
+  function editionCard(record) {
+    const box = node('article');
+    box.className = 'published-episode';
+    const heading = node('h3');
+    heading.append(link(record.title, record.path));
+    box.append(heading, node('p', record.summary), link('Read the searchable transcript', record.path + '#transcript'));
+    return box;
+  }
+  Promise.all([read('/data/editorial.json'),read('/media/editions.json', true)]).then(([release, catalogue]) => {
     const items = release.items.filter(r => r.kind === 'media');
-    if (!items.length) {
+    const editions = catalogue.episodes;
+    if (!items.length && !editions.length) {
       target.replaceChildren(node('p', 'No recordings have been published yet.'), link('Podcast RSS feed', '/media/feed.xml'));
-      return
+      return;
     }
     const lbl = node('label', 'Search recordings and transcripts '),
       search = node('input');
@@ -107,8 +119,10 @@
     const render = () => {
       const q = search.value.trim().toLowerCase();
       const records = items.filter(r => JSON.stringify([r.title, r.summary, r.data.category, r.data.guests, r.data.transcript]).toLowerCase().includes(q));
-      status.textContent = records.length + ' recording' + (records.length === 1 ? '' : 's');
-      list.replaceChildren(...records.map(episode))
+      const matches = editions.filter(r => [r.title, r.summary, r.transcript].join(' ').toLowerCase().includes(q));
+      const count = records.length + matches.length;
+      status.textContent = count + ' recording' + (count === 1 ? '' : 's');
+      list.replaceChildren(...matches.map(editionCard), ...records.map(episode));
     };
     search.oninput = render;
     render();

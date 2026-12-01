@@ -1,5 +1,5 @@
 <!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Technical architecture and deployment boundaries | PowerLens Nigeria</title><meta name="description" content="Technical architecture and deployment boundaries. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reports/product-technical-architecture.html"><script defer src="/shell.js"></script><script defer src="/report-sections.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a><div class="pl-tools"><a class="pl-secondary" download href="/reports/downloads/product-technical-architecture.md">Download editable text</a></div><h1 id="technical-architecture-and-deployment-boundaries">Technical architecture and deployment boundaries</h1>
-<p><strong>Edition 1.0 · 1 December 2026.</strong> PowerLens publishes a static public edition with browser-side charts, models and maps. A private, loopback-only Python application manages reviewed updates in SQLite and exports approved material. Readers request files from the static host without contacting the staff application. A page can show a verified historical observation while the publisher investigates a delayed source.</p>
+<p><strong>Edition 1.0 · 1 December 2026.</strong> PowerLens serves its reader edition through a managed Worker with browser-side charts, models and maps. A private, loopback-only Python application manages reviewed updates in SQLite and exports approved material. Readers open the edition on the managed Site. Correction intake and decisions use its private database. A page can show a verified historical observation while the publisher investigates a delayed source.</p>
 <nav class="pl-report-contents" aria-label="In this report"><details><summary>In this report</summary><ul><li><a href="#components-and-data-contracts">Components and data contracts</a></li><li><a href="#why-this-stack">Why this stack</a></li><li><a href="#release-flow-and-failure-handling">Release flow and failure handling</a></li><li><a href="#data-minimisation-and-infrastructure-safeguards">Data minimisation and infrastructure safeguards</a></li><li><a href="#operational-responsibilities">Operational responsibilities</a></li></ul></details></nav><div class="pl-report-heading"><h2 id="components-and-data-contracts" tabindex="-1">Components and data contracts</h2></div>
 <div class="pl-report-table" role="region" aria-labelledby="components-and-data-contracts" tabindex="0"><table>
 <thead>
@@ -47,12 +47,12 @@
 </tr>
 <tr class="even">
 <td>Corrections and media</td>
-<td>Readers generate a sourced correction file for editorial handover. The separate desk records the disposition. Approved media can have a genuine enclosure URL, transcript, chapters and credits.</td>
+<td>Readers submit a sourced correction or download a portable copy. The hosted owner queue records the final decision and returns it through the reader’s receipt. Approved media can have a genuine enclosure URL, transcript, chapters and credits.</td>
 <td><code>dist/correction.js</code>, <code>dist/media-player.js</code>, <code>editorial/API.md</code></td>
 </tr>
 <tr class="odd">
-<td>Static hosting</td>
-<td>The source manifest points to <code>dist</code>. Its contents are the public deployment payload. Site access is a hosting-layer setting.</td>
+<td>Managed hosting</td>
+<td>The build packages the edition in <code>dist/server/index.js</code>. The hosting manifest binds the corrections database, and the hosting service controls audience access.</td>
 <td><code>.openai/hosting.json</code> and the release documentation</td>
 </tr>
 </tbody>

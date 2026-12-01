@@ -1,5 +1,5 @@
 [Unit]
-Description=Queue PowerLens electricity-access source changes for editorial review
+Description=Queue PowerLens electricity-access and quarterly finance sources for editorial review
 Wants=network-online.target
 After=network-online.target
 
@@ -13,6 +13,7 @@ StateDirectoryMode=0700
 Environment=POWERLENS_DB=/var/lib/powerlens-editorial/editorial.sqlite
 Environment=PYTHONDONTWRITEBYTECODE=1
 LoadCredential=intake.token:/etc/powerlens/intake.token
+ExecStartPre=-/usr/bin/python3 /opt/powerlens/editorial/nerc_quarterly.py --token-file %d/intake.token
 ExecStart=/usr/bin/python3 /opt/powerlens/editorial/manage.py sync-wdi --token-file %d/intake.token
 UMask=0077
 NoNewPrivileges=true

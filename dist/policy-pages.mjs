@@ -15,7 +15,7 @@ export async function renderTracker(d, ui) {
       out.innerHTML = '<p class="pl-count" role="status">' + rows.length + ' commitments</p>' + grid(rows.map(i =>
         '<article class="pl-entry"><div class="pl-cap">' + esc(i.status) + '</div><h3><a href="' +
         esc(itemHref(i)) + '">' + esc(i.title) + '</a></h3>' + p(i.summary) +
-        dl([['Owner',i.owner],['Latest evidence',i.latest]]) + '</article>'));
+        dl([['Owner',i.owner],['Latest evidence',i.latest]]) + '<p><a href="/monitor-ledger.html#' + esc(i.id) + '">Open the evidence ledger</a></p></article>'));
     });
     return;
   }
@@ -47,6 +47,7 @@ export async function renderTracker(d, ui) {
     dl([['Status',record.status],['Responsible institution',record.owner],['Target or deadline',record.deadline],
         ['Latest evidence published',record.latest]]) + sources(record.sourceIds) +
     (milestones.length?'<h2>Milestone history</h2><ol class="policy-history">'+chronological+'</ol>':'') +
+    '<p><a href="/monitor-ledger.html#'+esc(id)+'">Inspect deadlines, evidence and open questions</a></p>' +
     '<p><a href="'+esc(correctionPage)+'">Suggest a sourced correction to this record</a></p></article>';
 }
 

@@ -86,6 +86,47 @@ class AtlasTests(unittest.TestCase):
         with (D/'atlas-data-gaps.csv').open() as f:
             records=list(csv.DictReader(f));self.assertGreaterEqual(len(records),370);self.assertEqual({r['state'] for r in records},{s['name'] for s in self.states.values()})
         for y in [2012,2016]:self.assertEqual((D/f'atlas-night-{y}.png').read_bytes()[:8],b'\x89PNG\r\n\x1a\n')
+    def test_flagship_coverage_and_project_register(self):
+        tree = SITE / 'dist'
+        with (D/'atlas-coverage.csv').open() as handle:
+            coverage = list(csv.DictReader(handle))
+        self.assertEqual({row['state_id'] for row in coverage}, set(self.states))
+        sample = [row for row in coverage if row['indicator']=='Any grid supply in the previous 30 days']
+        self.assertEqual(sum(r['status']=='Outside sample' for r in sample),28)
+        self.assertTrue(all(r['value']=='' for r in sample if r['status']=='Outside sample'))
+        borno = [r for r in coverage if r['state_id']=='borno' and r['source_id']=='mics']
+        self.assertTrue(borno and all('Seven' in r['geographic_scope'] for r in borno))
+        gaps = [r for r in coverage if r['indicator']=='Average daily electricity service']
+        self.assertTrue(all(r['status']=='Unverified' and not r['value'] for r in gaps))
+        with (D/'atlas-project-register.csv').open() as handle:
+            projects = list(csv.DictReader(handle))
+        self.assertEqual(len(projects),len({(r['state_id'],r['record_id']) for r in projects}))
+        darway = [r for r in projects if 'Darway' in r['title'] and r['source_id']=='dares-grant']
+        self.assertEqual(len(darway),6)
+        self.assertEqual(len({r['record_id'] for r in darway}),1)
+        self.assertTrue(all(r['precision']=='Multiple jurisdictions' for r in darway))
+        bayelsa = [r for r in projects if r['source_id']=='renewvia-bayelsa']
+        self.assertEqual({r['place'] for r in bayelsa},{'Akipelai community','Oloibiri community'})
+        self.assertTrue(all(r['period']=='2020' for r in bayelsa))
+        all_on = [r for r in projects if r['source_id']=='all-on-akeddei']
+        self.assertEqual({r['place'] for r in all_on},{'Akeddei community','Oweikorogha community'})
+        self.assertTrue(all(r['precision']=='Named community' and r['ledger_url'] for r in all_on))
+        ledger=(tree/'monitor-ledger.html').read_text()
+        for row in all_on:
+            self.assertIn('id="'+row['ledger_url'].split('#')[1]+'"',ledger)
+        for state in self.states:
+            page = (tree/'states'/f'{state}.html').read_text()
+            self.assertIn('id="coverage"',page)
+            self.assertIn('id="projects"',page)
+        for row in projects:
+            page=(tree/'states'/f"{row['state_id']}.html").read_text()
+            self.assertIn('id="project-'+row['record_id']+'"',page)
+        directory=(tree/'atlas-coverage.html').read_text()
+        self.assertEqual(directory.count('data-sample="outside"'),28)
+        self.assertEqual(directory.count('data-sample="included"'),9)
+        self.assertIn('commissioning record',(tree/'states'/'bayelsa.html').read_text())
+        fct = next(r for r in projects if r['source_id']=='abuja-eep-commissioning')
+        self.assertEqual((fct['state_id'],fct['stage'],fct['period']),('fct','Commissioning reported','2026-09-16'))
     def test_terrain(self):
         d=json.loads((D/'atlas-terrain.json').read_text())
         self.assertEqual((d['cols'],d['rows'],d['step'],d['west'],d['south']),(53,41,.25,2,4))
@@ -104,7 +145,7 @@ class AtlasTests(unittest.TestCase):
     def test_project_locations(self):
         for s in self.states.values():
             for p in s['projects']:
-                self.assertTrue(set(p).issubset({'layer','title','status','period','source','states','award_scope'}))
+                self.assertTrue(set(p).issubset({'layer','title','status','period','source','states','award_scope','place','precision','context','related_source','ledger_id'}))
             for p in s['selected_plants']:
                 self.assertEqual(p['state'],s['name']);self.assertTrue(set(p).issubset({'name','state','mw','fuel'}))
     def test_dares_developer_awards_keep_their_geography(self):

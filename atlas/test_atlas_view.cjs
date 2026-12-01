@@ -156,7 +156,7 @@ async function run() {
   const drawer=phone.get('compact-map-tools'),summary=phone.get('selection-summary');
   assert.equal(drawer.hidden,false);
   assert.equal(drawer.open,false);
-  assert.equal(summary.textContent,'Bayelsa · Grant signed');
+  assert.equal(summary.textContent,'Bayelsa · 5 separate project records');
   assert.equal(summary.getAttribute('href'),'#profile');
   assert.ok(!drawer.contains(phone.get('state'))&&!drawer.contains(phone.get('layer')));
   for(const id of ['state-search','raised','copy-view','zoom-in','focus-state','lga','night-year']){

@@ -1,0 +1,24 @@
+More customers metered. A slower rollout.
+PowerLens Nigeria · 1 December 2026
+
+Nigeria’s meter coverage rose in October. Yet the monthly rollout slowed. How can both be true?
+
+The Nigerian Electricity Regulatory Commission reports two different measures for the same distributors.
+
+First, coverage. At the end of September, 63.99 percent of active customers had a meter.
+
+At the end of October, the share was 64.69 percent. That is a rise of 0.70 percentage points.
+
+At that point, about 8.35 million customers had meters, out of 12.91 million active customers.
+
+Now count only the customers newly metered during each month.
+
+Distribution companies metered 162,455 additional customers in September and 144,694 in October.
+
+That is 17,761 fewer additions in October. A slower month still added customers to the metered total.
+
+Coverage tells you the share with meters on a date. Monthly additions tell you the pace of deployment.
+
+To find out how many hours a shop received power, you need its supply records. You can explore that question in the Gudu Market diary on PowerLens Nigeria.
+
+Source: https://nerc.gov.ng/resources/metering-factsheet-for-september-and-october-2026/

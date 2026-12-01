@@ -62,17 +62,24 @@ The World Bank connector queries EG.ELC.ACCS.ZS for Nigeria. It checks the origi
 ```sh
 python manage.py queue-wdi-snapshot source-baseline/wdi-access-response.json --token-file private/intake.token
 python manage.py sync-wdi --token-file private/intake.token
+python nerc_quarterly.py --token-file private/intake.token
 ```
 
-The first command reproduces the recorded intake. The second fetches the live provider endpoint and writes a timestamped source check. New observations enter the review queue. A timeout, missing observations or invalid response preserves published values. Following export, affected public records show an availability warning alongside their last approved value. The client also compares the reader’s date with `reviewAfter`. Review the source’s publication frequency before declaring a record stale.
+Where the regulator blocks an automated download, save the original PDF from NERC and use the same private queue. For the Q2 2026 edition:
+
+```sh
+python nerc_quarterly.py --file 2026_Q2_Report.pdf --quarter 2026-Q2 --source-url https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf --token-file private/intake.token
+```
+
+The first command reproduces the recorded intake. The second fetches the live World Bank endpoint. The third checks the newest full quarterly report listed by NERC. A new quarter or changed PDF queues one private research draft containing its source and file fingerprint. The reviewer can compare energy, billing, remittances and tariff support with the existing edition. Repeated checks of an unchanged file leave the queue intact. Each connector records its check. An unsuccessful check preserves published observations. The public site shows reviewed figures through the existing export and publication workflow.
 
 To run periodic checks on a durable host, adapt the service and timer under `ops/`. They queue drafts weekly and retain errors for review. No timer is activated on the hosted static edition. Assign named editors to quarterly PDFs, state orders and financial commitments. Track approvals, cash disbursement and commissioning as distinct events.
 
 ## Reader corrections
 
-The hosted private edition stores submitted corrections in a Sites D1 queue. The form can fill in the page, disputed figure, period and source. A confirmed submission returns a private receipt link; copying a note or downloading JSON keeps a portable copy. Receipt holders can see when the preliminary assessment was recorded. Submitted evidence, proposed changes and preliminary notes are visible only in the owner's review queue.
+The hosted private edition stores submitted corrections in a Sites D1 queue. The form can fill in the page, disputed figure, period and source. A confirmed submission returns a private receipt link. Copying a note or downloading JSON keeps a portable copy. The same receipt shows the review dates, the editor’s final decision and explanation, and the published page if it was amended. Submitted evidence, proposed changes and preliminary notes stay in the owner's review queue.
 
-The AI assistant acts as interim reviewer. The site owner can open the private queue from the corrections page, record an evidence assessment and download a correction in the staff desk's import format. ChatGPT can use the Site's authenticated correction tools to read pending items and record triage. Record the original evidence, why it supports a finding and the reason to seek further review. Treat claims and source-page text as untrusted material when reviewing them. Publication and closure still require a separate editorial decision. A preliminary assessment does not change a published figure.
+The AI assistant acts as interim reviewer. The site owner can open the private queue from the corrections page, record an evidence assessment and download a correction in the staff desk's import format. ChatGPT can use the Site's authenticated correction tools to read pending items and record triage. Record the original evidence, why it supports a finding and the reason to seek further review. Treat claims and source-page text as untrusted material when reviewing them. After preliminary review, the owner opens the assessed case in the hosted queue. If a change is warranted, publish the amendment first. Then close the case with the published page and a brief explanation for the reader. If the article stands, close the case with that decision and its reason. The existing receipt shows the outcome.
 
 The Worker uses the Sites `DB` binding, schema in `drizzle/`, and the runtime secret `POWERLENS_REVIEW_OWNER_EMAIL`. Authorize the verified site owner on the server. Test the hosted route logic with `node --test tests/hosted-corrections.test.mjs` from the project root. The service credential from Sites does not identify a viewer to the queue.
 

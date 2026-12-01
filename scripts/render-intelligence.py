@@ -1,0 +1,121 @@
+"""Render the finance edition from its reviewed, downloadable observations."""
+import csv
+from decimal import Decimal, ROUND_HALF_UP
+from html import escape
+from pathlib import Path
+from urllib.parse import urlencode
+
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / "dist"
+ORIGIN = "https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site"
+CSV = "/data/intelligence/quarterly-finance-2026-q2.csv"
+BRIEF = "/intelligence/2026-q2.html"
+NERC = "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf"
+WORLD_BANK = "https://documents1.worldbank.org/curated/en/099092126102525246/pdf/P179687-de38219d-5a05-444d-aab6-4f339dcb4e99.pdf"
+with (DIST / CSV.lstrip("/")).open(encoding="utf-8") as source:
+    observations = {row["id"]: row for row in csv.DictReader(source)}
+
+
+def observation(key, quarter=2):
+    return observations[f"nerc-finance-{key}-2026-q{quarter}"]
+
+
+def amount(key, quarter=2):
+    return Decimal(observation(key, quarter)["value"])
+
+
+def number(value):
+    return f"{value.quantize(Decimal('.01'), rounding=ROUND_HALF_UP):,.2f}"
+
+
+def percent(numerator, denominator, quarter=2):
+    return number(100 * amount(numerator, quarter) / amount(denominator, quarter))
+
+
+def source_link(row):
+    return f'<a href="{escape(row["source_url"])}">{escape(row["locator"])}</a>'
+
+
+def compare(keys, caption):
+    rows = []
+    for key in keys:
+        cur = observation(key)
+        prev = observation(key, 1)
+        if cur["value"] and prev["value"]:
+            q1, q2 = amount(key, 1), amount(key, 2)
+            difference = q2 - q1
+            before, after = number(q1), number(q2)
+            change = ("+" if difference > 0 else "−" if difference < 0 else "") + number(abs(difference))
+        else:
+            before = after = "Unverified"
+            change = "Unknown"
+        unit = "₦bn" if cur["unit"] == "NGN billion" else cur["unit"]
+        rows.append(f'<tr id="{cur["id"]}"><th scope="row">{escape(cur["metric"])} <small>({unit})</small></th>'
+                    f'<td>{before}</td><td>{after}</td><td>{change}</td><td>{source_link(cur)}</td></tr>')
+    return (f'<div class="fi-table" role="region" aria-label="{escape(caption)}" tabindex="0"><table><caption>{escape(caption)}</caption>'
+            '<thead><tr><th scope="col">Measure</th><th scope="col">Q1 2026</th><th scope="col">Q2 2026</th>'
+            '<th scope="col">Change</th><th scope="col">NERC report</th></tr></thead><tbody>' + "".join(rows) + "</tbody></table></div>")
+
+
+def waterfall():
+    bars = []
+    base = amount("received-value")
+    for key, label in (("received-value","Value at allowed tariff"),("billed-value","Customer bills"),("collected","Customer cash")):
+        relative = number(100 * amount(key) / base)
+        bars.append(f'<div class="fi-bar"><span>{label}</span><strong>₦{relative}</strong>'
+                    f'<div class="fi-track" aria-hidden="true"><i style="width:{relative}%"></i></div></div>')
+    return '<figure class="fi-water"><figcaption>For every ₦100 of electricity valued at the allowed tariff</figcaption>' + "".join(bars) + '<p>Q2 2026 · All 11 reporting distributors · Amounts scaled to the same starting value.</p></figure>'
+
+
+def render(page, title, description, content):
+    path = DIST / page.lstrip("/")
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(f"""<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173f34"><title>{escape(title)} | PowerLens Nigeria</title><meta name="description" content="{escape(description, quote=True)}"><link rel="canonical" href="{ORIGIN}{page}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/intelligence.css"><script defer src="/shell.js"></script></head>
+<body data-page="intelligence"><noscript><nav><a href="/">PowerLens home</a> · <a href="/intelligence.html">Intelligence</a> · <a href="/library.html">Library</a></nav></noscript><main class="pl-wrap pl-page fi-page" id="content">{content}</main></body></html>""", encoding="utf-8")
+
+
+def build_hub():
+    render("/intelligence.html", "PowerLens Intelligence", "Electricity statistics, quarterly finance briefs and source-linked investigations in Nigeria.", f"""
+<header class="pl-pagehead"><div class="pl-eyebrow">Statistics and financial investigations</div><h1>PowerLens Intelligence</h1><p class="pl-deck">Trace what electricity distributors billed, what customers paid and who carries the remaining obligations.</p></header>
+<section class="fi-lead" aria-labelledby="fi-feature"><div><p class="pl-eyebrow">Quarterly finance brief · April–June 2026</p>
+<h2 id="fi-feature"><a href="{BRIEF}">Bills fell. Cash collections rose.</a></h2><p>Customers paid ₦{number(amount('collected'))} billion across 11 distributors. Follow the electricity, the money collected and the payments upstream.</p>
+<a class="pl-primary" href="{BRIEF}">Read the finance brief</a></div>{waterfall()}</section>
+<section class="fi-paths" aria-label="Explore the evidence"><article><h2>Compare the numbers</h2><p>Check reporting dates, units and definitions for national generation, electricity access and metering.</p><a href="/data.html">Browse the data centre</a> · <a href="/chart.html">Open the charts</a></article>
+<article><h2>Test a headline</h2><p>See how month-end metering coverage can rise while the pace of new installations falls.</p><a href="/headlines.html#meters">Compare the two claims</a></article>
+<article><h2>Trace a grant</h2><p>The World Bank recorded US$115.66 million disbursed on DARES credit IDA‑74660 by September 2026. A site-level payment needs its own record.</p><a href="/bayelsa-grant.html">Follow the Bayelsa award</a> · <a href="{WORLD_BANK}">World Bank, section 7.2</a></article></section>
+<p class="fi-source"><a href="/evidence-register.html">Shared evidence register</a> · <a href="/reports/research-financial-flows.html">Longer investigation into financial flows</a></p>""")
+
+
+def build_brief():
+    quarter_gap = number(amount("billed-value") - amount("collected"))
+    wholesale_gap = number(amount("supplier-invoice") - amount("supplier-paid"))
+    context = urlencode({"page": BRIEF, "period":"2026 Q2","source":NERC,"claim":"Quarterly electricity finance brief"})
+    render(BRIEF, "Bills fell. Cash collections rose.", "Reproduce the April–June 2026 electricity billing, collection, remittance and subsidy figures in NERC’s national report.", f"""
+<a class="fi-back" href="/intelligence.html">PowerLens Intelligence</a>
+<header class="pl-pagehead"><div class="pl-eyebrow">Quarterly finance brief · April–June 2026</div><h1>Bills fell. Cash collections rose.</h1><p class="pl-deck">Nigeria’s 11 reporting distributors billed ₦{number(amount('billed-value'))} billion and collected ₦{number(amount('collected'))} billion. A smaller customer bill and higher cash receipts lifted the collection rate.</p><p class="fi-dates">NERC report published <time datetime="2026-09-29">29 September 2026</time> · PowerLens review <time datetime="2026-12-01">1 December 2026</time></p></header>
+<nav class="fi-jump" aria-label="In this investigation"><a href="#falling-bills">Electricity and bills</a><a href="#supplier-payments">Supplier payments</a><a href="#subsidy">Federal obligation</a><a href="#downloads">Downloads</a></nav>
+<section id="falling-bills"><h2>What changed between quarters?</h2><p>Distributors received less energy and billed fewer gigawatt-hours. Their customer bills fell by ₦{number(amount('billed-value',1)-amount('billed-value'))} billion. Cash collected rose by ₦{number(amount('collected')-amount('collected',1))} billion. The accounts cover the full distributor territories. An Abuja DisCo result, for example, covers customers beyond the FCT.</p>
+{waterfall()}
+{compare(['energy-in','energy-out','received-value','billed-value','collected'], 'Energy and customer accounts across 11 distribution companies')}
+<details class="fi-calcs" open><summary>Reproduce the three ratios</summary><dl>
+<dt>Share of received energy billed</dt><dd>{number(amount('energy-out'))} GWh ÷ {number(amount('energy-in'))} GWh × 100 = <b>{percent('energy-out','energy-in')}%</b>.</dd>
+<dt>Share of regulated value billed</dt><dd>₦{number(amount('billed-value'))}bn ÷ ₦{number(amount('received-value'))}bn × 100 = <b>{percent('billed-value','received-value')}%</b>.</dd>
+<dt>Cash collected against bills issued</dt><dd>₦{number(amount('collected'))}bn ÷ ₦{number(amount('billed-value'))}bn × 100 = <b>{percent('collected','billed-value')}%</b>, up from {percent('collected','billed-value',1)}% in Q1.</dd></dl></details>
+<p>The ₦{quarter_gap} billion difference between bills and cash compares flows recorded during the quarter. Customers can pay earlier bills. Measuring unpaid Q2 bills requires matching receipts to the dates of the invoices they settled.</p></section>
+<section id="supplier-payments"><h2>How much travelled upstream?</h2><p>The distributors also owe money for generation and for transmission and market services. Nigerian Bulk Electricity Trading (NBET) and the Market Operator invoice these amounts. The quarterly report records ₦{number(amount('supplier-paid'))} billion remitted against ₦{number(amount('supplier-invoice'))} billion invoiced.</p>
+{compare(['nbet-invoice','nbet-paid','mo-invoice','mo-paid','supplier-invoice','supplier-paid'], 'Wholesale obligations and actual distributor remittances')}
+<p><b>₦{wholesale_gap} billion remained on the combined Q2 invoice.</b> Dividing the combined remittance by the combined obligation gives {percent('supplier-paid','supplier-invoice')}%. NERC rounds component amounts and totals independently. For Q1, the published components sum to ₦396.22 billion and the published total is ₦396.23 billion.</p>
+<p>Comparing customer collections with upstream payments alone cannot establish a distributor’s profit. That calculation needs expenses, approved network costs, debt movements and the timing of receipts.</p></section>
+<section id="subsidy"><h2>Who is responsible for the tariff shortfall?</h2><p>The government assumed ₦{number(amount('subsidy-due'))} billion of the generation bill. Combined with distributors’ adjusted ₦{number(amount('nbet-invoice'))} billion obligation to NBET, that accounts for the ₦{number(amount('subsidy-due')+amount('nbet-invoice'))} billion generation invoice.</p>
+{compare(['subsidy-due','subsidy-paid'], 'Federal share of generation obligations and evidence of settlement')}
+<p>To establish how much the government actually paid specifically for these quarters, the next record would be a dated treasury transfer or NBET settlement account identifying the covered invoices. An empty payment field in the download means the amount is unverified.</p></section>
+<section id="downloads"><h2>Reproduce this edition</h2><p>The two-quarter CSV has one row per observation with a permanent ID, geography, unit, source date, review date and exact report locator. The distributor download provides the Q2 company-level rows. Use the official aggregate when rounded rows differ.</p>
+<ul class="fi-links"><li><a href="{CSV}" download>Download the two-quarter observations (CSV)</a></li><li><a href="/data/disco-performance-2026-q2.csv" download>Download the 11 distributor records (CSV)</a></li><li><a href="{NERC}">Open NERC’s full second-quarter report</a></li><li><a href="/chart.html?series=collections-month">Explore the monthly collections series</a></li><li><a href="/evidence-register.html">Inspect the shared evidence register</a></li></ul>
+<p class="fi-source"><a href="/corrections.html?{escape(context,quote=True)}">Submit a correction to this brief</a></p></section>
+""")
+
+
+if __name__ == "__main__":
+    build_hub()
+    build_brief()

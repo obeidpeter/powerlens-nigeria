@@ -11,7 +11,8 @@ chart_revision=publish_chart_edition(root)
 r.mkdir(exist_ok=True); downloads=r/'downloads';downloads.mkdir(exist_ok=True)
 origin='https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site'
 topics={'research':'Sector research','blueprint':'Reform and scenarios','atlas':'State atlas','institution':'Governance and media','models':'Education and models','product':'Product and design','editorial':'Data methods','release':'Edition and delivery'}
-catalogue=[]; index=[]
+from flagships import library_entries
+catalogue=list(library_entries()); index=[]
 def reading_layout(body):
  """Keep the report's edition note distinct and its wide tables keyboard-scrollable."""
  def style_note(match):

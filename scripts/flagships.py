@@ -1,0 +1,44 @@
+"""Product entry points shared by the front page and the library index."""
+from html import escape
+
+
+PRODUCTS = [
+    ('Atlas', '/atlas.html', 'Explore the evidence for your state', '/atlas-coverage.html', 'Compare coverage across all 37 jurisdictions', 'Nigeria'),
+    ('History', '/history.html', 'Follow a reform across presidencies', '/history/zungeru.html', 'Trace Zungeru from construction to grid supply', 'Niger State'),
+    ('Intelligence', '/intelligence.html', 'Check an electricity statistic', '/intelligence/2026-q2.html', 'Reproduce the quarterly billing and collections figures', 'Nigeria'),
+    ('Solutions Lab', '/solutions.html', 'Compare ways to power a working day', '/market-power-options.html', 'Compare grid, diesel and solar with storage', 'Nigeria'),
+    ('Monitor', '/tracker.html', 'Track a promise to its evidence', '/bayelsa-grant.html', 'Follow the money behind a Bayelsa mini-grid grant', 'Bayelsa'),
+    ('Media', '/media.html', 'Watch and listen to the reporting', '/media/metering-rollout.html', 'Watch the metering film or play the podcast', 'Nigeria'),
+]
+
+
+def home_navigation():
+    entries = []
+    for name, url, question, feature, action, _ in PRODUCTS:
+        entries.append(f'<article><h3><a href="{url}">PowerLens {name}</a></h3><p>{escape(question)}.</p>'
+                       f'<a class="flagship-action" href="{feature}">{escape(action)}</a></article>')
+    return ('<section class="flagship-section" aria-labelledby="products"><div class="pl-sechead">'
+            '<h2 id="products">Explore PowerLens</h2><a class="pl-textlink" href="/evidence-register.html">'
+            'Open the evidence register</a></div><div class="flagship-entries">' + ''.join(entries) + '</div></section>')
+
+
+def library_entries():
+    for name, url, question, feature, action, geography in PRODUCTS:
+        title = 'PowerLens ' + name
+        yield dict(title=title, url=url, type='Product', topic=title, description=question + '.',
+                   organisation='PowerLens Nigeria', geography='Nigeria', date='2026-12-01')
+        yield dict(title=action, url=feature, type='Investigation' if name in ('Monitor','History','Intelligence') else
+                   {'Atlas':'Dataset','Solutions Lab':'Calculator','Media':'Podcast and film'}[name],
+                   topic=title, description=question + '.', aliases=[title], organisation='PowerLens Nigeria',
+                   geography=geography, date='2026-12-01')
+    for label, url, topic, description in [
+        ('Evidence register', '/evidence-register.html', 'Evidence and methods', 'Look up a dated observation, compare its scope with a claim, or download the edition.'),
+        ('Programme, award and site ledger', '/monitor-ledger.html', 'PowerLens Monitor', 'Follow dated milestones, project records and evidence gaps.'),
+    ]:
+        yield dict(title=label,url=url,type='Dataset',topic=topic,description=description,
+                   organisation='PowerLens Nigeria',geography='Nigeria',date='2026-12-01')
+    for slug, label in [('obasanjo','Olusegun Obasanjo'),('yaradua','Umaru Musa Yar’Adua'),
+                        ('jonathan','Goodluck Jonathan'),('buhari','Muhammadu Buhari'),('tinubu','Bola Ahmed Tinubu')]:
+        yield dict(title=f'Electricity under {label}',url=f'/history/{slug}.html',topic='PowerLens History',
+                   type='History chapter',description='Trace policy, finance, infrastructure and electricity service.',
+                   organisation='PowerLens Nigeria',geography='Nigeria',date='2026-12-01')

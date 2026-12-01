@@ -1,6 +1,6 @@
 # Technical architecture and deployment boundaries
 
-**Edition 1.0 · 1 December 2026.** PowerLens publishes a static public edition with browser-side charts, models and maps. A private, loopback-only Python application manages reviewed updates in SQLite and exports approved material. Readers request files from the static host without contacting the staff application. A page can show a verified historical observation while the publisher investigates a delayed source.
+**Edition 1.0 · 1 December 2026.** PowerLens serves its reader edition through a managed Worker with browser-side charts, models and maps. A private, loopback-only Python application manages reviewed updates in SQLite and exports approved material. Readers open the edition on the managed Site. Correction intake and decisions use its private database. A page can show a verified historical observation while the publisher investigates a delayed source.
 
 ## Components and data contracts
 
@@ -14,7 +14,7 @@
 | Source ingestion | Import CSV/TSV or values-only XLSX, validate id/geography/period/evidence; stage official World Bank access observations. Failed batches roll back. | `editorial/intake.py`, `editorial/source-baseline/`, `editorial/manage.py` |
 | Release and publication | Export approved current records, immutable versioned JSON, pages and media RSS. An approved change still requires deployment of the reviewed edition. | `editorial/publication.py`, `editorial/release.py`, `dist/data/releases/`, `dist/media/feed.xml` |
 | Corrections and media | Readers submit a sourced correction or download a portable copy. The hosted owner queue records the final decision and returns it through the reader’s receipt. Approved media can have a genuine enclosure URL, transcript, chapters and credits. | `dist/correction.js`, `dist/media-player.js`, `editorial/API.md` |
-| Static hosting | The source manifest points to `dist`. Its contents are the public deployment payload. Site access is a hosting-layer setting. | `.openai/hosting.json` and the release documentation |
+| Managed hosting | The build packages the edition in `dist/server/index.js`. The hosting manifest binds the corrections database, and the hosting service controls audience access. | `.openai/hosting.json` and the release documentation |
 
 The source register and research data distinguish national years, DisCo regions, state/FCT profiles, surveyed households, active accounts, power plants and individual programmes. Keys and units must agree before projecting a new approved value into an existing dashboard. Missing observations retain their explicit gap treatment. Model inputs belong to a separate record class.
 

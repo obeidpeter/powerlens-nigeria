@@ -41,3 +41,23 @@
   .atlas-selection {grid-column:2;grid-row:2;align-self:end;padding-bottom:.4rem}
   .compact-tool-panel .map-tools button {padding:.4rem .65rem}
 }
+
+.atlas-profile-nav,.atlas-coverage-controls{display:flex;align-items:end;flex-wrap:wrap;gap:.6rem 1.35rem;margin:1.2rem 0}
+.atlas-coverage-controls[hidden],#coverage-directory tr[hidden]{display:none}
+.atlas-coverage-controls label{display:grid;gap:.3rem;font-weight:600}
+.atlas-coverage-controls input,.atlas-coverage-controls select{font:inherit;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.35rem;background:var(--paper);color:var(--ink)}
+.atlas-table-scroll{overflow-x:auto;max-width:100%;margin:.85rem 0}
+.atlas-table-scroll:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+.atlas-register-table{width:100%;border-collapse:collapse;text-align:left;font-size:1rem;line-height:1.45}
+.atlas-register-table th,.atlas-register-table td{border-bottom:1px solid var(--line);padding:.65rem .85rem .65rem 0;vertical-align:top}
+.atlas-register-table thead{color:var(--forest)}
+.atlas-register-table small,.atlas-asset-register span{display:block;color:var(--muted);font-size:.9rem}
+.atlas-coverage-details{margin:1.2rem 0;padding:1rem;background:var(--paper);border:1px solid var(--line);border-radius:.35rem}
+.atlas-coverage-details summary{font:600 1.05rem var(--sans,sans-serif);cursor:pointer;color:var(--forest)}
+.atlas-asset-register{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:.75rem;list-style:none;padding:0}
+.atlas-asset-register li{padding:1rem;border:1px solid var(--line);border-radius:.3rem}
+.atlas-asset-register strong,.atlas-coverage-callout h3{color:var(--forest)}
+.atlas-asset-register p{margin:.5rem 0;font-size:1rem}
+.atlas-coverage-callout{padding:1rem 1.25rem;border-left:3px solid var(--forest);background:#edf3eb;max-width:52rem}
+.atlas-coverage-callout h3{margin:0}
+@media(max-width:600px){.atlas-register-table{min-width:35rem}.atlas-profile-nav{align-items:start}.atlas-coverage-controls input,.atlas-coverage-controls select{max-width:100%}}

@@ -1,5 +1,5 @@
 [Unit]
-Description=Weekly check of the World Bank source
+Description=Weekly check of the NERC and World Bank sources
 
 [Timer]
 OnCalendar=Mon *-*-* 07:00:00 Africa/Lagos

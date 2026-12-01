@@ -1,0 +1,443 @@
+{
+  "edition": "2026-12-01",
+  "sources": {
+    "epsr": {
+      "title": "Electric Power Sector Reform Act, Part I",
+      "publisher": "Federal Republic of Nigeria",
+      "date": "11 March 2005",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2017/09/Electric-Power-Sector-Reform-Act-2005.pdf#page=6"
+    },
+    "nipp": {
+      "title": "Electricity and Gas Improvement Project, annex 2, paragraphs 11–12",
+      "publisher": "World Bank",
+      "date": "23 May 2012",
+      "url": "https://documents1.worldbank.org/curated/en/446621468292893652/pdf/672970PJPR0IDA0se0Only090Box369268B.pdf#page=43"
+    },
+    "bpe-handover": {
+      "title": "Distribution companies and the PHCN handover",
+      "publisher": "Bureau of Public Enterprises",
+      "date": "Agency retrospective, checked 1 December 2026",
+      "url": "https://www.bpe.gov.ng/pixpopup-item/distribution-companies-discos/"
+    },
+    "zungeru-deal": {
+      "title": "Independent Power Projects in Sub-Saharan Africa, chapter 7, table 7.16",
+      "publisher": "World Bank",
+      "date": "2016",
+      "url": "https://ppp.worldbank.org/sites/default/files/2022-05/IndependentPowerProjsSSA.pdf#page=209"
+    },
+    "zungeru-concession": {
+      "title": "Public-private partnership bulletin, project 23, p. 33",
+      "publisher": "Infrastructure Concession Regulatory Commission",
+      "date": "Second quarter 2023",
+      "url": "https://www.icrc.gov.ng/wp-content/uploads/2023/08/ICRC-Bulletin-Q2-2023.pdf#page=33"
+    },
+    "zungeru-grid": {
+      "title": "Quarterly report, operational performance summary, p. viii",
+      "publisher": "Nigerian Electricity Regulatory Commission",
+      "date": "Second quarter 2024",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2024/10/NERC_2024_Q2_Report.pdf#page=8"
+    },
+    "zungeru-output": {
+      "title": "Quarterly report, figures 1 and 2 and tables 1 and 2",
+      "publisher": "Nigerian Electricity Regulatory Commission",
+      "date": "Third quarter 2024",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2024/12/2024_Q3-Report.pdf#page=26"
+    },
+    "dares-approval": {
+      "title": "Approval of distributed renewable access financing",
+      "publisher": "World Bank",
+      "date": "December 2023",
+      "url": "https://www.worldbank.org/en/news/press-release/2023/12/15/nigeria-to-expand-access-to-clean-energy-for-17-5-million-people"
+    },
+    "act2023": {
+      "title": "Electricity Act 2023",
+      "publisher": "Federal Ministry of Power",
+      "date": "2023 Act, ministry copy posted 23 February 2024",
+      "url": "https://power.gov.ng/download/electricity-act-2023/"
+    },
+    "enugu": {
+      "title": "Order transferring regulatory oversight of the Enugu electricity market",
+      "publisher": "Nigerian Electricity Regulatory Commission (NERC)",
+      "date": "2024-04-22 (published)",
+      "url": "https://nerc.gov.ng/resources/order-of-transfer-of-regulatory-oversight-of-the-electricity-market-in-enugu-state-from-nerc-to-eerc/"
+    },
+    "psro": {
+      "title": "Nigeria to Keep the Lights On and Power Its Economy",
+      "publisher": "World Bank",
+      "date": "2020-06-23",
+      "url": "https://www.worldbank.org/en/news/press-release/2020/06/23/nigeria-to-keep-the-lights-on-and-power-its-economy"
+    },
+    "tariff": {
+      "title": "Electricity tariffs, consumer questions",
+      "publisher": "Nigerian Electricity Regulatory Commission (NERC)",
+      "date": "2023-10-08",
+      "url": "https://nerc.gov.ng/faq/electricity-tariffs/"
+    },
+    "wdi-access": {
+      "title": "Access to electricity, total population",
+      "publisher": "World Bank",
+      "date": "2026-11-11 (WDI API snapshot update)",
+      "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=NG"
+    }
+  },
+  "chapters": [
+    {
+      "id": "obasanjo",
+      "name": "Olusegun Obasanjo",
+      "period": "1999–2007",
+      "years": [
+        1999,
+        2007
+      ],
+      "title": "Breaking up a single utility",
+      "intro": "Two decisions reshaped the sector. One created a legal route to divide NEPA’s work among new companies. The other committed public money to a new group of power stations. Following each decision separately makes it easier to see why institutional reform and electricity at the socket moved at different speeds.",
+      "gap": "A comparable series of household supply hours at the start and end of this term would show how everyday reliability changed. The national access estimate answers a different question.",
+      "records": [
+        {
+          "id": "epsr",
+          "track": "Policy",
+          "date": "11 March 2005",
+          "title": "A legal route out of NEPA",
+          "body": "The Electric Power Sector Reform Act provided for an initial holding company, successor companies and a regulator. Part I sets out how assets and liabilities would move. The later handover to private operators required separate transactions.",
+          "source": "epsr",
+          "scope": "Nigeria",
+          "kind": "Law",
+          "url": "/history/obasanjo.html#epsr"
+        },
+        {
+          "id": "initial-funding",
+          "track": "Finance",
+          "date": "August 2005",
+          "title": "US$2.5 billion approved",
+          "body": "The National Council of State and National Assembly approved initial funding for the National Integrated Power Project from the Excess Crude Oil Account. Federal, state and local governments shared that account, which made agreement across governments important to the works.",
+          "source": "nipp",
+          "scope": "National Integrated Power Project",
+          "kind": "Funding approval",
+          "url": "/history/obasanjo.html#initial-funding"
+        },
+        {
+          "id": "nipp-plants",
+          "track": "Infrastructure",
+          "date": "2005",
+          "title": "Ten power stations and the networks to use them",
+          "body": "The programme envisaged 4,775 MW of new generating capacity alongside gas, transmission and distribution works. A turbine needs fuel and a grid connection before its output can reach a customer. The 4,775 MW figure describes the planned addition.",
+          "source": "nipp",
+          "scope": "National programme",
+          "kind": "Design target",
+          "url": "/history/obasanjo.html#nipp-plants"
+        },
+        {
+          "id": "access",
+          "track": "Service",
+          "date": "1999 and 2007",
+          "title": "Access in the first years of the Fourth Republic",
+          "body": "The World Bank’s population estimates put electricity access at 44.9% in 1999 and 50.1% in 2007. A household counted as having access could still experience long interruptions.",
+          "source": "wdi-access",
+          "scope": "Nigeria, total population",
+          "kind": "Annual estimate",
+          "url": "/history/obasanjo.html#access"
+        }
+      ],
+      "url": "/history/obasanjo.html"
+    },
+    {
+      "id": "yaradua",
+      "name": "Umaru Musa Yar’Adua",
+      "period": "2007–2010",
+      "years": [
+        2007,
+        2010
+      ],
+      "title": "Who would pay to finish the plants?",
+      "intro": "Nigeria inherited turbines, contracts and disputed funding arrangements. The power project depended on oil revenue shared among three levels of government. Renewing the funding required both a political agreement and a way of overseeing work already under contract.",
+      "gap": "Project-level audited payments and commissioning certificates would show when individual plants were paid for and when they became available. The national decision covers the whole programme.",
+      "records": [
+        {
+          "id": "council",
+          "track": "Policy",
+          "date": "January 2009",
+          "title": "A steering council took responsibility",
+          "body": "Following its agreement on additional finance, the National Economic Council inaugurated a steering council chaired by the vice president. State governors and federal ministers sat on the council.",
+          "source": "nipp",
+          "scope": "National Integrated Power Project",
+          "kind": "Governance decision",
+          "url": "/history/yaradua.html#council"
+        },
+        {
+          "id": "additional-funding",
+          "track": "Finance",
+          "date": "Late 2008",
+          "title": "A further US$5.375 billion agreed in principle",
+          "body": "The National Economic Council agreed to set this amount aside from the shared oil account, subject to approval by state legislatures. A conditional funding decision establishes the authorised route to finance. Cash reaching a contractor needs a payment record.",
+          "source": "nipp",
+          "scope": "National Integrated Power Project",
+          "kind": "Conditional funding decision",
+          "url": "/history/yaradua.html#additional-funding"
+        },
+        {
+          "id": "letters-of-credit",
+          "track": "Infrastructure",
+          "date": "After the 2007 handover",
+          "title": "Some contracts could keep moving",
+          "body": "The World Bank’s later review describes a funding interruption lasting more than two years. Funded letters of credit allowed some contracts to continue. The paper reports US$1.78 billion in these instruments within the amount already invested.",
+          "source": "nipp",
+          "scope": "National Integrated Power Project",
+          "kind": "Retrospective project record",
+          "url": "/history/yaradua.html#letters-of-credit"
+        },
+        {
+          "id": "access",
+          "track": "Service",
+          "date": "2007 and 2010",
+          "title": "The national access estimate fell",
+          "body": "The annual population share with access moved from 50.1% to 48.0%. These are calendar-year estimates with a changing population denominator. They cannot identify which households lost service or which project caused the movement.",
+          "source": "wdi-access",
+          "scope": "Nigeria, total population",
+          "kind": "Annual estimate",
+          "url": "/history/yaradua.html#access"
+        }
+      ],
+      "url": "/history/yaradua.html"
+    },
+    {
+      "id": "jonathan",
+      "name": "Goodluck Jonathan",
+      "period": "2010–2015",
+      "years": [
+        2010,
+        2015
+      ],
+      "title": "From reform plan to operating handover",
+      "intro": "Private operators took over much of generation and distribution while the government backed new infrastructure. One transaction changed who operated existing assets. Another set out how to build a large hydroelectric plant at Zungeru in Niger State.",
+      "gap": "A customer-level service record from before and after the handover would help measure the change for a particular business or community. An ownership transfer alone cannot supply that comparison.",
+      "records": [
+        {
+          "id": "roadmap",
+          "track": "Policy",
+          "date": "August 2010",
+          "title": "A roadmap for the handover",
+          "body": "The government’s roadmap set deadlines for implementing the earlier restructuring law. The Bureau of Public Enterprises describes bidding, share-sale agreements and performance agreements as separate parts of the transaction.",
+          "source": "bpe-handover",
+          "scope": "Nigeria, PHCN successor companies",
+          "kind": "Policy programme",
+          "url": "/history/jonathan.html#roadmap"
+        },
+        {
+          "id": "zungeru-finance",
+          "track": "Finance",
+          "date": "September 2013",
+          "title": "How Zungeru was to be financed",
+          "body": "The World Bank’s project study describes a funding split of 25% from the Nigerian government and 75% through low-interest lending from China’s Export-Import Bank. The shares describe the agreed financing structure. Final cash disbursements require separate accounts.",
+          "source": "zungeru-deal",
+          "scope": "Zungeru, Niger State",
+          "kind": "Financing arrangement",
+          "url": "/history/jonathan.html#zungeru-finance"
+        },
+        {
+          "id": "zungeru-contract",
+          "track": "Infrastructure",
+          "date": "September 2013",
+          "title": "A construction agreement for Zungeru",
+          "body": "The federal government signed a deal with China National Electric Engineering Company and Sinohydro for a 700 MW hydroelectric plant. That capacity was the project design. A later regulator’s record establishes when it first sent electricity to the grid.",
+          "source": "zungeru-deal",
+          "scope": "Zungeru, Niger State",
+          "kind": "Construction agreement",
+          "url": "/history/jonathan.html#zungeru-contract"
+        },
+        {
+          "id": "handover",
+          "track": "Infrastructure",
+          "date": "1 November 2013",
+          "title": "Fifteen successor businesses changed hands",
+          "body": "The Bureau of Public Enterprises handed ten distribution companies and five generation companies to private investors. Its account distinguishes the companies transferred that day from the eighteen successors into which PHCN had been divided.",
+          "source": "bpe-handover",
+          "scope": "PHCN transaction",
+          "kind": "Operating handover",
+          "url": "/history/jonathan.html#handover"
+        },
+        {
+          "id": "access",
+          "track": "Service",
+          "date": "2010 and 2015",
+          "title": "More people had an electricity connection",
+          "body": "National population access rose from 48.0% in 2010 to 52.5% in 2015. Both years contain a presidential transition. The values give national context alongside the transaction milestones.",
+          "source": "wdi-access",
+          "scope": "Nigeria, total population",
+          "kind": "Annual estimate",
+          "url": "/history/jonathan.html#access"
+        }
+      ],
+      "url": "/history/jonathan.html"
+    },
+    {
+      "id": "buhari",
+      "name": "Muhammadu Buhari",
+      "period": "2015–2023",
+      "years": [
+        2015,
+        2023
+      ],
+      "title": "Making payment and service measurable",
+      "intro": "The recovery programme put money flows and service obligations alongside physical construction. Customers could compare a distributor’s promised hours with their own experience. At Zungeru, the next decision concerned how the hydroelectric asset would be operated.",
+      "gap": "To test compliance on a particular feeder, the tariff band and reporting period must be matched to a dated supply log. A project approval or a national access estimate cannot describe that feeder’s service.",
+      "records": [
+        {
+          "id": "service-bands",
+          "track": "Policy",
+          "date": "1 November 2020",
+          "title": "Service bands linked bills to supply commitments",
+          "body": "NERC dates the introduction of its service-based tariff scheme to November 2020. Its five bands specify minimum hours of supply, including 20 hours a day for Band A. Measuring the hours a customer actually received takes operating or customer records.",
+          "source": "tariff",
+          "scope": "NERC-regulated distributors",
+          "kind": "Service obligation",
+          "url": "/history/buhari.html#service-bands"
+        },
+        {
+          "id": "recovery-credit",
+          "track": "Finance",
+          "date": "23 June 2020",
+          "title": "US$750 million for sector recovery",
+          "body": "The World Bank approved an IDA credit for the Power Sector Recovery Operation. The stated aims included reliable supply and financial sustainability. Approval is a financing milestone. Individual disbursements and measured results have their own dates.",
+          "source": "psro",
+          "scope": "Nigeria, Power Sector Recovery Operation",
+          "kind": "Credit approval",
+          "url": "/history/buhari.html#recovery-credit"
+        },
+        {
+          "id": "zungeru-concession",
+          "track": "Infrastructure",
+          "date": "23 May 2023",
+          "title": "The Zungeru concession reached Cabinet",
+          "body": "The infrastructure concession regulator records that the Federal Executive Council noted approval of the full business case for operating and maintaining Zungeru. This stage concerns the plant’s future operator. Grid delivery has a separate date.",
+          "source": "zungeru-concession",
+          "scope": "Zungeru, Niger State",
+          "kind": "Concession business case",
+          "url": "/history/buhari.html#zungeru-concession"
+        },
+        {
+          "id": "access",
+          "track": "Service",
+          "date": "2015 and 2023",
+          "title": "Access through two transition years",
+          "body": "The World Bank estimates that 52.5% of Nigeria’s population had access in 2015 and 61.2% in 2023. These national totals span portions of adjacent administrations and include electricity beyond the national grid.",
+          "source": "wdi-access",
+          "scope": "Nigeria, total population",
+          "kind": "Annual estimate",
+          "url": "/history/buhari.html#access"
+        }
+      ],
+      "url": "/history/buhari.html"
+    },
+    {
+      "id": "tinubu",
+      "name": "Bola Ahmed Tinubu",
+      "period": "From 2023",
+      "years": [
+        2023,
+        2024
+      ],
+      "title": "State markets meet a shared grid",
+      "intro": "States gained a route to regulate their own electricity markets. The national grid continued to connect generators and users across state lines. Zungeru illustrates that interdependence. Its location is in Niger State, while the regulator records electricity exported to the grid.",
+      "gap": "Grid output does not identify which community received the electricity or how many usable hours it had. Local meters, outage logs and dated customer evidence would answer that question.",
+      "records": [
+        {
+          "id": "state-act",
+          "track": "Policy",
+          "date": "June 2023",
+          "title": "An electricity framework for state markets",
+          "body": "The Electricity Act created a framework for state electricity markets alongside national responsibilities. An individual state’s transition has its own legal and operational dates.",
+          "source": "act2023",
+          "scope": "Nigeria",
+          "kind": "Law",
+          "url": "/history/tinubu.html#state-act"
+        },
+        {
+          "id": "enugu",
+          "track": "Policy",
+          "date": "22 April 2024",
+          "title": "A dated transfer order for Enugu",
+          "body": "NERC published its order transferring regulatory oversight of the state electricity market to the Enugu regulator. The instrument provides a documented state-level step within the national reform.",
+          "source": "enugu",
+          "scope": "Enugu State",
+          "kind": "Regulatory order published",
+          "url": "/history/tinubu.html#enugu"
+        },
+        {
+          "id": "dares",
+          "track": "Finance",
+          "date": "December 2023",
+          "title": "US$750 million in national access financing",
+          "body": "The World Bank approved IDA financing for the Distributed Access through Renewable Energy Scale-up programme. It covers distributed renewable solutions, including mini-grids. Linking a particular Bayelsa project to an actual payment requires an award-level record.",
+          "source": "dares-approval",
+          "scope": "Nigeria, DARES programme",
+          "kind": "Credit approval",
+          "url": "/history/tinubu.html#dares"
+        },
+        {
+          "id": "zungeru-grid",
+          "track": "Infrastructure",
+          "date": "29 April 2024",
+          "title": "Zungeru first exported to the national grid",
+          "body": "NERC dates the start of power evacuation to this day in its quarterly operational report. Its count of grid-connected plants rose to 28. The observed start follows the 2013 construction deal and the 2023 concession decision.",
+          "source": "zungeru-grid",
+          "scope": "Zungeru, Niger State, to the national grid",
+          "kind": "First grid export",
+          "url": "/history/tinubu.html#zungeru-grid"
+        },
+        {
+          "id": "zungeru-generation",
+          "track": "Service",
+          "date": "Q2 and Q3 2024",
+          "title": "Output after the first export",
+          "body": "NERC’s rounded plant figures show average hourly generation of about 337 MWh per hour in Q2 and 358 MWh per hour in Q3. These measure plant output. A customer’s local service hours need separate observations.",
+          "source": "zungeru-output",
+          "scope": "Zungeru grid-connected plant",
+          "kind": "Reported plant output",
+          "url": "/history/tinubu.html#zungeru-generation"
+        },
+        {
+          "id": "access",
+          "track": "Service",
+          "date": "2023 and 2024",
+          "title": "Population access has its own reporting lag",
+          "body": "Access was estimated at 61.2% of the population in 2023 and 62.5% in 2024, the latest calendar year in this edition. The population measure covers both grid and off-grid access.",
+          "source": "wdi-access",
+          "scope": "Nigeria, total population",
+          "kind": "Annual estimate",
+          "url": "/history/tinubu.html#access"
+        }
+      ],
+      "url": "/history/tinubu.html"
+    }
+  ],
+  "projects": [
+    {
+      "id": "zungeru",
+      "title": "Zungeru across three presidencies",
+      "intro": "A construction agreement, an operating concession and a first grid export answer three different questions about the same 700 MW plant in Niger State. Follow the dates to see which administration held office when each decision or observation entered the record.",
+      "stages": [
+        {
+          "chapter": "jonathan",
+          "record": "zungeru-contract"
+        },
+        {
+          "chapter": "jonathan",
+          "record": "zungeru-finance"
+        },
+        {
+          "chapter": "buhari",
+          "record": "zungeru-concession"
+        },
+        {
+          "chapter": "tinubu",
+          "record": "zungeru-grid"
+        },
+        {
+          "chapter": "tinubu",
+          "record": "zungeru-generation"
+        }
+      ],
+      "url": "/history/zungeru.html"
+    }
+  ]
+}

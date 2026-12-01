@@ -404,6 +404,66 @@
       "limitations": "Quarter-degree spacing smooths local relief and misses narrow valleys or peaks. Vertical scale is exaggerated in the oblique view. Unsuitable for site design, flood modelling or power routing.",
       "classification": "Published geographic reference",
       "licence": "NOAA public-domain data. Amante and Eakins (2009), DOI 10.7289/V5C8276M. PowerLens resampled, triangulated and clipped the grid."
+    },
+    {
+      "id": "renewvia-bayelsa",
+      "title": "Bayelsa community mini-grids, operator commissioning account",
+      "organisation": "Renewvia",
+      "url": "https://www.renewvia.com/post/new-solar-hybrid-minigrid-power-plants-light-up-two-communities-in-bayelsa-state-nigeria",
+      "publication": "2021-04-22",
+      "period": "2020",
+      "accessed": "2026-12-01",
+      "geography": "Akipelai and Oloibiri, Bayelsa",
+      "units": "documented milestones",
+      "method": "Compare the developer’s account with the REA spotlight. Both identify the communities and 2020.",
+      "limitations": "The operator cites 2 June and REA cites 13 April. Neither source supplies current service records.",
+      "classification": "Published project evidence",
+      "licence": "Publisher retains rights. PowerLens gives an attributed factual summary and links to the original."
+    },
+    {
+      "id": "rea-bayelsa-nep",
+      "title": "Spotlight on REA, NEP mini-grid milestones",
+      "organisation": "Rural Electrification Agency",
+      "url": "https://rea.gov.ng/wp-content/uploads/2021/06/SPOTLIGHT-ON-REA.pdf#page=1",
+      "publication": "Undated brief",
+      "period": "2020",
+      "accessed": "2026-12-01",
+      "geography": "Akipelai and Oloibiri, Bayelsa",
+      "units": "documented milestones",
+      "method": "Cross-check the two community facilities against the developer’s commissioning account.",
+      "limitations": "The agency and operator cite different days in 2020. The document supplies no metered service hours for this edition.",
+      "classification": "Published project evidence",
+      "licence": "Publisher retains rights. PowerLens gives an attributed factual summary and links to the original."
+    },
+    {
+      "id": "abuja-eep-commissioning",
+      "title": "Abuja university solar project commissioning notice",
+      "organisation": "Rural Electrification Agency",
+      "url": "https://nep.rea.gov.ng/posts/view.php?slug=press-release-FG-Commissions-3MW-Solar-Hybrid-Power-Project-at-Yakubu-Gowon-University",
+      "publication": "2026-09-16",
+      "period": "2026-09-16",
+      "accessed": "2026-12-01",
+      "geography": "Yakubu Gowon University, Abuja",
+      "units": "documented milestones",
+      "method": "REA records the commissioning of a 3 MW captive solar hybrid project under EEP Phase II.",
+      "limitations": "A campus commissioning record does not measure current campus uptime or surrounding neighbourhood service.",
+      "classification": "Published project evidence",
+      "licence": "Publisher retains rights. PowerLens gives an attributed factual summary and links to the original."
+    },
+    {
+      "id": "all-on-akeddei",
+      "title": "All On announcement on the Akeddei award and Oweikorogha first phase",
+      "organisation": "All On",
+      "url": "https://www.all-on.com/media/media-releases/all-on-awards-dollar532828-grant-to-darway-coast-ltd-for-bayelsa-minigrid-project.html",
+      "publication": "2025-12-11",
+      "period": "2025-12-11 announcement",
+      "accessed": "2026-12-01",
+      "geography": "Akeddei and Oweikorogha communities, Bayelsa",
+      "units": "grant announcement and reported connections",
+      "method": "Attribute each milestone to the community and phase named by the funder.",
+      "limitations": "The announcement states an award amount for Akeddei and prior completion at Oweikorogha. A transfer receipt, hours of service and a link to a DARES award are unverified.",
+      "classification": "Funder announcement",
+      "licence": "Publisher retains rights. PowerLens gives an attributed factual summary and links to the original."
     }
   ],
   "territories": {
@@ -905,7 +965,9 @@
     {
       "layer": "mini",
       "title": "DARES isolated mini-grid grant · Al Futtaim Nigeria",
-      "states": ["Kano"],
+      "states": [
+        "Kano"
+      ],
       "status": "Grant signed",
       "period": "2025-06-27",
       "award_scope": "Six mini-grids planned in Kano.",
@@ -914,7 +976,9 @@
     {
       "layer": "mini",
       "title": "DARES isolated mini-grid grant · ASHDAM Solar",
-      "states": ["Oyo"],
+      "states": [
+        "Oyo"
+      ],
       "status": "Grant signed",
       "period": "2025-06-27",
       "award_scope": "Three mini-grids planned in Oyo.",
@@ -934,12 +998,16 @@
       "status": "Grant signed",
       "period": "2025-06-27",
       "award_scope": "Eleven mini-grids planned across Delta, Bayelsa, Imo, Rivers, Abia and Cross River collectively. The award gives no individual state count.",
-      "source": "dares-grant"
+      "source": "dares-grant",
+      "ledger_id": "darway-six-state-award"
     },
     {
       "layer": "mini",
       "title": "DARES isolated mini-grid grant · Protergia",
-      "states": ["Ondo", "Taraba"],
+      "states": [
+        "Ondo",
+        "Taraba"
+      ],
       "status": "Grant signed",
       "period": "2025-06-27",
       "award_scope": "Five mini-grids planned across Ondo and Taraba collectively. The award gives no individual state count.",
@@ -954,6 +1022,75 @@
       "status": "Rehabilitation plan announced",
       "period": "2024-12-01",
       "source": "wind"
+    },
+    {
+      "layer": "mini",
+      "title": "Akipelai community solar mini-grid · Renewvia",
+      "status": "Commissioning reported",
+      "period": "2020",
+      "source": "renewvia-bayelsa",
+      "states": [
+        "Bayelsa"
+      ],
+      "place": "Akipelai community",
+      "precision": "Named community",
+      "context": "Reported under the earlier Nigeria Electrification Project. REA and the developer give different dates in 2020. The current service hours are unverified.",
+      "related_source": "rea-bayelsa-nep"
+    },
+    {
+      "layer": "mini",
+      "title": "Oloibiri community solar mini-grid · Renewvia",
+      "status": "Commissioning reported",
+      "period": "2020",
+      "source": "renewvia-bayelsa",
+      "states": [
+        "Bayelsa"
+      ],
+      "place": "Oloibiri community",
+      "precision": "Named community",
+      "context": "Reported under the earlier Nigeria Electrification Project. REA and the developer give different dates in 2020. The current service hours are unverified.",
+      "related_source": "rea-bayelsa-nep"
+    },
+    {
+      "layer": "solar",
+      "title": "Yakubu Gowon University solar hybrid plant",
+      "status": "Commissioning reported",
+      "period": "2026-09-16",
+      "source": "abuja-eep-commissioning",
+      "states": [
+        "Federal Capital Territory"
+      ],
+      "place": "Yakubu Gowon University, Abuja",
+      "precision": "Named institution",
+      "context": "REA reported commissioning 3 MW at this campus under EEP Phase II. Neighbourhood hours and campus uptime require separate records."
+    },
+    {
+      "layer": "mini",
+      "title": "Akeddei mini-grid grant · All On and Darway Coast",
+      "status": "Grant announced by funder",
+      "period": "2025-12-11",
+      "source": "all-on-akeddei",
+      "states": [
+        "Bayelsa"
+      ],
+      "place": "Akeddei community",
+      "precision": "Named community",
+      "context": "All On announced US$532,828 for phase two of its Niger Delta Electrification Project. Receipt of the money, a commissioning date and operating hours require further evidence.",
+      "ledger_id": "akeddei-all-on-grant"
+    },
+    {
+      "layer": "mini",
+      "title": "Oweikorogha mini-grid · All On phase one",
+      "status": "Completion reported by funder",
+      "period": "By 11 December 2025",
+      "source": "all-on-akeddei",
+      "states": [
+        "Bayelsa"
+      ],
+      "place": "Oweikorogha community",
+      "precision": "Named community",
+      "context": "In its second-phase announcement, All On reported that the first-phase 80 kWp installation had connected 451 customers at Oweikorogha. The exact completion day and current service hours are unverified.",
+      "ledger_id": "all-on-niger-delta"
     }
   ],
   "gaps": {

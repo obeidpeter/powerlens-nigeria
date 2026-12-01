@@ -53,7 +53,7 @@ makeScenes['shared-market']=(m,visual)=>{
   tree(m,4.71,-1.38,.72);person(m,-.66,.22,C.blue,'stand',.76);person(m,1.49,.30,C.rust,'point',.80);
   m.local(-.35,.04,2.58,.63,()=>boat(m,0,0));
 };
-export function drawMarket(canvas,slot,angle=0,neutral=false){
+export function drawMarket(canvas,slot,angle=0,neutral=false,capacityWh=6000){
   return drawWorld(canvas,'shared-market',{hour:neutral?12:slot.hour,states:slot.status,
-    charge:slot.charge/6000,gen:slot.fromGenerator>0,neutral},{yaw:angle,zoom:1});
+    charge:capacityWh>0?slot.charge/capacityWh:0,gen:slot.fromGenerator>0,neutral},{yaw:angle,zoom:1});
 }

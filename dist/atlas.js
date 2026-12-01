@@ -175,7 +175,7 @@ function selectedEvidence(s){
   }else{
     const entries=s.projects.filter(p=>p.layer===layer);
     if(entries.length){
-      summary=[...new Set(entries.map(p=>p.status))].join(' · ');
+      summary=entries.length === 1 ? entries[0].status : entries.length+' separate project records';
       for(const p of entries){
         block.append(el('strong',p.status,'atlas-finding'));
         line(block,p.title+' · '+p.period+'.'+(p.award_scope?' '+p.award_scope:''),p.source);
@@ -188,6 +188,7 @@ function selectedEvidence(s){
     }
   }
   if (s.id === 'bayelsa' && layer === 'mini') {
+    block.append(link('Trace the multi-state award in PowerLens Monitor', '/bayelsa-grant.html'));
     block.append(link('Examine the grant milestones in 3D', '/stories/grant.html'));
   }
   return {block,summary};
@@ -210,7 +211,7 @@ function preview(s){
   if(s.selected_plants.length)line(details,'Selected grid-connected plants in December 2024 include '+s.selected_plants.map(p=>p.name+' ('+num(p.mw)+' MW)').join(', ')+'. These are historical nameplate ratings.','generation');
   for(const p of s.projects)line(details,p.title+' · '+p.status+' · '+p.period+'.'+(p.award_scope?' '+p.award_scope:''),p.source);
   box.append(details);
-  const more=el('p');more.append(link('Read full state profile','/states/'+s.id+'.html'));box.append(more);
+  const more=el('p');more.append(link('Read full state profile','/states/'+s.id+'.html'), ' · ', link('Check indicator coverage','/states/'+s.id+'.html#coverage'));box.append(more);
 }
 function updateURL(){
   const query=url.searchParams;

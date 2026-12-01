@@ -36,3 +36,14 @@
   .pl-stat strong { font-size: 1.75rem; }
   .pl-stat > b { min-height: 2.8em; line-height: 1.4; }
 }
+
+.flagship-section {padding:clamp(1.6rem,4vw,3.4rem) 0;}
+.flagship-section .pl-sechead {align-items:baseline;gap:.75rem;flex-wrap:wrap}
+.flagship-entries {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem 2rem}
+.flagship-entries article {border-top:2px solid var(--forest);padding-top:.8rem}
+.flagship-entries h3 {font:normal clamp(1.4rem,2.4vw,1.9rem)/1.2 var(--serif);margin:0}
+.flagship-entries h3 a {color:var(--forest);text-decoration:none}
+.flagship-entries p {margin:.4rem 0 .25rem;line-height:1.4}
+.flagship-action {display:inline-block;font-weight:600;font-size:.925rem;line-height:1.45;text-underline-offset:.2em;padding:.45rem 0}
+@media(max-width:55rem) {.flagship-entries{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.3rem}}
+@media(max-width:33rem) {.flagship-entries{grid-template-columns:1fr;gap:1rem}.flagship-entries article{display:grid;grid-template-columns:1fr;gap:.2rem}.flagship-entries p{margin:.15rem 0}}

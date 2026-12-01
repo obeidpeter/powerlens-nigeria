@@ -5,11 +5,12 @@ The website connects three questions. How much electricity is generated and paid
 
 ## Available in this edition
 
-- Five presidential administrations from 1999 with access comparisons and dated capacity, production, investment and legislative evidence. Historic budget coverage is partial.
-- A national data centre with 26 indicators and eight historical series, plus an eleven-company distribution download, reform tracker, six country studies and original human-impact investigation.
-- All 36 states and the FCT, 774 local boundaries and 23 selectable atlas layers. Compare up to four jurisdictions. Regional terrain, night illumination, settlements, solar yields and documented infrastructure categories complement household surveys. State-hosted generation, DisCo service territories and state service remain distinguished.
+- Five linked presidential chapters from 1999 bring together 23 dated policy, finance, infrastructure and service records. Follow Zungeru across three presidencies. Historic budget coverage is partial.
+- A national data centre with 26 indicators and eight historical series. The Intelligence finance brief compares two quarters using 26 source-linked observations. Monitor follows 36 milestones across 16 commitments, programmes, awards and sites.
+- All 36 states and the FCT, 774 local boundaries and 23 selectable atlas layers. Compare up to four jurisdictions and check 19 indicators against the published coverage for each place. Regional terrain, night illumination, settlements, solar yields and documented infrastructure categories complement household surveys. State-hosted generation, DisCo service territories and state service remain distinguished.
 - Independent review of 31 groups of claims in the attached proposal, 13 solution portfolios, six implementation phases and 18 horizon/scenario combinations. The model retains its cost perimeter and uncertainty assumptions in CSV.
-- Seven functional simulators, eight interactive education lessons, a source-linked financial flow, illustrated infrastructure, searchable reports and a working media reader. Twenty proposed programmes and five scripts are available. The release includes no original guest interview or recording.
+- Seven sector calculators and a shared-market comparison let readers test hourly service, annual cost and who pays under three supply options. Eight education lessons accompany the models. The first metering film and narrated podcast are released with captions, transcript and data. Twenty commissioning briefs and five scripts remain available for future production.
+- A shared evidence register connects the six products with original documents, observation dates, geographic scope and permanent links to the cited edition.
 - A locally runnable editorial service with role checks, independent review, versioning, a real World Bank intake and source-failure handling. The private public-facing Site and the restricted newsroom have separate deployment instructions.
 
 ## What the founding team still needs

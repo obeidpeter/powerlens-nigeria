@@ -1,0 +1,799 @@
+{
+  "reviewed": "2026-12-01",
+  "sources": [
+    {
+      "id": "nerc-q2",
+      "title": "Second Quarter 2026 Report",
+      "publisher": "Nigerian Electricity Regulatory Commission (NERC)",
+      "published": "2026-09-29",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf"
+    },
+    {
+      "id": "meter-aug",
+      "title": "Metering Factsheet for July and August 2026",
+      "publisher": "Nigerian Electricity Regulatory Commission (NERC)",
+      "published": "2026-10-14",
+      "url": "https://nerc.gov.ng/resources/metering-factsheet-for-july-and-august-2026/"
+    },
+    {
+      "id": "meter-oct",
+      "title": "Metering Factsheet for September and October 2026",
+      "publisher": "Nigerian Electricity Regulatory Commission (NERC)",
+      "published": "2026-11-26",
+      "url": "https://nerc.gov.ng/resources/metering-factsheet-for-september-and-october-2026/"
+    },
+    {
+      "id": "wdi-access",
+      "title": "Access to electricity, total population",
+      "publisher": "World Bank",
+      "published": "2026-11-11 (WDI API snapshot update)",
+      "url": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=NG"
+    },
+    {
+      "id": "disrep",
+      "title": "Nigeria to Improve Electricity Access and Services to Citizens",
+      "publisher": "World Bank",
+      "published": "2021-02-05",
+      "url": "https://www.worldbank.org/en/news/press-release/2021/02/05/nigeria-to-improve-electricity-access-and-services-to-citizens"
+    },
+    {
+      "id": "disrep-isr",
+      "title": "DISREP Implementation Status and Results Report",
+      "publisher": "World Bank",
+      "published": "2026-03-24",
+      "url": "https://documents1.worldbank.org/curated/en/099032426142099000/pdf/P172891-e9852201-ce59-45f1-bfed-bb1a35f0bdeb.pdf"
+    },
+    {
+      "id": "dares",
+      "title": "DARES Implementation Status and Results Report",
+      "publisher": "World Bank",
+      "published": "2026-09-21",
+      "url": "https://documents1.worldbank.org/curated/en/099092126102525246/pdf/P179687-de38219d-5a05-444d-aab6-4f339dcb4e99.pdf"
+    },
+    {
+      "id": "iso",
+      "title": "Order on establishment of the independent system operator, NERC/2024/45",
+      "publisher": "Nigerian Electricity Regulatory Commission (NERC)",
+      "published": "2024-05-01 (effective)",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2024/05/Order-on-the-Establishment-of-the-Independent-System-Operator-for-NESI.pdf"
+    },
+    {
+      "id": "enugu",
+      "title": "Order transferring regulatory oversight of the Enugu electricity market",
+      "publisher": "Nigerian Electricity Regulatory Commission (NERC)",
+      "published": "2024-04-22 (published)",
+      "url": "https://nerc.gov.ng/resources/order-of-transfer-of-regulatory-oversight-of-the-electricity-market-in-enugu-state-from-nerc-to-eerc/"
+    },
+    {
+      "id": "compact",
+      "title": "National Energy Compact for Nigeria",
+      "publisher": "Federal Republic of Nigeria / AfDB",
+      "published": "2025-01",
+      "url": "https://www.afdb.org/sites/default/files/documents/publications/m300_aes_compact_nigeria-27012025.pdf"
+    },
+    {
+      "id": "debt-apr",
+      "title": "Approval of ₦3.3 trillion power-sector legacy payment plan",
+      "publisher": "State House, Abuja",
+      "published": "2026-04-06",
+      "url": "https://statehouse.gov.ng/power-sector-reform-president-tinubu-approves-n3-3-trillion-payment-plan-to-restore-reliable-electricity/"
+    },
+    {
+      "id": "debt-oct",
+      "title": "Presidential statement recording Series 2 power-sector bond issuance",
+      "publisher": "State House, Abuja",
+      "published": "2026-10-31",
+      "url": "https://statehouse.gov.ng/president-tinubu-felicitates-akin-odeyemi-md-nbet-on-his-birthday/"
+    },
+    {
+      "id": "netap",
+      "title": "Nigeria Electricity Transmission Project implementation status and results",
+      "publisher": "World Bank",
+      "published": "2025-12-12",
+      "url": "https://documents1.worldbank.org/curated/en/099121225074022343/pdf/P146330-a1f84b46-fcd0-413e-9a1e-a9cac4515091.pdf"
+    },
+    {
+      "id": "dares-approval",
+      "title": "World Bank project approval, December 2023",
+      "url": "https://www.worldbank.org/en/news/press-release/2023/12/15/nigeria-to-expand-access-to-clean-energy-for-17-5-million-people",
+      "publisher": "World Bank",
+      "published": "2023-12-15"
+    },
+    {
+      "id": "dares-awards",
+      "title": "REA grant signing, June 2025",
+      "url": "https://nep.rea.gov.ng/posts/view.php?slug=news_2ND_PBG_GRANT_SIGNING_FOR_NIGERIA_DARES",
+      "publisher": "Rural Electrification Agency",
+      "published": "2025-06-27"
+    },
+    {
+      "id": "dares-june24",
+      "title": "Earlier four-developer signing notice",
+      "publisher": "Rural Electrification Agency",
+      "published": "2025-06-24",
+      "url": "https://nep.rea.gov.ng/posts/view.php?slug=News-REA-NEP-Unlocks-Private-Sector-Delivery-with-Four-New-Companies-Under-DARES"
+    },
+    {
+      "id": "all-on-akeddei",
+      "title": "All On awards a grant for Akeddei",
+      "publisher": "All On",
+      "published": "2025-12-11",
+      "url": "https://www.all-on.com/media/media-releases/all-on-awards-dollar532828-grant-to-darway-coast-ltd-for-bayelsa-minigrid-project.html"
+    },
+    {
+      "id": "guardian-akeddei",
+      "title": "Installation update from Akeddei",
+      "publisher": "The Guardian Nigeria",
+      "published": "2026-04-07",
+      "url": "https://guardian.ng/news/solar-mini-grid-sparks-hope-in-bayelsa-community/"
+    },
+    {
+      "id": "nerc-mini-register",
+      "title": "Mini-grid permits and registrations",
+      "publisher": "Nigerian Electricity Regulatory Commission",
+      "published": "Register checked 2026-12-01",
+      "url": "https://nerc.gov.ng/need-help/services/licencees/"
+    },
+    {
+      "id": "darway-footprint",
+      "title": "Darway Coast project portfolio",
+      "publisher": "Darway Coast Nigeria",
+      "published": "Undated · checked 2026-12-01",
+      "url": "https://darwaycoast.com/our-services/our-projects/"
+    },
+    {
+      "id": "dares-pim",
+      "title": "DARES project implementation manual",
+      "publisher": "Rural Electrification Agency",
+      "published": "October 2024 edition",
+      "url": "https://nep.rea.gov.ng/assets/documents/resource-hub/DARES_PIM_Final.pdf#page=44"
+    }
+  ],
+  "records": [
+    {
+      "id": "dares-distributed-renewable-access",
+      "kind": "Programme",
+      "title": "DARES distributed renewable access",
+      "geography": "Nigeria",
+      "owner": "Rural Electrification Agency",
+      "parentId": null,
+      "originalDeadline": "31 December 2028 · IDA credit closure",
+      "revisedDeadline": "31 December 2028 · same credit closure in the September 2026 report",
+      "deadlineSourceId": "dares",
+      "question": "How much of the national disbursement reached named awards?",
+      "proofNeeded": "A grant payment register with developer, amount, date and award reference.",
+      "milestones": [
+        {
+          "stage": "Financing approved",
+          "date": "14 December 2023",
+          "sourceId": "dares-approval",
+          "detail": "The World Bank approved US$750 million in IDA credit for the national programme.",
+          "locator": "Financing approval announcement",
+          "basis": "Reported",
+          "value": 750000000,
+          "unit": "USD approved credit",
+          "id": "dares-distributed-renewable-access-m1",
+          "financialStage": "Credit approval"
+        },
+        {
+          "stage": "Grant agreements signed",
+          "date": "27 June 2025 publication",
+          "sourceId": "dares-awards",
+          "detail": "REA signed four developer agreements covering ten states. The announcement describes proposed installations.",
+          "locator": "Breakdown of developer agreements",
+          "basis": "Reported",
+          "id": "dares-distributed-renewable-access-m2"
+        },
+        {
+          "stage": "Programme funds disbursed",
+          "date": "21 September 2026 report",
+          "sourceId": "dares",
+          "detail": "The lender’s loan table records US$115.66 million disbursed across the three credits. The amount paid to each of the four grant recipients is unverified here.",
+          "locator": "Section 7.2, loan/credit disbursements",
+          "basis": "Reported",
+          "value": 115660000,
+          "unit": "USD disbursed by lender",
+          "id": "dares-distributed-renewable-access-m3",
+          "financialStage": "Lender disbursement"
+        },
+        {
+          "stage": "Reported service",
+          "date": "September 2026 observation",
+          "sourceId": "dares",
+          "detail": "The programme reported 8,217,192 people receiving new or improved electricity service, mainly through standalone solar. Its December 2029 target is 18,848,579 people. Commissioning dates and continuing service hours for the four June awards remain unverified.",
+          "locator": "Section 6.1, progress toward the development objective",
+          "basis": "Reported",
+          "value": 8217192,
+          "unit": "people with new or improved electricity service",
+          "id": "dares-distributed-renewable-access-m4"
+        }
+      ],
+      "url": "/monitor-ledger.html#dares-distributed-renewable-access",
+      "currentTarget": "December 2029 result horizon",
+      "trackerUrl": "/tracker.html?item=dares-distributed-renewable-access"
+    },
+    {
+      "id": "distribution-sector-recovery-program",
+      "kind": "Programme",
+      "title": "Distribution Sector Recovery Program",
+      "geography": "Nigeria",
+      "owner": "Federal government, BPE and participating DisCos",
+      "parentId": null,
+      "originalDeadline": "30 June 2026 · original loan closing",
+      "revisedDeadline": "30 May 2028 · revised loan closing",
+      "deadlineSourceId": "disrep-isr",
+      "question": "Which installed meters stayed active and reached the correct accounts?",
+      "proofNeeded": "Installation schedules and dated customer activation or consumption records.",
+      "milestones": [
+        {
+          "stage": "Financing approved",
+          "date": "February 2021",
+          "sourceId": "disrep",
+          "detail": "The World Bank approved US$500 million for Nigeria’s distribution recovery programme.",
+          "locator": "Programme approval announcement",
+          "basis": "Reported",
+          "value": 500000000,
+          "unit": "USD approved loan",
+          "id": "distribution-sector-recovery-program-m1",
+          "financialStage": "Loan approval"
+        },
+        {
+          "stage": "Loan signed",
+          "date": "26 September 2022",
+          "sourceId": "disrep-isr",
+          "detail": "The lender records the signing date for loan IBRD-92060. It became effective on 2 February 2023.",
+          "locator": "Section 4, loan disbursements and key dates",
+          "basis": "Reported",
+          "id": "distribution-sector-recovery-program-m2"
+        },
+        {
+          "stage": "Programme funds disbursed",
+          "date": "24 March 2026 report",
+          "sourceId": "disrep-isr",
+          "detail": "The lender’s loan table records US$73.63 million disbursed.",
+          "locator": "Section 4, loan disbursements and key dates",
+          "basis": "Reported",
+          "value": 73630000,
+          "unit": "USD disbursed by lender",
+          "id": "distribution-sector-recovery-program-m3",
+          "financialStage": "Lender disbursement"
+        },
+        {
+          "stage": "Installations reported",
+          "date": "April–June 2026",
+          "sourceId": "nerc-q2",
+          "detail": "NERC attributed 205,486 installed meters to DISREP during the quarter. The edition has no matching figure for continued customer service from those installations.",
+          "locator": "Quarterly report, section for this indicator",
+          "basis": "Reported",
+          "value": 205486,
+          "unit": "meters installed in quarter",
+          "id": "distribution-sector-recovery-program-m4"
+        }
+      ],
+      "url": "/monitor-ledger.html#distribution-sector-recovery-program",
+      "currentTarget": "30 May 2028 revised closing",
+      "trackerUrl": "/tracker.html?item=distribution-sector-recovery-program"
+    },
+    {
+      "id": "federal-legacy-power-debt-settlement",
+      "kind": "Commitment",
+      "title": "Federal legacy power debt settlement",
+      "geography": "Nigeria",
+      "owner": "Federal government / NBET",
+      "parentId": null,
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "When did individual creditors receive final payment?",
+      "proofNeeded": "Redemption records, settlements and dated confirmations from named creditors.",
+      "milestones": [
+        {
+          "stage": "Settlement plan approved",
+          "date": "6 April 2026 announcement",
+          "sourceId": "debt-apr",
+          "detail": "Government reported agreement on ₦3.3 trillion of historical claims.",
+          "locator": "Settlement announcement",
+          "basis": "Reported",
+          "value": 3300000000000,
+          "unit": "NGN historical claims agreed",
+          "id": "federal-legacy-power-debt-settlement-m1",
+          "financialStage": "Agreed liability"
+        },
+        {
+          "stage": "Series 2 issuance reported",
+          "date": "31 October 2026 statement",
+          "sourceId": "debt-oct",
+          "detail": "Government reported ₦728.979 billion issued in Series 2 bonds. The date and amount of each creditor’s final cash receipt remain unverified.",
+          "locator": "Series 2 statement",
+          "basis": "Reported",
+          "value": 728979000000,
+          "unit": "NGN bonds issued",
+          "id": "federal-legacy-power-debt-settlement-m2",
+          "financialStage": "Bond issuance"
+        }
+      ],
+      "url": "/monitor-ledger.html#federal-legacy-power-debt-settlement",
+      "currentTarget": "Settlement end date unavailable",
+      "trackerUrl": "/tracker.html?item=federal-legacy-power-debt-settlement"
+    },
+    {
+      "id": "national-compact-universal-electricity-access",
+      "kind": "Commitment",
+      "title": "National Compact universal electricity access",
+      "geography": "Nigeria",
+      "owner": "Federal government with state and private partners",
+      "parentId": null,
+      "originalDeadline": "2030 · universal access objective",
+      "revisedDeadline": null,
+      "deadlineSourceId": "compact",
+      "question": "How many additional people gained qualifying access?",
+      "proofNeeded": "Population and access observations using a consistent national denominator.",
+      "milestones": [
+        {
+          "stage": "Estimated baseline",
+          "date": "2024 observation",
+          "sourceId": "wdi-access",
+          "detail": "The World Bank estimated that 62.5% of Nigeria’s population had access to electricity.",
+          "locator": "Nigeria, 2024 observation",
+          "basis": "Estimated",
+          "value": 62.5,
+          "unit": "% of national population with electricity access",
+          "id": "national-compact-universal-electricity-access-m1"
+        },
+        {
+          "stage": "Commitment published",
+          "date": "January 2025",
+          "sourceId": "compact",
+          "detail": "The National Energy Compact sets universal access as a 2030 objective.",
+          "locator": "National compact, 2030 access target",
+          "basis": "Target",
+          "id": "national-compact-universal-electricity-access-m2"
+        }
+      ],
+      "url": "/monitor-ledger.html#national-compact-universal-electricity-access",
+      "currentTarget": "2030",
+      "trackerUrl": "/tracker.html?item=national-compact-universal-electricity-access"
+    },
+    {
+      "id": "transmission-project-transformer-capacity-target",
+      "kind": "Commitment",
+      "title": "Transmission project transformer capacity target",
+      "geography": "Nigeria",
+      "owner": "Transmission Company of Nigeria",
+      "parentId": null,
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "What was the final installed and commissioned transformer rating?",
+      "proofNeeded": "A closing report reconciling the commissioned total against 9,050 MVA.",
+      "milestones": [
+        {
+          "stage": "Capacity reported",
+          "date": "3 December 2025 observation",
+          "sourceId": "netap",
+          "detail": "The lender reported 7,940 MVA commissioned toward the June 2026 target of 9,050 MVA.",
+          "locator": "Results table, transformer capacity added",
+          "basis": "Reported",
+          "value": 7940,
+          "unit": "MVA commissioned",
+          "id": "transmission-project-transformer-capacity-target-m1"
+        },
+        {
+          "stage": "Final outcome unverified",
+          "date": "June 2026 target",
+          "sourceId": "netap",
+          "detail": "The cited December 2025 report supplies the target. A reviewed closing record would be needed to establish attainment.",
+          "locator": "Results table, transformer capacity added",
+          "basis": "Target",
+          "id": "transmission-project-transformer-capacity-target-m2"
+        }
+      ],
+      "url": "/monitor-ledger.html#transmission-project-transformer-capacity-target",
+      "currentTarget": "June 2026 target in December 2025 ISR",
+      "trackerUrl": "/tracker.html?item=transmission-project-transformer-capacity-target"
+    },
+    {
+      "id": "enugu-intrastate-regulatory-transfer",
+      "kind": "Commitment",
+      "title": "Enugu intrastate regulatory transfer",
+      "geography": "Enugu",
+      "owner": "NERC and Enugu Electricity Regulatory Commission",
+      "parentId": null,
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "How did the transfer affect service and complaints?",
+      "proofNeeded": "Comparable dated service and complaints records from the new regulator.",
+      "milestones": [
+        {
+          "stage": "Transfer ordered",
+          "date": "April 2024",
+          "sourceId": "enugu",
+          "detail": "NERC issued the order transferring oversight of Enugu’s intrastate market to its state regulator.",
+          "locator": "Order transferring regulatory oversight",
+          "basis": "Reported",
+          "id": "enugu-intrastate-regulatory-transfer-m1"
+        },
+        {
+          "stage": "Completion reported",
+          "date": "April–June 2026 report",
+          "sourceId": "nerc-q2",
+          "detail": "NERC included Enugu among 16 states with completed regulatory transfers.",
+          "locator": "Quarterly report, section for this indicator",
+          "basis": "Reported",
+          "id": "enugu-intrastate-regulatory-transfer-m2"
+        }
+      ],
+      "url": "/monitor-ledger.html#enugu-intrastate-regulatory-transfer",
+      "currentTarget": "2024 transfer milestones",
+      "trackerUrl": "/tracker.html?item=enugu-intrastate-regulatory-transfer"
+    },
+    {
+      "id": "independent-system-and-market-operation",
+      "kind": "Commitment",
+      "title": "Independent system and market operation",
+      "geography": "Nigeria",
+      "owner": "NERC, TCN and NISO",
+      "parentId": null,
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "How did system performance change after operational handover?",
+      "proofNeeded": "Operating records and comparable performance periods before and after handover.",
+      "milestones": [
+        {
+          "stage": "Order effective",
+          "date": "1 May 2024",
+          "sourceId": "iso",
+          "detail": "NERC’s order established the route to an independent system operator.",
+          "locator": "Order establishing the system operator",
+          "basis": "Reported",
+          "id": "independent-system-and-market-operation-m1"
+        },
+        {
+          "stage": "Inauguration",
+          "date": "8 April 2025",
+          "sourceId": "nerc-q2",
+          "detail": "NERC’s Q2 2026 report records the inauguration of the Nigerian Independent System Operator.",
+          "locator": "Quarterly report, section for this indicator",
+          "basis": "Reported",
+          "id": "independent-system-and-market-operation-m2"
+        },
+        {
+          "stage": "Operations reported",
+          "date": "April–June 2026 report",
+          "sourceId": "nerc-q2",
+          "detail": "NERC reported that system and market operations had commenced.",
+          "locator": "Quarterly report, section for this indicator",
+          "basis": "Reported",
+          "id": "independent-system-and-market-operation-m3"
+        }
+      ],
+      "url": "/monitor-ledger.html#independent-system-and-market-operation",
+      "currentTarget": "Original order effective 1 May 2024",
+      "trackerUrl": "/tracker.html?item=independent-system-and-market-operation"
+    },
+    {
+      "id": "national-metering-coverage",
+      "kind": "Commitment",
+      "title": "National metering coverage",
+      "geography": "Nigeria",
+      "owner": "DisCos and approved metering programmes",
+      "parentId": null,
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "How many newly metered accounts receive accurate bills?",
+      "proofNeeded": "Matched meter activations, active accounts and subsequent billing outcomes.",
+      "milestones": [
+        {
+          "stage": "Metering coverage",
+          "date": "2026-06",
+          "sourceId": "nerc-q2",
+          "detail": "61.51% of active distributor accounts had meters at month end.",
+          "locator": "Customer metering, national month-end coverage",
+          "basis": "Reported",
+          "value": 61.51,
+          "unit": "% of active accounts",
+          "id": "national-metering-coverage-m1"
+        },
+        {
+          "stage": "Metering coverage",
+          "date": "2026-07",
+          "sourceId": "meter-aug",
+          "detail": "62.37% of active distributor accounts had meters at month end.",
+          "locator": "Customer metering, national month-end coverage",
+          "basis": "Reported",
+          "value": 62.37,
+          "unit": "% of active accounts",
+          "id": "national-metering-coverage-m2"
+        },
+        {
+          "stage": "Metering coverage",
+          "date": "2026-08",
+          "sourceId": "meter-aug",
+          "detail": "63.10% of active distributor accounts had meters at month end.",
+          "locator": "Customer metering, national month-end coverage",
+          "basis": "Reported",
+          "value": 63.1,
+          "unit": "% of active accounts",
+          "id": "national-metering-coverage-m3"
+        },
+        {
+          "stage": "Metering coverage",
+          "date": "2026-09",
+          "sourceId": "meter-oct",
+          "detail": "63.99% of active distributor accounts had meters at month end.",
+          "locator": "Customer metering, national month-end coverage",
+          "basis": "Reported",
+          "value": 63.99,
+          "unit": "% of active accounts",
+          "id": "national-metering-coverage-m4"
+        },
+        {
+          "stage": "Metering coverage",
+          "date": "2026-10",
+          "sourceId": "meter-oct",
+          "detail": "64.69% of active distributor accounts had meters at month end.",
+          "locator": "Customer metering, national month-end coverage",
+          "basis": "Reported",
+          "value": 64.69,
+          "unit": "% of active accounts",
+          "id": "national-metering-coverage-m5"
+        }
+      ],
+      "url": "/monitor-ledger.html#national-metering-coverage",
+      "currentTarget": "No market-wide deadline verified here",
+      "trackerUrl": "/tracker.html?item=national-metering-coverage"
+    },
+    {
+      "id": "darway-six-state-award",
+      "kind": "Award",
+      "title": "Darway Coast isolated mini-grid award",
+      "geography": "Delta, Bayelsa, Imo, Rivers, Abia and Cross River",
+      "owner": "REA and Darway Coast Nigeria",
+      "parentId": "dares-distributed-renewable-access",
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "Which sites and payments belong to this award?",
+      "proofNeeded": "The signed schedule and an award-specific record of payment.",
+      "milestones": [
+        {
+          "stage": "Signing reported",
+          "date": "24 June 2025 publication",
+          "sourceId": "dares-june24",
+          "detail": "REA named Darway among four developers signing grant agreements.",
+          "locator": "Opening paragraphs",
+          "basis": "Reported",
+          "id": "darway-six-state-award-m1"
+        },
+        {
+          "stage": "Planned installations",
+          "date": "27 June 2025 publication",
+          "sourceId": "dares-awards",
+          "detail": "REA allocated 11 planned mini-grids to Darway’s six-state portfolio.",
+          "locator": "Darway Coast entry",
+          "basis": "Target",
+          "value": 11,
+          "unit": "planned mini-grids",
+          "id": "darway-six-state-award-m2"
+        },
+        {
+          "stage": "Connection target",
+          "date": "27 June 2025 publication",
+          "sourceId": "dares-awards",
+          "detail": "REA set a combined target of 12,299 connections across the six states.",
+          "locator": "Darway Coast entry",
+          "basis": "Target",
+          "value": 12299,
+          "unit": "target connections",
+          "id": "darway-six-state-award-m3"
+        },
+        {
+          "stage": "Capacity target",
+          "date": "27 June 2025 publication",
+          "sourceId": "dares-awards",
+          "detail": "The combined proposed capacity is 2.3 MW across the award.",
+          "locator": "Darway Coast entry",
+          "basis": "Target",
+          "value": 2.3,
+          "unit": "MW planned",
+          "id": "darway-six-state-award-m4"
+        }
+      ],
+      "url": "/monitor-ledger.html#darway-six-state-award"
+    },
+    {
+      "id": "bayelsa-dares-allocation",
+      "kind": "State coverage",
+      "title": "Bayelsa share of the Darway DARES award",
+      "geography": "Bayelsa",
+      "owner": "REA and Darway Coast Nigeria",
+      "parentId": "darway-six-state-award",
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "How many of the 11 sites are in Bayelsa, how much did they receive and when did customers have power?",
+      "proofNeeded": "A Bayelsa site or contract identifier linked to the award, followed by named payment, commissioning and service records.",
+      "milestones": [
+        {
+          "stage": "State named in award",
+          "date": "27 June 2025 publication",
+          "sourceId": "dares-awards",
+          "detail": "REA includes Bayelsa among the six states. Its Darway entry supplies portfolio totals only.",
+          "locator": "Darway Coast entry",
+          "basis": "Reported",
+          "id": "bayelsa-dares-allocation-m1"
+        }
+      ],
+      "url": "/monitor-ledger.html#bayelsa-dares-allocation"
+    },
+    {
+      "id": "all-on-niger-delta",
+      "kind": "Programme",
+      "title": "All On Niger Delta Electrification Project",
+      "geography": "Niger Delta",
+      "owner": "All On",
+      "parentId": null,
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "Which awards and service results belong to each phase?",
+      "proofNeeded": "A phase-specific award, dated completion evidence and operating records.",
+      "milestones": [
+        {
+          "stage": "Second phase announced",
+          "date": "11 December 2025",
+          "sourceId": "all-on-akeddei",
+          "detail": "The funder identified Akeddei as its second phase after Oweikorogha.",
+          "locator": "Opening paragraphs",
+          "basis": "Reported",
+          "id": "all-on-niger-delta-m1"
+        }
+      ],
+      "url": "/monitor-ledger.html#all-on-niger-delta"
+    },
+    {
+      "id": "akeddei-all-on-grant",
+      "kind": "Award",
+      "title": "Akeddei solar hybrid mini-grid grant",
+      "geography": "Akeddei, Bayelsa",
+      "owner": "All On and Darway Coast",
+      "parentId": "all-on-niger-delta",
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "How much was paid to the developer?",
+      "proofNeeded": "A dated, award-specific transfer or receipt.",
+      "milestones": [
+        {
+          "stage": "Grant approved and announced",
+          "date": "Approved June 2025 · announced 11 December 2025",
+          "sourceId": "all-on-akeddei",
+          "detail": "All On announced a US$532,828 grant for Akeddei under its Niger Delta programme.",
+          "locator": "Opening paragraphs",
+          "basis": "Reported",
+          "value": 532828,
+          "unit": "USD grant awarded",
+          "id": "akeddei-all-on-grant-m1",
+          "financialStage": "Grant award"
+        }
+      ],
+      "url": "/monitor-ledger.html#akeddei-all-on-grant"
+    },
+    {
+      "id": "akeddei",
+      "kind": "Site",
+      "title": "Akeddei solar hybrid mini-grid",
+      "geography": "Akeddei, Bayelsa",
+      "owner": "Darway Coast",
+      "parentId": "akeddei-all-on-grant",
+      "originalDeadline": "End of Q1 2026 · funder’s expected completion",
+      "revisedDeadline": null,
+      "deadlineSourceId": "all-on-akeddei",
+      "question": "When was this installation commissioned and how much electricity did residents receive?",
+      "proofNeeded": "A dated commissioning record and customer or operator service logs.",
+      "milestones": [
+        {
+          "stage": "Proposed connections",
+          "date": "11 December 2025",
+          "sourceId": "all-on-akeddei",
+          "detail": "The funder’s project description estimated 1,058 connections.",
+          "locator": "Technical and financial review paragraph",
+          "basis": "Target",
+          "value": 1058,
+          "unit": "target connections",
+          "id": "akeddei-m1"
+        },
+        {
+          "stage": "Installation reported",
+          "date": "7 April 2026",
+          "sourceId": "guardian-akeddei",
+          "detail": "The Guardian described installation in its final stages and reported Q2 2026 as the commissioning schedule. A dated commissioning record remains outstanding.",
+          "locator": "Installation and commissioning paragraphs",
+          "basis": "Reported",
+          "id": "akeddei-m2"
+        }
+      ],
+      "url": "/monitor-ledger.html#akeddei"
+    },
+    {
+      "id": "ekowe-registration",
+      "kind": "Site",
+      "title": "Ekowe mini-grid registration",
+      "geography": "Ekowe, Southern Ijaw, Bayelsa",
+      "owner": "NERC and Darway Coast Nigeria",
+      "parentId": null,
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "What financing and service can be linked to this registration?",
+      "proofNeeded": "A matched project identifier, financing record and dated service log.",
+      "milestones": [
+        {
+          "stage": "Registration approved",
+          "date": "31 March 2022",
+          "sourceId": "nerc-mini-register",
+          "detail": "NERC lists Darway Coast’s isolated mini-grid registration for Ekowe.",
+          "locator": "Mini-grid 2022–2023 table, row 31",
+          "basis": "Reported",
+          "id": "ekowe-registration-m1"
+        }
+      ],
+      "url": "/monitor-ledger.html#ekowe-registration"
+    },
+    {
+      "id": "okumbiri-registration",
+      "kind": "Site",
+      "title": "Okumbiri mini-grid registration",
+      "geography": "Okumbiri, Sagbama, Bayelsa",
+      "owner": "NERC and Darway Coast Nigeria",
+      "parentId": null,
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "What financing and service can be linked to this registration?",
+      "proofNeeded": "A matched project identifier, financing record and dated service log.",
+      "milestones": [
+        {
+          "stage": "Registration approved",
+          "date": "31 March 2022",
+          "sourceId": "nerc-mini-register",
+          "detail": "NERC lists Darway Coast’s isolated mini-grid registration for Okumbiri.",
+          "locator": "Mini-grid 2022–2023 table, row 34",
+          "basis": "Reported",
+          "id": "okumbiri-registration-m1"
+        }
+      ],
+      "url": "/monitor-ledger.html#okumbiri-registration"
+    },
+    {
+      "id": "toruebeni",
+      "kind": "Site",
+      "title": "Toruebeni developer listing",
+      "geography": "Toruebeni, Sagbama, Bayelsa",
+      "owner": "Darway Coast Nigeria",
+      "parentId": null,
+      "originalDeadline": null,
+      "revisedDeadline": null,
+      "deadlineSourceId": null,
+      "question": "When did customers receive service and which agreement financed it?",
+      "proofNeeded": "A dated commissioning or operating record and matching award reference.",
+      "milestones": [
+        {
+          "stage": "Developer-listed installation",
+          "date": "Undated · checked 1 December 2026",
+          "sourceId": "darway-footprint",
+          "detail": "Darway lists a 100 kWp solar mini-grid at Toruebeni. Its portfolio page gives no observation period for customer supply.",
+          "locator": "Bayelsa State Mini-Grid Deployment",
+          "basis": "Developer-reported",
+          "value": 100,
+          "unit": "kWp listed",
+          "id": "toruebeni-m1"
+        }
+      ],
+      "url": "/monitor-ledger.html#toruebeni"
+    }
+  ]
+}

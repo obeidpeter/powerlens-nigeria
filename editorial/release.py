@@ -30,7 +30,7 @@ def atomic(path, contents):
             staged.unlink(missing_ok=True)
 
 
-def rss(items, origin):
+def rss(items, origin, editions=()):
     channel = ET.Element("channel")
     for key, val in (
         ("title", "PowerLens Nigeria"),
@@ -39,31 +39,31 @@ def rss(items, origin):
         ("language", "en-NG"),
     ):
         ET.SubElement(channel, key).text = val
+    published = []
     for record in items:
         if record["kind"] != "media":
             continue
         media = record["data"]
+        enclosure = None if media["format"] == "youtube" else (
+            media["assetUrl"], media["bytes"], media["mime"]
+        )
+        published.append((record["reviewedAt"], record["title"], record["summary"],
+                          origin + "/editorial/" + record["id"] + ".html", enclosure))
+    for edition in editions:
+        published.append((edition["publishedAt"], edition["title"], edition["summary"],
+                          origin + edition["path"], (origin + edition["audio"], edition["bytes"], "audio/mpeg")))
+    for stamp, title, summary, page, enclosure in sorted(
+        published, key=lambda item: dt.datetime.fromisoformat(item[0]), reverse=True
+    ):
         item = ET.SubElement(channel, "item")
-        page = origin + "/editorial/" + record["id"] + ".html"
         for key, val in (
-            ("title", record["title"]),
-            ("link", page),
-            ("description", record["summary"]),
-            ("guid", page),
-            (
-                "pubDate",
-                format_datetime(dt.datetime.fromisoformat(record["reviewedAt"])),
-            ),
+            ("title", title), ("link", page), ("description", summary), ("guid", page),
+            ("pubDate", format_datetime(dt.datetime.fromisoformat(stamp))),
         ):
             ET.SubElement(item, key).text = val
-        if media["format"] != "youtube":
-            ET.SubElement(
-                item,
-                "enclosure",
-                url=media["assetUrl"],
-                length=str(media["bytes"]),
-                type=media["mime"],
-            )
+        if enclosure:
+            url, length, mime = enclosure
+            ET.SubElement(item, "enclosure", url=url, length=str(length), type=mime)
     feed = ET.Element("rss", version="2.0")
     feed.append(channel)
     return ET.tostring(feed, encoding="utf-8", xml_declaration=True)
@@ -150,6 +150,8 @@ def export(db, target, origin, lockdir):
                 # Also reconcile an interrupted earlier export before publishing its manifest.
                 subprocess.run([sys.executable, str(HERE.parent / "scripts/publish_chart_editions.py"),
                                 "--dist", str(target)], check=True, stdout=subprocess.DEVNULL)
-        atomic(target / "media" / "feed.xml", rss(items, origin))
+        catalogue = target / "media" / "editions.json"
+        built_editions = json.loads(catalogue.read_text())["episodes"] if catalogue.is_file() else []
+        atomic(target / "media" / "feed.xml", rss(items, origin, built_editions))
         atomic(target / "data" / "editorial.json", raw)
         return tag
