@@ -3,6 +3,8 @@ import {cp, mkdir, readFile, readdir, rename, writeFile} from 'node:fs/promises'
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
+await import('./build-stories.mjs');
+
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dist = path.join(root, 'dist');
 const output = path.join(dist, 'server');

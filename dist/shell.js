@@ -1,4 +1,5 @@
 (() => {
+  const storyRoute = ['3D stories','/stories.html'];
   const routes = [
     ['Overview','/'],['State atlas','/atlas.html'],['Data centre','/data.html'],['Reform tracker','/tracker.html'],['Research library','/library.html'],['The lead story','/investigation.html'],['How we got here','/history.html'],['Education centre','/learn.html'],['Where does the money go?','/learn.html?lesson=money'],['Solutions lab','/solutions.html'],['Reform blueprint','/blueprint.html'],['Policy simulators','/models.html'],['Future scenarios','/future.html'],['International cases','/cases.html'],['Podcast and film','/media.html'],['About and methods','/about.html'],['Corrections','/corrections.html']
   ];
@@ -6,7 +7,7 @@
   const logo = '<a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" alt="" src="/assets/mark.svg"><b>PowerLens</b><span>Nigeria</span></a>';
   if(!document.querySelector('.pl-head')){
     const h = document.createElement('header'); h.className='pl-head';
-    h.innerHTML='<div class="pl-head-inner">'+logo+'<nav aria-label="Main" class="pl-nav">'+navlinks([routes[1],routes[2],routes[3],routes[10]])+'</nav><div class="pl-utilities"><a href="/library.html" aria-label="Search the research library"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="5.7"/><path d="m13 13 5 5"/></svg><span>Search</span></a><button class="pl-iconbtn" aria-expanded="false" aria-controls="pl-menu">Menu</button></div></div><nav id="pl-menu" class="pl-menu" aria-label="All sections" hidden>'+navlinks(routes)+'</nav>';
+    h.innerHTML='<div class="pl-head-inner">'+logo+'<nav aria-label="Main" class="pl-nav">'+navlinks([storyRoute,routes[1],routes[2],routes[3],routes[10]])+'</nav><div class="pl-utilities"><a href="/library.html" aria-label="Search the research library"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="5.7"/><path d="m13 13 5 5"/></svg><span>Search</span></a><button class="pl-iconbtn" aria-expanded="false" aria-controls="pl-menu">Menu</button></div></div><nav id="pl-menu" class="pl-menu" aria-label="All sections" hidden>'+navlinks([routes[0],storyRoute,...routes.slice(1)])+'</nav>';
     document.body.prepend(h);
     const main=document.querySelector('main');
     if(main){

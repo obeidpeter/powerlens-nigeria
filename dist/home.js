@@ -62,3 +62,30 @@
  }
  }catch{/* The reviewed HTML snapshot remains available. */}
 })();
+
+(() => {
+  const button = document.getElementById('gudu-switch');
+  const image = document.getElementById('gudu-shop');
+  const result = document.getElementById('gudu-result');
+  if (!button || !image || !result) return;
+
+  const fullScene = document.querySelector('.pl-hero a[href="/stories/gudu.html"]');
+  const steps = [
+    {button: 'Press the switch', text: 'The shopkeeper reaches for the light switch.'},
+    {button: 'Try charged backup', text: 'The switch is on. The chandelier stays dark because grid supply is interrupted in this example.'},
+    {button: 'Replay the switch', text: 'With a charged battery supplying the shop, the buyer can see the chandelier lit. Available hours depend on the battery and the equipment in use.'},
+  ];
+  let step = 0;
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    step = (step + 1) % steps.length;
+    const lit = step === 2;
+    image.src = lit ? '/assets/gudu-on.webp' : '/assets/gudu-off.webp';
+    image.alt = lit
+      ? 'The shop chandelier and workshop lamp are lit in a model with solar panels and battery storage.'
+      : 'An illustrated Gudu lighting shop with its brass chandelier unlit beside a tailor’s workshop.';
+    button.textContent = steps[step].button;
+    result.textContent = steps[step].text;
+    if (fullScene) fullScene.href = '/stories/gudu.html' + (step ? '?press=1' : '') + (lit ? '&change=battery' : '');
+  });
+})();

@@ -1,0 +1,119 @@
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+import {fileURLToPath} from 'node:url';
+import {scenes,sceneImage,initialState} from '../dist/stories/registry.mjs';
+import {readingFrames} from '../dist/stories/illustrations.mjs';
+const output=fileURLToPath(new URL('../dist/',import.meta.url));
+const site='https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const route=s=>'/stories/'+s.id+'.html';
+const passages={
+  gudu:[['At the counter','The buyer wants to see the fitting lit. Switching it on requires a working source of power at the shop.'],['At the meter','A working meter can record delivered electricity. A charged battery can serve the shop temporarily while the network is unavailable.'],['Out on the street','Repairing the local network helps when it is the constraint. An upstream supply problem needs a different intervention.']],
+  street:[['At the socket','Power passes through the supply network before the customer can use it.'],['At the billing desk','Energy delivered and the amount billed are different measurements. A bill issued is a claim for payment.'],['In the drawer','Trace receipts, verified wholesale invoices, funded support and historical debt on their own records. They have different dates and obligations.']],
+  hours:[['Two markets','Each has six hours of electricity in the example. One receives it overnight and the other over lunchtime and the afternoon.'],['Open the workshop','A tailor with daytime orders can use supply that overlaps opening hours. A cold room may also need power while the market is shut.'],['Move the clock','Compare useful hours, additional backup or missed work. The total number of grid hours can stay the same.']],
+  fish:[['At noon','A cold room requires energy while the sun is up. Solar generation can serve the load and charge a battery when output exceeds it.'],['After sunset','A battery has finite usable energy. Insulation reduces demand and moving ice-making changes when the load is needed.'],['At sunrise','Read backup energy, cost and operating hours across the period. These are electricity estimates for an illustrative market.']],
+  meter:[['Open the compound','Three households use one shared connection. Each contributes part of the electricity demand.'],['Support per meter','The shared meter receives one qualifying block. How neighbours share its value affects each bill.'],['Support per household','A household-based design can cover more eligible units. It requires an eligibility register and a funded contribution.']],
+  plan:[['Open the budget','A fixed pilot fund can pay current invoices, restore plant, repair distribution, fund meters or protect households.'],['Turn the calendar','Payments, repairs and meter installations have different lead times. Compare what can be delivered in the first period and later.'],['Check the constraints','Upstream capacity and a working local network both matter for service. Compare affordability and payment coverage separately.']],
+  grant:[['Grant agreement','The June 2025 announcement identifies Bayelsa among six states covered by Darway Coast’s agreement.'],['Construction and commissioning','An installed system and a signed commissioning record require their own evidence. Select a stage to see what is documented.'],['Measured service','A dated service record would be needed to report delivered hours at a particular site.']],
+  futures:[['Choose two paths','The national scenarios compare delivered electricity under explicit generation, network and distributed-supply assumptions.'],['Move through time','Select 2030, 2035 or 2040 to inspect the central result and sensitivity range of each path.'],['Open a local case','A national annual total alone cannot tell a shop its hours of supply. Adjust the local assumptions to examine that question.']]
+};
+const basis={
+  gudu:'Illustrative Abuja shop and outage',
+  street:'Illustrated supply chain with dated financial records',
+  hours:'Illustrative trading schedules and energy prices',
+  fish:'Illustrative market equipment and costs',
+  meter:'Illustrative household bills under a proposed support rule',
+  plan:'Illustrative ₦100 million pilot and delivery dates',
+  grant:'Documented grant and evidence gaps',
+  futures:'National projections and separate local assumptions'
+};
+const img=(src,alt,cl='')=>`<img class="${cl}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+function card(scene){
+  return `<a class="story-card" href="${route(scene)}">
+    ${img(sceneImage(scene),scene.alt||('Illustrative 3D view for '+scene.title))}
+    <div><span>${esc(scene.section)}</span><h2>${esc(scene.title)}</h2><p>${esc(scene.excerpt)}</p></div>
+  </a>`;
+}
+function shell(title,description,url,body,id=''){
+  return `<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f34"><title>${esc(title)} | PowerLens Nigeria</title>
+  <meta name="description" content="${esc(description)}"><link rel="canonical" href="${site+url}">
+  <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
+  <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/stories/studio.css">
+  <script defer src="/shell.js"></script>${id?'<script type="module" src="/stories/player.mjs"></script>':''}
+</head>
+<body data-page="stories">
+  <noscript><nav class="studio-home"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">3D stories</a></nav></noscript>
+  <main id="content" class="studio"${id?' data-scene="'+id+'"':''}>${body}</main>
+</body></html>`;
+}
+function workbench(scene,story){
+  return `<section class="workbench" aria-label="Interactive electricity story">
+    <div class="scene-frame">
+      <div class="scene-stage"><img id="poster" src="${sceneImage(scene)}" alt="${esc(scene.alt||('Illustrative model for '+scene.title))}" decoding="async">
+        <canvas id="world" aria-label="${esc(scene.title)} interactive model" aria-describedby="scene-summary" role="img" hidden></canvas>
+      </div>
+      <div class="view-bar" hidden id="view-bar">
+        <label for="view-mode">View</label><select id="view-mode"><option value="3d">3D model</option><option value="light">Illustrated</option></select>
+        <div id="camera-tools">
+          <button type="button" data-camera="left" aria-label="Rotate model left">Turn left</button>
+          <button type="button" data-camera="right" aria-label="Rotate model right">Turn right</button>
+          <button type="button" data-camera="in" aria-label="Zoom in">+</button>
+          <button type="button" data-camera="out" aria-label="Zoom out">−</button>
+        </div>
+      </div>
+      <p id="scene-summary" class="scene-caption">Illustration · ${esc(scene.section)}</p>
+    </div>
+    <section class="control-panel" id="control-panel" hidden>
+      <h2>${esc(story.question)}</h2><div id="story-controls"></div>
+      <div class="panel-foot"><button type="button" id="reset-scene">Reset this scene</button><a href="#outcome-title">View results</a></div>
+    </section>
+  </section>`;
+}
+function storyPage(scene,story,next){
+  const result=story.evaluate(initialState(story));
+  const frames=readingFrames(scene.id);
+  const staticSteps=passages[scene.id].map(([title,body],i)=>
+    `<li>${img(frames[i].src,frames[i].alt)}<div><strong>${esc(title)}</strong><p>${esc(body)}</p></div></li>`).join('');
+  const references=story.evidence.map(e=>`<li><a href="${esc(e.url)}">${esc(e.label)}</a></li>`).join('');
+  const metrics=result.metrics.map(m=>`<div><dt>${esc(m.label)}</dt><dd>${esc(m.value)}</dd></div>`).join('');
+  return `<header class="story-heading">
+      <a class="studio-crumb" href="/stories.html">All 3D stories</a><span class="studio-place">${esc(scene.section)}</span>
+      <h1>${esc(scene.title)}</h1><p>${esc(story.intro)}</p>
+    </header>
+    ${workbench(scene,story)}
+    <section class="outcomes" aria-labelledby="outcome-title">
+      <p class="result-basis">${esc(basis[scene.id])}</p>
+      <div class="outcome-message" role="status" aria-live="polite"><h2 id="outcome-title">${esc(result.headline)}</h2><p id="outcome-body">${esc(result.body)}</p></div>
+      <dl id="metrics">${metrics}</dl>
+    </section>
+    <section class="story-notes">
+      <details id="reading"><summary>Read the illustrated story</summary><ol>${staticSteps}</ol></details>
+      <details><summary>Assumptions and sources</summary><p>${esc(story.note)}</p><ul>${references}</ul></details>
+    </section>
+    <nav class="next-scene" aria-label="Continue exploring">
+      <a href="/stories.html">Browse all eight stories</a><a href="${route(next)}">Next story · ${esc(next.title)}</a>
+    </nav>`;
+}
+async function buildStories(){
+  await mkdir(output+'/stories',{recursive:true});
+  const lead=scenes[0];
+  const landing=`<header class="exhibit-index">
+    <div class="exhibit-lead"><a class="studio-crumb" href="/">PowerLens Nigeria</a>
+      <h1>Electricity <em>in 3D</em></h1><p>Enter a Nigerian market, open a shared meter or turn over a street to see how electricity reaches people and who pays for it.</p>
+      <a class="pl-primary" href="${route(lead)}">Enter the Gudu lighting shop</a>
+    </div><a class="index-image" href="${route(lead)}" aria-label="Explore the Gudu lighting shop">${img('/assets/gudu-on.webp',lead.alt)}</a>
+  </header><section class="scene-list" aria-label="Explore the eight stories">${scenes.map(card).join('')}</section>`;
+  await writeFile(output+'/stories.html',shell('Electricity in 3D','Explore eight interactive Nigerian electricity stories.','/stories.html',landing));
+  const blueprint=JSON.parse(await readFile(output+'/data/blueprint.json'));
+  for(const [index,scene] of scenes.entries()){
+    const mod=await scene.load();
+    if(scene.id==='futures')await mod.loadFutureData(blueprint);
+    const next=scenes[(index+1)%scenes.length];
+    const body=storyPage(scene,mod[scene.id],next);
+    await writeFile(output+route(scene),shell(scene.title,scene.excerpt,route(scene),body,scene.id));
+  }
+}
+await buildStories();

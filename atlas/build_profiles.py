@@ -45,6 +45,10 @@ for s in data['states']:
   content+='</ul>'
  else: content+=p('A distinct public project milestone for this jurisdiction has yet to be recorded in the selected project sources.')
  content+=p(f'Modelled annual photovoltaic yield across valid land cells averages {s["pvout_year"]:,} kWh per installed kWp. The calculation uses the 1994–2018 resource model. Roof angle, local shading and storage sizing affect an individual installation.','solar')
+ if s['id']=='bayelsa':
+  content+='<nav class="story-related" aria-label="Bayelsa in 3D"><strong>Explore in 3D</strong><a href="/stories/grant.html">Follow the documented mini-grid grant</a><a href="/stories/fish.html">Test a Yenagoa cold-room scenario</a></nav>'
+ if s['id']=='fct':
+  content+='<nav class="story-related" aria-label="Abuja in 3D"><strong>Explore in 3D</strong><a href="/stories/gudu.html">Visit the Gudu lighting shop</a><a href="/stories/hours.html">Compare two trading days</a></nav>'
  content+='<h2>Questions for local investment planning</h2>'
  if s['partial']:
   issue='Commission a geographically representative survey of served and unserved communities before estimating a statewide connection programme. Keep sampling exclusions visible.'

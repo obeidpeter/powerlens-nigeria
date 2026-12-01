@@ -187,6 +187,9 @@ function selectedEvidence(s){
       line(block,'The selected sources for '+d.period+' contain no matching entry for '+name(s)+'. Coverage is incomplete.',d.source);
     }
   }
+  if (s.id === 'bayelsa' && layer === 'mini') {
+    block.append(link('Examine the grant milestones in 3D', '/stories/grant.html'));
+  }
   return {block,summary};
 }
 function preview(s){

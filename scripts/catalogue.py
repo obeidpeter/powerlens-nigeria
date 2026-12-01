@@ -153,8 +153,10 @@ if statefile.exists():
 tool_script = """
 import { lessons, references } from './lesson-data.mjs';
 import { models } from './model-engine.mjs';
+import { scenes } from './stories/registry.mjs';
 const records = [...Object.entries(lessons).map(([id, lesson]) => ({id, kind:'Lesson', title:lesson.title, description:lesson.lede, reference:references[lesson.sources[0]]})),
-                 ...Object.entries(models).map(([id, model]) => ({id, kind:'Calculator', title:model.title, description:model.question}))];
+                 ...Object.entries(models).map(([id, model]) => ({id, kind:'Calculator', title:model.title, description:model.question})),
+                 ...scenes.map(scene => ({id:scene.id, kind:'3D story', title:scene.title, description:scene.excerpt, section:scene.section}))];
 console.log(JSON.stringify(records));
 """
 tool_aliases={
@@ -168,8 +170,12 @@ tool_aliases={
 }
 for tool in json.loads(subprocess.check_output(['node','--input-type=module','-e',tool_script],cwd=d,text=True)):
  key=(tool['kind'],tool['id'])
- route='/models.html?model=' if tool['kind']=='Calculator' else '/learn.html?lesson='
- catalogue.append(dict(title=tool['title'],topic=topics['models'],type=tool['kind'],url=route+tool['id'],date='2026-12-01',organisation='PowerLens Nigeria',geography='Nigeria',description=tool['description'],aliases=tool_aliases.get(key,[]), **({'reference':tool['reference']} if tool.get('reference') else {})))
+ routes = {'Calculator':'/models.html?model={}', 'Lesson':'/learn.html?lesson={}', '3D story':'/stories/{}.html'}
+ route = routes[tool['kind']].format(tool['id'])
+ aliases = tool_aliases.get(key, [])
+ if tool['kind']=='3D story':
+  aliases = [tool['section'], tool['title']+' 3D story']
+ catalogue.append(dict(title=tool['title'],topic=topics['models'],type=tool['kind'],url=route,date='2026-12-01',organisation='PowerLens Nigeria',geography='Nigeria',description=tool['description'],aliases=aliases, **({'reference':tool['reference']} if tool.get('reference') else {})))
 if (d/'data/global.json').exists():
  for item in json.loads((d/'data/global.json').read_text()).get('tracker',[]):
   slug=item.get('id') or re.sub(r'[^a-z0-9]+','-',item['title'].lower()).strip('-')
