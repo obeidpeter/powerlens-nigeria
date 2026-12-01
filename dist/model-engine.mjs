@@ -99,7 +99,10 @@ sme: {
     }
     const old=calculate(v.base,v.old,v.fixed), next=calculate(v.future,v.improved,v.newfixed), saved=old.business-next.business;
     const annualized=v.upgrade*crf(v.interest,v.life);
-    return [row('Current annual economic cost',old.business,'₦/year'),row('Upgrade annual economic cost',next.business+annualized,'₦/year'),row('Annual economic saving',saved-annualized,'₦/year'),row('Current unserved trading time',old.short,'hours/year'),row('Upgrade unserved trading time',next.short,'hours/year'),row('Current energy and backup cash expense',old.spend,'₦/year'),row('Upgrade energy and backup cash expense',next.spend,'₦/year'),row('Simple payback',saved>0?v.upgrade/saved:null,'years','No positive annual operating benefit')];
+    return [row('Current annual economic cost',old.business,'₦/year'),row('Upgrade annual economic cost',next.business+annualized,'₦/year'),row('Annual economic saving',saved-annualized,'₦/year'),row('Current unserved trading time',old.short,'hours/year'),row('Upgrade unserved trading time',next.short,'hours/year'),row('Current energy and backup cash expense',old.spend,'₦/year'),row('Upgrade energy and backup cash expense',next.spend,'₦/year'),row('Simple payback',saved>0?v.upgrade/saved:null,'years','No positive annual operating benefit'),
+      row('Change in running cash expense',next.spend-old.spend,'₦/year'),
+      row('Trading contribution recovered',(old.short-next.short)*v.margin,'₦/year'),
+      row('Annualised upgrade equipment cost',annualized,'₦/year')];
   }
 },
 solar: {

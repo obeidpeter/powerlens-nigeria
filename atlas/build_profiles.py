@@ -38,7 +38,11 @@ for s in data['states']:
   content+='<ul>'+''.join(f'<li>{tag(x["name"])} · {tag(x["fuel"])} · {x["mw"]:,} MW</li>' for x in s['selected_plants'])+'</ul>'
  else:content+=p('The selected 2024 grid-plant records do not provide a verified entry here. Other captive, embedded or off-grid plants may exist.','generation')
  if s['projects']:
-  content+='<h3>Dated public project records</h3><ul>'+''.join(f'<li>{tag(v["title"])}. {tag(v["status"])} · {tag(v["period"])}. {ref(v["source"])}</li>' for v in s['projects'])+'</ul>'
+  content+='<h3>Dated public project records</h3><ul>'
+  for v in s['projects']:
+   scope = ' '+tag(v['award_scope'])+' The announcement gives no commissioning date or measured service hours.' if 'award_scope' in v else ''
+   content+=f'<li>{tag(v["title"])}. {tag(v["status"])} · {tag(v["period"])}.{scope} {ref(v["source"])}</li>'
+  content+='</ul>'
  else: content+=p('A distinct public project milestone for this jurisdiction has yet to be recorded in the selected project sources.')
  content+=p(f'Modelled annual photovoltaic yield across valid land cells averages {s["pvout_year"]:,} kWh per installed kWp. The calculation uses the 1994–2018 resource model. Roof angle, local shading and storage sizing affect an individual installation.','solar')
  content+='<h2>Questions for local investment planning</h2>'

@@ -1,6 +1,6 @@
 # PowerLens Nigeria · Model handbook
 
-Release 1.0 · Editorial date 1 December 2026.
+Revision 1.1 · Editorial date 1 December 2026.
 
 ## How to use the seven models
 
@@ -277,6 +277,10 @@ How much is interrupted trading costing a business?
 
 Compare today’s backup with a proposed improvement. Count the contribution lost when work stops, then compare it with the cost of restoring those hours.
 
+### Business calculator guided entry
+
+Enter opening hours and hours without grid supply on a typical trading day. Enter one month of variable backup fuel or electricity spending and low/high contribution lost per unserved hour. Contribution is lost sales less costs avoided. Monthly receipt spending divided by estimated backup kWh gives the existing variable backup price. Estimated backup kWh = monthly trading days × daily outage hours × existing backup coverage fraction × average operating load. Enter maintenance and fixed overhead separately in advanced assumptions. The guide displays annual running cash expense, trading contribution recovered, the annual equivalent of the upfront upgrade, and net economic gain or loss at the low and high contribution estimates. The detailed comparison uses the high estimate. Shared links and JSON downloads preserve the sensitivity range.
+
 ### Inputs and starting example
 
 | Input | Unit | Starting value | Supported range |
@@ -321,6 +325,9 @@ Compare today’s backup with a proposed improvement. Count the contribution los
 | Current energy and backup cash expense | 1,607,097.6 | ₦/year |
 | Upgrade energy and backup cash expense | 1,627,440 | ₦/year |
 | Simple payback | 0.691 | years |
+| Change in running cash expense | 20,342.4 | ₦/year |
+| Trading contribution recovered | 2,624,400 | ₦/year |
+| Annualised upgrade equipment cost | 394,411.925 | ₦/year |
 
 
 

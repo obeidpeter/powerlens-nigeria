@@ -1,3 +1,10 @@
+1 December 2026 · Review fixes, private edition 2
+PASS · 78 pages, 4,724 markup, link, metadata and source assertions.
+PASS · 28 simulator tests, 6 national-chart and discovery regression tests, 10 atlas data tests, fresh-link checks for 23 atlas layers and 22 editorial tests.
+PASS · 18 future scenario rows. National evidence and archived/downloadable datasets reconciled.
+Browser acceptance and emulated mobile measurements are recorded in release/browser-review.md.
+
+Initial private edition tests
 models | node --test models/test-models.mjs | exit 0
 ✔ tariff accepts every documented default and returns finite meaningful values (1.251351ms)
 ✔ tariff rejects empty, out-of-range and non-finite numeric fields (0.267866ms)

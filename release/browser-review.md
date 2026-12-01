@@ -1,6 +1,14 @@
 # Browser review
 **1 December 2026 · Private review edition**
 
+## Follow-up checks on the revised edition
+
+On the 360 × 780 CSS-pixel viewport, the direct SME link started 411 pixels from the top of the homepage. Home, atlas, SME, library, data, tracker, blueprint, scenarios and multimedia all fit the 345-pixel document area. In desktop Chromium, Abuja ranked the FCT profile first. A Bayelsa atlas link restored Port Harcourt DisCo. An eight-observation access chart reopened with eight observations and a dated series archive. The 2040 renewables-and-storage link restored one pathway and the cost column named the covered investment. The DARES record distinguished programme disbursement from the status of each grant award.
+
+In the SME model, entering zero for the high lost-contribution estimate produced an annual economic loss of ₦414,754 while the increase in running cash expense stayed at ₦20,342. The multimedia centre showed its current recordings before the collapsed programme plans. Nigerian mobile network, screen-reader and reader field tests are pending.
+
+## Initial edition
+
 The navigation and public components were exercised in Chromium against the managed site preview. These observed interactions supplement the numerical, GIS and access-control suites.
 
 | Check | Observed result |

@@ -64,4 +64,9 @@ Use `data-area="Lagos"` for a geographic slot. Each record gets `/editorial/ID.h
 
 ## Relational model
 
-`accounts` holds staff roles, access state and token digests. `revisions` stores normalized records and fingerprints. `decisions` permits one decision per submitted revision. `current_release` points to the approved revision of each public record. `uploads` holds staged UTF-8 source by digest. `audit` records operator actions; `sync_runs` records source checks. `corrections` holds reader requests, dispositions and related approved revisions. `migrations/001.sql` is migration version 1. Test subsequent migrations transactionally on a backup before promotion.
+`accounts` holds staff roles, access state and token digests. `revisions` stores normalized records and fingerprints. `decisions` permits one decision per submitted revision. `current_release` points to the approved revision of each public record. `uploads` holds staged UTF-8 source by digest. `audit` records operator actions; `sync_runs` records source checks. `corrections` holds reader requests, dispositions and related approved revisions. Migration 002 adds opaque reader receipts linked to corrections. Run `manage.py init` to migrate a version-1 database. The upgrade preserves staff and existing correction records.
+
+
+## Reader intake service
+
+The optional reader listener runs on a separate loopback port. The site operator proxies its three routes on the same HTTPS origin and retains the intake account credential on the host. GET `/data/correction-channel.json` advertises availability. POST `/corrections/intake` accepts correction v1 JSON with an optional reporting period and a random 32-hex-character Idempotency-Key. It returns a 48-hex-character receipt after commit. GET `/corrections/receipt/<receipt>` returns dates and the linked revision/record ID when applicable. The receiver serves no staff routes.

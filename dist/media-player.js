@@ -93,7 +93,7 @@
   }).then(release => {
     const items = release.items.filter(r => r.kind === 'media');
     if (!items.length) {
-      target.replaceChildren(node('p', 'Recordings will appear here after editorial review.'), link('Podcast RSS feed', '/media/feed.xml'));
+      target.replaceChildren(node('p', 'No recordings have been published yet.'), link('Podcast RSS feed', '/media/feed.xml'));
       return
     }
     const lbl = node('label', 'Search recordings and transcripts '),
@@ -114,5 +114,6 @@
     render();
     const id = location.hash.slice(1);
     if (id.startsWith('episode-')) document.getElementById(id)?.scrollIntoView();
-  }).catch(() => target.replaceChildren(node('p', 'Published recordings could not be loaded. Please try again.')));
+  }).catch(() => target.replaceChildren(node('p', 'Published recordings could not be loaded. Reload the page or check the podcast feed.'), link('Podcast RSS feed', '/media/feed.xml')))
+    .finally(() => target.setAttribute('aria-busy', 'false'));
 })();

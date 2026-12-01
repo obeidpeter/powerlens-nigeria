@@ -80,10 +80,73 @@ def html_page(record, origin):
     html.append(
         f'<p><a href="{e(record["sourceUrl"])}">{e(record["sourceTitle"])}</a></p><p>{e(record["licence"])} · Revision {record["revision"]} · Review due {e(record["reviewAfter"])}</p>'
     )
+    html.append(f'<p class="pl-source" data-review-record="{e(record["id"])}"></p>')
     html.append(
         f'<p><a href="/corrections.html?page={e(path)}">Suggest a correction</a></p></main></body></html>'
     )
     return "".join(html).encode()
+
+
+def record_source(edition, rec, coverage):
+    sid = "desk-" + rec["id"] + "-" + str(rec["revision"])
+    sources = edition.get("sources", [])
+    if not isinstance(sources, list):
+        return None
+    if not any(s.get("id") == sid for s in sources):
+        sources.append(
+            {
+                "id": sid,
+                "title": rec["sourceTitle"],
+                "organisation": urlsplit(rec["sourceUrl"]).hostname,
+                "url": rec["sourceUrl"],
+                "date": rec["observedAt"],
+                "period": rec["reportingPeriod"],
+                "geography": coverage,
+                "units": rec["data"]["unit"],
+                "method": rec["data"]["definition"],
+                "limitations": rec["data"]["limitation"],
+                "status": rec["classification"],
+                "licence": rec["licence"],
+                "accessed": rec["reviewedAt"][:10],
+            }
+        )
+    edition["sources"] = sources
+    return sid
+
+
+def project_access_series(edition, items):
+    """Project only independently approved Nigeria WDI access records onto the matching annual series."""
+    from intake import SOURCE_URL
+
+    series = next((s for s in edition.get("series", []) if s["id"] == "access" and s["unit"] == "%"), None)
+    if not series or not series.get("points"):
+        return False, None
+    points = {p["period"]:p for p in series["points"]}
+    earliest = min(points)
+    eligible = []
+    changed = False
+    for rec in items:
+        period = rec["reportingPeriod"]
+        if (rec["kind"] != "indicator" or rec["scope"] != "national" or rec["area"] != "Nigeria"
+                or rec["id"] != "wb-ng-access-" + period or len(period) != 4 or not period.isdigit()
+                or period < earliest or rec["sourceUrl"] != SOURCE_URL or rec["data"].get("unit") != "%"
+                or rec["data"].get("value") is None):
+            continue
+        sid = record_source(edition, rec, "Nigeria, population")
+        if not sid:
+            continue
+        point = {"period":period, "value":rec["data"]["value"], "sourceId":sid,
+                 "reviewedAt":rec["reviewedAt"], "reviewAfter":rec["reviewAfter"], "editorialRevision":rec["revision"]}
+        if points.get(period) != point:
+            changed = True
+            points[period] = point
+        eligible.append(rec)
+    if changed:
+        series["points"] = [points[period] for period in sorted(points)]
+    latest = max(eligible, key=lambda r:r["reportingPeriod"], default=None)
+    if latest and latest["reportingPeriod"] == max(points):
+        return changed, latest
+    return changed, None
 
 
 def apply_indicators(edition, items):
@@ -93,9 +156,11 @@ def apply_indicators(edition, items):
         for r in items
         if r["kind"] == "indicator" and r["scope"] == "national"
     }
-    if not by_id:
-        return False
-    changed = False
+    changed, latest = project_access_series(edition, items)
+    if latest and "access" not in by_id:
+        dashboard_access = next((i for i in edition.get("indicators", []) if i.get("id") == "access"), {})
+        if latest["reportingPeriod"] >= dashboard_access.get("period", ""):
+            by_id["access"] = dict(latest, data={**latest["data"], "coverage":"Nigeria, population"})
     for i in edition.get("indicators", []):
         rec = by_id.get(i.get("id"))
         if not rec:
@@ -109,29 +174,9 @@ def apply_indicators(edition, items):
             continue
         if i.get("editorialRevision") == rec["revision"]:
             continue
-        sid = "desk-" + rec["id"] + "-" + str(rec["revision"])
-        sources = edition.get("sources", [])
-        if not isinstance(sources, list):
+        sid = record_source(edition, rec, coverage)
+        if sid is None:
             continue
-        if not any(s.get("id") == sid for s in sources):
-            sources.append(
-                {
-                    "id": sid,
-                    "title": rec["sourceTitle"],
-                    "organisation": urlsplit(rec["sourceUrl"]).hostname,
-                    "url": rec["sourceUrl"],
-                    "date": rec["observedAt"],
-                    "period": rec["reportingPeriod"],
-                    "geography": coverage,
-                    "units": rec["data"]["unit"],
-                    "method": rec["data"]["definition"],
-                    "limitations": rec["data"]["limitation"],
-                    "status": rec["classification"],
-                    "licence": rec["licence"],
-                    "accessed": rec["reviewedAt"][:10],
-                }
-            )
-        edition["sources"] = sources
         i.update(
             value=rec["data"]["value"],
             period=rec["reportingPeriod"],

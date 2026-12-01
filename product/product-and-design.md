@@ -34,7 +34,7 @@ A genuinely current feed requires a functioning provider, verified automated ing
 | `/cases.html` | International cases with a transferable practice and conditions requiring adaptation. |
 | `/future.html` | Compare six conditional pathways in 2030, 2035 or 2040. Costs refer to the stated component and model boundaries. |
 | `/media.html` and `/media/feed.xml` | Programme development calendar, media publishing area and public feed for releases. Public playback requires a cleared media item. |
-| `/library.html` and `/reports/` | Filter the source and original-report catalogue. Reports provide a lower-bandwidth reading route. |
+| `/library.html` and `/reports/` | Find sources, lessons, calculators, state profiles and reform commitments. Typical local queries such as Abuja and FCT lead to the same profile. Twelve results appear per page. Filters include a separate project-material collection. Reports provide a lighter HTML reading route. |
 | `/about.html` and `/corrections.html` | Ownership and methods, rights, sponsorship disclosures and sourced corrections. |
 | Private staff desk | Loopback application on the operator’s system. The public navigation leads to content. Staff sign in individually on the private host. |
 
@@ -42,7 +42,7 @@ Header navigation gives direct access to state atlas, data centre, reform tracke
 
 ## Representative journeys
 
-**A trader deciding what to power.** From the homepage choose the everyday-cost calculator, select the SME model and enter demand, opening hours, fuel use and tariff. Look up procurement or fuel prices locally. Review the units and scenario assumptions, compare costs and retain the shareable link. For a change affecting a whole market, consult the distributed-energy solution and the rules applicable to the state.
+**A trader deciding what to power.** Choose “Calculate my power costs” beside the homepage investigation to open the SME tool. Enter business figures and compare the change in energy and backup spending with the value of recovered trading. Review the assumptions and retain the shareable link. For a change affecting a whole market, consult the distributed-energy solution and the rules applicable to the state.
 
 **A secondary-school teacher discussing blackouts.** Open the investigation and then the power-flow lesson. Ask pupils how a 1 kW appliance used for two hours changes the energy bill. Use the money lesson to distinguish a household paying a supplier from a distributor settling an upstream invoice. Offer the written lesson download where classroom connectivity is weak.
 

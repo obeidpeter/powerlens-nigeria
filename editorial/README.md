@@ -70,7 +70,17 @@ To run periodic checks on a durable host, adapt the service and timer under `ops
 
 ## Reader corrections
 
-The public form downloads a JSON document on the reader’s device. Readers share it with the known contact for the private edition. Editors import the file and can link its disposition to an approved revision. Repeated files are deduplicated. Record a reason when a submission leaves the published claim unchanged. Public launch requires a real editorial address, a response owner and retention terms before opening a wider intake channel.
+On the private static site the form offers a local JSON file. The reader can hand it to the person who shared the edition. Editors import the file and link their decision to an approved revision where appropriate. The same correction is deduplicated.
+
+An operator can connect the site to the reader intake service. Choose the responsible editor and retention policy before opening it. Back up existing databases, run `manage.py init` to apply the receipt migration, then use a restricted host token for the intake service:
+
+```sh
+python manage.py serve-receipts --port 8125 --origin "$SITE_ORIGIN" --token-file private/reader-intake.token
+```
+
+On the site's HTTPS origin, direct only GET `/data/correction-channel.json`, POST `/corrections/intake` and GET `/corrections/receipt/<receipt>` to the loopback reader service. Keep the staff service private. Preserve the browser Origin header. Use the host's ordinary per-client request limits. The service identifies itself to the form. The static capability file offers offline preparation when the reader service has not been connected. The hosted private edition has no staffed receiving channel.
+
+The server commits each submission before issuing a private receipt. A retry reuses the submission reference. The holder of the receipt can check whether review is open or closed and follow an approved revision once it appears in the published edition. Private submission text, staff identities and internal disposition notes are kept in the newsroom. Reviewers can close an unchanged claim with a reason. The form separately directs electricity-service issues to suppliers and the applicable regulator.
 
 ## Operation and recovery
 

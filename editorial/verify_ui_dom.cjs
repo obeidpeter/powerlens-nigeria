@@ -84,6 +84,7 @@ async function desk() {
     q('#filter').elements.pending.checked = false;
     await sub(q('#filter'));
     assert.match(q('#revisions').textContent, /Decision by sample-editor/);
+    await readerUI(db, python, path.join(tmp,'sample-author.token'));
     dom.window.close();
   } finally {
     if (processHandle) {
@@ -97,6 +98,49 @@ async function desk() {
   }
 }
 const wait = () => new Promise(resolve => setTimeout(resolve, 0));
+async function readerUI(db, python, token) {
+  const site='https://example.org';
+  const receiver=spawn(python,['manage.py','--db',db,'serve-receipts','--port','0',
+    '--origin',site,'--token-file',token],{cwd:__dirname});
+  const dom=new JSDOM(fs.readFileSync(path.join(dist,'corrections.html'),'utf8'),{
+    url:site+'/corrections.html?page=/atlas.html', runScripts:'outside-only'
+  });
+  const w=dom.window, q=selector=>w.document.querySelector(selector);
+  async function until(condition) {
+    for(let i=0; i<125; i++){
+      if(condition()) return;
+      await new Promise(r=>setTimeout(r,20));
+    }
+    assert.fail('Reader UI did not reach the expected state');
+  }
+  try {
+    const address=(await once(receiver.stdout,'data'))[0].toString().match(/127\.0\.0\.1:\d+/)[0];
+    let reachable=true;
+    w.fetch=(route, options={})=> {
+      if (!reachable && options.method==='POST') throw Error('Test connection loss');
+      return fetch(new URL(route,'http://'+address),{...options, headers:{...options.headers,Origin:site}});
+    };
+    w.eval(fs.readFileSync(path.join(dist,'correction.js'),'utf8'));
+    await until(()=>!q('#send-correction').hidden);
+    const form=q('#suggest');
+    assert.equal(form.elements.page.value,'/atlas.html');
+    for(const [k,v] of Object.entries({claim:'Fixture claim',source:'https://example.org/figures',change:'Replace fixture'})) form.elements[k].value=v;
+    function submit(){form.dispatchEvent(new w.SubmitEvent('submit',{cancelable:true,submitter:q('#send-correction')}));}
+    reachable=false; submit();
+    await until(()=>q('#correction-status').textContent.includes('Receipt unconfirmed'));
+    assert.equal(q('#correction-status a'),null);
+    reachable=true;submit();
+    await until(()=>q('#correction-status a'));
+    const link=new URL(q('#correction-status a').href);
+    assert.match(link.hash,/receipt=[a-f0-9]{48}$/);
+    w.location.hash=link.hash;
+    await until(()=>q('#receipt-status').textContent.includes('Waiting for editorial review'));
+  } finally {
+    dom.window.close();
+    receiver.kill();
+    await once(receiver,'exit');
+  }
+}
 async function media() {
   const dom = new JSDOM('<section id="published-media"></section>', {
     url: 'https://example.org/media.html',
@@ -189,7 +233,7 @@ async function stale() {
     await desk();
     await media();
     await stale();
-    console.log('PASS: JS DOM + actual HTTP staff workflow; transcript search and embed consent; last approved value with failed-source warning.');
+    console.log('PASS: real HTTP staff and reader workflows, retry after unconfirmed receipt, status link, media and failed-source warning.');
   })().catch(e => {
     console.error(e);
     process.exitCode = 1

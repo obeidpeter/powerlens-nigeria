@@ -5,13 +5,15 @@ import fcntl
 import hashlib
 import json
 import os
+import subprocess
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from email.utils import format_datetime
 from pathlib import Path
 
 from publication import apply_indicators, html_page
-from store import Problem, now, safe_url
+from store import HERE, Problem, now, safe_url
 
 
 def atomic(path, contents):
@@ -131,7 +133,7 @@ def export(db, target, origin, lockdir):
                 target / "editorial" / (item["id"] + ".html"), html_page(item, origin)
             )
         edition_path = target / "data" / "global.json"
-        if edition_path.is_file() and items:
+        if edition_path.is_file():
             original = edition_path.read_bytes()
             edition = json.loads(original)
             if apply_indicators(edition, items):
@@ -144,6 +146,10 @@ def export(db, target, origin, lockdir):
                     edition_path,
                     (json.dumps(edition, ensure_ascii=False, indent=2) + "\n").encode(),
                 )
+            if "asOf" in edition and edition.get("series") and edition.get("sources"):
+                # Also reconcile an interrupted earlier export before publishing its manifest.
+                subprocess.run([sys.executable, str(HERE.parent / "scripts/publish_chart_editions.py"),
+                                "--dist", str(target)], check=True, stdout=subprocess.DEVNULL)
         atomic(target / "media" / "feed.xml", rss(items, origin))
         atomic(target / "data" / "editorial.json", raw)
         return tag

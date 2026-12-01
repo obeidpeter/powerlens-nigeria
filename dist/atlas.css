@@ -2,3 +2,13 @@
 @media(max-width:770px){.atlas-wrap{padding-top:23px}.atlas-intro{display:block}.atlas-intro>p{margin-top:12px}.atlas-workspace{grid-template-columns:1fr}.atlas-profile{border-left:0;border-top:1px solid var(--line);padding:16px}.atlas-controls{padding:10px;gap:8px}.atlas-controls label{min-width:0}.atlas-controls select{max-width:min(92vw,305px)}.map-modes{margin-left:0}.atlas-map-panel #map{max-height:390px;min-height:260px}.map-label{padding:10px 12px 0}.map-tools{left:9px;top:45px}.map-tools button{padding:4px 7px}.atlas-tools{padding-inline:10px}.map-cr,.map-note{margin-inline:10px}.atlas-intro>p{max-width:100%}}@media(max-width:430px){.atlas-controls{display:grid;grid-template-columns:1fr auto}.atlas-controls>label:first-child,.atlas-controls #disco-control{grid-column:1/-1}.map-label{display:block;line-height:1.25}.map-label>*{display:block}.map-label span{margin-top:3px}.map-tools{top:55px}.atlas-methods{margin-bottom:12px}.atlas-state-text dl{grid-template-columns:1fr auto;gap:0 12px}}
 
 #state-search{display:flex;align-items:flex-end;gap:4px}#state-query{max-width:170px;min-height:37px;color:var(--ink);background:var(--paper);border:1px solid #aeb4a8;border-radius:4px;padding:6px 8px;font-size:.93rem}#state-search button{min-height:37px}@media(max-width:430px){#state-search{grid-column:1/-1;grid-row:3}#state-query{max-width:230px}}
+
+.atlas-share{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem;padding:.7rem 0;font-size:.9rem}
+.atlas-share button{padding:.35rem .75rem;border:1px solid var(--line);background:white;color:var(--forest);border-radius:.35rem;cursor:pointer}
+.atlas-share span{color:var(--muted)}
+.atlas-evidence{padding:.6rem .9rem;border-left:3px solid var(--forest);background:#edf4ee;border-radius:0 .3rem .3rem 0}
+.atlas-profile .atlas-evidence h3{margin:.15rem 0 .5rem;letter-spacing:normal;font:600 .88rem/1.35 var(--sans,sans-serif)}
+.atlas-finding{display:block;font:500 1.55rem/1.18 var(--serif);color:var(--forest)}
+.atlas-evidence .atlas-metric{border:0;padding:0}
+.atlas-evidence p{margin:.45rem 0;overflow-wrap:anywhere}
+#profile{scroll-margin-top:1rem}

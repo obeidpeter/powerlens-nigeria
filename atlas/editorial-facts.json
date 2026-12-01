@@ -334,14 +334,14 @@
       "id": "dares-grant",
       "title": "DARES isolated mini-grid programme",
       "organisation": "REA",
-      "url": "https://nep.rea.gov.ng/posts/news_2ND_PBG_GRANT_SIGNING_FOR_NIGERIA_DARES.html",
+      "url": "https://nep.rea.gov.ng/posts/view.php?slug=news_2ND_PBG_GRANT_SIGNING_FOR_NIGERIA_DARES",
       "publication": "2025-06-27",
       "period": "2025-06-27",
       "accessed": "2026-12-01",
-      "geography": "Oyo, Delta, Bayelsa, Imo, Rivers, Abia, Cross River",
+      "geography": "Abia, Bayelsa, Cross River, Delta, Imo, Kano, Ondo, Oyo, Rivers, Taraba",
       "units": "historical milestone",
-      "method": "State-level editorial extraction of the documented event.",
-      "limitations": "Milestone evidence cannot verify current service hours or statewide project coverage.",
+      "method": "Four developer awards reconciled to the states named in the grant announcement. Planned counts retain their award geography.",
+      "limitations": "The announcement establishes grant signing. Commissioning dates, hours of supply and the allocation of multi-state awards to individual states remain unverified.",
       "classification": "Official publication",
       "licence": "Publisher retains rights. Factual milestone summarised with attribution."
     },
@@ -904,9 +904,26 @@
     },
     {
       "layer": "mini",
-      "title": "DARES isolated mini-grid programme",
+      "title": "DARES isolated mini-grid grant · Al Futtaim Nigeria",
+      "states": ["Kano"],
+      "status": "Grant signed",
+      "period": "2025-06-27",
+      "award_scope": "Six mini-grids planned in Kano.",
+      "source": "dares-grant"
+    },
+    {
+      "layer": "mini",
+      "title": "DARES isolated mini-grid grant · ASHDAM Solar",
+      "states": ["Oyo"],
+      "status": "Grant signed",
+      "period": "2025-06-27",
+      "award_scope": "Three mini-grids planned in Oyo.",
+      "source": "dares-grant"
+    },
+    {
+      "layer": "mini",
+      "title": "DARES isolated mini-grid grant · Darway Coast Nigeria",
       "states": [
-        "Oyo",
         "Delta",
         "Bayelsa",
         "Imo",
@@ -914,8 +931,18 @@
         "Abia",
         "Cross River"
       ],
-      "status": "Grant agreements signed",
+      "status": "Grant signed",
       "period": "2025-06-27",
+      "award_scope": "Eleven mini-grids planned across Delta, Bayelsa, Imo, Rivers, Abia and Cross River collectively. The award gives no individual state count.",
+      "source": "dares-grant"
+    },
+    {
+      "layer": "mini",
+      "title": "DARES isolated mini-grid grant · Protergia",
+      "states": ["Ondo", "Taraba"],
+      "status": "Grant signed",
+      "period": "2025-06-27",
+      "award_scope": "Five mini-grids planned across Ondo and Taraba collectively. The award gives no individual state count.",
       "source": "dares-grant"
     },
     {

@@ -1,6 +1,12 @@
-(async()=>{const main=document.querySelector('main');const make=(tag,text,parent=main)=>{const node=document.createElement(tag);node.textContent=text??'';parent.append(node);return node};
-try{const res=await fetch('/data/global.json');if(!res.ok)throw Error();const ds=await res.json(),id=new URL(location.href).searchParams.get('series'),s=ds.series.find(s=>s.id===id)||ds.series[0];main.replaceChildren();make('span','PowerLens Nigeria · Data centre').className='pl-cap';make('h1',s.label);make('p',s.unit+' · Historical observations · Reviewed '+ds.asOf);
-const tbl=make('table');tbl.className='pl-table';const header=make('tr','',make('thead','',tbl));['Period','Value','Relative to series maximum'].forEach(t=>make('th',t,header));const body=make('tbody','',tbl),max=Math.max(1,...s.points.map(p=>+p.value));for(const p of s.points){const row=make('tr','',body);make('td',p.period,row);make('td',p.value,row);const c=make('td','',row);const b=make('span','',c);Object.assign(b.style,{display:'block',height:'12px',background:'#275544',width:(100*p.value/max)+'%'});}
-for(const sid of new Set([s.sourceId,...s.points.map(p=>p.sourceId)])){const source=ds.sources.find(x=>x.id===sid);if(source&&/^https?:\/\//.test(source.url))make('a',source.title,make('p')).href=source.url;}
-const link=make('a','Explore the national data centre',make('p'));link.href='/data.html?series='+encodeURIComponent(s.id);const details=make('details');make('summary','Embed this chart',details);make('code','<iframe title="'+s.label+'" width="100%" height="540" src="'+location.origin+'/chart.html?series='+encodeURIComponent(s.id)+'"></iframe>',details);make('p','Embedding depends on the access policy of the hosting site.',details);
-}catch{main.textContent='The chart data could not be loaded.'}})();
+import { chartError, chartSelection, loadEdition, renderChart } from './chart-view.mjs';
+
+const container = document.querySelector('main');
+const params = new URLSearchParams(location.search);
+try {
+  const edition = await loadEdition(params);
+  const { series, range, error } = chartSelection(edition, params, 'all');
+  if (error) chartError(container, error);
+  else renderChart(container, edition, series, range, true);
+} catch {
+  chartError(container, 'This chart edition is unavailable.');
+}

@@ -104,7 +104,36 @@ class AtlasTests(unittest.TestCase):
     def test_project_locations(self):
         for s in self.states.values():
             for p in s['projects']:
-                self.assertTrue(set(p).issubset({'layer','title','status','period','source','states'}))
+                self.assertTrue(set(p).issubset({'layer','title','status','period','source','states','award_scope'}))
             for p in s['selected_plants']:
                 self.assertEqual(p['state'],s['name']);self.assertTrue(set(p).issubset({'name','state','mw','fuel'}))
+    def test_dares_developer_awards_keep_their_geography(self):
+        groups = {
+            'Al Futtaim Nigeria': {'Kano'},
+            'ASHDAM Solar': {'Oyo'},
+            'Darway Coast Nigeria': {'Abia','Bayelsa','Cross River','Delta','Imo','Rivers'},
+            'Protergia': {'Ondo','Taraba'},
+        }
+        expected = set.union(*groups.values())
+        source = next(x for x in self.bundle['sources'] if x['id']=='dares-grant')
+        self.assertEqual(set(source['geography'].split(', ')),expected)
+        with (D/'atlas-public-assets.csv').open() as f:
+            exports = [row for row in csv.DictReader(f) if row['source']=='dares-grant']
+        self.assertEqual(len(exports),10)
+        self.assertEqual({row['state'] for row in exports},expected)
+        for row in exports:
+            name = row['state']
+            state = next(s for s in self.states.values() if s['name']==name)
+            projects = [p for p in state['projects'] if p['source']=='dares-grant']
+            self.assertEqual(len(projects),1)
+            project = projects[0]
+            developer = project['title'].split(' · ')[-1]
+            self.assertEqual(set(project['states']),groups[developer])
+            self.assertEqual(project['award_scope'],row['award_scope'])
+            self.assertEqual(row['milestone'],'Grant signed')
+            self.assertEqual(row['period'],'2025-06-27')
+            if len(groups[developer])>1:
+                self.assertIn('collectively',project['award_scope'])
+                self.assertIn('no individual state count',project['award_scope'])
+            self.assertIn(project['award_scope'], (SITE/'dist/states'/f"{state['id']}.html").read_text())
 if __name__=='__main__':unittest.main(verbosity=2)

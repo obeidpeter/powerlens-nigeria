@@ -1,0 +1,13 @@
+.home-tasks {display:flex;flex-wrap:wrap;gap:0 1.1rem;border-top:1px solid var(--line);margin-top:1.25rem;padding-top:.35rem}
+.home-tasks a {display:inline-flex;align-items:center;min-height:44px;font-size:.91rem;font-weight:600;text-underline-offset:3px}
+.library-form {max-width:68rem}
+.library-searchrow {display:flex;align-items:flex-end;gap:.7rem}
+.library-searchrow label {flex:1;min-width:0;display:grid;gap:.35rem;font-weight:600}
+.library-searchrow input {min-height:46px;width:100%;padding:.7rem;border:1px solid #889b91;border-radius:4px;background:white;font:inherit;color:var(--ink)}
+.library-form button,.library-pages button {cursor:pointer;font-family:inherit}
+.library-filters {margin:1rem 0;border-block:1px solid var(--line)}
+.library-filters summary {font-weight:600;width:fit-content;padding:.7rem 0;cursor:pointer}
+.library-filters .pl-controls {border:0}
+.library-pages {display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:1.25rem 0}
+.library-pages button:disabled {opacity:.5;cursor:default}
+@media(max-width:640px){.home-tasks {gap:0 .9rem;margin-top:.85rem}.home-tasks a {font-size:.88rem}.library-searchrow {align-items:stretch}.library-searchrow button {align-self:end}}

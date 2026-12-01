@@ -5,7 +5,7 @@
 })();
 (async()=>{
  try{const response=await fetch('/data/global.json');if(!response.ok)return;const data=await response.json(), current=[...data.tracker].filter(t=>/^\d{4}-\d{2}-\d{2}$/.test(t.latest)).sort((a,b)=>b.latest.localeCompare(a.latest))[0];
- if(current){document.getElementById('latest-period').textContent='Reform tracker · '+current.latest;const link=document.getElementById('latest-title');link.textContent=current.title;link.closest('article').querySelector('p').textContent=current.status+'. '+current.summary;}
+ if(current){document.getElementById('latest-period').textContent='Reform tracker · '+current.latest;const link=document.getElementById('latest-title');link.textContent=current.title;const item=current.id||current.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');link.href='/tracker.html?item='+encodeURIComponent(item);link.closest('article').querySelector('p').textContent=current.status+'. '+current.summary;}
  const ids=['generation','metered','access','collections'], rows=[...document.querySelectorAll('.pl-stat')];
  ids.forEach((id,n)=>{const record=data.indicators.find(i=>i.id===id);if(!record)return;
   const row=rows[n],source=data.sources.find(s=>s.id===record.sourceId);if(!source)return;

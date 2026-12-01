@@ -2,6 +2,8 @@
 from pathlib import Path
 import csv
 import json
+import subprocess
+import sys
 from urllib.parse import urlsplit
 from zipfile import ZipFile
 from xml.etree import ElementTree
@@ -25,9 +27,16 @@ for series in data['series']:
     assert series['sourceId'] in sources
     periods = [point['period'] for point in series['points']]
     assert periods == sorted(set(periods))
+    # Every intervening year or month needs an observation or an explicit gap.
+    if len(periods[0]) == 4:
+        ordinals = [int(period) for period in periods]
+    else:
+        ordinals = [int(period[:4]) * 12 + int(period[5:7]) - 1 for period in periods]
+    assert ordinals == list(range(ordinals[0], ordinals[-1] + 1)), series['id']
     assert all(p['sourceId'] in sources for p in series['points'])
+    assert all(p.get('status') == 'No verified observation' for p in series['points'] if p['value'] is None)
     if series['unit'] == '%':
-        assert all(0 <= p['value'] <= 100 for p in series['points'])
+        assert all(0 <= p['value'] <= 100 for p in series['points'] if p['value'] is not None)
 for name in ['timeline', 'tracker', 'cases']:
     assert all(set(x['sourceIds']) <= sources.keys() for x in data[name])
 assert round(100 * (1 - 603.64 / 946.57), 2) == indicators['atcc']['value']
@@ -41,6 +50,14 @@ with (root / 'research/national-indicators.csv').open(encoding='utf-8-sig') as h
     assert {row['id'] for row in csv.DictReader(handle)} == indicators.keys()
 with (root / 'research/national-source-register.csv').open(encoding='utf-8-sig') as handle:
     assert {row['id'] for row in csv.DictReader(handle)} == sources.keys()
+with (root / 'research/national-time-series.csv').open(encoding='utf-8-sig') as handle:
+    exported = [(r['id'], r['period'], float(r['value']) if r['value'] else None, r['sourceId'], r['status'])
+                for r in csv.DictReader(handle)]
+    assert exported == [(s['id'], p['period'], p['value'], p['sourceId'], p.get('status', 'Published'))
+                        for s in data['series'] for p in s['points']]
+for name in ('national-time-series.csv', 'national-source-register.csv'):
+    assert (root / 'research' / name).read_bytes() == (root / 'dist/reports/downloads' / ('research-' + name)).read_bytes()
+subprocess.run([sys.executable, str(root / 'scripts/publish_chart_editions.py'), '--check'], check=True)
 with ZipFile(root / 'research/Nigeria_Electricity_Sector_Study.docx') as book:
     rels = ElementTree.fromstring(book.read('word/_rels/document.xml.rels'))
     urls = {el.attrib['Target'] for el in rels if el.attrib.get('TargetMode') == 'External'}

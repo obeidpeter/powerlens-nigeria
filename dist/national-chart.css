@@ -1,0 +1,20 @@
+.national-chart { margin: 1.25rem 0; max-width: 52rem; }
+.national-chart figcaption { margin-bottom: .8rem; font-weight: 600; }
+.national-chart-row {
+  display: grid;
+  grid-template-columns: minmax(4rem, 5.5rem) minmax(2rem, 1fr) minmax(4.2rem, 6.3rem);
+  gap: .7rem;
+  align-items: center;
+  padding: .23rem 0;
+  font-size: .88rem;
+}
+.national-chart-track { display: block; height: .9rem; background: #e6ece7; }
+.national-chart-track i { display: block; height: 100%; background: var(--forest, #174539); }
+.national-chart-ticks { display: flex; justify-content: space-between; color: var(--muted); }
+.national-chart-gap { grid-column: 2 / -1; color: var(--muted); font-style: italic; }
+.national-chart-row strong { font-variant-numeric: tabular-nums; }
+.pl-tablebox caption { padding: .5rem; text-align: left; font-weight: 600; }
+@media (max-width: 480px) {
+  .national-chart-row { grid-template-columns: 4rem minmax(1rem, 1fr) 5rem; gap: .4rem; }
+  #chart code { overflow-wrap: anywhere; }
+}

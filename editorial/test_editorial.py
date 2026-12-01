@@ -3,6 +3,7 @@ import datetime as dt
 import io
 import json
 import math
+import sqlite3
 import tempfile
 import threading
 import unittest
@@ -13,6 +14,7 @@ from urllib import error, request
 
 from intake import FIELDS, INDICATOR, SOURCE, import_table, wb_sync, xlsx_rows
 from release import export
+from receiver import make_receiver
 from server import Limit, make_server
 from store import (
     Problem,
@@ -374,6 +376,38 @@ class RepositoryTests(RepositoryFixture):
         self.assertEqual(wb_sync(self.db, self.dm, lambda: wb(11)), 1)
         self.assertEqual(self.dump()[1]["items"], [])
 
+    def test_wdi_approval_refreshes_chart_archive_and_dashboard_together(self):
+        ed = self.root / "dist/data/global.json"
+        ed.parent.mkdir(parents=True)
+        ed.write_text(json.dumps({
+            "asOf":"2024-01-20","sources":[{"id":"wdi-access","title":"Earlier edition"}],
+            "indicators":[{"id":"access","geography":"Nigeria, population","unit":"%","value":9,"period":"2023"}],
+            "series":[{"id":"access","unit":"%","sourceId":"wdi-access","points":[
+                {"period":"2022","value":8,"sourceId":"wdi-access"},{"period":"2023","value":9,"sourceId":"wdi-access"}]}],
+        }))
+        chart_dir = ed.parent / "chart-editions"
+        def latest():
+            rev = json.loads((chart_dir / "current.json").read_text())["revision"]
+            return json.loads((chart_dir / (rev + ".json")).read_text())["series"][0]["points"][-1]
+        wb_sync(self.db, self.dm, lambda: wb(11))
+        self.dump()
+        self.assertEqual(latest()["value"], 9)
+        prior = (chart_dir / "current.json").read_bytes()
+        with self.db:
+            n = self.db.execute("SELECT rev FROM revisions").fetchone()[0]
+            review(self.db,self.e,n,"approved","Source and denominator checked.")
+        self.dump()
+        revised = json.loads(ed.read_text())
+        self.assertEqual(revised["indicators"][0]["value"], 11)
+        self.assertEqual(latest()["editorialRevision"], n)
+        self.assertTrue((chart_dir / (json.loads(prior)["revision"] + ".json")).exists())
+        tag, _ = self.dump()
+        self.assertEqual(json.loads(ed.read_text()), revised)
+        with self.assertRaises(Problem):
+            wb_sync(self.db, self.dm, lambda: wb(None))
+        self.assertNotEqual(self.dump()[0], tag)
+        self.assertEqual(latest()["value"], 11)
+
     def test_identity_rotation(self):
         token = self.tokens[self.a["actor"]]
         with self.db:
@@ -389,6 +423,71 @@ class RepositoryTests(RepositoryFixture):
 
 
 class ApiTests(RepositoryFixture):
+    def test_receipt_decision_and_backup_roundtrip(self):
+        form = {
+            "format":"powerlens-correction-v1","page":"/data.html","period":"2023",
+            "claim":"Test observation","source":"https://example.org/evidence",
+            "change":"Revise the test observation.",
+        }
+        site = "https://example.org"
+        with make_receiver(self.path, 0, self.tokens["field-research"], site) as srv:
+            thread = threading.Thread(target=srv.serve_forever, daemon=True)
+            thread.start()
+            endpoint = "http://127.0.0.1:" + str(srv.server_port)
+
+            def call(path, item=None, origin=site, key="a" * 32):
+                req = request.Request(endpoint + path, data=None if item is None else json.dumps(item).encode(),
+                    headers={"Content-Type":"application/json","Origin":origin,"Idempotency-Key":key})
+                try:
+                    with request.urlopen(req, timeout=3) as res:
+                        return res.status, json.load(res)
+                except error.HTTPError as err:
+                    return err.code, json.load(err)
+
+            try:
+                self.assertEqual(call("/data/correction-channel.json"), (200, {"enabled":True}))
+                self.assertEqual(call("/api/revisions")[0], 404)
+                self.assertEqual(call("/corrections/intake", form, "https://other.example")[0], 403)
+                code, acknowledgment = call("/corrections/intake", form)
+                self.assertEqual(code, 201)
+                self.assertEqual(call("/corrections/intake", form), (200, acknowledgment))
+                self.assertEqual(call("/corrections/intake", dict(form, period="2024"))[0], 409)
+                self.assertEqual(self.db.execute("SELECT count(*) FROM corrections").fetchone()[0], 1)
+                receipt_path = "/corrections/receipt/" + acknowledgment["receipt"]
+                self.assertIsNone(call(receipt_path)[1]["closedAt"])
+                n = self.approved(record())
+                digest = self.db.execute("SELECT digest FROM corrections").fetchone()[0]
+                with self.db:
+                    close_correction(self.db,self.e,digest,"Private review note.",n)
+                status = call(receipt_path)[1]
+                self.assertEqual(status["revision"],n)
+                self.assertEqual(status["recordId"],"sample-stat")
+                self.assertIsNotNone(status["closedAt"])
+                self.assertEqual(set(status),{"revision","recordId","receivedAt","closedAt"})
+                orig_tag, _ = self.dump()
+                recovered = self.root / "recovered.sqlite"
+                with sqlite3.connect(recovered) as dest:
+                    self.db.backup(dest)
+                with connect(recovered) as restored:
+                    self.assertEqual(restored.execute("PRAGMA integrity_check").fetchone()[0], "ok")
+                    self.assertEqual(restored.execute("SELECT receipt FROM correction_receipts").fetchone()[0], acknowledgment["receipt"])
+                    self.assertEqual(export(restored,self.root / "restore-site",site,self.root),orig_tag)
+                with self.db:
+                    self.db.execute("UPDATE accounts SET active=0 WHERE actor=?", (self.a["actor"],))
+                self.assertEqual(call("/corrections/intake",form)[0],401)
+            finally:
+                srv.shutdown()
+                thread.join()
+
+    def test_receipts_migrate_existing_database(self):
+        with self.db:
+            self.db.execute("DROP TABLE correction_receipts")
+            self.db.execute("PRAGMA user_version=1")
+        initialize(self.path)
+        initialize(self.path)
+        self.assertEqual(self.db.execute("PRAGMA user_version").fetchone()[0], 2)
+        self.assertEqual(self.db.execute("SELECT count(*) FROM accounts").fetchone()[0], 4)
+
     # Inherit test utilities, running the API exercise separately.
     def test_http_staff_flow(self):
         with make_server(self.path, 0) as srv:

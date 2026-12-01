@@ -1,0 +1,41 @@
+{
+  "sources": [
+    {"id":"dares-approval","title":"World Bank project approval, December 2023","url":"https://www.worldbank.org/en/news/press-release/2023/12/15/nigeria-to-expand-access-to-clean-energy-for-17-5-million-people"},
+    {"id":"dares-awards","title":"REA grant signing, June 2025","url":"https://nep.rea.gov.ng/posts/view.php?slug=news_2ND_PBG_GRANT_SIGNING_FOR_NIGERIA_DARES"}
+  ],
+  "milestones": {
+    "dares-distributed-renewable-access": [
+      {"date":"14 December 2023","stage":"Financing approved","detail":"The World Bank approved US$750 million in IDA credit for the national programme.","source":"dares-approval"},
+      {"date":"27 June 2025","stage":"Grant agreements signed","detail":"REA signed four developer agreements covering ten states. The announcement describes proposed installations.","source":"dares-awards"},
+      {"date":"21 September 2026 report","stage":"Programme funds disbursed","detail":"The lender’s loan table records US$115.66 million disbursed across the three credits. The amount paid to each of the four grant recipients is unverified here.","source":"dares"},
+      {"date":"September 2026 observation","stage":"Reported service","detail":"The programme reported 8,217,192 people receiving new or improved electricity service, mainly through standalone solar. Its December 2029 target is 18,848,579 people. Commissioning dates and continuing service hours for the four June awards remain unverified.","source":"dares"}
+    ],
+    "distribution-sector-recovery-program": [
+      {"date":"February 2021","stage":"Financing approved","detail":"The World Bank approved US$500 million for Nigeria’s distribution recovery programme.","source":"disrep"},
+      {"date":"26 September 2022","stage":"Loan signed","detail":"The lender records the signing date for loan IBRD-92060. It became effective on 2 February 2023.","source":"disrep-isr"},
+      {"date":"24 March 2026 report","stage":"Programme funds disbursed","detail":"The lender’s loan table records US$73.63 million disbursed.","source":"disrep-isr"},
+      {"date":"April–June 2026","stage":"Installations reported","detail":"NERC attributed 205,486 installed meters to DISREP during the quarter. The edition has no matching figure for continued customer service from those installations.","source":"nerc-q2"}
+    ],
+    "federal-legacy-power-debt-settlement": [
+      {"date":"6 April 2026 announcement","stage":"Settlement plan approved","detail":"Government reported agreement on ₦3.3 trillion of historical claims.","source":"debt-apr"},
+      {"date":"31 October 2026 statement","stage":"Series 2 issuance reported","detail":"Government reported ₦728.979 billion issued in Series 2 bonds. The date and amount of each creditor’s final cash receipt remain unverified.","source":"debt-oct"}
+    ],
+    "national-compact-universal-electricity-access": [
+      {"date":"2024 observation","stage":"Estimated baseline","detail":"The World Bank estimated that 62.5% of Nigeria’s population had access to electricity.","source":"wdi-access"},
+      {"date":"January 2025","stage":"Commitment published","detail":"The National Energy Compact sets universal access as a 2030 objective.","source":"compact"}
+    ],
+    "transmission-project-transformer-capacity-target": [
+      {"date":"3 December 2025 observation","stage":"Capacity reported","detail":"The lender reported 7,940 MVA commissioned toward the June 2026 target of 9,050 MVA.","source":"netap"},
+      {"date":"June 2026 target","stage":"Final outcome unverified","detail":"The cited December 2025 report supplies the target. A reviewed closing record would be needed to establish attainment.","source":"netap"}
+    ],
+    "enugu-intrastate-regulatory-transfer": [
+      {"date":"April 2024","stage":"Transfer ordered","detail":"NERC issued the order transferring oversight of Enugu’s intrastate market to its state regulator.","source":"enugu"},
+      {"date":"April–June 2026 report","stage":"Completion reported","detail":"NERC included Enugu among 16 states with completed regulatory transfers.","source":"nerc-q2"}
+    ],
+    "independent-system-and-market-operation": [
+      {"date":"1 May 2024","stage":"Order effective","detail":"NERC’s order established the route to an independent system operator.","source":"iso"},
+      {"date":"8 April 2025","stage":"Inauguration","detail":"NERC’s Q2 2026 report records the inauguration of the Nigerian Independent System Operator.","source":"nerc-q2"},
+      {"date":"April–June 2026 report","stage":"Operations reported","detail":"NERC reported that system and market operations had commenced.","source":"nerc-q2"}
+    ]
+  }
+}

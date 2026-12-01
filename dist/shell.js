@@ -7,7 +7,18 @@
   if(!document.querySelector('.pl-head')){
     const h = document.createElement('header'); h.className='pl-head';
     h.innerHTML='<div class="pl-head-inner">'+logo+'<nav aria-label="Main" class="pl-nav">'+navlinks([routes[1],routes[2],routes[3],routes[10]])+'</nav><div class="pl-utilities"><a href="/library.html" aria-label="Search the research library"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="5.7"/><path d="m13 13 5 5"/></svg><span>Search</span></a><button class="pl-iconbtn" aria-expanded="false" aria-controls="pl-menu">Menu</button></div></div><nav id="pl-menu" class="pl-menu" aria-label="All sections" hidden>'+navlinks(routes)+'</nav>';
-    document.body.prepend(h);const skip=document.createElement('a');skip.className='pl-skip';skip.textContent='Skip to content';let main=document.querySelector('main');if(main&&!main.id)main.id='content';skip.href='#'+(main?.id||'content');document.body.prepend(skip);
+    document.body.prepend(h);
+    const main=document.querySelector('main');
+    if(main){
+      if(!main.id)main.id='content';
+      main.tabIndex=-1;
+      const skip=document.createElement('a');
+      skip.className='pl-skip';
+      skip.textContent='Skip to content';
+      skip.href='#'+main.id;
+      skip.addEventListener('click',()=>main.focus());
+      document.body.prepend(skip);
+    }
     const btn=h.querySelector('button'), menu=h.querySelector('#pl-menu');const set=open=>{menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))};btn.onclick=()=>set(menu.hidden);h.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){set(false);btn.focus()}});
   }
   const freshness=document.createElement('script');freshness.src='/freshness.js';document.head.append(freshness);

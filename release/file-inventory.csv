@@ -2,15 +2,16 @@ file,purpose,bytes
 .gitignore,Project index or hosting configuration,75
 .openai/hosting.json,Project index or hosting configuration,106
 MASTER_INDEX.md,Project index or hosting configuration,5565
-atlas/README.md,GIS source processing and tests,12559
-atlas/build_atlas.py,GIS source processing and tests,10239
-atlas/build_profiles.py,GIS source processing and tests,9326
-atlas/editorial-facts.json,GIS source processing and tests,34428
+atlas/README.md,GIS source processing and tests,12989
+atlas/build_atlas.py,GIS source processing and tests,10277
+atlas/build_profiles.py,GIS source processing and tests,9492
+atlas/editorial-facts.json,GIS source processing and tests,35668
 atlas/settlements.py,GIS source processing and tests,3720
 atlas/source-checksums.json,GIS source processing and tests,531
 atlas/terrain.py,GIS source processing and tests,1136
-atlas/test_atlas.py,GIS source processing and tests,7125
-atlas/validation.txt,GIS source processing and tests,793
+atlas/test_atlas.py,GIS source processing and tests,8828
+atlas/test_atlas_view.cjs,GIS source processing and tests,4780
+atlas/validation.txt,GIS source processing and tests,1052
 blueprint/01_National_Reform_Blueprint.docx,Reform and scenario analysis,23289
 blueprint/01_National_Reform_Blueprint.md,Reform and scenario analysis,23539
 blueprint/02_Solutions_Assessment.docx,Reform and scenario analysis,19698
@@ -25,21 +26,22 @@ blueprint/scenario_assumptions.csv,Reform and scenario analysis,876
 blueprint/scenario_results.csv,Reform and scenario analysis,3162
 blueprint/solutions_matrix.csv,Reform and scenario analysis,8061
 blueprint/verify_scenarios.py,Reform and scenario analysis,1810
-dist/about.html,Public frontend or public output,3396
+dist/about.html,Public frontend or public output,3489
 dist/assets/Inter-LICENSE.txt,Public frontend or public output,4380
 dist/assets/inter.woff2,Public frontend or public output,65668
 dist/assets/mark.svg,Public frontend or public output,208
 dist/assets/pylons-500.webp,Public frontend or public output,18002
 dist/assets/pylons-960.webp,Public frontend or public output,58822
-dist/atlas.css,Public frontend or public output,6503
-dist/atlas.html,Public frontend or public output,5482
-dist/atlas.js,Public frontend or public output,26219
-dist/blueprint.html,Public frontend or public output,2421
+dist/atlas.css,Public frontend or public output,7266
+dist/atlas.html,Public frontend or public output,5778
+dist/atlas.js,Public frontend or public output,31838
+dist/blueprint.html,Public frontend or public output,2463
 dist/cases.html,Public frontend or public output,2340
-dist/chart.html,Public frontend or public output,678
-dist/chart.js,Public frontend or public output,1788
-dist/correction.js,Public frontend or public output,1395
-dist/corrections.html,Public frontend or public output,2003
+dist/chart-view.mjs,Public frontend or public output,11060
+dist/chart.html,Public frontend or public output,729
+dist/chart.js,Public frontend or public output,498
+dist/correction.js,Public frontend or public output,5312
+dist/corrections.html,Public frontend or public output,3577
 dist/data/atlas-boundaries.geojson,Public frontend or public output,84027
 dist/data/atlas-data-gaps.csv,Public frontend or public output,79796
 dist/data/atlas-lga/abia.geojson,Public frontend or public output,8005
@@ -82,45 +84,54 @@ dist/data/atlas-lga/zamfara.geojson,Public frontend or public output,11780
 dist/data/atlas-night-2012.png,Public frontend or public output,27301
 dist/data/atlas-night-2016.png,Public frontend or public output,24539
 dist/data/atlas-preview.svg,Public frontend or public output,61727
-dist/data/atlas-public-assets.csv,Public frontend or public output,7371
+dist/data/atlas-public-assets.csv,Public frontend or public output,8913
 dist/data/atlas-settlements.csv,Public frontend or public output,8233
 dist/data/atlas-settlements.json,Public frontend or public output,6931
-dist/data/atlas-sources.csv,Public frontend or public output,15207
+dist/data/atlas-sources.csv,Public frontend or public output,15381
 dist/data/atlas-state-indicators.csv,Public frontend or public output,3826
-dist/data/atlas-states.json,Public frontend or public output,53018
+dist/data/atlas-states.json,Public frontend or public output,54928
 dist/data/atlas-terrain.json,Public frontend or public output,9146
 dist/data/blueprint.json,Public frontend or public output,56284
-dist/data/catalogue.json,Public frontend or public output,96483
+dist/data/catalogue.json,Public frontend or public output,128499
+dist/data/chart-editions/74c2a211e55df7b88a97.json,Public frontend or public output,16660
+dist/data/chart-editions/current.json,Public frontend or public output,36
+dist/data/correction-channel.json,Public frontend or public output,18
 dist/data/disco-performance-2026-q2.csv,Public frontend or public output,2486
 dist/data/editorial.json,Public frontend or public output,268
 dist/data/electricity-lessons.md,Public frontend or public output,10438
-dist/data/global.json,Public frontend or public output,78676
+dist/data/global.json,Public frontend or public output,81339
 dist/data/media.json,Public frontend or public output,33799
-dist/data/model-methods.md,Public frontend or public output,20130
+dist/data/model-methods.md,Public frontend or public output,21199
 dist/data/releases/47884195540565c9d0b4.json,Public frontend or public output,134
 dist/data/releases/c074b0c2359893714bef.json,Public frontend or public output,268
+dist/data/tracker-evidence.json,Public frontend or public output,4670
 dist/data/wdi-access.csv,Public frontend or public output,4291
 dist/data.html,Public frontend or public output,2183
+dist/discovery.css,Public frontend or public output,1233
 dist/editorial-public.js,Public frontend or public output,3890
-dist/explore.js,Public frontend or public output,13226
-dist/freshness.js,Public frontend or public output,675
-dist/future.html,Public frontend or public output,2159
+dist/explore.js,Public frontend or public output,9385
+dist/freshness.js,Public frontend or public output,2533
+dist/future.html,Public frontend or public output,2201
 dist/history.html,Public frontend or public output,2296
-dist/home.js,Public frontend or public output,2592
-dist/index.html,Public frontend or public output,5849
+dist/home.js,Public frontend or public output,2748
+dist/index.html,Public frontend or public output,6349
 dist/investigation.html,Public frontend or public output,4920
 dist/learn-ui.mjs,Public frontend or public output,13989
 dist/learn.html,Public frontend or public output,2216
 dist/lesson-data.mjs,Public frontend or public output,10455
-dist/library.html,Public frontend or public output,2047
+dist/library.html,Public frontend or public output,1961
+dist/library.mjs,Public frontend or public output,10129
 dist/media/feed.xml,Public frontend or public output,302
-dist/media-player.js,Public frontend or public output,4589
-dist/media.html,Public frontend or public output,2405
-dist/model-engine.mjs,Public frontend or public output,22492
-dist/model-pages.css,Public frontend or public output,7600
-dist/models-ui.mjs,Public frontend or public output,9762
+dist/media-player.js,Public frontend or public output,4708
+dist/media.html,Public frontend or public output,2312
+dist/model-engine.mjs,Public frontend or public output,22727
+dist/model-pages.css,Public frontend or public output,9102
+dist/models-ui.mjs,Public frontend or public output,11016
 dist/models.html,Public frontend or public output,1494
-dist/reports/atlas-readme.html,Public frontend or public output,16156
+dist/national-chart.css,Public frontend or public output,995
+dist/policy-pages.mjs,Public frontend or public output,9330
+dist/policy.css,Public frontend or public output,1051
+dist/reports/atlas-readme.html,Public frontend or public output,16712
 dist/reports/blueprint-01-national-reform-blueprint.html,Public frontend or public output,27744
 dist/reports/blueprint-02-solutions-assessment.html,Public frontend or public output,19505
 dist/reports/blueprint-03-electricity-futures.html,Public frontend or public output,14733
@@ -129,7 +140,7 @@ dist/reports/downloads/Nigeria_Electricity_Sector_Study.docx,Public frontend or 
 dist/reports/downloads/PowerLens_Operating_Budget.xlsx,Public frontend or public output,16530
 dist/reports/downloads/PowerLens_Operations_Handbook.docx,Public frontend or public output,28614
 dist/reports/downloads/PowerLens_Podcast_Handbook.docx,Public frontend or public output,23983
-dist/reports/downloads/atlas-readme.md,Public frontend or public output,12559
+dist/reports/downloads/atlas-readme.md,Public frontend or public output,12989
 dist/reports/downloads/blueprint-01-national-reform-blueprint.docx,Public frontend or public output,23289
 dist/reports/downloads/blueprint-01-national-reform-blueprint.md,Public frontend or public output,23539
 dist/reports/downloads/blueprint-02-solutions-assessment.docx,Public frontend or public output,19698
@@ -143,7 +154,7 @@ dist/reports/downloads/blueprint-proposal_claim_audit.csv,Public frontend or pub
 dist/reports/downloads/blueprint-scenario_assumptions.csv,Public frontend or public output,876
 dist/reports/downloads/blueprint-scenario_results.csv,Public frontend or public output,3162
 dist/reports/downloads/blueprint-solutions_matrix.csv,Public frontend or public output,8061
-dist/reports/downloads/editorial-readme.md,Public frontend or public output,9523
+dist/reports/downloads/editorial-readme.md,Public frontend or public output,10733
 dist/reports/downloads/institution-brand-and-naming.md,Public frontend or public output,5987
 dist/reports/downloads/institution-budget-controls.csv,Public frontend or public output,135
 dist/reports/downloads/institution-budget-detail.csv,Public frontend or public output,14154
@@ -158,7 +169,7 @@ dist/reports/downloads/institution-sustainability-and-budget.md,Public frontend 
 dist/reports/downloads/models-evidence.csv,Public frontend or public output,5964
 dist/reports/downloads/models-readme.md,Public frontend or public output,3456
 dist/reports/downloads/models-teaching-and-validation.md,Public frontend or public output,4699
-dist/reports/downloads/product-product-and-design.md,Public frontend or public output,14739
+dist/reports/downloads/product-product-and-design.md,Public frontend or public output,14919
 dist/reports/downloads/product-technical-architecture.md,Public frontend or public output,12566
 dist/reports/downloads/release-edition-status.md,Public frontend or public output,4193
 dist/reports/downloads/research-administrations.md,Public frontend or public output,15509
@@ -169,15 +180,15 @@ dist/reports/downloads/research-human-impact.md,Public frontend or public output
 dist/reports/downloads/research-international-cases.csv,Public frontend or public output,2066
 dist/reports/downloads/research-international-cases.md,Public frontend or public output,8476
 dist/reports/downloads/research-national-indicators.csv,Public frontend or public output,5748
-dist/reports/downloads/research-national-source-register.csv,Public frontend or public output,27293
-dist/reports/downloads/research-national-time-series.csv,Public frontend or public output,7783
-dist/reports/downloads/research-reform-tracker.csv,Public frontend or public output,2785
+dist/reports/downloads/research-national-source-register.csv,Public frontend or public output,28444
+dist/reports/downloads/research-national-time-series.csv,Public frontend or public output,9254
+dist/reports/downloads/research-reform-tracker.csv,Public frontend or public output,3096
 dist/reports/downloads/research-sector-study.md,Public frontend or public output,15024
 dist/reports/downloads/research-systems-and-human-cost.md,Public frontend or public output,12434
 dist/reports/downloads/research-timeline.csv,Public frontend or public output,3628
 dist/reports/downloads/responsive-wireframes.pdf,Public frontend or public output,520521
-dist/reports/editorial-readme.html,Public frontend or public output,13897
-dist/reports/index.html,Public frontend or public output,3796
+dist/reports/editorial-readme.html,Public frontend or public output,15529
+dist/reports/index.html,Public frontend or public output,3888
 dist/reports/institution-brand-and-naming.html,Public frontend or public output,7504
 dist/reports/institution-launch-and-partnerships.html,Public frontend or public output,13034
 dist/reports/institution-ownership-and-editorial-charter.html,Public frontend or public output,12198
@@ -185,7 +196,7 @@ dist/reports/institution-podcast-production-pack.html,Public frontend or public 
 dist/reports/institution-sustainability-and-budget.html,Public frontend or public output,8058
 dist/reports/models-readme.html,Public frontend or public output,5144
 dist/reports/models-teaching-and-validation.html,Public frontend or public output,5926
-dist/reports/product-product-and-design.html,Public frontend or public output,18139
+dist/reports/product-product-and-design.html,Public frontend or public output,18319
 dist/reports/product-technical-architecture.html,Public frontend or public output,15300
 dist/reports/release-edition-status.html,Public frontend or public output,5255
 dist/reports/research-administrations.html,Public frontend or public output,19819
@@ -194,31 +205,33 @@ dist/reports/research-human-impact.html,Public frontend or public output,19482
 dist/reports/research-international-cases.html,Public frontend or public output,10338
 dist/reports/research-sector-study.html,Public frontend or public output,17154
 dist/reports/research-systems-and-human-cost.html,Public frontend or public output,14555
+dist/review-calendar.mjs,Public frontend or public output,2109
 dist/robots.txt,Public frontend or public output,100
-dist/shell.js,Public frontend or public output,2725
+dist/shell.js,Public frontend or public output,2853
 dist/sitemap.xml,Public frontend or public output,7934
+dist/sme-guide.mjs,Public frontend or public output,8787
 dist/solutions.html,Public frontend or public output,2338
-dist/states/abia.html,Public frontend or public output,8245
+dist/states/abia.html,Public frontend or public output,8475
 dist/states/adamawa.html,Public frontend or public output,6881
 dist/states/akwa-ibom.html,Public frontend or public output,7392
 dist/states/anambra.html,Public frontend or public output,6827
 dist/states/bauchi.html,Public frontend or public output,7061
-dist/states/bayelsa.html,Public frontend or public output,7161
+dist/states/bayelsa.html,Public frontend or public output,7391
 dist/states/benue.html,Public frontend or public output,7052
 dist/states/borno.html,Public frontend or public output,7418
-dist/states/cross-river.html,Public frontend or public output,7718
-dist/states/delta.html,Public frontend or public output,7535
+dist/states/cross-river.html,Public frontend or public output,7948
+dist/states/delta.html,Public frontend or public output,7765
 dist/states/ebonyi.html,Public frontend or public output,6890
 dist/states/edo.html,Public frontend or public output,7271
 dist/states/ekiti.html,Public frontend or public output,7319
 dist/states/enugu.html,Public frontend or public output,7187
 dist/states/fct.html,Public frontend or public output,7508
 dist/states/gombe.html,Public frontend or public output,7424
-dist/states/imo.html,Public frontend or public output,7088
+dist/states/imo.html,Public frontend or public output,7318
 dist/states/index.html,Public frontend or public output,2640
 dist/states/jigawa.html,Public frontend or public output,6873
 dist/states/kaduna.html,Public frontend or public output,7236
-dist/states/kano.html,Public frontend or public output,7612
+dist/states/kano.html,Public frontend or public output,8097
 dist/states/katsina.html,Public frontend or public output,7316
 dist/states/kebbi.html,Public frontend or public output,7024
 dist/states/kogi.html,Public frontend or public output,7516
@@ -227,41 +240,43 @@ dist/states/lagos.html,Public frontend or public output,8034
 dist/states/nasarawa.html,Public frontend or public output,7234
 dist/states/niger.html,Public frontend or public output,8047
 dist/states/ogun.html,Public frontend or public output,8659
-dist/states/ondo.html,Public frontend or public output,7331
+dist/states/ondo.html,Public frontend or public output,7879
 dist/states/osun.html,Public frontend or public output,6844
-dist/states/oyo.html,Public frontend or public output,7311
+dist/states/oyo.html,Public frontend or public output,7426
 dist/states/plateau.html,Public frontend or public output,7037
-dist/states/rivers.html,Public frontend or public output,7842
+dist/states/rivers.html,Public frontend or public output,8072
 dist/states/sokoto.html,Public frontend or public output,7066
-dist/states/taraba.html,Public frontend or public output,6873
+dist/states/taraba.html,Public frontend or public output,7347
 dist/states/yobe.html,Public frontend or public output,7242
 dist/states/zamfara.html,Public frontend or public output,6883
-dist/style.css,Public frontend or public output,12038
-dist/tracker.html,Public frontend or public output,2255
+dist/style.css,Public frontend or public output,12254
+dist/tracker.html,Public frontend or public output,2297
 editorial/.gitignore,"Private newsroom, release workflow or operations",80
-editorial/API.md,"Private newsroom, release workflow or operations",5611
-editorial/ASSESSMENT.md,"Private newsroom, release workflow or operations",7473
-editorial/README.md,"Private newsroom, release workflow or operations",9523
+editorial/API.md,"Private newsroom, release workflow or operations",6274
+editorial/ASSESSMENT.md,"Private newsroom, release workflow or operations",8282
+editorial/README.md,"Private newsroom, release workflow or operations",10733
 editorial/admin/admin.css,"Private newsroom, release workflow or operations",1495
 editorial/admin/admin.js,"Private newsroom, release workflow or operations",9250
 editorial/admin/index.html,"Private newsroom, release workflow or operations",4541
 editorial/intake.py,"Private newsroom, release workflow or operations",9644
-editorial/manage.py,"Private newsroom, release workflow or operations",5503
+editorial/manage.py,"Private newsroom, release workflow or operations",6024
 editorial/migrations/001.sql,"Private newsroom, release workflow or operations",1642
+editorial/migrations/002.sql,"Private newsroom, release workflow or operations",194
 editorial/ops/environment.example,"Private newsroom, release workflow or operations",153
 editorial/ops/host-setup.md,"Private newsroom, release workflow or operations",1979
 editorial/ops/powerlens-editorial.service,"Private newsroom, release workflow or operations",629
 editorial/ops/powerlens-source-check.service,"Private newsroom, release workflow or operations",722
 editorial/ops/powerlens-source-check.timer,"Private newsroom, release workflow or operations",218
-editorial/publication.py,"Private newsroom, release workflow or operations",6425
-editorial/release.py,"Private newsroom, release workflow or operations",5515
+editorial/publication.py,"Private newsroom, release workflow or operations",8551
+editorial/receiver.py,"Private newsroom, release workflow or operations",3628
+editorial/release.py,"Private newsroom, release workflow or operations",5921
 editorial/server.py,"Private newsroom, release workflow or operations",10130
 editorial/source-baseline/source-check.json,"Private newsroom, release workflow or operations",830
 editorial/source-baseline/wdi-access-response.json,"Private newsroom, release workflow or operations",14504
-editorial/store.py,"Private newsroom, release workflow or operations",18311
-editorial/test_editorial.py,"Private newsroom, release workflow or operations",16379
+editorial/store.py,"Private newsroom, release workflow or operations",18435
+editorial/test_editorial.py,"Private newsroom, release workflow or operations",22072
 editorial/verify_desk_ui.py,"Private newsroom, release workflow or operations",4252
-editorial/verify_ui_dom.cjs,"Private newsroom, release workflow or operations",6293
+editorial/verify_ui_dom.cjs,"Private newsroom, release workflow or operations",8468
 institution/PowerLens_Operating_Budget.xlsx,"Institutional plan, media or finances",16530
 institution/PowerLens_Operations_Handbook.docx,"Institutional plan, media or finances",28614
 institution/PowerLens_Podcast_Handbook.docx,"Institutional plan, media or finances",23983
@@ -278,24 +293,24 @@ institution/ownership-and-editorial-charter.md,"Institutional plan, media or fin
 institution/podcast-production-pack.md,"Institutional plan, media or finances",32487
 institution/sustainability-and-budget.md,"Institutional plan, media or finances",6037
 models/README.md,"Calculations, education and validation",3456
-models/build-handbooks.mjs,"Calculations, education and validation",3237
+models/build-handbooks.mjs,"Calculations, education and validation",4169
 models/evidence.csv,"Calculations, education and validation",5964
 models/teaching-and-validation.md,"Calculations, education and validation",4699
-models/test-models.mjs,"Calculations, education and validation",6891
-models/test-results.txt,"Calculations, education and validation",2467
-product/product-and-design.md,Product/design or architecture,14739
+models/test-models.mjs,"Calculations, education and validation",8404
+models/test-results.txt,"Calculations, education and validation",2687
+product/product-and-design.md,Product/design or architecture,14919
 product/responsive-wireframes.pdf,Product/design or architecture,520521
 product/technical-architecture.md,Product/design or architecture,12566
 release/acceptance-gates.csv,"Release evidence, operations and status",11585
 release/acceptance.json,"Release evidence, operations and status",8448
 release/backlog.md,"Release evidence, operations and status",9680
-release/browser-review.md,"Release evidence, operations and status",2193
+release/browser-review.md,"Release evidence, operations and status",3231
 release/edition-status.md,"Release evidence, operations and status",4193
 release/master-tracker.csv,"Release evidence, operations and status",8248
-release/operating-guide.md,"Release evidence, operations and status",4381
+release/operating-guide.md,"Release evidence, operations and status",4819
 release/requirements-detail.csv,"Release evidence, operations and status",42935
-release/source-register.csv,"Release evidence, operations and status",115997
-release/test-results.txt,"Release evidence, operations and status",6301
+release/source-register.csv,"Release evidence, operations and status",117340
+release/test-results.txt,"Release evidence, operations and status",6806
 research/Nigeria_Electricity_Sector_Study.docx,Sector research and evidence,64005
 research/administrations.md,Sector research and evidence,15509
 research/disco-performance-2026-q2.csv,Sector research and evidence,2486
@@ -305,18 +320,22 @@ research/human-impact.md,Sector research and evidence,17117
 research/international-cases.csv,Sector research and evidence,2066
 research/international-cases.md,Sector research and evidence,8476
 research/national-indicators.csv,Sector research and evidence,5748
-research/national-source-register.csv,Sector research and evidence,27293
-research/national-time-series.csv,Sector research and evidence,7783
-research/reform-tracker.csv,Sector research and evidence,2785
+research/national-source-register.csv,Sector research and evidence,28444
+research/national-time-series.csv,Sector research and evidence,9254
+research/reform-tracker.csv,Sector research and evidence,3096
 research/sector-study.md,Sector research and evidence,15024
 research/systems-and-human-cost.md,Sector research and evidence,12434
 research/timeline.csv,Sector research and evidence,3628
-research/validate-national-data.py,Sector research and evidence,2891
+research/validate-national-data.py,Sector research and evidence,4119
 scripts/acceptance.py,Project maintenance or publication generation,4960
-scripts/catalogue.py,Project maintenance or publication generation,9035
+scripts/catalogue.py,Project maintenance or publication generation,13279
 scripts/inventory.py,Project maintenance or publication generation,1291
-scripts/pages.py,Project maintenance or publication generation,15044
+scripts/pages.py,Project maintenance or publication generation,16353
+scripts/publish_chart_editions.py,Project maintenance or publication generation,2439
 scripts/source_register.py,Project maintenance or publication generation,1737
 scripts/tracker.py,Project maintenance or publication generation,4222
+tests/discovery.test.mjs,Release regression tests,1848
+tests/national_charts.test.mjs,Release regression tests,2576
+tests/policy_pages_browser.py,Release regression tests,4765
 tests/site_checks.py,Release regression tests,17247
 release/file-inventory.csv,This file inventory,

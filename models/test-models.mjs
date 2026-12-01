@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {models,defaults,evaluate,crf,states} from '../dist/model-engine.mjs';
+import {guideValues,guideToModel,sensitivity} from '../dist/sme-guide.mjs';
 import {lessons,references,flowSteps} from '../dist/lesson-data.mjs';
 import fs from 'node:fs';
 const fixture=(id,edits={})=>evaluate(id,{...defaults(id),...edits});
@@ -56,6 +57,33 @@ test('SME lost contribution, capex recovery, and non-positive benefit handling',
  const d={days:1,hours:10,load:2,out:50,base:0,future:100,grid:100,improved:200,margin:1000,fixed:0,newfixed:0,upgrade:36000,life:2,interest:0};
  assert.equal(output('sme',d,'Current annual economic cost'),72000);assert.equal(output('sme',d,'Upgrade annual economic cost'),54000);
  assert.equal(output('sme',d,'Simple payback'),1);assert.equal(output('sme',{...d,margin:100},'Simple payback'),null);
+});
+test('SME receipts reconcile to existing backup energy and keep cash independent of lost trading value',()=>{
+ const v=defaults('sme');
+ const guide={...guideValues(v),low:0};
+ const update=guideToModel(guide,v);
+ assert(!update.error);
+ approx(update.changes.old,v.old);
+ approx(update.changes.out,v.out);
+ const scenario=sensitivity(v,0);
+ assert.equal(Math.round(scenario.lowAnnualEconomicSaving),-414754);
+ assert.equal(Math.round(scenario.highAnnualEconomicSaving),2209646);
+ assert.equal(Math.round(scenario.annualRunningCashAfter-scenario.annualRunningCashBefore),20342);
+ const receipts=guideToModel({...guide,hours:8,outage:2,receipts:15000},v);
+ const edited={...v,...receipts.changes};
+ approx(Number(guideValues(edited).receipts),15000);
+ assert.equal(edited.out,25);
+ assert.equal(sensitivity({...edited,margin:0},0).highAnnualTradingContributionRecovered,0);
+});
+test('SME guide rejects inconsistent hours, receipts and estimates, and handles genuine zero use',()=>{
+ const v=defaults('sme'),guide={...guideValues(v),low:0};
+ for(const edits of [{hours:''},{outage:10},{low:4501},{high:-1},{receipts:-1},{outage:0,receipts:1}]){
+   assert(guideToModel({...guide,...edits},v).error);
+ }
+ const unused=guideToModel({...guide,receipts:0,outage:0},v);
+ assert(!unused.error);assert.equal(unused.changes.old,v.old);
+ assert(guideToModel(guide,{...v,base:0}).error);
+ assert(guideToModel({...guide,outage:0.00001},v).error);
 });
 test('solar without storage has zero battery cost and closed-form payback',()=>{
  const d={daily:5,sun:5,pr:100,used:100,night:0,pvCost:100000,avoided:100,maint:0,r:0,life:10};

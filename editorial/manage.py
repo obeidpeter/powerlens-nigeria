@@ -10,6 +10,7 @@ from pathlib import Path
 
 from intake import import_table, source_records, wb_sync
 from release import export
+from receiver import make_receiver
 from server import make_server
 from store import (
     ROLES,
@@ -44,6 +45,10 @@ def main():
     c.add_argument("actor")
     c = sub.add_parser("serve")
     c.add_argument("--port", default=8124, type=int)
+    c = sub.add_parser("serve-receipts")
+    c.add_argument("--port", default=8125, type=int)
+    c.add_argument("--origin", required=True)
+    c.add_argument("--token-file", required=True)
     c = sub.add_parser("export")
     c.add_argument("--dist", required=True)
     c.add_argument("--origin", required=True)
@@ -69,6 +74,12 @@ def main():
     if args.cmd == "serve":
         with make_server(args.db, args.port) as srv:
             print(f"Editorial desk at http://127.0.0.1:{srv.server_port}", flush=True)
+            srv.serve_forever()
+        return
+    if args.cmd == "serve-receipts":
+        token = Path(args.token_file).read_text().strip()
+        with make_receiver(args.db, args.port, token, args.origin) as srv:
+            print(f"Reader intake at 127.0.0.1:{srv.server_port}", flush=True)
             srv.serve_forever()
         return
     with contextlib.closing(connect(args.db)) as db, db:

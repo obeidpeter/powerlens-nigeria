@@ -1,6 +1,6 @@
 # Nigerian Electricity Atlas
 
-**Edition reviewed 1 December 2026.** The atlas covers 36 states, the Federal Capital Territory and all 774 local government areas or area councils. Open `/atlas.html` for the interactive edition and `/states/` for the lightweight directory. Every jurisdiction has a separate HTML profile. State and comparison links retain the selected jurisdiction and map layer.
+**Edition reviewed 1 December 2026.** The atlas covers 36 states, the Federal Capital Territory and all 774 local government areas or area councils. Open `/atlas.html` for the interactive edition and `/states/` for the lightweight directory. Every jurisdiction has a separate HTML profile. Map links retain the state, evidence layer, comparison states, selected distributor, night-image year and map view. The state evidence panel identifies the selected measure or reported project stage, its source and its geographic limits.
 
 ## What the maps measure
 
@@ -39,7 +39,7 @@ Project footprints are published as broad participating jurisdictions. State sha
 | `dist/data/atlas-state-indicators.csv` | 37 state rows, survey categories, census, area, historical density and solar potential |
 | `dist/data/atlas-states.json` | Versioned editorial geography, sources, gaps, plants, projects and survey data |
 | `dist/data/atlas-sources.csv` | Publication dates, reporting periods, URLs, geography, units, methods, rights and limitations |
-| `dist/data/atlas-public-assets.csv` | Reviewed public asset or programme facts, aggregated by state; milestones and source IDs |
+| `dist/data/atlas-public-assets.csv` | Reviewed public asset or programme facts by state, with milestone, period and source ID. The June 2025 DARES awards include all ten named states. The award scope keeps multi-state planned totals together. Count each developer award once when aggregating the file. |
 | `dist/data/atlas-data-gaps.csv` | Unavailable state metrics, survey exclusions and coverage reasons |
 | `dist/data/atlas-settlements.csv`, `atlas-settlements.json` | Separately licensed GRID3 morphology summaries |
 | `dist/data/atlas-night-2012.png`, `atlas-night-2016.png` | Credited, cropped NASA black-and-white night composites |
@@ -65,6 +65,7 @@ python3 atlas/terrain.py
 python3 atlas/build_profiles.py
 python3 atlas/test_atlas.py
 node --check dist/atlas.js
+node atlas/test_atlas_view.cjs  # requires jsdom 26 for the DOM round-trip regression tests
 ```
 
 The settlement update uses only public ArcGIS server-side aggregate queries on GRID3’s published layer. It limits concurrency to four and retries failed reads. An incomplete 37-state set is rejected before publication. No individual building geometry or site list is stored. Keep the last verified release available when an upstream dataset is unavailable.

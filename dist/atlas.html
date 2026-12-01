@@ -8,6 +8,8 @@
 <label>State or FCT<select id="state" aria-label="Select state or FCT"><option>Loading states…</option></select></label>
 <label id="disco-control" hidden>Distribution company<select id="disco"></select></label>
 <form id="state-search"><label>Find a state<input type="search" id="state-query" list="atlas-names" placeholder="Type a name or Abuja" autocomplete="off"></label><datalist id="atlas-names"></datalist><button>Find</button></form><div class="map-modes" role="group" aria-label="Map view"><button type="button" id="flat" aria-pressed="true">2D</button><button type="button" id="raised" aria-pressed="false">3D</button></div></div>
+<div class="atlas-share"><a href="#profile">Read the selected state evidence</a><button type="button" id="copy-view">Copy map link</button><a id="share-view" href="/atlas.html">Map link</a><span id="copy-feedback" role="status"></span></div>
+<p id="link-notice" class="atlas-warning" hidden></p>
 <div class="atlas-workspace"><div class="atlas-map-panel">
 <div class="map-label"><strong id="map-title">Household electricity access</strong><span id="map-period">Nigeria · 2021</span></div>
 <svg id="map" viewBox="0 0 675 520" role="group" tabindex="0" aria-label="Map of Nigerian states. Select with the state list or use keyboard. Arrow keys pan and plus or minus zoom."><title>Nigerian state map</title><defs><pattern id="missing-hatch" patternUnits="userSpaceOnUse" width="6" height="6"><rect width="6" height="6" fill="#dddcd1"></rect><path d="M-2 2l4-4m0 8l6-6m0 6l4-4" stroke="#a3a498" stroke-width="1"></path></pattern></defs><g id="viewport"></g></svg>

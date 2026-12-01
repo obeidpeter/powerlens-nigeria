@@ -121,14 +121,14 @@ def initialize(path):
     with connect(p) as db:
         db.execute("PRAGMA journal_mode=WAL")
         v = db.execute("PRAGMA user_version").fetchone()[0]
-        if not v:
+        if v not in (0, 1, 2):
+            raise Problem(f"Unsupported schema {v}")
+        for target in range(v + 1, 3):
             db.executescript(
                 "BEGIN IMMEDIATE;\n"
-                + (HERE / "migrations/001.sql").read_text()
+                + (HERE / f"migrations/{target:03d}.sql").read_text()
                 + "\nCOMMIT;"
             )
-        elif v != 1:
-            raise Problem(f"Unsupported schema {v}")
     os.chmod(p, 0o600)
 
 
@@ -523,7 +523,7 @@ def put_upload(db, user, contents):
 def receive_correction(db, user, c):
     if (
         not isinstance(c, dict)
-        or set(c) != {"format", "page", "claim", "source", "change"}
+        or set(c) - {"period"} != {"format", "page", "claim", "source", "change"}
         or c["format"] != "powerlens-correction-v1"
     ):
         raise Problem("Use a PowerLens correction file.")
@@ -535,6 +535,8 @@ def receive_correction(db, user, c):
         raise Problem("Check page path.")
     for f in ("claim", "change"):
         strval(c, f, 1800)
+    if "period" in c:
+        strval(c, "period", 140, optional=True)
     safe_url(c["source"])
     payload = json.dumps(c, sort_keys=True, ensure_ascii=False)
     key = hashlib.sha256(payload.encode()).hexdigest()

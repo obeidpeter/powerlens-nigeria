@@ -1,5 +1,5 @@
 # Operating and release guide
-**Edition 1 · December 2026**
+**December 2026**
 
 ## Run the public site
 
@@ -12,6 +12,8 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
 A prebuilt public edition is included. Rebuilding research pages uses Python 3 and Pandoc. If regenerating from origin datasets, consult the atlas build instructions for Python GDAL, GIS input ZIPs, PDF parsing and source hashes. Normal site reading has no external package dependency. Do not run the project root as a public document directory.
 
 ## Edit or restore
+
+After a national series changes, update the dated source register and the matching published CSV. Run `python scripts/catalogue.py` to rebuild the search index and archive the chart edition, then `python research/validate-national-data.py` to check that the inputs, downloads and archived series agree. Keep earlier chart editions so readers can reopen their citations. Run `python scripts/source_register.py` after national or state source changes.
 
 Run the private newsroom separately, following editorial/README.md. Its console, user setup, schema migration and authentication are documented there. Service unit samples, environment template and the optional source-check timer are in editorial/ops. Operator-created tokens, database files and backups belong outside the website and source archive. Use a genuine editor account and separate reviewer. Import, approve, export to a staging directory, compare the proposed version, then publish.
 

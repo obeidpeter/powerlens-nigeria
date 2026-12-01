@@ -1,4 +1,5 @@
 import {models,defaults,evaluate} from './model-engine.mjs';
+import {createSmeGuide} from './sme-guide.mjs';
 const el=(tag,attrs={},txt='')=>{const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt)e.textContent=txt;return e};
 const append=(parent,...children)=>{parent.append(...children);return parent};
 const query=new URLSearchParams(location.search), selected=query.get('model');
@@ -40,8 +41,26 @@ const actions=el('div',{class:'plm-actions'});
 const save=el('button',{type:'button',class:'plm-tool'},'Download scenario'),share=el('button',{type:'button',class:'plm-tool'},'Copy scenario link');
 append(actions,save,share);other.append(actions);
 const status=el('p',{class:'plm-polite','aria-live':'polite'});other.append(status);
-append(grid,inputPanel,other);
-const chart=el('details',{class:'plm-chart',open:''}), chartTitle=el('summary'), chartContent=el('div');chart.append(chartTitle,chartContent);area.append(metrics,errors,chart,grid);
+const guide=id==='sme'?createSmeGuide({el,inputs,query,onChange:draw}):null;
+const chart=el('details',{class:'plm-chart'}), chartTitle=el('summary'), chartContent=el('div');
+chart.append(chartTitle,chartContent);
+if(guide){
+ const hero=document.querySelector('.plm-intro');
+ hero.querySelector('h1').textContent='Calculate your business power costs.';
+ hero.querySelector('p:last-child').textContent='Compare today’s backup with an upgrade using your trading hours, receipts and lost trading income.';
+ h.remove();
+ document.querySelector('.plm').append(document.querySelector('#model-list'));
+ const advanced=el('details',{class:'plm-method sme-advanced',id:'sme-advanced'});
+ advanced.append(el('summary',{},'Advanced assumptions and equipment quote'),inputPanel);
+ heading.textContent='Detailed comparison at the high contribution estimate';
+ metrics.className='plm-sme-results';
+ area.append(guide.section,errors,metrics,advanced,chart,other);
+ other.classList.remove('plm-sticky');
+} else {
+ append(grid,inputPanel,other);
+ chart.open=true;
+ area.append(metrics,errors,chart,grid);
+}
 const chartDefs={
  tariff:['Monthly cost and cash','Monthly amounts in naira. The government contribution shown as due can exceed the cash received.',[0,1,2,3,4]],
  generation:['Annual energy by source','Each bar shows the annual gross energy from one source in GWh.',[3,4,5]],
@@ -77,15 +96,18 @@ function values(){return Object.fromEntries(Object.entries(inputs).map(([k,v])=>
 function draw(){
  const result=evaluate(id,values());errors.replaceChildren();tbody.replaceChildren();metrics.replaceChildren();status.textContent='';
  for(const [k,field] of Object.entries(inputs))field.setAttribute('aria-invalid',String(field.validity ? !field.validity.valid : false));
- save.disabled=share.disabled=result.errors.length>0;
- if(result.errors.length){errors.textContent=result.errors.join(' ');metrics.hidden=true;chart.hidden=true;note.textContent='Correct the highlighted assumptions to recalculate.';return}
+ const issues=[...result.errors];
+ if(guide?.extraError()) issues.push(guide.extraError());
+ save.disabled=share.disabled=issues.length>0;
+ if(issues.length){errors.textContent=issues.join(' ');metrics.hidden=true;chart.hidden=true;guide?.invalidate();note.textContent='Correct the highlighted assumptions to recalculate.';return}
  metrics.hidden=false;chartDraw(result);
- result.results.slice(0,3).forEach((r)=>{const div=el('div',{class:'plm-metric'});append(div,el('small',{},r.label),el('b',{},format(r.value,r.unit)));if(r.value===null)div.append(el('em',{},r.description));metrics.append(div)});
+ if(guide)guide.showResult(result,metrics);
+ else result.results.slice(0,3).forEach((r)=>{const div=el('div',{class:'plm-metric'});append(div,el('small',{},r.label),el('b',{},format(r.value,r.unit)));if(r.value===null)div.append(el('em',{},r.description));metrics.append(div)});
  result.results.forEach((r,i)=>{const tr=el('tr');const res=el('td',{},format(r.value,r.unit));if(r.value===null)res.append(' · '+r.description);append(tr,el('th',{scope:'row'},r.label),res,el('td',{},format(orig[i].value,r.unit)));tbody.append(tr)});
  note.textContent=id==='state'?'Planning jurisdiction: '+result.values.place+'. The starting example is identical in all 37 jurisdictions.':'Computed from the assumptions shown. All starting values are illustrative.';
 }
-form.addEventListener('input',draw);
-reset.addEventListener('click',()=>{for(const f of model.inputs) inputs[f.key].value=baseline[f.key];draw();status.textContent='Starting assumptions restored.'});
-save.addEventListener('click',()=>{const r=evaluate(id,values());if(r.errors.length)return;const data={model:id,version:'1.0',classification:'Modelled scenario',inputs:r.values,results:r.results,formulas:model.equations,limitations:model.limits};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);const link=el('a',{href:url,download:'PowerLens-'+id+'-scenario.json'});link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);status.textContent='Scenario file prepared.'});
-share.addEventListener('click',async()=>{const r=evaluate(id,values());if(r.errors.length)return;const url=new URL(location.href);url.search='';url.searchParams.set('model',id);for(const [k,v] of Object.entries(r.values))if(v!==baseline[k])url.searchParams.set(k,v);try{await navigator.clipboard.writeText(url.href);status.textContent='Scenario link copied.';}catch{const field=el('input',{type:'text','aria-label':'Shareable scenario URL',readonly:''});field.value=url.href;status.replaceChildren(field);field.select();}});
+form.addEventListener('input',()=>{guide?.syncAdvanced();draw();});
+reset.addEventListener('click',()=>{for(const f of model.inputs) inputs[f.key].value=baseline[f.key];guide?.reset();draw();status.textContent='Starting assumptions restored.'});
+save.addEventListener('click',()=>{const r=evaluate(id,values());if(r.errors.length||guide?.extraError())return;const data={model:id,version:guide?'1.1':'1.0',classification:'Modelled scenario',inputs:r.values,results:r.results,formulas:model.equations,limitations:model.limits};if(guide)data.sensitivity=guide.scenario(r.values);const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);const link=el('a',{href:url,download:'PowerLens-'+id+'-scenario.json'});link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);status.textContent='Scenario file prepared.'});
+share.addEventListener('click',async()=>{const r=evaluate(id,values());if(r.errors.length||guide?.extraError())return;const url=new URL(location.href);url.search='';url.searchParams.set('model',id);for(const [k,v] of Object.entries(r.values))if(v!==baseline[k])url.searchParams.set(k,v);guide?.shareParams(url.searchParams);try{await navigator.clipboard.writeText(url.href);status.textContent='Scenario link copied.';}catch{const field=el('input',{type:'text','aria-label':'Shareable scenario URL',readonly:''});field.value=url.href;status.replaceChildren(field);field.select();}});
 draw();

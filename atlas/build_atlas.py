@@ -146,7 +146,7 @@ def main():
     write_csv(OUT/'atlas-state-indicators.csv',[{k:s[k] for k in rowkeys} for s in states.values()])
     write_csv(OUT/'atlas-data-gaps.csv',[{'state':s['name'],'field':k,'status':'unavailable in this edition','reason':v} for s in states.values() for k,v in releases['gaps'].items()]+[{'state':s['name'],'field':'2024 NBS pilot indicators','status':'outside survey sample','reason':'The NBS pilot selected nine states.'} for s in states.values() if s['pilot_grid_pct'] is None]+[{'state':'Borno','field':'2021 whole-state MICS indicators','status':'partial coverage','reason':'The report covers seven LGAs in Borno.'}])
     write_csv(OUT/'atlas-sources.csv',releases['sources'])
-    ports=[{'state':s['name'],'category':p['layer'],'item':p['title'],'milestone':p['status'],'period':p['period'],'source':p['source']} for s in states.values() for p in s['projects']]
+    ports=[{'state':s['name'],'category':p['layer'],'item':p['title'],'milestone':p['status'],'period':p['period'],'source':p['source'],'award_scope':p.get('award_scope','')} for s in states.values() for p in s['projects']]
     ports.extend({'state':p['state'],'category':p['fuel'],'item':p['name'],'milestone':'Listed, selected grid-connected plants','period':'December 2024','source':'generation'} for p in releases['plants'])
     write_csv(OUT/'atlas-public-assets.csv',ports)
     manifest={k:hashlib.sha256(path.read_bytes()).hexdigest() for k,path in vars(args).items() if path}
