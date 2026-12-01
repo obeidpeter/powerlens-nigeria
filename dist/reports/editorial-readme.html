@@ -24,7 +24,7 @@
 <li><p>Select an older approved revision and “Stage this historical version for review” to restore it through a new independent decision. The audit history retains the correction. Use the main site's version history for whole-site rollback.</p></li>
 </ol>
 <h2 id="content-management">Content management</h2>
-<table>
+<div class="pl-report-table" role="region" aria-labelledby="content-management" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Type</th>
@@ -69,7 +69,7 @@
 <td>Disclosed placement with expiry date. Editor/admin submission and independent review. Set the public slot with <code>data-editorial-kind="sponsor"</code>.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><code>dist/data/editorial.json</code> contains one current approved version per record. Immutable JSON snapshots and searchable HTML pages accompany the bundle. A reviewed national indicator replaces the same dashboard ID only where its documented coverage and unit match. Set the optional data field <code>coverage</code> to the literal published geography (for example, <code>Nigeria, population</code> or <code>Nigeria, national grid</code>). A missing new observation leaves the last verified dashboard value in place. The earlier edition is archived and the revised value receives its own source reference. Fixed editorial headlines and research narratives are maintained in the primary site source.</p>
 <p>The RSS 2.0 feed at <code>dist/media/feed.xml</code> includes approved enclosure URLs, stable episode links and publication dates. The player provides transcript search, controls, seekable chapters and click-to-load YouTube. Hosting recordings, obtaining consent and directory submissions are separate publisher actions.</p>
 <h2 id="source-intake">Source intake</h2>

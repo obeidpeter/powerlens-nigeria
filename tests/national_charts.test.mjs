@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
+import { displayDate, reviewDetails } from '../dist/review-calendar.mjs';
 import { chartCsv, chartPath, chartSelection, scaleMaximum, visiblePoints } from '../dist/chart-view.mjs';
 
 const archive = new URL('../dist/data/chart-editions/', import.meta.url);
@@ -43,4 +44,23 @@ test('July generation and availability stay missing in the export while July and
   const two = metering.points.filter(p => p.sourceId === 'meter-aug');
   assert.deepEqual(two.map(p => p.value), [62.37,63.10]);
   assert.ok(chartCsv(edition, metering, two).includes('"63.10","%"'));
+});
+
+test('display dates preserve reporting precision and source notes while exports keep ISO periods', () => {
+  assert.equal(displayDate('2026-10'), 'Oct 2026');
+  assert.equal(displayDate('2024'), '2024');
+  assert.equal(displayDate('2026 Q2'), '2026 Q2');
+  assert.equal(displayDate('2026-11-11 (WDI API snapshot update)'), '11 Nov 2026 (WDI API snapshot update)');
+  const series = byId.get('metering');
+  assert.match(chartCsv(edition, series, series.points), /"2026-10","64.69","%"/);
+});
+
+test('indicator disclosures flag overdue reviews and failed checks independently', () => {
+  const row = {id:'metered', updated:'2026-12-01'};
+  const source = {title:'Metering factsheet'};
+  const failed = [{source:source.title, ok:false}];
+  assert.deepEqual(reviewDetails(row, source, failed, '2027-01-02'), {
+    schedule:'Monthly review', reviewed:'2026-12-01', due:'2027-01-01', overdue:true, failed:true
+  });
+  assert.equal(reviewDetails(row, source, [], '2027-01-01').overdue, false);
 });

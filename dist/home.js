@@ -6,11 +6,19 @@
 (async()=>{
  try{const response=await fetch('/data/global.json');if(!response.ok)return;const data=await response.json(), current=[...data.tracker].filter(t=>/^\d{4}-\d{2}-\d{2}$/.test(t.latest)).sort((a,b)=>b.latest.localeCompare(a.latest))[0];
  if(current){document.getElementById('latest-period').textContent='Reform tracker · '+current.latest;const link=document.getElementById('latest-title');link.textContent=current.title;const item=current.id||current.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');link.href='/tracker.html?item='+encodeURIComponent(item);link.closest('article').querySelector('p').textContent=current.status+'. '+current.summary;}
- const ids=['generation','metered','access','collections'], rows=[...document.querySelectorAll('.pl-stat')];
- ids.forEach((id,n)=>{const record=data.indicators.find(i=>i.id===id);if(!record)return;
-  const row=rows[n],source=data.sources.find(s=>s.id===record.sourceId);if(!source)return;
-  const original=['MW','%','%','bn'][n], val=record.value,unit=row.querySelector('small'),value=row.querySelector('strong');if(typeof val!=='number'||!value.firstChild)return;
-  value.firstChild.textContent=(id==='collections'?'₦':'')+val.toLocaleString('en-NG',{maximumFractionDigits:2})+' ';unit.textContent=original;
-  row.querySelector('a').textContent=(id==='access'?'World Bank':'NERC')+' · '+record.period;if(/^https?:\/\//.test(source.url))row.querySelector('a').href=source.url;
- });}catch{/* The reviewed HTML snapshot remains available. */}
+ for (const card of document.querySelectorAll('.pl-stat')) {
+  const id = card.querySelector('[data-review-indicator]')?.dataset.reviewIndicator;
+  const record = data.indicators.find(item => item.id === id);
+  const source = data.sources.find(item => item.id === record?.sourceId);
+  if (!source || !Number.isFinite(record.value)) continue;
+  const unit = card.querySelector('small');
+  const prefix = id === 'collections' ? '₦' : '';
+  const value = record.value.toLocaleString('en-NG', {maximumFractionDigits:2});
+  card.querySelector('strong').firstChild.textContent = prefix + value + (unit.textContent === '%' ? '' : ' ');
+  const publisher = source.organisation?.endsWith('(NERC)') ? 'NERC' : source.organisation;
+  const link = card.querySelector('a');
+  link.textContent = [publisher, record.period].filter(Boolean).join(' · ');
+  if (/^https?:\/\//.test(source.url)) link.href = source.url;
+ }
+ }catch{/* The reviewed HTML snapshot remains available. */}
 })();

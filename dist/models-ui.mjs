@@ -4,6 +4,14 @@ const el=(tag,attrs={},txt='')=>{const e=document.createElement(tag);Object.entr
 const append=(parent,...children)=>{parent.append(...children);return parent};
 const query=new URLSearchParams(location.search), selected=query.get('model');
 const id=Object.hasOwn(models,selected)?selected:'tariff', model=models[id];
+// Household results compare equivalent alternatives. Give each the same emphasis.
+const primaryMetric = {
+  tariff: 'Monthly customer bill',
+  generation: 'Annual gross generation',
+  reform: 'Current cash gap',
+  solar: 'Estimated installed cost',
+  state: 'Energy delivered',
+}[id];
 const format=(n,unit)=>{
  if(n===null)return 'Unavailable';
  const digits=unit==='₦'||unit==='₦/year'?0:Math.abs(n)<0.1&&n!==0?3:2;
@@ -102,7 +110,12 @@ function draw(){
  if(issues.length){errors.textContent=issues.join(' ');metrics.hidden=true;chart.hidden=true;guide?.invalidate();note.textContent='Correct the highlighted assumptions to recalculate.';return}
  metrics.hidden=false;chartDraw(result);
  if(guide)guide.showResult(result,metrics);
- else result.results.slice(0,3).forEach((r)=>{const div=el('div',{class:'plm-metric'});append(div,el('small',{},r.label),el('b',{},format(r.value,r.unit)));if(r.value===null)div.append(el('em',{},r.description));metrics.append(div)});
+ else for (const r of result.results.slice(0,3)) {
+   const div=el('div',{class:r.label===primaryMetric?'plm-metric plm-metric-primary':'plm-metric'});
+   append(div,el('small',{},r.label),el('b',{},format(r.value,r.unit)));
+   if (r.value===null) div.append(el('em',{},r.description));
+   metrics.append(div);
+ }
  result.results.forEach((r,i)=>{const tr=el('tr');const res=el('td',{},format(r.value,r.unit));if(r.value===null)res.append(' · '+r.description);append(tr,el('th',{scope:'row'},r.label),res,el('td',{},format(orig[i].value,r.unit)));tbody.append(tr)});
  note.textContent=id==='state'?'Planning jurisdiction: '+result.values.place+'. The starting example is identical in all 37 jurisdictions.':'Computed from the assumptions shown. All starting values are illustrative.';
 }

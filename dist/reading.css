@@ -1,0 +1,118 @@
+/* The text column is shared by long reads. Data tables can use the full report width. */
+.pl-page .pl-story,
+main.pl-article {
+  --reading-size: clamp(1.0625rem, 1rem + .24vw, 1.125rem);
+  --intro-size: clamp(1.1875rem, 1.08rem + .3vw, 1.3125rem);
+  font-size: var(--reading-size);
+}
+
+.pl-page .pl-story {
+  max-width: 66ch;
+}
+
+main.pl-article {
+  display: grid;
+  width: min(92%, 66rem);
+  grid-template-columns:
+    [wide-start] minmax(0, 1fr)
+    [text-start] minmax(0, 66ch)
+    [text-end] minmax(0, 1fr) [wide-end];
+}
+
+main.pl-article > * {
+  grid-column: text;
+  min-width: 0;
+}
+
+main.pl-article > a:first-child {
+  justify-self: start;
+  font-size: 1rem;
+}
+
+.pl-page .pl-story h1 {
+  font-size: clamp(2.75rem, 2.15rem + 3vw, 4.5rem);
+  line-height: 1.07;
+}
+
+main.pl-article > h1 {
+  margin-block: .4em .35em;
+  line-height: 1.09;
+}
+
+main.pl-article > :is(h2, h3) {
+  margin-block: .9em .4em;
+}
+
+.pl-page .pl-story p,
+main.pl-article p,
+main.pl-article li {
+  font-size: var(--reading-size);
+  line-height: 1.65;
+}
+
+.pl-page .pl-story > p,
+main.pl-article > :is(p, ul, ol, pre, blockquote) {
+  margin-block: 0 1em;
+}
+
+.pl-page .pl-story .pl-deck,
+main.pl-article > h1 + p:not(.pl-metadata),
+main.pl-article > h1 + .pl-metadata + p,
+main.pl-article > h1 + .pl-metadata + h2 + p {
+  font-size: var(--intro-size);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.pl-page .pl-story .pl-metadata,
+main.pl-article .pl-metadata {
+  font-size: .875rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+main.pl-article .pl-metadata strong {
+  font-weight: 500;
+}
+
+main.pl-article > .pl-report-table {
+  grid-column: wide;
+  overflow-x: auto;
+  margin-block: .35rem 1.35rem;
+}
+
+main.pl-article .pl-report-table table {
+  display: table;
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: start;
+}
+
+main.pl-article .pl-report-table :is(th, td) {
+  min-width: 6.75rem;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+main.pl-article .pl-report-table th {
+  background: #e9eee4;
+  font-weight: 600;
+}
+
+main.pl-article .pl-report-table :is(p, li) {
+  font-size: inherit;
+  line-height: inherit;
+}
+
+@media (max-width: 600px) {
+  .pl-page .pl-story,
+  main.pl-article {
+    --reading-size: 1.0625rem;
+    --intro-size: 1.1875rem;
+  }
+
+  main.pl-article .pl-report-table :is(th, td) {
+    min-width: 8rem;
+  }
+}

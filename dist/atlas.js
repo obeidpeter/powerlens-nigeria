@@ -140,48 +140,61 @@ function selectedEvidence(s){
   const d=layers[layer];
   const block=el('section',undefined,'atlas-evidence');block.setAttribute('aria-label','Evidence for selected map layer');
   block.append(el('h3',d.label));
+  let summary;
   if(d.key){
     const v=s[d.key],metric=el('div',undefined,'atlas-metric');
     const displayed=v==null?'Unavailable':num(v,d.unit==='%'||layer==='density'?1:0)+(d.unit==='%'?'%':'');
     const scope=s.partial&&d.source==='mics'?' · seven LGAs in Borno':'';
     metric.append(el('b',displayed),el('span',(d.unit==='%'?'':d.unit+' · ')+d.period+scope));
+    summary=v==null?(d.source==='pilot'?'Outside survey':'Unavailable'):
+      displayed+(d.unit==='%'?'':' '+d.unit)+' · '+d.period+scope;
     block.append(metric);
     if(v==null)line(block,d.source==='pilot'?'This state was outside the nine-state 2024 survey.':'The selected indicator is unavailable in this edition.',d.source);
     else {line(block,d.note,d.source);}
   }else if(layer==='disco'){
     block.append(el('strong',disco,'atlas-finding'));
+    summary=disco+(s.distributors.includes(disco)?' · area overlap':' · no recorded overlap');
     line(block,(s.distributors.includes(disco)?'The reviewed operating area includes part of ':'The reviewed operating area does not include ')+name(s)+'.',d.source);
     line(block,'Recorded operators in this state: '+s.distributors.join(', ')+'. The records cover 2024–26. Check the provider serving a particular address separately.');
   }else if(layer==='market'){
     const m=s.transfer;
-    block.append(el('strong',m?m.status:'Milestone unverified','atlas-finding'));
+    summary=m?m.status:'Milestone unverified';
+    block.append(el('strong',summary,'atlas-finding'));
     line(block,m?'Latest reviewed milestone for '+name(s)+' · '+m.date+'.':'The reviewed records do not establish this state’s latest transfer milestone.',m?.source||d.source);
   }else if(layer==='gas'||layer==='hydro'){
     const plants=s.selected_plants.filter(p=>p.fuel===layer);
-    block.append(el('strong',plants.length?'Selected plants in the 2024 register':'No reviewed state entry','atlas-finding'));
+    summary=plants.length?'Selected plants in the 2024 register':'No reviewed state entry';
+    block.append(el('strong',summary,'atlas-finding'));
     line(block,plants.length?plants.map(p=>p.name+' ('+num(p.mw)+' MW)').join(', ')+'. December 2024 nameplate ratings. State-level dispatch and supply hours remain unverified.':d.period+'. This selection does not establish a statewide plant count.',d.source);
   }else if(layer==='night'||layer==='terrain'){
-    block.append(el('strong',layer==='night'?'Night-light image · '+$('night-year').value:d.period,'atlas-finding'));
+    summary=layer==='night'?'Night-light image · '+$('night-year').value:d.period;
+    block.append(el('strong',summary,'atlas-finding'));
     line(block,d.note,d.source);
     line(block,'This edition provides a visual overlay for '+name(s)+'. A state-level measured value for this layer is unavailable.');
   }else{
     const entries=s.projects.filter(p=>p.layer===layer);
     if(entries.length){
+      summary=[...new Set(entries.map(p=>p.status))].join(' · ');
       for(const p of entries){
         block.append(el('strong',p.status,'atlas-finding'));
         line(block,p.title+' · '+p.period+'.'+(p.award_scope?' '+p.award_scope:''),p.source);
         if(p.award_scope)line(block,'Commissioning date and hours of service are unverified in this announcement.');
       }
     }else{
-      block.append(el('strong','No reviewed state entry','atlas-finding'));
+      summary='No reviewed state entry';
+      block.append(el('strong',summary,'atlas-finding'));
       line(block,'The selected sources for '+d.period+' contain no matching entry for '+name(s)+'. Coverage is incomplete.',d.source);
     }
   }
-  return block;
+  return {block,summary};
 }
 function preview(s){
   const box=$('profile');box.replaceChildren();box.append(el('div',s.zone+' · '+s.lga_count+' '+(s.id==='fct'?'area councils':'LGAs'),'atlas-meta'),el('h2',name(s)));
-  box.append(selectedEvidence(s));
+  const {block,summary}=selectedEvidence(s);
+  box.append(block);
+  const compact=$('selection-summary');
+  compact.replaceChildren(el('strong',name(s)),' · '+summary);
+  compact.setAttribute('aria-label','Read state evidence: '+compact.textContent);
   if(s.partial)line(box,'Borno’s 2021 household survey covered seven LGAs. The displayed MICS values describe that sample. Whole-state comparisons omit them.','mics').className='atlas-warning';
   box.append(el('h3','People and households'));
   line(box,'In 2021, '+num(s.hh_grid_pct,1)+'% of surveyed households reported a grid connection and '+num(s.hh_offgrid_pct,1)+'% reported off-grid electricity.','mics');
@@ -273,7 +286,35 @@ function bind(){
     drag=null;$('map').classList.remove('dragging');};
   $('map').onpointerup=end;$('map').onpointercancel=end;$('map').onpointerleave=e=>{if(drag&&!drag.moved)end(e);};
 }
+function bindCompactTools(){
+  if(!window.matchMedia)return;
+  const query=window.matchMedia('(max-width: 770px)');
+  const disclosure=$('compact-map-tools'),panel=disclosure.querySelector('.compact-tool-panel');
+  // Move the existing controls so their settings, handlers and IDs survive a resize.
+  const tools=[...document.querySelectorAll('[data-map-tool]')].map(control=>{
+    const anchor=document.createComment('Original map control position');
+    control.before(anchor);
+    return {control,anchor};
+  });
+  const sharing=$('share-view').closest('.atlas-share');
+  function arrange(){
+    const focused=document.activeElement;
+    if(query.matches&&tools.some(({control})=>control.contains(focused)))disclosure.open=true;
+    if(!query.matches&&(focused===disclosure.querySelector('summary')||focused===$('selection-summary')))$('state').focus({preventScroll:true});
+    disclosure.hidden=!query.matches;
+    $('selection-summary').hidden=!query.matches;
+    for(const {control,anchor} of tools){
+      if(query.matches)panel.append(control);
+      else anchor.after(control);
+    }
+    if(query.matches)panel.append(sharing);
+    if(tools.some(({control})=>control.contains(focused)))focused.focus({preventScroll:true});
+  }
+  arrange();
+  query.addEventListener('change',arrange);
+}
 async function start(){
+  bindCompactTools();
   const get=async path=>{const r=await fetch('/data/'+path);if(!r.ok)throw Error(path);return r.json();};
   let settlementData;
   [dataset,shapes,settlementData]=await Promise.all([get('atlas-states.json'),get('atlas-boundaries.geojson'),get('atlas-settlements.json').catch(()=>null)]);

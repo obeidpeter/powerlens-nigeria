@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PowerLens Nigeria product and interface specification | PowerLens Nigeria</title><meta name="description" content="PowerLens Nigeria product and interface specification. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reports/product-product-and-design.html"><script defer src="/shell.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a><div class="pl-tools"><a class="pl-secondary" download href="/reports/downloads/product-product-and-design.md">Download editable text</a></div><h1 id="powerlens-nigeria-product-and-interface-specification">PowerLens Nigeria product and interface specification</h1>
 <p><strong>Edition 1.0 · 1 December 2026.</strong> The site lets a reader answer a specific electricity question, see the evidence behind the answer and understand its limits. The first edition prioritises a household or business reader arriving on a phone. Researchers, teachers and public officials can reach the same underlying evidence, units and methods without a separate membership.</p>
 <h2 id="questions-and-success-criteria">Questions and success criteria</h2>
-<table>
+<div class="pl-report-table" role="region" aria-labelledby="questions-and-success-criteria" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Reader task</th>
@@ -51,10 +51,10 @@
 <td>Administrative credentials and raw personal or billing records stay outside public release files. Sponsorship is labelled and editorial approval is independent.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>A genuinely current feed requires a functioning provider, verified automated ingest, an authorised update schedule and operational monitoring. Reviewed data is labelled with its actual period. Public-domain status, a map symbol or a new report date cannot independently establish live operations.</p>
 <h2 id="information-architecture">Information architecture</h2>
-<table>
+<div class="pl-report-table" role="region" aria-labelledby="information-architecture" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Public route</th>
@@ -127,7 +127,7 @@
 <td>Loopback application on the operator’s system. The public navigation leads to content. Staff sign in individually on the private host.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Header navigation gives direct access to state atlas, data centre, reform tracker and reform blueprint. Search opens the library. The Menu gives access to all subject areas and preserves focus on Escape. The footer points to history, media, methods and corrections.</p>
 <h2 id="representative-journeys">Representative journeys</h2>
 <p><strong>A trader deciding what to power.</strong> Choose “Calculate my power costs” beside the homepage investigation to open the SME tool. Enter business figures and compare the change in energy and backup spending with the value of recovered trading. Review the assumptions and retain the shareable link. For a change affecting a whole market, consult the distributed-energy solution and the rules applicable to the state.</p>
@@ -137,7 +137,7 @@
 <p><strong>A data editor publishing a correction.</strong> Use the desk to prepare a revision against the latest approved base. Keep the old source and revision in the historical record. A different authorised editor checks the data and verifies year, jurisdiction, licence and unit. Export the release into a clean checkout and verify the public page, dashboard and downloadable files before deployment. Editorial workflow</p>
 <h2 id="visual-identity-and-implementation">Visual identity and implementation</h2>
 <p>The working masthead reads <em>PowerLens Nigeria</em>. The favicon and masthead icon use two pale angular strokes inside a rounded forest-green tile. The wordmark is a serif lock-up with a separate uppercase geographic identifier. The public launch naming study recommends <strong>LightCount Nigeria</strong> subject to clearance. Alternative mark concepts include an open lens or a simple meter dial. Test them at favicon size, in monochrome and with an accessible text name. A change of name would need one coordinated update to the masthead, page metadata, feed, editorial labels and site ownership details. Naming study</p>
-<table>
+<div class="pl-report-table" role="region" aria-labelledby="visual-identity-and-implementation" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Token or component</th>
@@ -159,7 +159,7 @@
 </tr>
 <tr class="even">
 <td>Type</td>
-<td>Local Inter WOFF2 with Arial fallback for body and controls. Serif stack prefers Baskervville when available, then Georgia and Times New Roman. Body starts at 16 px, 1.55 line height. Article copy uses more leading.</td>
+<td>Locally hosted Baskervville upright and italic for headlines. Inter for reading text, controls and tabular figures, including the naira sign. Tool titles scale from 34–40 px on phones to 56 px on wide screens. Long reads use 17–18 px text, a distinct introduction and a 66-character text measure, with wider tables.</td>
 </tr>
 <tr class="odd">
 <td>Layout</td>
@@ -171,21 +171,21 @@
 </tr>
 <tr class="odd">
 <td>Responsive breakpoints</td>
-<td>At 800 px and below, direct main-nav links give way to Search and Menu. At 640 px and below, hero and story columns stack and the four-number strip becomes a 2 × 2 grid. The atlas map and profile stack at 770 px and below.</td>
+<td>At 800 px and below, direct main-nav links give way to Search and Menu. The four national indicators use two columns at 896 px and below. At 640 px and below, the hero stacks. At 770 px and below, the atlas shows the selected state finding above the map and groups secondary controls under Map tools and sharing.</td>
 </tr>
 <tr class="even">
 <td>Images and motion</td>
-<td>Responsive 500/960 px WebP hero images with dimensions and an illustration caption. Secondary images load lazily. Shared CSS honours reduced motion.</td>
+<td>Responsive 500/960 px WebP hero images with dimensions and an illustration caption. Documentary images in investigations carry a location, date, credit and licence link. Secondary images load lazily. Shared CSS honours reduced motion.</td>
 </tr>
 <tr class="odd">
 <td>Interface states</td>
 <td>Initial loading, data availability, empty results, invalid input, stale source and failed-load states get explicit labels. A failed public data fetch offers the lightweight reports route where implemented.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="page-composition-and-wireframes">Page composition and wireframes</h2>
 <p>The accompanying two-page drawing shows the component hierarchy on wide and narrow devices. The implemented HTML and CSS are the high-fidelity reference. The wireframes use shortened text to make the order, controls and reading path visible. Responsive interface wireframes</p>
-<table>
+<div class="pl-report-table" role="region" aria-labelledby="page-composition-and-wireframes" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>Template</th>
@@ -220,7 +220,7 @@
 <td>Single column with responsive headings, stacked definitions, disclosure controls and inline references.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="chart-and-map-standards">Chart and map standards</h2>
 <ol type="1">
 <li>Pair every observed measure with unit, period, denominator/geography and source. Financial markers distinguish commitment, issuance, cash disbursement and verified service. A calculated value identifies its formula and measurement boundary. A modelled horizon identifies inputs and uncertainty.</li>

@@ -8,10 +8,17 @@ const {JSDOM} = require('jsdom');
 const dist = path.join(__dirname, '../dist');
 const origin = 'https://edition.test/atlas.html';
 
-async function open(href) {
+async function open(href, compact = false) {
   const html = await fs.readFile(path.join(dist,'atlas.html'),'utf8');
   const dom = new JSDOM(html,{url:href,runScripts:'outside-only'});
   const {window} = dom;
+  const media = new window.EventTarget();
+  media.matches = compact;
+  window.matchMedia = () => media;
+  const resize = (small) => {
+    media.matches = small;
+    media.dispatchEvent(new window.Event('change'));
+  };
   window.fetch = async (url) => ({
     ok:true,
     json:async () => JSON.parse(readFileSync(path.join(dist, new URL(url,href).pathname), 'utf8'))
@@ -25,7 +32,7 @@ async function open(href) {
     get(id).value=value;
     get(id).dispatchEvent(new window.Event('change'));
   };
-  return {window,get,evidence,change,reopen:()=>open(get('share-view').href),close:()=>setImmediate(()=>window.close())};
+  return {window,get,evidence,change,resize,reopen:()=>open(get('share-view').href,media.matches),close:()=>setImmediate(()=>window.close())};
 }
 
 async function run() {
@@ -90,6 +97,42 @@ async function run() {
   assert.equal(invalid.get('disco').value,'Port Harcourt DisCo');
   assert.ok(!invalid.get('share-view').href.includes('Missing'));
   invalid.close();
-  console.log('PASS: provider, imagery, 3D rotation, bounds, focus and comparison links; 23 layer summaries; partial data and invalid selections.');
+
+  const phone=await open(origin+'?state=bayelsa&layer=mini',true);
+  const drawer=phone.get('compact-map-tools'),summary=phone.get('selection-summary');
+  assert.equal(drawer.hidden,false);
+  assert.equal(drawer.open,false);
+  assert.equal(summary.textContent,'Bayelsa · Grant signed');
+  assert.equal(summary.getAttribute('href'),'#profile');
+  assert.ok(!drawer.contains(phone.get('state'))&&!drawer.contains(phone.get('layer')));
+  for(const id of ['state-search','raised','copy-view','zoom-in','focus-state','lga','night-year']){
+    assert.ok(drawer.contains(phone.get(id)),id+' should be in the phone disclosure.');
+  }
+  drawer.querySelector('summary').click();
+  phone.get('focus-state').click();
+  const share=phone.get('share-view').href;
+  assert.ok(new URL(share).searchParams.has('zoom'));
+  phone.get('copy-view').focus();
+  phone.resize(false);
+  assert.equal(phone.window.document.activeElement,phone.get('copy-view'));
+  assert.equal(summary.hidden,true);
+  assert.equal(drawer.hidden,true);
+  assert.equal(drawer.contains(phone.get('zoom-in')),false);
+  assert.equal(phone.get('share-view').href,share);
+  phone.resize(true);
+  assert.equal(phone.window.document.activeElement,phone.get('copy-view'));
+  assert.equal(drawer.open,true);
+  phone.change('state','borno');
+  phone.change('layer','member');
+  assert.match(summary.textContent,/Borno.*seven LGAs/);
+  phone.change('state','fct');phone.change('layer','receipt');
+  assert.match(summary.textContent,/Outside survey/);
+  phone.change('layer','disco');phone.change('disco','Port Harcourt DisCo');
+  assert.match(summary.textContent,/Port Harcourt DisCo · no recorded overlap/);
+  phone.change('layer','pv');assert.match(summary.textContent,/kWh\/kWp\/yr/);
+  phone.change('layer','night');phone.change('night-year','2012');
+  assert.match(summary.textContent,/Night-light image · 2012/);
+  phone.close();
+  console.log('PASS: share links, 23 layer profiles, partial data, phone summaries and responsive map controls.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

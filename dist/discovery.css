@@ -11,3 +11,24 @@
 .library-pages {display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:1.25rem 0}
 .library-pages button:disabled {opacity:.5;cursor:default}
 @media(max-width:640px){.home-tasks {gap:0 .9rem;margin-top:.85rem}.home-tasks a {font-size:.88rem}.library-searchrow {align-items:stretch}.library-searchrow button {align-self:end}}
+
+/* National indicators keep the primary figure, publisher and review on separate lines. */
+.pl-statgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pl-stat strong { font: 600 clamp(2rem, 3vw, 2.5rem)/1.15 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+.pl-stat strong small { font-size: .875rem; }
+.pl-stat > a { display: block; width: fit-content; font-size: .875rem; color: var(--forest); text-underline-offset: .18em; }
+.pl-indicator-review { margin: .1rem 0 0; font-size: .875rem; line-height: 1.45; }
+.pl-indicator-review summary { width: fit-content; padding: .2rem 0; cursor: pointer; }
+.pl-indicator-review summary:hover { color: var(--forest); }
+.pl-indicator-review p { margin: .35rem 0 0; }
+.pl-review-alert summary { color: var(--accent); }
+
+@media (max-width: 56rem) {
+  .pl-statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem 0; }
+  .pl-stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .pl-stat { padding-right: .5rem; }
+}
+@media (max-width: 30rem) {
+  .pl-stat strong { font-size: 1.75rem; }
+  .pl-stat > b { min-height: 2.8em; line-height: 1.4; }
+}

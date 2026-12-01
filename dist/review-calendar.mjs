@@ -19,7 +19,7 @@ function addMonths(day, months) {
   d.setUTCDate(Math.min(want, end.getUTCDate()));
   return d.toISOString().slice(0,10);
 }
-export function reviewNote(row, source, checks, today) {
+export function reviewDetails(row, source, checks, today) {
   const reviewed = isoDay(row.reviewedAt) || isoDay(row.updated) || isoDay(source?.accessed);
   const specific = isoDay(row.reviewAfter), cadence = calendar.get(row.id);
   const due = specific || (reviewed && cadence ? addMonths(reviewed,cadence) : '');
@@ -28,9 +28,27 @@ export function reviewNote(row, source, checks, today) {
     (nativeId === 'wdi-access' && c.source === 'World Bank electricity access (Nigeria)')
   ));
   const schedule = specific ? 'Record review' : ({1:'Monthly review',3:'Quarterly review',12:'Annual review'}[cadence] || 'Review on new evidence');
+  return {schedule, reviewed, due, overdue: Boolean(due && today > due), failed};
+}
+
+const monthFormat = new Intl.DateTimeFormat('en-GB', {month:'short', year:'numeric', timeZone:'UTC'});
+const dayFormat = new Intl.DateTimeFormat('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+
+export function displayDate(value) {
+  if (!value) return '';
+  if (/^\d{4}-(?:0[1-9]|1[0-2])$/.test(value)) {
+    return monthFormat.format(new Date(value + '-01T00:00:00Z'));
+  }
+  const day = isoDay(value);
+  if (!day || (value.length > 10 && value[10] !== ' ')) return value;
+  return dayFormat.format(new Date(day + 'T00:00:00Z')) + value.slice(10);
+}
+
+export function reviewNote(row, source, checks, today) {
+  const {schedule, reviewed, due, overdue, failed} = reviewDetails(row, source, checks, today);
   const pieces = [schedule];
-  if (reviewed) pieces.push('last checked '+reviewed);
-  if (due) pieces.push((today > due ? 'review overdue since ' : 'next check ')+due);
+  if (reviewed) pieces.push('last checked '+displayDate(reviewed));
+  if (due) pieces.push((overdue ? 'review overdue since ' : 'next check ')+displayDate(due));
   if (failed) pieces.push('latest source check failed; showing last approved evidence');
   return pieces.join(' · ')+'.';
 }

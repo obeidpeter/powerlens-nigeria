@@ -61,11 +61,11 @@ The working masthead reads *PowerLens Nigeria*. The favicon and masthead icon us
 | Paper / ink | Background `#faf9f5`, main text `#202820`. Warm paper keeps the long-read layout legible. |
 | Primary / muted | Forest `#173f34` for links and buttons. Secondary text `#57635c` for context and source notes. |
 | Accent / divider | Burnt orange `#a14320` for section accents. Additional orange `#e48654` is available in the token set. Rules use `#d8d8ca`. |
-| Type | Local Inter WOFF2 with Arial fallback for body and controls. Serif stack prefers Baskervville when available, then Georgia and Times New Roman. Body starts at 16 px, 1.55 line height. Article copy uses more leading. |
+| Type | Locally hosted Baskervville upright and italic for headlines. Inter for reading text, controls and tabular figures, including the naira sign. Tool titles scale from 34–40 px on phones to 56 px on wide screens. Long reads use 17–18 px text, a distinct introduction and a 66-character text measure, with wider tables. |
 | Layout | Main shell is 92% wide, capped at 1,352 px. Narrow-screen main width is 91%. Desktop hero columns are 1:1.05, including a responsive original illustration. |
 | Controls and feedback | 43 px minimum on shared primary controls, 4 px corner radius, labelled selects, focus ring in `#cf6732`, explicit selected state. Use textual errors and status messages. |
-| Responsive breakpoints | At 800 px and below, direct main-nav links give way to Search and Menu. At 640 px and below, hero and story columns stack and the four-number strip becomes a 2 × 2 grid. The atlas map and profile stack at 770 px and below. |
-| Images and motion | Responsive 500/960 px WebP hero images with dimensions and an illustration caption. Secondary images load lazily. Shared CSS honours reduced motion. |
+| Responsive breakpoints | At 800 px and below, direct main-nav links give way to Search and Menu. The four national indicators use two columns at 896 px and below. At 640 px and below, the hero stacks. At 770 px and below, the atlas shows the selected state finding above the map and groups secondary controls under Map tools and sharing. |
+| Images and motion | Responsive 500/960 px WebP hero images with dimensions and an illustration caption. Documentary images in investigations carry a location, date, credit and licence link. Secondary images load lazily. Shared CSS honours reduced motion. |
 | Interface states | Initial loading, data availability, empty results, invalid input, stale source and failed-load states get explicit labels. A failed public data fetch offers the lightweight reports route where implemented. |
 
 ## Page composition and wireframes

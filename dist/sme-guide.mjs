@@ -114,20 +114,22 @@ export function createSmeGuide({el, inputs, query, onChange}) {
     metrics.append(el('p',{class:'sme-kind'},defaultValues?'Illustrative starting example':'Your scenario · check the remaining example assumptions'));
     metrics.append(el('h2',{},'Annual effect of upgrading backup power'));
     const cards = el('div',{class:'sme-results-grid'});
-    const card = (label,value,why) => {
-      const item=el('div',{class:'sme-result'});item.append(el('h3',{},label),el('strong',{},value),el('p',{},why));cards.append(item);
+    const card = (label,value,why,kind = 'sme-result') => {
+      const item = el('div',{class:kind});
+      item.append(el('h3',{},label),el('strong',{},value),el('p',{},why));
+      cards.append(item);
     };
     function bounds(lo,hi,fmt) {return lo === hi ? fmt(lo) : fmt(Math.min(lo,hi))+' to '+fmt(Math.max(lo,hi));}
     const gainOrLoss = n => n === 0 ? '₦0' : naira(n)+(n>0?' gain':' loss');
     const cashChange = range.annualRunningCashAfter-range.annualRunningCashBefore;
+    card('Total economic gain or loss',bounds(range.lowAnnualEconomicSaving,range.highAnnualEconomicSaving,gainOrLoss),
+      'Recovered trading contribution less extra running cash expense and annualised equipment cost.', 'sme-result sme-result-total');
     card('Running cash expense',cashChange===0?'No change':naira(cashChange)+(cashChange>0?' more':' less'),
-      naira(range.annualRunningCashBefore)+' before → '+naira(range.annualRunningCashAfter)+' after. Includes grid power, backup energy and overheads.');
+      naira(range.annualRunningCashBefore)+' before the upgrade and '+naira(range.annualRunningCashAfter)+' after. Includes grid power, backup energy and overheads.');
     card('Trading contribution recovered',bounds(range.lowAnnualTradingContributionRecovered,range.highAnnualTradingContributionRecovered,gainOrLoss),
       'Value of the change in unserved trading hours at your two hourly estimates.');
     card('Equipment cost per year',naira(range.annualEquipmentCost),
       'Annual equivalent of an upfront '+naira(v.upgrade)+' over '+v.life+' years at '+decimal(v.interest)+'%.');
-    card('Total economic gain or loss',bounds(range.lowAnnualEconomicSaving,range.highAnnualEconomicSaving,gainOrLoss),
-      'Recovered trading contribution less extra running cash expense and annualised equipment cost.');
     metrics.append(cards);
     basis.textContent = 'Calculation assumes '+decimal(v.days)+' trading days/month at '+decimal(v.load)+' kW. Backup covers '+decimal(v.base)+'% of outage hours now and '+decimal(v.future)+'% after the upgrade. Receipts imply '+naira(v.old)+'/kWh for existing backup. The upgrade uses '+naira(v.improved)+'/kWh. Annual fixed overheads are '+naira(v.fixed)+' now and '+naira(v.newfixed)+' after the upgrade.';
   }

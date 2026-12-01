@@ -9,6 +9,33 @@
     if (!r.ok) throw new Error();
     return r.json();
   }
+  function renderIndicator(slot, row, source, checks, today) {
+    const {schedule, reviewed, due, overdue, failed} = data.reviewDetails(row, source, checks, today);
+    const summary = slot.querySelector('summary');
+    const description = slot.querySelector('p');
+    summary.replaceChildren(reviewed ? 'Reviewed ' : 'Review details');
+    if (reviewed) {
+      const stamp = document.createElement('time');
+      stamp.dateTime = reviewed;
+      stamp.textContent = data.displayDate(reviewed);
+      summary.append(stamp);
+    }
+    if (failed || overdue) {
+      summary.append(' · ' + (failed ? 'Source check failed' : 'Review overdue'));
+    }
+    summary.setAttribute('aria-label', summary.textContent + '. Review details for ' + row.label);
+    slot.classList.toggle('pl-review-alert', failed || overdue);
+    const scheduleText = due
+      ? schedule + ' · ' + (overdue ? 'Due ' : 'Next check ') + data.displayDate(due) + '.'
+      : schedule + '.';
+    description.textContent = [row.definition, scheduleText,
+      failed ? 'The last approved evidence is shown.' : ''].filter(Boolean).join(' ');
+  }
+  function unavailable(slot, message) {
+    slot.dataset.reviewRendered = '1';
+    // The homepage has a complete, dated HTML snapshot if current data cannot be read.
+    if (!slot.matches('.pl-indicator-review')) slot.textContent = message;
+  }
   function render() {
     const slots = Array.from(document.querySelectorAll(selector)).filter(n => !n.dataset.reviewRendered);
     if (!slots.length) return;
@@ -17,12 +44,11 @@
       started = true;
       Promise.all([getJSON('/data/global.json').catch(() => ({})), getJSON('/data/editorial.json').catch(() => null), import('/review-calendar.mjs')])
         .then(([edition, desk, module]) => {
-          data = {edition, desk, note:module.reviewNote};
+          data = {edition, desk, note:module.reviewNote, reviewDetails:module.reviewDetails, displayDate:module.displayDate};
           render();
         }).catch(() => {
           for (const slot of document.querySelectorAll(selector)) {
-            slot.dataset.reviewRendered = '1';
-            slot.textContent = 'Review schedule temporarily unavailable.';
+            unavailable(slot, 'Review schedule temporarily unavailable.');
           }
         });
       return;
@@ -41,10 +67,14 @@
       const rows = isSeries ? edition.series : ('reviewRecord' in key ? desk?.items : edition.indicators);
       const row = (rows || []).find(r => r.id === id);
       key.reviewRendered = '1';
-      if (!row) {slot.textContent = 'Review details unavailable.'; continue;}
+      if (!row) {unavailable(slot, 'Review details unavailable.'); continue;}
       const lastPoint = isSeries ? row.points.filter(p=>p.value != null).at(-1) : null;
       const source = (edition.sources || []).find(s => s.id === (lastPoint?.sourceId || row.sourceId));
-      slot.textContent = note(row,source,desk?.checks || [],isoToday());
+      if (slot.matches('.pl-indicator-review')) {
+        renderIndicator(slot, row, source, desk?.checks || [], isoToday());
+      } else {
+        slot.textContent = note(row,source,desk?.checks || [],isoToday());
+      }
     }
   }
   function start() {

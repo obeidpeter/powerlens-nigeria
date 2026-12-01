@@ -11,7 +11,37 @@ r.mkdir(exist_ok=True); downloads=r/'downloads';downloads.mkdir(exist_ok=True)
 origin='https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site'
 topics={'research':'Sector research','blueprint':'Reform and scenarios','atlas':'State atlas','institution':'Governance and media','models':'Education and models','product':'Product and design','editorial':'Data methods','release':'Edition and delivery'}
 catalogue=[]; index=[]
+def reading_layout(body):
+ """Keep the report's edition note distinct and its wide tables keyboard-scrollable."""
+ def style_note(match):
+  paragraph = match.group(1)
+  dated_note = re.fullmatch(r'<strong>(?:(?!</strong>).)*</strong>', paragraph, re.S) and re.search(
+   r'cutoff|\bversion\b|\bedition\b', paragraph, re.I)
+  if dated_note or paragraph.startswith(('<strong>Review date</strong>', 'Commissioning edition •', 'Decision brief for the founder and editorial board •')):
+   return '<p class="pl-metadata">' + paragraph + '</p>'
+  return match[0]
+ # Pandoc emits consecutive opening paragraphs before a report's first subsection.
+ opening = re.search(r'</h1>(?:\s*<p>(?:(?!</p>).)*</p>)+', body, re.S)
+ if opening:
+  start, end = opening.span()
+  body = body[:start] + re.sub(r'<p>(.*?)</p>', style_note, opening[0], flags=re.S) + body[end:]
+
+ heading_id = ''
+ def table_region(match):
+  nonlocal heading_id
+  tag = match[0]
+  if match.group(1):
+   heading_id = match.group(1)
+  elif tag.startswith('<table'):
+   label = f'aria-labelledby="{heading_id}"' if heading_id else 'aria-label="Report table"'
+   return f'<div class="pl-report-table" role="region" {label} tabindex="0">' + tag
+  elif tag == '</table>':
+   return tag + '</div>'
+  return tag
+ return re.sub(r'<h[1-6] id="([^"]+)"[^>]*>|<table\b[^>]*>|</table>', table_region, body)
+
 def shell(title,body,slug):
+ body=reading_layout(body)
  return f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | PowerLens Nigeria</title><meta name="description" content="{e(title)}. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="{origin}/reports/{slug}"><script defer src="/shell.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a>{body}</main></body></html>'''
 for folder,topic in topics.items():
  if folder=='editorial': paths=[root/'editorial/README.md']

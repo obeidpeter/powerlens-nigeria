@@ -15,6 +15,6 @@
 .national-chart-row strong { font-variant-numeric: tabular-nums; }
 .pl-tablebox caption { padding: .5rem; text-align: left; font-weight: 600; }
 @media (max-width: 480px) {
-  .national-chart-row { grid-template-columns: 4rem minmax(1rem, 1fr) 5rem; gap: .4rem; }
+  .national-chart-row { grid-template-columns: 4.9rem minmax(1rem, 1fr) 5rem; gap: .4rem; }
   #chart code { overflow-wrap: anywhere; }
 }

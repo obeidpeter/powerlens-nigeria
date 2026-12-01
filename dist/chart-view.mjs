@@ -1,3 +1,5 @@
+import {displayDate} from './review-calendar.mjs';
+
 const DIRECTORY = '/data/chart-editions/';
 const revisionPattern = /^[0-9a-f]{20}$/;
 const number = new Intl.NumberFormat('en-NG', {maximumFractionDigits: 2});
@@ -91,7 +93,7 @@ function chartFigure(parent, series, points) {
   for (const point of points) {
     const row = element('div', undefined, figure);
     row.className = 'national-chart-row';
-    element('span', point.period, row);
+    element('span', displayDate(point.period), row);
     if (!Number.isFinite(point.value)) {
       const gap = element('span', valueText(series, point, false), row);
       gap.className = 'national-chart-gap';
@@ -123,11 +125,11 @@ function evidenceTable(parent, series, points, edition, opened) {
   for (const point of points) {
     const source = edition.sourcesById.get(point.sourceId);
     const row = element('tr', undefined, body);
-    element('th', point.period, row).scope = 'row';
+    element('th', displayDate(point.period), row).scope = 'row';
     element('td', valueText(series, point, true), row);
     const sourceCell = element('td', undefined, row);
     if (source?.url?.startsWith('https://')) anchor(sourceCell, source.title, source.url);
-    element('td', source?.date || 'Unspecified', row);
+    element('td', displayDate(source?.date) || 'Unspecified', row);
   }
 }
 
@@ -146,7 +148,7 @@ export function renderChart(container, edition, series, range, standalone = fals
   }
   element(standalone ? 'h1' : 'h2', series.label, container);
   element('p', series.definition, container);
-  const coverage = (points.length ? points[0].period + ' to ' + points.at(-1).period + ' · ' : '') + points.length + ' periods · Unit ' + series.unit + ' · Edition reviewed ' + edition.asOf;
+  const coverage = (points.length ? displayDate(points[0].period) + ' to ' + displayDate(points.at(-1).period) + ' · ' : '') + points.length + ' periods · Unit ' + series.unit + ' · Edition reviewed ' + displayDate(edition.asOf);
   element('p', coverage, container).className = 'pl-source';
   const review = element('p', undefined, container);
   review.className = 'pl-source';

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Models and electricity education | PowerLens Nigeria</title><meta name="description" content="Models and electricity education. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reports/models-readme.html"><script defer src="/shell.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a><div class="pl-tools"><a class="pl-secondary" download href="/reports/downloads/models-readme.md">Download editable text</a></div><h1 id="models-and-electricity-education">Models and electricity education</h1>
 <p>The working public entry points are <code>/models.html</code> and <code>/learn.html</code>. The calculator runs locally in a standards-based browser and supports an exportable JSON scenario and a shareable URL. The education centre presents eight accessible lessons, a rotatable generic 3D scene, an interactive financial-flow diagram, four editable energy and billing worked examples, an illustrative supply and demand balance and service-band charts.</p>
 <h2 id="files-and-maintenance">Files and maintenance</h2>
-<table>
+<div class="pl-report-table" role="region" aria-labelledby="files-and-maintenance" tabindex="0"><table>
 <thead>
 <tr class="header">
 <th>File</th>
@@ -62,7 +62,7 @@
 <td>Closed-form numerical tests, boundary cases, input validation and navigation coverage.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="updating-and-testing">Updating and testing</h2>
 <p>From the project root, run <code>node --test models/test-models.mjs</code> after a model change. Run <code>node models/build-handbooks.mjs</code> to regenerate the plain-text editions. Numeric inputs accept finite values within the displayed interval. Percentages use 0–100. The engine converts percentages to fractions exactly once. For rates subject to compounding, the zero-rate limit is handled explicitly. The generation calculator caps a target full-year capacity factor at physical availability, avoiding multiplication of two overlapping full-year measures.</p>
 <p>The months in the household and business tools are converted to 12 operating months. Generation scenarios use an ordinary 8,760-hour year. State and solar use 365 days. Electricity market volumes are whole-system annual totals. All seven models begin from illustrative assumptions. Any new observed baseline must carry its source, unit, geographic definition and reporting date.</p>
