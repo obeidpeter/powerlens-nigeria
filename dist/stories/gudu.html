@@ -41,11 +41,22 @@
       <div class="outcome-message"><h2 id="outcome-title">The chandelier switch is off.</h2><p id="outcome-body">The buyer is waiting on a video call to see the chandelier. Try one change and replay the switch. Compare what each intervention can do for this customer.</p></div>
       <dl id="metrics"><div><dt>Shop supply</dt><dd>Unavailable</dd></div><div><dt>Wall switch</dt><dd>Off</dd></div><div><dt>Tailor’s lamp</dt><dd>Dark</dd></div><div><dt>Interruption begins</dt><dd>Local circuit</dd></div></dl>
     </section>
+    <details id="experiment-sharing" class="experiment-sharing" hidden>
+      <summary>Share this experiment</summary>
+      <p>Reopen these settings with a link, or save a picture of the result with a scannable link.</p>
+      <div class="experiment-actions">
+        <button type="button" data-share="copy">Copy experiment link</button>
+        <button type="button" data-share="card">Download result card</button>
+        <button type="button" data-share="native" hidden>Share from this device</button>
+      </div>
+      <label class="experiment-manual" hidden>Experiment link<input type="text" readonly></label>
+      <p class="experiment-status" role="status"></p>
+    </details>
     <section class="story-notes">
       <details id="reading"><summary>Read the illustrated story</summary><ol><li><img class="" src="/assets/gudu-off.webp" alt="An unlit brass chandelier hangs over the market counter." loading="lazy" decoding="async"><div><strong>At the counter</strong><p>The buyer wants to see the fitting lit. Both shops have lost grid supply. Pressing the lighting shop’s switch leaves the chandelier dark.</p></div></li><li><img class="" src="/assets/gudu-on.webp" alt="The lighting shop’s chandelier shines. The rooftop panel and battery belong to the lighting shop. The tailor next door has an unlit workshop lamp." loading="lazy" decoding="async"><div><strong>Using shop backup</strong><p>The lighting shop’s charged battery lets the buyer see the chandelier. The tailor has no backup, so the workshop lamp stays dark.</p></div></li><li><img class="" src="/assets/scenes/gudu-supply-grid-on.webp" alt="A cutaway of the wider supply route. The repaired circuit supplies both shops. The chandelier and the tailor’s lamp are lit." loading="lazy" decoding="async"><div><strong>Repairing the street circuit</strong><p>A local repair restores both shops when incoming power is available. The tailor’s switch is already on. The lighting shop controls its own chandelier.</p></div></li></ol></details>
       <details><summary>Assumptions and sources</summary><p>The tailor leaves the workshop lamp switched on and relies on grid supply. The lighting shop has its own switch. Its optional battery starts with 2 kWh of usable energy. The shop draws an assumed 0.5 kW continuously, including when the display is off, with no evening recharge. Gudu’s field diary can supply observed trading hours when traders contribute them.</p><ul><li><a href="/gudu-diary.html">Gudu Market trading diary</a></li><li><a href="https://www.eia.gov/energyexplained/electricity/delivery-to-consumers.php">EIA, delivery to consumers</a></li><li><a href="https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics">US Department of Energy, storage basics</a></li><li><a href="/models.html?model=sme">Compare business backup costs</a></li></ul></details>
     </section>
     <nav class="next-scene" aria-label="Continue exploring">
-      <a href="/stories.html">Browse all eight stories</a><a href="/stories/street.html">Next story · Turn the street over</a>
+      <a href="/street-mystery.html">Investigate a dark street</a><a href="/stories.html">Browse the 3D stories</a><a href="/stories/street.html">Next story · Turn the street over</a>
     </nav></main>
 </body></html>

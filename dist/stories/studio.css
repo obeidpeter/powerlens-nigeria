@@ -84,3 +84,15 @@
 @media(max-width:620px){#reading ol{grid-template-columns:1fr}#reading li{display:grid;grid-template-columns:32% 1fr;gap:10px}#reading li div{padding:0}}
 .camera-focus{display:flex;align-items:center;gap:8px;flex:1 0 100%}.camera-focus label{display:inline}
 .outcomes .result-basis{font-size:.89rem;font-weight:600;color:#705237;margin:0 0 6px}
+
+.experiment-sharing{margin:0 0 15px;border:1px solid #c9d3c5;border-radius:6px;background:#f0f3eb;padding:13px 18px}
+.experiment-sharing summary{font-weight:650;color:#214b3a;cursor:pointer}
+.experiment-sharing p{margin:10px 0;color:#41564a}
+.experiment-actions{display:flex;flex-wrap:wrap;gap:8px}
+.experiment-actions button{min-height:44px;border:1px solid #90a794;border-radius:5px;background:#fffef8;color:#193e32;padding:.5rem .85rem;font:inherit;cursor:pointer}
+.experiment-actions button:first-child{background:#214b3a;color:white}
+.experiment-manual{display:grid;gap:4px;margin-top:11px;font-weight:600}
+.experiment-manual input{min-width:0;width:100%;padding:.5rem;font:inherit}
+.experiment-sharing .experiment-status:empty{display:none}
+@media print{.experiment-sharing{display:none}}
+.experiment-sharing[hidden],.experiment-sharing [hidden]{display:none}

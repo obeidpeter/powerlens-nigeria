@@ -73,7 +73,18 @@ function workbench(scene,story){
     </section>
   </section>`;
 }
+const relatedExperiments={
+  gudu:['/street-mystery.html','Investigate a dark street'],
+  street:['/headlines.html','Test two electricity headlines'],
+  hours:['/gudu-week.html','Record a trading week'],
+  fish:['/market.html','Try powering the whole market'],
+  meter:['/reform-effects.html','Compare who gains from reform'],
+  plan:['/reform-effects.html','See who pays for a repair'],
+  grant:['/headlines.html#bayelsa','Test the Bayelsa headlines'],
+  futures:['/market.html','Test a market supply plan']
+};
 function storyPage(scene,story,next){
+  const [relatedUrl,relatedLabel]=relatedExperiments[scene.id];
   const result=story.evaluate(initialState(story));
   const frames=readingFrames(scene.id);
   const staticSteps=passages[scene.id].map(([title,body],i)=>
@@ -90,24 +101,34 @@ function storyPage(scene,story,next){
       <div class="outcome-message"><h2 id="outcome-title">${esc(result.headline)}</h2><p id="outcome-body">${esc(result.body)}</p></div>
       <dl id="metrics">${metrics}</dl>
     </section>
+    <details id="experiment-sharing" class="experiment-sharing" hidden>
+      <summary>Share this experiment</summary>
+      <p>Reopen these settings with a link, or save a picture of the result with a scannable link.</p>
+      <div class="experiment-actions">
+        <button type="button" data-share="copy">Copy experiment link</button>
+        <button type="button" data-share="card">Download result card</button>
+        <button type="button" data-share="native" hidden>Share from this device</button>
+      </div>
+      <label class="experiment-manual" hidden>Experiment link<input type="text" readonly></label>
+      <p class="experiment-status" role="status"></p>
+    </details>
     <section class="story-notes">
       <details id="reading"><summary>Read the illustrated story</summary><ol>${staticSteps}</ol></details>
       <details><summary>Assumptions and sources</summary><p>${esc(story.note)}</p><ul>${references}</ul></details>
     </section>
     <nav class="next-scene" aria-label="Continue exploring">
-      <a href="/stories.html">Browse all eight stories</a><a href="${route(next)}">Next story · ${esc(next.title)}</a>
+      <a href="${esc(relatedUrl)}">${esc(relatedLabel)}</a><a href="/stories.html">Browse the 3D stories</a><a href="${route(next)}">Next story · ${esc(next.title)}</a>
     </nav>`;
 }
 async function buildStories(){
   await mkdir(output+'/stories',{recursive:true});
-  const lead=scenes[0];
   const landing=`<header class="exhibit-index">
     <div class="exhibit-lead"><a class="studio-crumb" href="/">PowerLens Nigeria</a>
-      <h1>Electricity <em>in 3D</em></h1><p>Enter a Nigerian market, open a shared meter or turn over a street to see how electricity reaches people and who pays for it.</p>
-      <a class="pl-primary" href="${route(lead)}">Enter the Gudu lighting shop</a>
-    </div><a class="index-image" href="${route(lead)}" aria-label="Explore the Gudu lighting shop">${img('/assets/gudu-on.webp','The lighting shop’s chandelier shines on its own battery while the tailor’s lamp next door stays dark.')}</a>
+      <h1>Electricity <em>in 3D</em></h1><p>Can you keep a market trading as the sun goes down? Choose how four businesses share power, then see who finishes work.</p>
+      <div class="pl-actions"><a class="pl-primary" href="/market.html">Power the market</a><a class="pl-textlink" href="/street-mystery.html">Investigate a dark street</a></div>
+    </div><a class="index-image" href="/market.html" aria-label="Explore the shared market in 3D">${img('/assets/market-evening.webp','Four neighbouring market businesses share one electricity supply.')}</a>
   </header><section class="scene-list" aria-label="Explore the eight stories">${scenes.map(card).join('')}</section>`;
-  await writeFile(output+'/stories.html',shell('Electricity in 3D','Explore eight interactive Nigerian electricity stories.','/stories.html',landing));
+  await writeFile(output+'/stories.html',shell('Electricity in 3D','Run a market, investigate a street outage and explore eight shareable Nigerian electricity stories.','/stories.html',landing));
   const blueprint=JSON.parse(await readFile(output+'/data/blueprint.json'));
   for(const [index,scene] of scenes.entries()){
     const mod=await scene.load();

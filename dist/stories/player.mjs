@@ -1,6 +1,8 @@
 import {scenes,initialState} from './registry.mjs';
 import {illustrationFor} from './illustrations.mjs';
 import {controlFeedback} from './control-feedback.mjs';
+import {restoreExperiment,experimentURL,cardSettings} from './experiment-link.mjs';
+import {enableExperimentSharing} from './experiment-share.mjs';
 
 const root=document.querySelector('[data-scene]');
 const scene=scenes.find(entry=>entry.id===root?.dataset.scene);
@@ -18,22 +20,15 @@ function showImage(image,illustration){
   if(image.getAttribute('src')!==illustration.src)image.src=illustration.src;
   image.alt=illustration.alt;
 }
-function controlValue(control,raw){
-  if(control.type==='checkbox')return raw==='true'||raw==='1';
-  if(control.type==='select')return control.options.find(item=>String(item.value)===raw)?.value??control.initial;
-  const n=Number(raw);
-  if(!Number.isFinite(n))return control.initial;
-  if(control.type==='button')return Math.max(0,Math.min(1000,Math.floor(n)));
-  const step=control.step||1;
-  return Math.min(control.max,Math.max(control.min,control.min+Math.round((n-control.min)/step)*step));
-}
 async function mount(){
   const mod=await scene.load();
   const story=mod[scene.id];
   await story.prepare?.();
-  const state=initialState(story);
-  const query=new URLSearchParams(location.search);
-  for(const c of story.controls)if(query.has(c.id))state[c.id]=controlValue(c,query.get(c.id));
+  let savedView;
+  try{savedView=localStorage.getItem('powerlens-story-view')}catch{}
+  const defaultMode=savedView==='light'||navigator.connection?.saveData?'light':'3d';
+  const restored=restoreExperiment(scene.id,story,location.search,defaultMode);
+  const {state,camera}=restored;
   const form=byId('story-controls'),mode=byId('view-mode'),canvas=byId('world'),poster=byId('poster');
   let streetPortraits;
   if(scene.id==='futures'){
@@ -45,14 +40,11 @@ async function mount(){
     }
     poster.after(streetPortraits);
   }
-  const camera={yaw:0,zoom:1,focus:'both'};
   const paired=scene.id==='hours'||scene.id==='futures';
   let focusControl;
   const fields=new Map();
   let draw, result, frame=0, graphicsFailed=false;
-  let savedView;
-  try{savedView=localStorage.getItem('powerlens-story-view')}catch{}
-  mode.value=(query.get('viewMode')==='light'||savedView==='light'||navigator.connection?.saveData)?'light':'3d';
+  mode.value=restored.mode;
   function noteView(){
     const three=mode.value==='3d'&&!graphicsFailed;
     canvas.hidden=!three;poster.hidden=three||!!streetPortraits;
@@ -156,6 +148,7 @@ async function mount(){
     focusControl.add(new Option('Both '+label.toLowerCase()+'s','both'));
     focusControl.add(new Option('Enter '+label.toLowerCase()+' A','left'));
     focusControl.add(new Option('Enter '+label.toLowerCase()+' B','right'));
+    focusControl.value=camera.focus;
     group.append(el('label',{htmlFor:'focus-side'},'Camera position'),focusControl);
     byId('view-bar').append(group);
     focusControl.addEventListener('change',()=>{
@@ -180,6 +173,11 @@ async function mount(){
   reset.addEventListener('click',()=>{Object.assign(state,initialState(story));Object.assign(camera,{yaw:0,zoom:1,focus:'both'});if(focusControl)focusControl.value='both';render(reset.parentElement)});
   byId('control-panel').hidden=false;byId('view-bar').hidden=false;
   render();await ensureRenderer();
+  enableExperimentSharing(byId('experiment-sharing'),()=>({
+    id:scene.id,title:scene.title,section:scene.section,basis:root.querySelector('.result-basis').textContent,
+    headline:result.headline,metrics:result.metrics,settings:cardSettings(story,state),
+    url:experimentURL(location.origin,scene.id,story,state,mode.value,camera),
+  }));
   if(globalThis.ResizeObserver)new ResizeObserver(paint).observe(canvas.parentElement);
   else window.addEventListener('resize',paint);
 }

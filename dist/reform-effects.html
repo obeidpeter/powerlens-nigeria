@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173f34">
+  <title>Who gains from this reform? | PowerLens Nigeria</title>
+  <meta name="description" content="Compare the bills, hours of service and cash payments for a tenant, a shop, a distributor and the public budget under three electricity reforms.">
+  <link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reform-effects.html">
+  <meta property="og:title" content="Who gains from this reform?">
+  <meta property="og:description" content="Follow the money and hours of supply through three illustrative electricity reforms.">
+  <meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/street-drawer.webp">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/reform-effects.css">
+  <script src="/shell.js" defer></script>
+  <script src="/reform-effects.mjs" type="module"></script>
+</head>
+<body>
+<noscript><nav><a href="/">PowerLens Nigeria</a> · <a href="/blueprint.html">Reform blueprint</a></nav></noscript>
+<main id="content" class="pl-wrap effects">
+  <header class="effects-lead">
+    <div>
+      <a class="effects-back" href="/blueprint.html">Reform blueprint</a>
+      <h1>Who gains from this reform?</h1>
+      <p>Three households share a meter. A small shop on the same circuit pays an estimated bill. Follow a reform through their working day, their bills and the accounts of the people who fund it.</p>
+    </div>
+    <figure><img src="/assets/street-drawer.webp" width="1000" height="667" alt="Illustrated cutaway of a street above its electricity network and accounts."></figure>
+  </header>
+  <section class="effects-bench" aria-labelledby="compare-title">
+    <div class="effects-intro">
+      <h2 id="compare-title">Compare one reform</h2>
+      <p>Every comparison covers the same 30-day teaching example. Monthly payments and one-off spending are shown separately.</p>
+    </div>
+    <form id="reform-controls" hidden>
+      <fieldset>
+        <legend>Choose a reform</legend>
+        <div class="reform-picks">
+          <label><input type="radio" name="policy" value="metering" checked><span>Meter the shop</span></label>
+          <label><input type="radio" name="policy" value="support"><span>Target tariff support</span></label>
+          <label><input type="radio" name="policy" value="repair"><span>Repair the local circuit</span></label>
+        </div>
+      </fieldset>
+      <label for="reform-case">What did the shop’s old estimate assume?</label>
+      <select id="reform-case"></select>
+    </form>
+  </section>
+  <section id="reform-output" hidden aria-labelledby="results-heading">
+    <h2 id="results-heading">Bills, hours and payments</h2>
+    <p id="reform-finding" role="status"></p>
+    <div id="effects-grid"></div>
+  </section>
+  <noscript><section class="effects-static">
+    <h2>Three reform outcomes</h2>
+    <p><strong>Meter the shop.</strong> Replacing a 300 kWh estimate with a 240 kWh reading takes the shop bill from ₦60,000 to ₦48,000. The tenant still pays ₦6,000. Both receive eight hours daily. The distributor buys a ₦140,000 meter and collects ₦84,000 that month from the compound and shop, down from ₦96,000.</p>
+    <p><strong>Support the eligible tenant.</strong> Charging ₦63 on the tenant’s 30 kWh brings their bill to ₦1,890. The public budget pays the ₦4,110 difference to the distributor. Service hours and the shop bill stay the same.</p>
+    <p><strong>Repair the circuit.</strong> The public budget contributes ₦600,000 once. With incoming power for the extra two hours, daily service rises to ten hours. The tenant uses 37.5 kWh and pays ₦7,500. The shop can work two hours longer each day. Its unchanged estimate still costs ₦60,000 that month.</p>
+  </section></noscript>
+  <details class="effects-notes">
+    <summary>How this example works</summary>
+    <div>
+      <h3>The street before the reform</h3>
+      <p>The circuit supplies power from 08:00 to 16:00 each day. In 30 days, the three households use 30, 60 and 90 kWh. They settle their shares of the measured compound bill in proportion to their consumption. The table follows the 30 kWh tenant. The shop opens from 08:00 to 18:00 and draws 1 kW whenever the grid is on. All participants pay their full monthly bill.</p>
+      <h3>Metering</h3>
+      <p>The distributor buys one shop meter for an illustrative ₦140,000. The old estimate can be above or below the true reading. Both the estimated units and the meter reading cost ₦200 per kWh in the model. The existing compound meter stays in service.</p>
+      <h3>Tariff support</h3>
+      <p>One tenant is eligible. A block of up to 50 kWh costs ₦63 per kWh, and the rest costs ₦200. With an account-level grant, all tenants share the discount in proportion to use. With an individual entitlement, only the eligible tenant’s own use receives support. The public budget pays the distributor in full during the month. The bill figures exclude taxes, fees and arrears.</p>
+      <h3>Local repair</h3>
+      <p>A fictional one-off ₦600,000 public contribution pays a contractor for the portion of the work assigned to this example. If upstream power is available from 16:00 to 18:00, the repair extends service by two hours. Otherwise service still ends at 16:00. All three household loads scale with hours of supply. The shop’s 300 kWh estimate stays fixed for the comparison month.</p>
+      <p>These are teaching assumptions. A real bill depends on the account, tariff order and billing period. Distributor receipts are gross cash inflows. Measuring profit or social benefit would also require operating costs, the value of work and the service actually delivered.</p>
+    </div>
+  </details>
+  <nav class="effects-reading" aria-label="Evidence and related models">
+    <h2>Follow the assumptions</h2>
+    <a href="/stories/meter.html">One meter, three front doors</a>
+    <a href="/stories/plan.html">Allocate a reform budget</a>
+    <a href="/models.html?model=tariff">Tariff calculator and methods</a>
+    <a href="/reports/blueprint-04-proposal-audit.html">Audit of the proposed reforms</a>
+  </nav>
+</main>
+</body>
+</html>

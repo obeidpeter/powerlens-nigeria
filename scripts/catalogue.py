@@ -121,6 +121,8 @@ catalogue.append(dict(title='Gudu Market electricity diary', topic='Field report
                       geography='Abuja, Federal Capital Territory, Nigeria',
                       description='Blank field sheets and seven-day workbook for three consenting businesses. Recruitment and observations pending.',
                       aliases=['Gudu Market', 'business electricity diary', 'outage diary']))
+for title,url,kind,topic,description in [('Can you power a whole market?', '/market.html', '3D story', 'Business electricity', 'Replay a day of shared solar, battery and generator power for four market trades.'), ('Why is my street dark?', '/street-mystery.html', '3D story', 'Education and models', 'Use clues to investigate illustrative outages and decide what the evidence supports.'), ('Who gains from this reform?', '/reform-effects.html', 'Calculator', 'Reform and scenarios', 'Compare bills, hours and public costs for a tenant, shop, distributor and government.'), ('Can both headlines be true?', '/headlines.html', 'Lesson', 'Education and models', 'Check units, reporting periods, denominators and geography to interpret competing electricity claims.'), ('Seven days in Gudu Market', '/gudu-week.html', 'Reporting pilot', 'Field reporting', 'Record and replay a seven-day business diary of supply, work and sales on your device.')]:
+ catalogue.append(dict(title=title,url=url,type=kind,topic=topic,description=description,organisation='PowerLens Nigeria',geography='Nigeria',date='2026-12-01'))
 reg=root/'institution/institution-media-sources.csv'
 if reg.exists():
  for item in csv.DictReader(reg.open(encoding='utf-8-sig')):

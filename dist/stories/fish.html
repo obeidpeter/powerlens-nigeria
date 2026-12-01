@@ -41,11 +41,22 @@
       <div class="outcome-message"><h2 id="outcome-title">12:00 · solar panels</h2><p id="outcome-body">During 12:00–13:00 the cold room gets 100% of its electrical demand. Stored energy at the start of that hour is 0 kWh. The totals cover the whole 18-hour run. The compressor has first call on power, followed by the ice machine.</p></div>
       <dl id="metrics"><div><dt>Cold-room power · equivalent runtime</dt><dd>12 of 18 h</dd></div><div><dt>Ice-machine energy supplied</dt><dd>6 of 6 kWh</dd></div><div><dt>Generator running time</dt><dd>4 h</dd></div><div><dt>Diesel used by sunrise</dt><dd>4.8 L</dd></div><div><dt>Fuel spending for this run</dt><dd>₦4,802</dd></div><div><dt>Illustrative upfront upgrade cost</dt><dd>₦4,460,000</dd></div></dl>
     </section>
+    <details id="experiment-sharing" class="experiment-sharing" hidden>
+      <summary>Share this experiment</summary>
+      <p>Reopen these settings with a link, or save a picture of the result with a scannable link.</p>
+      <div class="experiment-actions">
+        <button type="button" data-share="copy">Copy experiment link</button>
+        <button type="button" data-share="card">Download result card</button>
+        <button type="button" data-share="native" hidden>Share from this device</button>
+      </div>
+      <label class="experiment-manual" hidden>Experiment link<input type="text" readonly></label>
+      <p class="experiment-status" role="status"></p>
+    </details>
     <section class="story-notes">
       <details id="reading"><summary>Read the illustrated story</summary><ol><li><img class="" src="/assets/scenes/fish-noon-3.webp" alt="A waterside cold room with standard walls and an ice-making schedule starting at 20:00." loading="lazy" decoding="async"><div><strong>At noon</strong><p>A cold room requires energy while the sun is up. Solar generation can serve the load and charge a battery when output exceeds it.</p></div></li><li><img class="" src="/assets/scenes/fish-evening-3-improved.webp" alt="A waterside cold room with added insulation and an ice-making schedule starting at 12:00." loading="lazy" decoding="async"><div><strong>After sunset</strong><p>A battery has finite usable energy. Insulation reduces demand and moving ice-making changes when the load is needed.</p></div></li><li><img class="" src="/assets/scenes/fish-dawn-3-improved.webp" alt="A waterside cold room with added insulation and an ice-making schedule starting at 12:00." loading="lazy" decoding="async"><div><strong>At sunrise</strong><p>Read backup energy, cost and operating hours across the period. These are electricity estimates for an illustrative market.</p></div></li></ol></details>
       <details><summary>Assumptions and sources</summary><p>Illustrative off-grid run with an empty battery at noon. Cooling draws 2 kW, or 1.4 kW with insulation. Ice-making adds 2 kW for three hours. The example afternoon produces 3.12 kWh per installed kWp, then no solar energy through 06:00. Battery depth of discharge is 80%, with 95% charging and 90% discharge efficiency. Diesel use is 0.35 L/kWh at ₦1,000/L. The example upgrade uses ₦450,000/kWp, ₦220,000/kWh of battery and ₦180,000 for insulation. The existing cold room and generator are already paid for. Runtime measures electrical energy served. Temperature and food safety require measurements.</p><ul><li><a href="/models.html?model=solar">Solar and battery investment calculator</a></li><li><a href="/solutions.html">PowerLens assessment of local power options</a></li></ul></details>
     </section>
     <nav class="next-scene" aria-label="Continue exploring">
-      <a href="/stories.html">Browse all eight stories</a><a href="/stories/meter.html">Next story · One meter, three front doors</a>
+      <a href="/market.html">Try powering the whole market</a><a href="/stories.html">Browse the 3D stories</a><a href="/stories/meter.html">Next story · One meter, three front doors</a>
     </nav></main>
 </body></html>

@@ -1,0 +1,45 @@
+.effects{padding-bottom:4rem;color:var(--ink,#202922)}
+.effects [hidden]{display:none}
+.effects h1,.effects h2,.effects h3{font-family:var(--serif,Baskervville,Georgia,serif);font-weight:500;color:#173f34}
+.effects-lead{display:grid;grid-template-columns:1fr minmax(16rem,.75fr);gap:clamp(2rem,5vw,5rem);align-items:center;padding:clamp(1.8rem,4vw,3.5rem) 0}
+.effects-lead h1{font-size:clamp(2.8rem,5.2vw,5.3rem);letter-spacing:-.055em;line-height:1.02;margin:.8rem 0 1rem}
+.effects-lead p,.effects-intro p{margin:0;max-width:55ch;line-height:1.55;color:#46584e}
+.effects-lead p{font-size:clamp(1rem,1.7vw,1.19rem)}
+.effects-back,.effects-reading a{color:#214e40;text-underline-offset:.22em;font-weight:600}
+.effects-lead figure{margin:0;background:#e7e3d7;border-radius:5px;overflow:hidden}
+.effects-lead img{display:block;width:100%;height:auto;aspect-ratio:1.8;object-fit:cover;object-position:center 49%}
+.effects-bench{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:2rem;border-block:1px solid #c6cec2;padding:1.5rem 0}
+.effects h2{font-size:clamp(1.65rem,2.7vw,2.5rem);line-height:1.12;letter-spacing:-.035em;margin:0 0 .7rem}
+.effects fieldset{margin:0 0 1rem;padding:0;border:0}
+.effects legend,.effects form>label{display:block;font-weight:650;margin-bottom:.45rem;font-size:.97rem}
+.reform-picks{display:flex;flex-wrap:wrap;gap:.5rem}
+.reform-picks label{position:relative}
+.reform-picks input{position:absolute;inline-size:1px;block-size:1px;opacity:0}
+.reform-picks span{display:flex;align-items:center;min-height:44px;padding:.5rem .85rem;border:1px solid #768a7e;border-radius:4px;color:#214e40;cursor:pointer}
+.reform-picks input:checked+span{background:#173f34;border-color:#173f34;color:#fff}
+.reform-picks input:focus-visible+span,.effects select:focus-visible,.effects summary:focus-visible,.effects a:focus-visible{outline:3px solid #a45135;outline-offset:3px}
+.effects select{width:100%;max-width:31rem;min-height:44px;border:1px solid #86958a;border-radius:4px;background-color:#fffefa;color:#173f34;font:inherit;padding:.5rem 2.4rem .5rem .7rem;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23173f34' stroke-width='1.8'/%3E%3C/svg%3E");background-position:right .85rem center;background-size:.8rem;background-repeat:no-repeat}
+#reform-output,.effects-static{margin:2rem 0}
+#reform-finding{background:#e9eee5;border-left:3px solid #37664e;font-size:1.05rem;line-height:1.55;margin:0 0 1.2rem;padding:1rem 1.2rem}
+#effects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem}
+.effect-card{min-width:0;border-top:3px solid #677f66;padding:1.15rem 1.3rem 1rem;background:#f1f2e9}
+.effect-card:nth-child(n+3){border-color:#b16a47;background:#f4eee5}
+.effect-card h3,.effects-notes h3{margin:0;color:#244237;font-size:1.44rem;line-height:1.18}
+.effect-card p{color:#485a4f;margin:.25rem 0 1rem;font-size:.94rem}
+.effect-card table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:1rem}
+.effect-card th,.effect-card td{padding:.58rem .18rem;border-bottom:1px solid #ced3c7;text-align:right;vertical-align:top}
+.effect-card th:first-child{text-align:left}
+.effect-card thead th{font-weight:650;font-size:.9rem;color:#495d50}
+.effect-card tbody th{font-weight:400;width:47%}
+.effect-card td{white-space:nowrap}
+.effect-card td strong{color:#173f34}
+.effect-delta{display:block;font-size:.87rem;color:#7e422c;font-weight:500}
+.effects-notes{border-block:1px solid #bfc9bb;padding:1rem 0;margin:1.7rem 0}
+.effects-notes summary{cursor:pointer;color:#234638;font-weight:650}
+.effects-notes>div{max-width:70ch;line-height:1.65}
+.effects-notes h3{margin:1rem 0 .2rem}.effects-notes p{margin:.2rem 0 .9rem}
+.effects-reading{display:flex;flex-wrap:wrap;column-gap:1.5rem;row-gap:.65rem}
+.effects-reading h2{width:100%;font-size:1.5rem;margin:0}
+@media(max-width:760px){.effects-lead,.effects-bench{grid-template-columns:1fr;gap:1rem}.effects-lead figure{max-width:32rem}.effects-lead img{aspect-ratio:2.3}#effects-grid{grid-template-columns:1fr}.effects-lead h1{max-width:13ch}}
+@media(max-width:430px){.effect-card{padding:.9rem .65rem}.effect-card table{font-size:.9rem}.effect-card tbody th{width:41%}.reform-picks{gap:.35rem}.reform-picks span{padding:.4rem .55rem;font-size:.93rem}}
+@media(forced-colors:active){.reform-picks input:checked+span{outline:2px solid Highlight}}
