@@ -1,9 +1,9 @@
 @import url("/reading.css");
 
 @font-face {
-  font-family: "Bricolage Grotesque";
-  src: url("/assets/bricolage-grotesque-display.woff2") format("woff2");
-  font-weight: 760;
+  font-family: "Barlow Condensed";
+  src: url("/assets/barlow-condensed-bold.woff2") format("woff2");
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
@@ -100,21 +100,23 @@
 
 .pl-hero h1.lead-headline,
 .pl-story h1.lead-headline {
-  font-family: "Bricolage Grotesque", var(--sans);
-  font-weight: 760;
-  line-height: 1.01;
-  letter-spacing: -.042em;
-  text-wrap: balance;
+  font-family: "Barlow Condensed", var(--sans);
+  font-size: clamp(2.75rem, 6.9vw, 6.25rem);
+  font-weight: 700;
+  font-style: normal;
+  line-height: .94;
+  letter-spacing: -.014em;
+  text-transform: uppercase;
+  color: var(--forest);
+  max-inline-size: none;
+  margin-block: .18em .27em;
 }
 .lead-headline .lead-ending {
-  display: inline-block;
-  max-inline-size: 100%;
+  display: block;
 }
-.lead-headline em {
-  font-family: var(--serif);
-  font-size: 1.055em;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -.035em;
-  color: var(--forest);
+@media (max-width: 640px) {
+  .pl-hero h1.lead-headline,
+  .pl-story h1.lead-headline {
+    font-size: clamp(2.6rem, 15vw, 5.25rem);
+  }
 }

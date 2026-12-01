@@ -16,7 +16,7 @@ def write_page(name,title,desc,content,dynamic=False):
  scripts='<script defer src="/shell.js"></script>'
  if name=='media':scripts+='<link rel="stylesheet" href="/media/recordings.css"><link rel="alternate" type="application/rss+xml" href="/media/feed.xml" title="PowerLens Nigeria Podcast">'
  if name in ('index','investigation'):
-  scripts='<link rel="preload" href="/assets/bricolage-grotesque-display.woff2" as="font" type="font/woff2" crossorigin>'+scripts
+  scripts='<link rel="preload" href="/assets/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>'+scripts
  if name in ('tracker','blueprint','future'):scripts+='<link rel="stylesheet" href="/policy.css">'
  if name in ("index","library"):scripts+='<link rel="stylesheet" href="/discovery.css">'
  if name=='index':scripts+='<script defer src="/home.js"></script>'
@@ -73,7 +73,7 @@ def state_options():
   options.append(f'<option value="{slug}" data-access="{value}" data-sample="{sample}">{escape(title)}</option>')
  return ''.join(options)
 
-lead_headline = '<h1 class="lead-headline">Why do the <span class="lead-ending"><em>lights</em> go out?</span></h1>'
+lead_headline = '<h1 class="lead-headline">Why do the <span class="lead-ending">lights go out?</span></h1>'
 
 home=f'''<main id="content" class="pl-wrap">
 <section class="pl-hero gudu-hero">
