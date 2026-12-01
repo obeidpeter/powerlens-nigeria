@@ -6,16 +6,18 @@
 </head><body><main id="content" class="correction-page">
 <h1>Suggest a correction</h1>
 <p>Tell us which PowerLens claim needs checking, what should change and which source supports it. Include the reporting period if you know it. Omit personal details, account numbers and meter numbers.</p>
-<p id="channel-info" class="pl-note">This edition offers a downloadable correction file. Give it to the editorial contact who shared the site with you.</p>
+<p id="channel-info" class="pl-note">In this private edition, you can copy a note to the person who shared the site with you or download a file for them to import into the editorial queue.</p>
+<p id="review-queue" hidden><a href="/corrections/review">Open the private review queue</a></p>
 <section id="receipt-panel" hidden aria-labelledby="receipt-title"><h2 id="receipt-title">Correction status</h2><p id="receipt-status" role="status"></p></section>
 <form id="suggest">
 <label>Page path<input id="page-path" name="page" required maxlength="320" placeholder="/atlas.html" autocomplete="off"></label>
 <label>Claim to review<textarea name="claim" maxlength="1800" rows="3" required></textarea></label>
 <label>Reporting period (optional)<input name="period" maxlength="140" placeholder="For example, October 2026"></label>
-<label>Original evidence link<input type="url" name="source" required maxlength="2048" placeholder="https://"></label>
+<label>Supporting evidence link<input type="url" name="source" required maxlength="2048" placeholder="https://"></label>
 <label>Proposed correction<textarea name="change" maxlength="1800" rows="4" required></textarea></label>
-<div class="pl-actions"><button id="send-correction" type="submit" hidden>Submit for editorial review</button><button id="save-correction" type="submit">Download correction file</button></div>
+<div class="pl-actions"><button id="send-correction" type="submit" hidden>Submit for editorial review</button><button id="copy-correction" type="submit">Copy correction note</button><button class="secondary" id="save-correction" type="submit">Download correction file (JSON)</button></div>
 <p id="correction-status" role="status"></p>
+<div id="prepared-note" hidden><label>Correction note to share<textarea id="readable-note" readonly rows="9"></textarea></label></div>
 </form>
 <noscript><p>Enable JavaScript to prepare the file, or share the page, disputed claim and original source directly with your editorial contact.</p></noscript>
 <section aria-labelledby="service-title"><h2 id="service-title">Need help with your electricity service?</h2><p>For a bill, meter or supply complaint, contact your electricity supplier’s complaints unit and keep its reference. Check which regulator handles escalation in your state. NERC sets out the steps for complaints within its jurisdiction.</p><p><a href="https://nerc.gov.ng/need-help/services/how-to-file-a-complaint/">Read NERC’s consumer complaints guide</a></p></section>

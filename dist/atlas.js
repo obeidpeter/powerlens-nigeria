@@ -37,6 +37,7 @@ const layerGroups = [
   ['What does the geography show?', ['pv','density','built','hamlet','terrain','night']]
 ];
 let dataset, states, sources, shapes, byId, selected, layer, compared, disco;
+let comparisonPinned = false;
 let terrain=null, terrainRequest=null;
 let view3d=false, angle=0, zoom=1, pan=[0,0], selectionSeq=0;
 const cache=new Map(); let localShapes=[], drag=null, suppressClickUntil=0;
@@ -210,7 +211,9 @@ function preview(s){
 }
 function updateURL(){
   const query=url.searchParams;
-  query.set('state',selected);query.set('layer',layer);query.set('compare',compared.join(','));
+  query.set('state',selected);query.set('layer',layer);
+  if(comparisonPinned) query.set('compare',compared.join(','));
+  else query.delete('compare');
   for(const [key,v] of [
     ['disco',layer==='disco'||disco!=='Abuja DisCo'?disco:null],
     ['year',layer==='night'||$('night-year').value==='2012'?$('night-year').value:null],
@@ -230,7 +233,16 @@ async function localBounds(){
   catch{if(seq===selectionSeq){$('lga').checked=false;drawMap();updateURL();notice('Local boundaries could not load. Select the layer to retry.');}}
 }
 function notice(msg){$('atlas-status').textContent=msg;}
-function choose(id){if(!byId.has(id))return;selected=id;$('state').value=id;updateURL();preview(byId.get(id));localBounds();notice(name(byId.get(id))+' profile selected.');}
+function choose(id){
+  if(!byId.has(id))return;
+  selected=id;
+  $('state').value=id;
+  if(!comparisonPinned) compared=[id];
+  compare();
+  preview(byId.get(id));
+  localBounds();
+  notice(name(byId.get(id))+' profile selected.');
+}
 function controls(){
   const d=layers[layer];$('disco-control').hidden=layer!=='disco';$('year-control').hidden=layer!=='night';
   if(layer==='night')view3d=false;
@@ -241,8 +253,29 @@ function controls(){
 const measures=[
  ['People with household electricity · MICS 2021','member_access_pct','%',true],['Grid-connected households · MICS 2021','hh_grid_pct','%',true],['Off-grid households · MICS 2021','hh_offgrid_pct','%',true],['Census residents · 2006','census_people','',false],['Population density · 2006','census_density',' people/km²',false],['Annual modelled PV yield · 1994–2018','pvout_year',' kWh/kWp',false],['Connected dwellings · 2024 nine-state survey','pilot_grid_pct','%',false],['Any supply in previous 30 days among connected homes · 2024','pilot_supply_pct','%',false],['Built-up share of mapped settlement land · GRID3 2026','land_built_pct','%',false],['Operating-area overlaps · NERC 2024–26','distributors','',false],['Latest reviewed state-market milestone','transfer','',false]];
 function compare(){
-  const list=$('compared');list.replaceChildren();for(const id of compared){const s=byId.get(id);const b=el('button',name(s)+' ×');b.type='button';b.setAttribute('aria-label','Remove '+name(s));b.disabled=compared.length===1;b.onclick=()=>{compared=compared.filter(x=>x!==id);compare();};list.append(b);}
-  const available=states.filter(s=>!compared.includes(s.id));options($('comparison-state'),available.map(s=>[s.id,name(s)]));$('add-state').disabled=compared.length>=4;
+  const list=$('compared');
+  list.replaceChildren();
+  for(const id of compared){
+    const label=name(byId.get(id));
+    const button=el('button',label+' ×');
+    button.type='button';
+    button.setAttribute('aria-label','Remove '+label);
+    button.disabled=compared.length===1;
+    button.onclick=()=>{
+      compared=compared.filter(state=>state!==id);
+      comparisonPinned=compared.length>1||compared[0]!==selected;
+      compare();
+      $('comparison-state').focus();
+    };
+    list.append(button);
+  }
+  const available=states.filter(s=>!compared.includes(s.id));
+  options($('comparison-state'),[['','Choose another state'],...available.map(s=>[s.id,name(s)])]);
+  $('comparison-state').disabled=compared.length>=4;
+  $('add-state').disabled=true;
+  const restart=$('restart-comparison');
+  restart.hidden=!comparisonPinned;
+  restart.textContent='Start with '+name(byId.get(selected));
   const table=el('table'),thead=el('thead'),tr=el('tr');tr.append(el('th','Indicator'));
   for(const id of compared){const th=el('th',name(byId.get(id)));th.scope='col';tr.append(th);}thead.append(tr);table.append(thead);const body=el('tbody');
   for(const [title,key,unit,mics] of measures){const row=el('tr'),h=el('th',title);h.scope='row';row.append(h);
@@ -277,7 +310,26 @@ function bind(){
     try{await navigator.clipboard.writeText($('share-view').href);$('copy-feedback').textContent='Link copied.';}
     catch{$('copy-feedback').textContent='Use Map link to open or copy this view.';$('share-view').focus();}
   };
-  $('add-state').onclick=()=>{const id=$('comparison-state').value;if(compared.length<4&&byId.has(id)&&!compared.includes(id)){compared.push(id);compare();}};
+  $('comparison-state').onchange=()=>{
+    $('add-state').disabled=!$('comparison-state').value||compared.length>=4;
+  };
+  $('add-state').onclick=()=>{
+    const id=$('comparison-state').value;
+    if(compared.length>=4||!byId.has(id)||compared.includes(id))return;
+    comparisonPinned=true;
+    compared.push(id);
+    compare();
+    notice(name(byId.get(id))+' added to the comparison.');
+    if($('comparison-state').disabled)$('restart-comparison').focus();
+    else $('comparison-state').focus();
+  };
+  $('restart-comparison').onclick=()=>{
+    comparisonPinned=false;
+    compared=[selected];
+    compare();
+    $('comparison-state').focus();
+    notice('Comparison starts with '+name(byId.get(selected))+'.');
+  };
   $('map').onkeydown=e=>{if(e.key==='+'||e.key==='='){e.preventDefault();zoomBy(1.4);}else if(e.key==='-'){e.preventDefault();zoomBy(1/1.4);}else if(e.key.startsWith('Arrow')){e.preventDefault();const step=30/zoom;pan[0]=clamp(pan[0]+({ArrowLeft:-step,ArrowRight:step}[e.key]||0),-270,270);pan[1]=clamp(pan[1]+({ArrowUp:-step,ArrowDown:step}[e.key]||0),-210,210);applyView();updateURL();}};
   $('map').onpointerdown=e=>{if(e.button===0)drag={x:e.clientX,y:e.clientY,pan:[...pan],moved:false,pointer:e.pointerId};};
   $('map').onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6&&!drag.moved){drag.moved=true;$('map').setPointerCapture(e.pointerId);$('map').classList.add('dragging');}
@@ -334,8 +386,10 @@ async function start(){
   }
   selected=read('state',id=>byId.has(id),'fct');
   layer=read('layer',id=>Object.hasOwn(layers,id),'member');
-  const desired=(query.get('compare')||'fct,lagos').split(',');
-  compared=[...new Set(desired.filter(id=>byId.has(id)))].slice(0,4);if(!compared.length)compared=[selected];
+  const desired=query.has('compare')?query.get('compare').split(','):[];
+  compared=[...new Set(desired.filter(id=>byId.has(id)))].slice(0,4);
+  comparisonPinned=compared.length>0;
+  if(!comparisonPinned)compared=[selected];
   if(desired.some(id=>!byId.has(id))||new Set(desired).size>4)ignored.push('comparison states');
   options($('atlas-names'),states.map(s=>[name(s),s.id==='fct'?'Abuja':s.name]));
   options($('state'),states.map(s=>[s.id,name(s)]));$('state').value=selected;

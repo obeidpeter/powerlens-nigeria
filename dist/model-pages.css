@@ -47,3 +47,30 @@
   .plm-sme-results {padding:1rem}
   .plm-guide .plm-fieldgrid {gap:.65rem}
 }
+
+.sme-summary-sheet {
+  max-width: 48rem;
+  margin: 1rem 0;
+  padding: clamp(1rem, 3vw, 1.8rem);
+  border: 1px solid var(--m-line);
+  background: white;
+}
+.plm .sme-summary-sheet h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+.plm .sme-sheet-kind { color: var(--m-muted); font-size: .875rem; margin: 0 0 .5rem; }
+.plm .sme-sheet-result { font-weight: 650; }
+.sme-summary-sheet ul { margin: .65rem 0 .9rem; padding-inline-start: 1.3rem; }
+.sme-summary textarea { width: 100%; font: inherit; }
+@media print {
+  body.sme-print-summary { margin: 0; background: white; }
+  .sme-print-summary > :not(main),
+  .sme-print-summary main > :not(#model-body),
+  .sme-print-summary #model-body > :not(.sme-summary),
+  .sme-print-summary .sme-summary > :not(article) { display: none !important; }
+  .sme-print-summary .plm { width: 100%; color: #182d25; margin: 0; padding: 0; font-size: 11pt; line-height: 1.35; }
+  .sme-print-summary .sme-summary { border: 0; padding: 0; margin: 0; }
+  .sme-print-summary .sme-summary-sheet { max-width: none; border: 0; margin: 0; padding: 0; break-inside: avoid; }
+  .sme-print-summary .sme-summary-sheet h2 { font-size: 19pt; }
+  .sme-print-summary .sme-summary-sheet h3 { font-size: 13pt; }
+  .sme-print-summary .sme-summary-sheet li { margin: .25em 0; }
+  .sme-print-summary .sme-reopen::after { content: " · " attr(href); font-size: 9pt; overflow-wrap: anywhere; }
+}

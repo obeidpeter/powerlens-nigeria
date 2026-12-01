@@ -58,7 +58,8 @@ main.pl-article > :is(p, ul, ol, pre, blockquote) {
 .pl-page .pl-story .pl-deck,
 main.pl-article > h1 + p:not(.pl-metadata),
 main.pl-article > h1 + .pl-metadata + p,
-main.pl-article > h1 + .pl-metadata + h2 + p {
+main.pl-article > h1 + .pl-metadata + h2 + p,
+main.pl-article > h1 + .pl-metadata + .pl-report-contents + .pl-report-heading + p {
   font-size: var(--intro-size);
   line-height: 1.5;
   color: var(--ink);
@@ -105,6 +106,74 @@ main.pl-article .pl-report-table :is(p, li) {
   line-height: inherit;
 }
 
+.pl-report-contents {
+  border-block: 1px solid var(--line);
+  margin: .5rem 0 .75rem;
+  font: 500 1rem/1.45 var(--sans);
+}
+.pl-report-contents summary {
+  padding: .7rem 0;
+  color: var(--forest);
+  cursor: pointer;
+}
+.pl-report-contents ul {
+  columns: 2 15rem;
+  column-gap: 2rem;
+  list-style: none;
+  margin: 0 0 .65rem;
+  padding: 0;
+}
+main.pl-article .pl-report-contents li {
+  break-inside: avoid;
+  font: inherit;
+}
+.pl-report-contents a {
+  display: inline-block;
+  padding: .3rem 0;
+}
+.pl-report-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: .5rem;
+  margin: 1.4rem 0 .65rem;
+}
+main.pl-article .pl-report-heading :is(h2, h3, h4, h5, h6) {
+  margin: 0;
+  scroll-margin-top: 1rem;
+}
+.pl-section-copy {
+  width: 2.75rem;
+  height: 2.75rem;
+  align-self: start;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--forest);
+}
+.pl-section-copy:hover,
+.pl-section-copy:focus-visible {
+  background: #e9eee4;
+}
+.pl-section-copy svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  vertical-align: middle;
+}
+.pl-section-feedback {
+  grid-column: 1 / -1;
+  font: 500 .875rem/1.4 var(--sans);
+  color: var(--forest);
+}
+.pl-section-feedback input {
+  display: block;
+  width: 100%;
+  padding: .4rem;
+}
+@media print {
+  .pl-report-contents, .pl-section-copy, .pl-section-feedback { display: none; }
+}
+
 @media (max-width: 600px) {
   .pl-page .pl-story,
   main.pl-article {
@@ -115,4 +184,5 @@ main.pl-article .pl-report-table :is(p, li) {
   main.pl-article .pl-report-table :is(th, td) {
     min-width: 8rem;
   }
+  .pl-report-contents ul { columns: 1; }
 }

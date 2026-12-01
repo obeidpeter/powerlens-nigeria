@@ -35,7 +35,61 @@ async function open(href, compact = false) {
   return {window,get,evidence,change,resize,reopen:()=>open(get('share-view').href,media.matches),close:()=>setImmediate(()=>window.close())};
 }
 
+async function checkHomeProfileLinks() {
+  const html=await fs.readFile(path.join(dist,'index.html'),'utf8');
+  const dom=new JSDOM(html,{url:'https://edition.test/',runScripts:'outside-only'});
+  const {window}=dom;
+  const doc=window.document;
+  const get=id=>doc.getElementById(id);
+  const states=JSON.parse(readFileSync(path.join(dist,'data/atlas-states.json'),'utf8')).states;
+  const directory=doc.querySelector('.home-tasks a');
+  assert.equal(directory.pathname,'/states/','State lookup works without JavaScript.');
+  window.fetch=async()=>({ok:false});
+  window.eval(await fs.readFile(path.join(dist,'home.js'),'utf8'));
+  const picker=get('atlas-picker');
+  assert.equal(picker.hidden,false);
+  assert.equal(picker.options.length,states.length+1);
+  for(const {id} of states){
+    picker.value=id;
+    picker.dispatchEvent(new window.Event('change'));
+    assert.equal(get('atlas-profile-link').pathname,'/states/'+id+'.html');
+    assert.equal(get('atlas-link').href,get('atlas-profile-link').href);
+    assert.equal(get('atlas-map-link').pathname,'/atlas.html');
+    assert.equal(new URL(get('atlas-map-link').href).searchParams.get('state'),id);
+    assert.equal(get('atlas-map-cover').href,get('atlas-map-link').href);
+    const profile=readFileSync(path.join(dist,get('atlas-profile-link').pathname),'utf8');
+    assert.ok(profile.includes('/atlas.html?state='+id+'#compare"'),id+' comparison link must start at the chosen state');
+  }
+  picker.value='';picker.dispatchEvent(new window.Event('change'));
+  assert.equal(get('atlas-profile-link').hidden,true);
+  assert.equal(get('atlas-map-link').search,'');
+  assert.equal(get('atlas-link').pathname,'/states/');
+  window.close();
+}
+
 async function run() {
+  await checkHomeProfileLinks();
+  const unpinned=await open(origin+'?state=bayelsa#compare');
+  const columns=v=>[...v.get('comparison-table').querySelectorAll('th[scope="col"]')].map(th=>th.textContent);
+  assert.deepEqual(columns(unpinned),['Bayelsa']);
+  assert.equal(unpinned.get('comparison-state').value,'');
+  assert.ok(unpinned.get('add-state').disabled);
+  assert.equal(new URL(unpinned.get('share-view').href).searchParams.has('compare'),false);
+  unpinned.change('state','ondo');
+  assert.deepEqual(columns(unpinned),['Ondo']);
+  unpinned.change('comparison-state','bayelsa');
+  assert.ok(!unpinned.get('add-state').disabled);
+  unpinned.get('add-state').click();
+  unpinned.change('state','kano');
+  assert.deepEqual(columns(unpinned),['Ondo','Bayelsa']);
+  const reopened=await unpinned.reopen();
+  assert.deepEqual(columns(reopened),['Ondo','Bayelsa']);
+  reopened.change('state','rivers');
+  assert.deepEqual(columns(reopened),['Ondo','Bayelsa']);
+  reopened.get('restart-comparison').click();
+  assert.deepEqual(columns(reopened),['Rivers']);
+  assert.ok(!new URL(reopened.get('share-view').href).searchParams.has('compare'));
+  reopened.close();unpinned.close();
   const view=await open(origin+'?state=bayelsa&layer=disco&compare=kano,taraba');
   assert.equal(view.get('disco').value,'Port Harcourt DisCo','Old state links should use a documented local provider.');
   view.change('disco','Abuja DisCo');
@@ -133,6 +187,6 @@ async function run() {
   phone.change('layer','night');phone.change('night-year','2012');
   assert.match(summary.textContent,/Night-light image · 2012/);
   phone.close();
-  console.log('PASS: share links, 23 layer profiles, partial data, phone summaries and responsive map controls.');
+  console.log('PASS: all 37 state routes, selected-state comparisons, saved links, 23 layers and responsive controls.');
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

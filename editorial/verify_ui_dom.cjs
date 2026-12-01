@@ -103,7 +103,7 @@ async function readerUI(db, python, token) {
   const receiver=spawn(python,['manage.py','--db',db,'serve-receipts','--port','0',
     '--origin',site,'--token-file',token],{cwd:__dirname});
   const dom=new JSDOM(fs.readFileSync(path.join(dist,'corrections.html'),'utf8'),{
-    url:site+'/corrections.html?page=/atlas.html', runScripts:'outside-only'
+    url:site+'/corrections.html?'+new URLSearchParams({page:'/atlas.html',claim:'Fixture claim',source:'https://example.org/figures',period:'October 2026'}), runScripts:'outside-only'
   });
   const w=dom.window, q=selector=>w.document.querySelector(selector);
   async function until(condition) {
@@ -124,7 +124,23 @@ async function readerUI(db, python, token) {
     await until(()=>!q('#send-correction').hidden);
     const form=q('#suggest');
     assert.equal(form.elements.page.value,'/atlas.html');
-    for(const [k,v] of Object.entries({claim:'Fixture claim',source:'https://example.org/figures',change:'Replace fixture'})) form.elements[k].value=v;
+    for(const [k,v] of Object.entries({claim:'Fixture claim',source:'https://example.org/figures',period:'October 2026'})) assert.equal(form.elements[k].value,v);
+    form.elements.change.value='Replace fixture';
+    const copy = () => form.dispatchEvent(new w.SubmitEvent('submit',{cancelable:true,submitter:q('#copy-correction')}));
+    copy();
+    await until(()=>!q('#prepared-note').hidden);
+    assert.match(q('#readable-note').value,/Fixture claim/);
+    assert.match(q('#readable-note').value,/October 2026/);
+    assert.match(q('#readable-note').value,/Replace fixture/);
+    assert.equal(w.document.activeElement,q('#readable-note'));
+    let copied;
+    Object.defineProperty(w.navigator,'clipboard',{value:{writeText:async value=>{copied=value;}}});
+    copy();
+    await until(()=>q('#correction-status').textContent.includes('note copied'));
+    assert.equal(copied,q('#readable-note').value);
+    form.dispatchEvent(new w.Event('input'));
+    assert(q('#prepared-note').hidden);
+    assert.equal(q('#readable-note').value,'');
     function submit(){form.dispatchEvent(new w.SubmitEvent('submit',{cancelable:true,submitter:q('#send-correction')}));}
     reachable=false; submit();
     await until(()=>q('#correction-status').textContent.includes('Receipt unconfirmed'));

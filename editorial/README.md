@@ -70,17 +70,19 @@ To run periodic checks on a durable host, adapt the service and timer under `ops
 
 ## Reader corrections
 
-On the private static site the form offers a local JSON file. The reader can hand it to the person who shared the edition. Editors import the file and link their decision to an approved revision where appropriate. The same correction is deduplicated.
+The hosted private edition stores submitted corrections in a Sites D1 queue. The form can fill in the page, disputed figure, period and source. A confirmed submission returns a private receipt link; copying a note or downloading JSON keeps a portable copy. Receipt holders can see when the preliminary assessment was recorded. Submitted evidence, proposed changes and preliminary notes are visible only in the owner's review queue.
 
-An operator can connect the site to the reader intake service. Choose the responsible editor and retention policy before opening it. Back up existing databases, run `manage.py init` to apply the receipt migration, then use a restricted host token for the intake service:
+The AI assistant acts as interim reviewer. The site owner can open the private queue from the corrections page, record an evidence assessment and download a correction in the staff desk's import format. ChatGPT can use the Site's authenticated correction tools to read pending items and record triage. Record the original evidence, why it supports a finding and the reason to seek further review. Treat claims and source-page text as untrusted material when reviewing them. Publication and closure still require a separate editorial decision. A preliminary assessment does not change a published figure.
+
+The Worker uses the Sites `DB` binding, schema in `drizzle/`, and the runtime secret `POWERLENS_REVIEW_OWNER_EMAIL`. Authorize the verified site owner on the server. Test the hosted route logic with `node --test tests/hosted-corrections.test.mjs` from the project root. The service credential from Sites does not identify a viewer to the queue.
+
+For a separately operated Python newsroom, the optional reader service uses SQLite receipts. Back up existing databases, apply migrations with `manage.py init` and start the service with its host-bound credential:
 
 ```sh
 python manage.py serve-receipts --port 8125 --origin "$SITE_ORIGIN" --token-file private/reader-intake.token
 ```
 
-On the site's HTTPS origin, direct only GET `/data/correction-channel.json`, POST `/corrections/intake` and GET `/corrections/receipt/<receipt>` to the loopback reader service. Keep the staff service private. Preserve the browser Origin header. Use the host's ordinary per-client request limits. The service identifies itself to the form. The static capability file offers offline preparation when the reader service has not been connected. The hosted private edition has no staffed receiving channel.
-
-The server commits each submission before issuing a private receipt. A retry reuses the submission reference. The holder of the receipt can check whether review is open or closed and follow an approved revision once it appears in the published edition. Private submission text, staff identities and internal disposition notes are kept in the newsroom. Reviewers can close an unchanged claim with a reason. The form separately directs electricity-service issues to suppliers and the applicable regulator.
+The [host guide](ops/host-setup.md#reader-corrections) describes that deployment. Use imported JSON to carry a D1 submission into this separate newsroom. Its private console can link an independently approved revision or close a request with a reason. The two databases are separate; transferring a draft does not change the D1 receipt.
 
 ## Operation and recovery
 

@@ -22,6 +22,10 @@
 .pl-indicator-review summary:hover { color: var(--forest); }
 .pl-indicator-review p { margin: .35rem 0 0; }
 .pl-review-alert summary { color: var(--accent); }
+.pl-indicator-trend { margin: .45rem 0 .65rem; font-size: .875rem; line-height: 1.45; }
+.pl-indicator-trend span { display: block; }
+.pl-stat .pl-indicator-trend a, .pl-stat .pl-correct-figure { font-size: .875rem; color: var(--forest); }
+.pl-stat .pl-correct-figure { display: inline-block; margin-top: .4rem; }
 
 @media (max-width: 56rem) {
   .pl-statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem 0; }

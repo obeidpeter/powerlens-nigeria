@@ -1,0 +1,26 @@
+[Unit]
+Description=PowerLens reader correction intake
+After=network.target
+
+[Service]
+Type=simple
+User=powerlens-editorial
+Group=powerlens-editorial
+WorkingDirectory=/opt/powerlens/editorial
+StateDirectory=powerlens-editorial
+StateDirectoryMode=0700
+Environment=POWERLENS_DB=/var/lib/powerlens-editorial/editorial.sqlite
+Environment=PYTHONDONTWRITEBYTECODE=1
+EnvironmentFile=/etc/powerlens/editorial.env
+LoadCredential=reader-intake.token:/etc/powerlens/reader-intake.token
+ExecStart=/usr/bin/python3 /opt/powerlens/editorial/manage.py serve-receipts --port 8125 --origin ${SITE_ORIGIN} --token-file %d/reader-intake.token
+Restart=on-failure
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

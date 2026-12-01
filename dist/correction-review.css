@@ -1,0 +1,5 @@
+#review-records { max-width: 66ch; }
+#review-records form { display: grid; gap: .85rem; margin-top: 1rem; }
+#review-records label { display: grid; gap: .25rem; }
+#review-records :is(input, select, textarea) { background: white; color: var(--ink); width: 100%; min-height: 2.7rem; padding: .4rem .55rem; border: 1px solid #87988e; border-radius: 3px; }
+#review-records button { justify-self: start; }

@@ -1,7 +1,7 @@
 // Editorial review intervals follow each published measure or its specific newsroom deadline.
 const calendar = new Map();
 for (const [months, ids] of [
-  [1, ['generation','available','collections','metered','new-meters','bill-eff','collection-eff','gas','generation-month','available-month','metering']],
+  [1, ['generation','available','collections','metered','new-meters','bill-eff','collection-eff','gas','generation-month','available-month','collections-month','metering']],
   [3, ['installed','energy','offtake','energy-billed','tloss','incident','hydro','subsidy','upstream','atcc']],
   [12, ['access','urban','rural','pop','generation-annual']]
 ]) for (const id of ids) calendar.set(id,months);

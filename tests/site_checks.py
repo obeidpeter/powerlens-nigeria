@@ -111,6 +111,10 @@ class Checks:
             self.check(bool(url.hostname),f'{source} invalid external URL {raw}','external syntax')
             return
         pathname = unquote(url.path).lstrip('/')
+        if pathname == 'corrections/review':
+            self.check((self.root.parent/'worker/corrections.mjs').is_file() or (self.root/'server/index.js').is_file(),
+                       'Missing server for the corrections review route', 'worker routes')
+            return
         target = (self.root/pathname).resolve()
         if not target.is_relative_to(self.root):
             self.check(False,f'{source} target outside public directory: {raw}','local links')
@@ -256,7 +260,7 @@ class Checks:
             self.check(all(r.get(k) for k in ('title','type','url')), 'Catalogue record missing title, type or URL','catalogue')
             self.check_url('library.html',r['url'],'catalogue record')
         linked={r['url'] for r in catalogue}
-        for slug in STATES: self.check('/atlas.html?state='+slug in linked,'Missing searchable profile '+slug,'catalogue')
+        for slug in STATES: self.check('/states/'+slug+'.html' in linked,'Missing searchable profile '+slug,'catalogue')
         for name in ('sector-study','human-impact','administrations','financial-flows','systems-and-human-cost','international-cases'):
             self.check('/reports/research-'+name+'.html' in linked,'Missing original research from catalogue: '+name,'catalogue')
         sources={s['url'] for s in g.get('sources',[]) + b.get('sources',[]) + atlas.get('sources',[])}

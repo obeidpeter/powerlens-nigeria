@@ -62,7 +62,7 @@ if(guide){
  advanced.append(el('summary',{},'Advanced assumptions and equipment quote'),inputPanel);
  heading.textContent='Detailed comparison at the high contribution estimate';
  metrics.className='plm-sme-results';
- area.append(guide.section,errors,metrics,advanced,chart,other);
+ area.append(guide.section,errors,metrics,guide.preview,advanced,chart,other);
  other.classList.remove('plm-sticky');
 } else {
  append(grid,inputPanel,other);
@@ -101,6 +101,17 @@ model.equations.forEach(line=>formulas.append(el('li',{},line)));
 const sources=el('p',{class:'plm-srcs'});model.sources.forEach(([label,url])=>sources.append(el('a',{href:url,rel:'noopener noreferrer'},label)));
 append(details,el('summary',{},'Formulas, limitations and sources'),formulas,el('p',{},model.limits),sources);area.append(details);
 function values(){return Object.fromEntries(Object.entries(inputs).map(([k,v])=>[k,v.value]));}
+function scenarioURL(values) {
+ const url = new URL(location.href);
+ url.search = '';
+ url.hash = '';
+ url.searchParams.set('model',id);
+ for (const [key,value] of Object.entries(values)) {
+   if (guide || value !== baseline[key]) url.searchParams.set(key,value);
+ }
+ guide?.shareParams(url.searchParams);
+ return url.href;
+}
 function draw(){
  const result=evaluate(id,values());errors.replaceChildren();tbody.replaceChildren();metrics.replaceChildren();status.textContent='';
  for(const [k,field] of Object.entries(inputs))field.setAttribute('aria-invalid',String(field.validity ? !field.validity.valid : false));
@@ -109,7 +120,7 @@ function draw(){
  save.disabled=share.disabled=issues.length>0;
  if(issues.length){errors.textContent=issues.join(' ');metrics.hidden=true;chart.hidden=true;guide?.invalidate();note.textContent='Correct the highlighted assumptions to recalculate.';return}
  metrics.hidden=false;chartDraw(result);
- if(guide)guide.showResult(result,metrics);
+ if(guide)guide.showResult(result,metrics,scenarioURL(result.values));
  else for (const r of result.results.slice(0,3)) {
    const div=el('div',{class:r.label===primaryMetric?'plm-metric plm-metric-primary':'plm-metric'});
    append(div,el('small',{},r.label),el('b',{},format(r.value,r.unit)));
@@ -122,5 +133,5 @@ function draw(){
 form.addEventListener('input',()=>{guide?.syncAdvanced();draw();});
 reset.addEventListener('click',()=>{for(const f of model.inputs) inputs[f.key].value=baseline[f.key];guide?.reset();draw();status.textContent='Starting assumptions restored.'});
 save.addEventListener('click',()=>{const r=evaluate(id,values());if(r.errors.length||guide?.extraError())return;const data={model:id,version:guide?'1.1':'1.0',classification:'Modelled scenario',inputs:r.values,results:r.results,formulas:model.equations,limitations:model.limits};if(guide)data.sensitivity=guide.scenario(r.values);const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);const link=el('a',{href:url,download:'PowerLens-'+id+'-scenario.json'});link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);status.textContent='Scenario file prepared.'});
-share.addEventListener('click',async()=>{const r=evaluate(id,values());if(r.errors.length||guide?.extraError())return;const url=new URL(location.href);url.search='';url.searchParams.set('model',id);for(const [k,v] of Object.entries(r.values))if(v!==baseline[k])url.searchParams.set(k,v);guide?.shareParams(url.searchParams);try{await navigator.clipboard.writeText(url.href);status.textContent='Scenario link copied.';}catch{const field=el('input',{type:'text','aria-label':'Shareable scenario URL',readonly:''});field.value=url.href;status.replaceChildren(field);field.select();}});
+share.addEventListener('click',async()=>{const r=evaluate(id,values());if(r.errors.length||guide?.extraError())return;const url=scenarioURL(r.values);try{await navigator.clipboard.writeText(url);status.textContent='Scenario link copied.';}catch{const field=el('input',{type:'text','aria-label':'Shareable scenario URL',readonly:''});field.value=url;status.replaceChildren(field);field.select();}});
 draw();

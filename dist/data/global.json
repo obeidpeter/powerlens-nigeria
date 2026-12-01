@@ -975,6 +975,25 @@
           "sourceId": "meter-oct"
         }
       ]
+    },
+    {
+      "id": "collections-month",
+      "label": "Monthly cash collected by distributors",
+      "unit": "₦ billion",
+      "sourceId": "commercial-sep",
+      "definition": "Cash collected in the reporting month by the distribution companies in NERC’s national commercial factsheet. Receipts can include payments for earlier bills. Figures are in nominal naira.",
+      "points": [
+        {
+          "period": "2026-08",
+          "value": 220.93,
+          "sourceId": "commercial-aug"
+        },
+        {
+          "period": "2026-09",
+          "value": 222.86,
+          "sourceId": "commercial-sep"
+        }
+      ]
     }
   ],
   "timeline": [
@@ -2083,6 +2102,21 @@
       "units": "MW",
       "method": "Implementing-agency report on commissioned capacity.",
       "limitations": "Commissioning does not establish measured annual load served.",
+      "status": "Verified official data",
+      "licence": "Link to original. Source-specific reuse terms apply. Source document and graphics are not redistributed.",
+      "accessed": "2026-12-01"
+    },
+    {
+      "id": "commercial-aug",
+      "title": "Commercial Performance Factsheet, August 2026",
+      "organisation": "Nigerian Electricity Regulatory Commission (NERC)",
+      "url": "https://nerc.gov.ng/resources/commercial-performance-factsheet-august-2026/",
+      "date": "2026-10-29",
+      "period": "August 2026",
+      "geography": "Nigeria",
+      "units": "₦ billion, %",
+      "method": "NERC aggregate of value received, billed and collected by DisCos.",
+      "limitations": "Collection receipts may settle older bills. Recovery efficiency uses a distinct formula.",
       "status": "Verified official data",
       "licence": "Link to original. Source-specific reuse terms apply. Source document and graphics are not redistributed.",
       "accessed": "2026-12-01"

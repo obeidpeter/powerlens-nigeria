@@ -1,12 +1,13 @@
 """Publish original reports and authorised data extracts to readable static HTML."""
 import csv, json, re, shutil, subprocess
-from html import escape as e
+from html import escape as e, unescape
 from pathlib import Path
 from urllib.parse import urlsplit
 from xml.etree import ElementTree as ET
 from publish_chart_editions import publish as publish_chart_edition
+from search_evidence import figure_index
 root=Path(__file__).resolve().parents[1]; d=root/'dist'; r=d/'reports'
-publish_chart_edition(root)
+chart_revision=publish_chart_edition(root)
 r.mkdir(exist_ok=True); downloads=r/'downloads';downloads.mkdir(exist_ok=True)
 origin='https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site'
 topics={'research':'Sector research','blueprint':'Reform and scenarios','atlas':'State atlas','institution':'Governance and media','models':'Education and models','product':'Product and design','editorial':'Data methods','release':'Edition and delivery'}
@@ -40,9 +41,40 @@ def reading_layout(body):
   return tag
  return re.sub(r'<h[1-6] id="([^"]+)"[^>]*>|<table\b[^>]*>|</table>', table_region, body)
 
+def report_contents(body):
+ """Link to Pandoc's existing section IDs, including reports organised entirely with h3 headings."""
+ heading_pattern = re.compile(r'<h([2-6]) id="([^"]+)"([^>]*)>(.*?)</h\1>', re.S)
+ headings = list(heading_pattern.finditer(body))
+ words = unescape(re.sub(r'<[^>]+>', ' ', body)).split()
+ if len(headings) < 3 or len(words) < 500:
+  return body
+ first_level = min(int(h[1]) for h in headings)
+ main_sections = [h for h in headings if int(h[1]) == first_level]
+ if len(main_sections) < 3:
+  main_sections = [h for h in headings if int(h[1]) <= first_level + 1]
+ if len(main_sections) < 3:
+  return body
+
+ def plain_title(heading):
+  return ' '.join(unescape(re.sub(r'<[^>]+>', '', heading[4])).split())
+
+ links = ''.join(f'<li><a href="#{h[2]}">{e(plain_title(h))}</a></li>' for h in main_sections)
+ contents = ('<nav class="pl-report-contents" aria-label="In this report">'
+             '<details><summary>In this report</summary><ul>' + links + '</ul></details></nav>')
+ section_ids = {h[2] for h in main_sections}
+ def section_heading(h):
+  if h[2] not in section_ids:
+   return h[0]
+  prefix = contents if h[2] == main_sections[0][2] else ''
+  return (prefix + '<div class="pl-report-heading">'
+          + f'<h{h[1]} id="{h[2]}"{h[3]} tabindex="-1">{h[4]}</h{h[1]}></div>')
+ return heading_pattern.sub(section_heading, body)
+
 def shell(title,body,slug):
  body=reading_layout(body)
- return f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | PowerLens Nigeria</title><meta name="description" content="{e(title)}. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="{origin}/reports/{slug}"><script defer src="/shell.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a>{body}</main></body></html>'''
+ if slug: body=report_contents(body)
+ section_script = '<script defer src="/report-sections.js"></script>' if 'class="pl-report-contents"' in body else ''
+ return f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | PowerLens Nigeria</title><meta name="description" content="{e(title)}. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="{origin}/reports/{slug}"><script defer src="/shell.js"></script>{section_script}</head><body><main class="pl-article"><a href="/library.html">Research library</a>{body}</main></body></html>'''
 for folder,topic in topics.items():
  if folder=='editorial': paths=[root/'editorial/README.md']
  elif folder=='release': paths=[root/'release/edition-status.md']
@@ -69,6 +101,8 @@ for folder,topic in topics.items():
 for folder in ('research','blueprint','institution','models'):
  for path in sorted((root/folder).glob('*.csv')):
   name=folder+'-'+path.name;shutil.copyfile(path,downloads/name)
+  public_copy=d/'data'/path.name
+  if public_copy.is_file() and path.read_bytes()==public_copy.read_bytes(): continue
   title=path.stem.replace('_',' ').replace('-',' ').title()
   catalogue.append(dict(title=title,topic=topics[folder],type='Dataset',url='/reports/downloads/'+name,date='2026-12-01',organisation='PowerLens Nigeria',geography='Nigeria',description='Machine-readable '+title.lower()+'. See associated report for scope and definitions.'))
 for path in sorted((d/'data').glob('*.csv')):
@@ -82,6 +116,11 @@ for f,topic in [(root/'blueprint/blueprint_source_register.csv',topics['blueprin
   period=row.get('reporting_period') or row.get('period') or ''
   description=row.get('method') or row.get('definition_and_method') or row.get('definition_method_and_limitations') or ''
   catalogue.append(dict(title=row['title'],topic=topic,type='Source publication',url=url,date=row.get('publication') or row.get('publication_date',''),organisation=org,geography=geography,period=period,description=description))
+catalogue.append(dict(title='Gudu Market electricity diary', topic='Field reporting', type='Reporting pilot',
+                      url='/gudu-diary.html', date='2026-12-01', organisation='PowerLens Nigeria',
+                      geography='Abuja, Federal Capital Territory, Nigeria',
+                      description='Blank field sheets and seven-day workbook for three consenting businesses. Recruitment and observations pending.',
+                      aliases=['Gudu Market', 'business electricity diary', 'outage diary']))
 reg=root/'institution/institution-media-sources.csv'
 if reg.exists():
  for item in csv.DictReader(reg.open(encoding='utf-8-sig')):
@@ -108,13 +147,13 @@ if statefile.exists():
  for state in states:
   if not isinstance(state,dict) or 'name' not in state:continue
   slug=state.get('id') or state.get('slug') or ('fct' if state['name']=='Federal Capital Territory' else state['name'].lower().replace(' ','-'))
-  catalogue.append(dict(title=state['name']+' electricity profile',topic='State atlas',type='State profile',url='/atlas.html?state='+slug,date='2026-12-01',organisation='PowerLens Nigeria',geography=state['name'],description='State-level indicators, infrastructure evidence, comparison and data gaps.'))
+  catalogue.append(dict(title=state['name']+' electricity profile',topic='State atlas',type='State profile',url='/states/'+slug+'.html',date='2026-12-01',organisation='PowerLens Nigeria',geography=state['name'],description='State-level indicators, infrastructure evidence, comparison and data gaps.'))
 
 # Index the actual lessons and calculators so titles stay aligned with their pages.
 tool_script = """
-import { lessons } from './lesson-data.mjs';
+import { lessons, references } from './lesson-data.mjs';
 import { models } from './model-engine.mjs';
-const records = [...Object.entries(lessons).map(([id, lesson]) => ({id, kind:'Lesson', title:lesson.title, description:lesson.lede})),
+const records = [...Object.entries(lessons).map(([id, lesson]) => ({id, kind:'Lesson', title:lesson.title, description:lesson.lede, reference:references[lesson.sources[0]]})),
                  ...Object.entries(models).map(([id, model]) => ({id, kind:'Calculator', title:model.title, description:model.question}))];
 console.log(JSON.stringify(records));
 """
@@ -130,7 +169,7 @@ tool_aliases={
 for tool in json.loads(subprocess.check_output(['node','--input-type=module','-e',tool_script],cwd=d,text=True)):
  key=(tool['kind'],tool['id'])
  route='/models.html?model=' if tool['kind']=='Calculator' else '/learn.html?lesson='
- catalogue.append(dict(title=tool['title'],topic=topics['models'],type=tool['kind'],url=route+tool['id'],date='2026-12-01',organisation='PowerLens Nigeria',geography='Nigeria',description=tool['description'],aliases=tool_aliases.get(key,[])))
+ catalogue.append(dict(title=tool['title'],topic=topics['models'],type=tool['kind'],url=route+tool['id'],date='2026-12-01',organisation='PowerLens Nigeria',geography='Nigeria',description=tool['description'],aliases=tool_aliases.get(key,[]), **({'reference':tool['reference']} if tool.get('reference') else {})))
 if (d/'data/global.json').exists():
  for item in json.loads((d/'data/global.json').read_text()).get('tracker',[]):
   slug=item.get('id') or re.sub(r'[^a-z0-9]+','-',item['title'].lower()).strip('-')
@@ -156,10 +195,10 @@ for item in catalogue:
   item['topic']='Editorial standards'
  if item['type']=='State profile':
   item['aliases']=[item['geography']]
-  if item['url'].endswith('state=fct'):
+  if item['url']=='/states/fct.html':
    item['aliases']+=['Abuja','FCT','Abuja electricity','Federal Capital Territory']
  seen.add(item['url']);final.append(item)
-(d/'data/catalogue.json').write_text(json.dumps({'records':final},ensure_ascii=False,separators=(',',':')))
+(d/'data/catalogue.json').write_text(json.dumps({'records':final,'figures':figure_index(d,chart_revision)},ensure_ascii=False,separators=(',',':')))
 body='<h1>Research editions</h1><p>Readable reports and methods from the December 2026 edition. The accompanying project archive contains the editable source files, datasets and software.</p>'
 by_url={item['url']:item for item in final}
 for collection in ('Electricity evidence','Project materials'):

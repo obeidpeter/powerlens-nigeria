@@ -70,3 +70,9 @@ Use `data-area="Lagos"` for a geographic slot. Each record gets `/editorial/ID.h
 ## Reader intake service
 
 The optional reader listener runs on a separate loopback port. The site operator proxies its three routes on the same HTTPS origin and retains the intake account credential on the host. GET `/data/correction-channel.json` advertises availability. POST `/corrections/intake` accepts correction v1 JSON with an optional reporting period and a random 32-hex-character Idempotency-Key. It returns a 48-hex-character receipt after commit. GET `/corrections/receipt/<receipt>` returns dates and the linked revision/record ID when applicable. The receiver serves no staff routes.
+
+## Hosted corrections on the private Site
+
+The Worker stores reader submissions and preliminary assessments in Sites D1. Readers submit the same v1 JSON used by the staff desk. An authenticated viewer on the same origin sends a random 32-hex-character idempotency key. The Worker commits the submission and returns a 48-hex-character receipt. Retrying the same key and payload returns the same receipt. Each receipt exposes the arrival and preliminary review dates without any private notes or submitted text.
+
+The owner-only dashboard is under `/corrections/review`. Its list and triage routes require the platform-verified reviewer identity and a matching server-side owner email. The Site MCP tools `list_powerlens_corrections` and `triage_powerlens_correction` use the same check. The latter records a private evidence assessment against an expected record version. A conflicting update returns a stale-version error. Approval, publication and final closure remain independent newsroom decisions.

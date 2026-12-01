@@ -115,3 +115,26 @@ test('article and simulator navigation covers all topics, links and sources',()=
  for(const id of Object.keys(models))assert(mh.includes('href="?model='+id+'"'));
  for(const [id,lesson] of Object.entries(lessons)){assert(lh.includes('href="?lesson='+id+'"'));assert(Object.hasOwn(models,lesson.model));for(const k of lesson.sources)assert(new URL(references[k][1]).protocol==='https:');}
 });
+
+test('SME break-even reflects the sign of extra cost and gained or lost trading hours', async () => {
+ const {breakEvenExplanation} = await import('../dist/sme-summary.mjs');
+ const values = defaults('sme');
+ const range = sensitivity(values, 0);
+ approx(range.annualTradingHoursRecovered, 583.2);
+ const extra = range.annualRunningCashAfter - range.annualRunningCashBefore + range.annualEquipmentCost;
+ const threshold = extra / range.annualTradingHoursRecovered;
+ approx(output('sme',{margin:threshold},'Annual economic saving'),0);
+ assert.match(breakEvenExplanation(range), /about ₦711 per recovered/);
+ const describe = (hours, cost) => breakEvenExplanation({
+   annualTradingHoursRecovered:hours, annualRunningCashBefore:100,
+   annualRunningCashAfter:100+cost, annualEquipmentCost:0,
+ });
+ assert.match(describe(10,-100), /contribute ₦0/);
+ assert.match(describe(10,0), /contribute ₦0/);
+ assert.match(describe(0,100), /₦100 more per year/);
+ assert.match(describe(0,-100), /saves about ₦100/);
+ assert.match(describe(0,0), /any hourly contribution/);
+ assert.match(describe(-10,-100), /up to about ₦10 per lost hour/);
+ assert.match(describe(-10,100), /cannot break even/);
+ assert.match(describe(-10,0), /only if those lost hours contribute ₦0/);
+});

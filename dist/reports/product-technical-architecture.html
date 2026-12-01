@@ -1,6 +1,6 @@
-<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Technical architecture and deployment boundaries | PowerLens Nigeria</title><meta name="description" content="Technical architecture and deployment boundaries. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reports/product-technical-architecture.html"><script defer src="/shell.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a><div class="pl-tools"><a class="pl-secondary" download href="/reports/downloads/product-technical-architecture.md">Download editable text</a></div><h1 id="technical-architecture-and-deployment-boundaries">Technical architecture and deployment boundaries</h1>
+<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Technical architecture and deployment boundaries | PowerLens Nigeria</title><meta name="description" content="Technical architecture and deployment boundaries. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reports/product-technical-architecture.html"><script defer src="/shell.js"></script><script defer src="/report-sections.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a><div class="pl-tools"><a class="pl-secondary" download href="/reports/downloads/product-technical-architecture.md">Download editable text</a></div><h1 id="technical-architecture-and-deployment-boundaries">Technical architecture and deployment boundaries</h1>
 <p><strong>Edition 1.0 · 1 December 2026.</strong> PowerLens publishes a static public edition with browser-side charts, models and maps. A private, loopback-only Python application manages reviewed updates in SQLite and exports approved material. Readers request files from the static host without contacting the staff application. A page can show a verified historical observation while the publisher investigates a delayed source.</p>
-<h2 id="components-and-data-contracts">Components and data contracts</h2>
+<nav class="pl-report-contents" aria-label="In this report"><details><summary>In this report</summary><ul><li><a href="#components-and-data-contracts">Components and data contracts</a></li><li><a href="#why-this-stack">Why this stack</a></li><li><a href="#release-flow-and-failure-handling">Release flow and failure handling</a></li><li><a href="#data-minimisation-and-infrastructure-safeguards">Data minimisation and infrastructure safeguards</a></li><li><a href="#operational-responsibilities">Operational responsibilities</a></li></ul></details></nav><div class="pl-report-heading"><h2 id="components-and-data-contracts" tabindex="-1">Components and data contracts</h2></div>
 <div class="pl-report-table" role="region" aria-labelledby="components-and-data-contracts" tabindex="0"><table>
 <thead>
 <tr class="header">
@@ -58,7 +58,7 @@
 </tbody>
 </table></div>
 <p>The source register and research data distinguish national years, DisCo regions, state/FCT profiles, surveyed households, active accounts, power plants and individual programmes. Keys and units must agree before projecting a new approved value into an existing dashboard. Missing observations retain their explicit gap treatment. Model inputs belong to a separate record class.</p>
-<h2 id="why-this-stack">Why this stack</h2>
+<div class="pl-report-heading"><h2 id="why-this-stack" tabindex="-1">Why this stack</h2></div>
 <div class="pl-report-table" role="region" aria-labelledby="why-this-stack" tabindex="0"><table>
 <thead>
 <tr class="header">
@@ -110,7 +110,7 @@
 </tr>
 </tbody>
 </table></div>
-<h2 id="release-flow-and-failure-handling">Release flow and failure handling</h2>
+<div class="pl-report-heading"><h2 id="release-flow-and-failure-handling" tabindex="-1">Release flow and failure handling</h2></div>
 <ol type="1">
 <li><strong>Capture and classify.</strong> Save a provider snapshot, source identifier, observation period, geographic scope, unit, licence and next review date. For a published PDF, extract/verify figures manually if no dependable API exists. Write source checks and time of retrieval.</li>
 <li><strong>Review.</strong> A researcher or data manager stages a draft using the latest base revision. A separate editor or administrator approves or rejects it. A stale base causes an explicit conflict. Only editors and administrators can submit sponsorship placements. An editor can restore a historical record through a new approved revision.</li>
@@ -119,10 +119,10 @@
 <li><strong>Deploy and recover.</strong> Publish a versioned static payload. Verification for a host deployment is the host status and actual version identifier. Restore a known-good static version if presentation breaks. For a bad datum, restore an older revision through independent review and export a corrected release. Use the SQLite-aware backup operation for the live newsroom rather than copying only the primary database file during writes.</li>
 </ol>
 <p>The site never performs public writes directly to the newsroom. Public correction capture currently prepares a JSON file. A production submission service would need an authorised domain, named recipient, privacy basis and moderation workflow. The supplied host units can be installed later by an operator with access to durable storage and a private staff connection. One-shot successful intake proves the observed connector, while regular unattended performance requires an operating schedule, alerts and monitored refreshes. Editorial API · Host configuration</p>
-<h2 id="data-minimisation-and-infrastructure-safeguards">Data minimisation and infrastructure safeguards</h2>
+<div class="pl-report-heading"><h2 id="data-minimisation-and-infrastructure-safeguards" tabindex="-1">Data minimisation and infrastructure safeguards</h2></div>
 <p>Keep editor tokens, unpublished drafts, identifiable corrections, household records, detailed invoices and source contracts outside the public payload. A static asset filename, hidden HTML element or unlinked path cannot provide access control. Source and data rights govern whether to provide a file, redacted/reaggregated observations or an external link.</p>
 <p>Infrastructure layers describe publicly documented, jurisdiction-scale presence or selected programme investment. The atlas intentionally avoids publishing precise operational vulnerabilities and restricted details. Public state boundaries, population, access indicators, historical night-light images and selected host states give useful public-interest context. The release does not certify a complete network asset inventory or indicate operational status from a project announcement.</p>
-<h2 id="operational-responsibilities">Operational responsibilities</h2>
+<div class="pl-report-heading"><h2 id="operational-responsibilities" tabindex="-1">Operational responsibilities</h2></div>
 <div class="pl-report-table" role="region" aria-labelledby="operational-responsibilities" tabindex="0"><table>
 <thead>
 <tr class="header">

@@ -8,3 +8,11 @@ The service files target a Linux host with systemd, an organisation-controlled s
 4. Manually run powerlens-source-check.service. Confirm the source receipt and new pending drafts in the authenticated console. Only then enable powerlens-source-check.timer. Its proposal is weekly on Monday at 07:00 Africa/Lagos with up to ten minutes of jitter. This is a source discovery check; annual WDI measurements remain annual.
 5. Subscribe the designated data editor to failed-unit alerts. When a source goes down, verify the check in the UI, export the status alongside the last verified value, and rerun only after the error is understood. A separate editor must approve new observations.
 6. Test restoring a backup on a separate path. Document the host owner, staff access route, storage retention, escalation contact and deployment reviewer in the organisation's private operating record.
+
+## Reader corrections
+
+Name the person who will review the queue and give them an individual editor account on the private desk. Agree how they receive drafts, how often they check the queue and who covers an absence. Copying the reader note and importing the JSON file work while hosting is arranged.
+
+The optional `powerlens-reader-intake.service` runs the reader listener on loopback port 8125 alongside the private desk. Configure `SITE_ORIGIN` in `/etc/powerlens/editorial.env` and provide an intake credential from the same newsroom database at `/etc/powerlens/reader-intake.token`. Configure the site host to forward just the capability, intake and receipt routes described in the [reader API](../API.md#reader-intake-service). Preserve the site's viewer access rules for the three routes. The private staff console stays on its existing access route.
+
+For handover, use a test correction marked as such. In the reader form, confirm that sending returns a receipt. In the private console, check the submission, close the test entry with a note and use the receipt to check the outcome. Assign routine review to the agreed editor. A host that serves only static files can continue to use note copying and file imports.

@@ -1,7 +1,6 @@
 import {defaults, evaluate} from './model-engine.mjs';
 
-const naira = n => '₦' + new Intl.NumberFormat('en-NG', {maximumFractionDigits: 0}).format(Math.abs(n));
-const decimal = n => new Intl.NumberFormat('en-NG', {maximumFractionDigits: 2}).format(n);
+import {naira, decimal, bounds, gainOrLoss, scenarioSummary, createSummaryPreview} from './sme-summary.mjs';
 const initial = defaults('sme');
 const asInput = n => Number.isFinite(n) ? String(Number(n.toPrecision(14))) : '';
 
@@ -50,6 +49,7 @@ export function sensitivity(v, low) {
     highAnnualTradingContributionRecovered: output(b,'Trading contribution recovered'),
     annualRunningCashBefore: output(b,'Current energy and backup cash expense'),
     annualRunningCashAfter: output(b,'Upgrade energy and backup cash expense'),
+    annualTradingHoursRecovered: output(b,'Current unserved trading time') - output(b,'Upgrade unserved trading time'),
     annualEquipmentCost: output(b,'Annualised upgrade equipment cost'),
   };
 }
@@ -108,10 +108,14 @@ export function createSmeGuide({el, inputs, query, onChange}) {
     onChange();
   });
 
-  function showResult(result, metrics) {
+  const summary = createSummaryPreview(el);
+  function showResult(result, metrics, url) {
     const v = result.values, range = sensitivity(v,fields.low.value);
     const defaultValues = Number(fields.low.value) === 0 && Object.keys(initial).every(k=>v[k]===initial[k]);
-    metrics.append(el('p',{class:'sme-kind'},defaultValues?'Illustrative starting example':'Your scenario · check the remaining example assumptions'));
+    const kind = defaultValues ? 'Illustrative starting example' : 'Modelled scenario · check the remaining example assumptions';
+    const summaryData = scenarioSummary(v, range, kind, url);
+    summary.update(summaryData);
+    metrics.append(el('p',{class:'sme-kind'},kind));
     metrics.append(el('h2',{},'Annual effect of upgrading backup power'));
     const cards = el('div',{class:'sme-results-grid'});
     const card = (label,value,why,kind = 'sme-result') => {
@@ -119,11 +123,9 @@ export function createSmeGuide({el, inputs, query, onChange}) {
       item.append(el('h3',{},label),el('strong',{},value),el('p',{},why));
       cards.append(item);
     };
-    function bounds(lo,hi,fmt) {return lo === hi ? fmt(lo) : fmt(Math.min(lo,hi))+' to '+fmt(Math.max(lo,hi));}
-    const gainOrLoss = n => n === 0 ? '₦0' : naira(n)+(n>0?' gain':' loss');
     const cashChange = range.annualRunningCashAfter-range.annualRunningCashBefore;
     card('Total economic gain or loss',bounds(range.lowAnnualEconomicSaving,range.highAnnualEconomicSaving,gainOrLoss),
-      'Recovered trading contribution less extra running cash expense and annualised equipment cost.', 'sme-result sme-result-total');
+      summaryData.breakEven, 'sme-result sme-result-total');
     card('Running cash expense',cashChange===0?'No change':naira(cashChange)+(cashChange>0?' more':' less'),
       naira(range.annualRunningCashBefore)+' before the upgrade and '+naira(range.annualRunningCashAfter)+' after. Includes grid power, backup energy and overheads.');
     card('Trading contribution recovered',bounds(range.lowAnnualTradingContributionRecovered,range.highAnnualTradingContributionRecovered,gainOrLoss),
@@ -134,8 +136,8 @@ export function createSmeGuide({el, inputs, query, onChange}) {
     basis.textContent = 'Calculation assumes '+decimal(v.days)+' trading days/month at '+decimal(v.load)+' kW. Backup covers '+decimal(v.base)+'% of outage hours now and '+decimal(v.future)+'% after the upgrade. Receipts imply '+naira(v.old)+'/kWh for existing backup. The upgrade uses '+naira(v.improved)+'/kWh. Annual fixed overheads are '+naira(v.fixed)+' now and '+naira(v.newfixed)+' after the upgrade.';
   }
   return {
-    section, showResult, syncAdvanced, extraError:()=>error,
-    invalidate(){basis.textContent='Adjust the entries above or review the full assumptions to recalculate.';},
+    section, preview:summary.preview, showResult, syncAdvanced, extraError:()=>error,
+    invalidate(){summary.invalidate();basis.textContent='Adjust the entries above or review the full assumptions to recalculate.';},
     reset(){fields.low.value='0';syncAdvanced();},
     scenario:v=>sensitivity(v,fields.low.value),
     shareParams(params){if (Number(fields.low.value)!==0) params.set('marginLow',fields.low.value);},

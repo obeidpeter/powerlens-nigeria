@@ -2,10 +2,37 @@
 (() => {
   const form = document.querySelector('#suggest'), status = document.querySelector('#correction-status');
   const send = document.querySelector('#send-correction'), save = document.querySelector('#save-correction');
-  const target = new URL(location.href).searchParams.get('page');
-  if (target && target.startsWith('/') && !target.startsWith('//')) form.elements.page.value = target.slice(0,320);
+  const copy = document.querySelector('#copy-correction');
+  const notePanel = document.querySelector('#prepared-note');
+  const noteBox = document.querySelector('#readable-note');
+  const params = new URL(location.href).searchParams;
+  const pagePattern = /^\/(?!\/)[\w./#?=%&-]{0,319}$/;
+
+  function sourceURL(value) {
+    if (!value || value.length > 2048 || /[\s\x00-\x1f\\]/.test(value)) return false;
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' && Boolean(url.hostname) && !url.username && !url.password && !url.port;
+    } catch { return false; }
+  }
+
+  const page = params.get('page');
+  if (page && pagePattern.test(page)) form.elements.page.value = page;
+  for (const name of ['claim','period']) {
+    const field = form.elements[name];
+    const value = params.get(name);
+    if (value && !value.includes('\0') && value.length <= field.maxLength) field.value = value;
+  }
+  const source = params.get('source');
+  if (sourceURL(source)) form.elements.source.value = source;
+
   let requestId, online = false;
-  form.addEventListener('input', () => { requestId = null; status.replaceChildren(); });
+  form.addEventListener('input', () => {
+    requestId = null;
+    status.replaceChildren();
+    notePanel.hidden = true;
+    noteBox.value = '';
+  });
 
   async function readJSON(path, options = {}) {
     const res = await fetch(path, {cache:'no-store', redirect:'error', ...options});
@@ -26,7 +53,11 @@
       if (location.hash !== fragment) return;
       if (typeof record.receivedAt !== 'string') throw new Error();
       line.textContent = 'Received ' + record.receivedAt.slice(0,10) + '. ';
-      if (!record.closedAt) { line.append('Waiting for editorial review.'); return; }
+      if (!record.closedAt) {
+        if (record.triagedAt) line.append('Preliminary evidence review recorded ' + record.triagedAt.slice(0,10) + '. Independent editorial decision pending.');
+        else line.append('Waiting for editorial review.');
+        return;
+      }
       line.append('Review closed ' + record.closedAt.slice(0,10) + '. ');
       if (!record.revision) { line.append('The desk closed the request without a revised record.'); return; }
       line.append('An editor linked approved revision ' + record.revision + '. ');
@@ -44,8 +75,11 @@
   }
   readJSON('/data/correction-channel.json').then(info => {
     if (info.enabled !== true) return;
-    online = true; send.hidden = false; save.classList.add('secondary');
-    document.querySelector('#channel-info').textContent = 'Submit to the editorial queue to receive a private status link. You can also download a local copy.';
+    online = true; send.hidden = false; copy.classList.add('secondary');
+    document.querySelector('#channel-info').textContent = info.mode === 'interim-ai'
+      ? 'Send a correction for preliminary AI-assisted evidence review. Keep the private receipt link to check progress. The site owner decides whether to publish a correction.'
+      : 'Submit to the editorial queue to receive a private status link. You can also copy the note or download it for an editor.';
+    document.querySelector('#review-queue').hidden = !info.reviewer;
   }).catch(() => {});
   addEventListener('hashchange', checkReceipt);
   checkReceipt();
@@ -56,14 +90,32 @@
     item.format = 'powerlens-correction-v1';
     item.claim = item.claim.trim(); item.change = item.change.trim();
     if (!item.period.trim()) delete item.period;
-    if (!/^\/[\w./#?=%&-]{0,319}$/.test(item.page) || item.page.startsWith('//')) {
-      status.textContent = 'Enter a page path beginning with one slash.'; return;
+    if (!pagePattern.test(item.page)) {
+      status.textContent = 'Enter a site page path beginning with one slash.'; return;
     }
-    try {
-      const u = new URL(item.source);
-      if (u.protocol !== 'https:' || u.username || u.password || u.port) throw new Error();
-    } catch { status.textContent = 'Enter an HTTPS source link.'; return; }
+    if (!sourceURL(item.source)) { status.textContent = 'Enter an HTTPS source link.'; return; }
     if (!item.claim || !item.change) { status.textContent = 'Describe the claim and correction.'; return; }
+    if (event.submitter === copy) {
+      const sections = [
+        'PowerLens Nigeria · Correction for editorial review',
+        'Page\n' + new URL(item.page, location.origin).href,
+        'Claim to review\n' + item.claim,
+        item.period && 'Reporting period\n' + item.period,
+        'Proposed correction\n' + item.change,
+        'Supporting source\n' + item.source
+      ];
+      noteBox.value = sections.filter(Boolean).join('\n\n');
+      notePanel.hidden = false;
+      try {
+        await navigator.clipboard.writeText(noteBox.value);
+        status.textContent = 'Correction note copied. You can paste it into a message for the editor.';
+      } catch {
+        noteBox.focus();
+        noteBox.select();
+        status.textContent = 'Copy the selected note and share it with your editorial contact.';
+      }
+      return;
+    }
     if (event.submitter !== send || !online) {
       const url = URL.createObjectURL(new Blob([JSON.stringify(item,null,2)+'\n'], {type:'application/json'}));
       const a = document.createElement('a'); a.href = url; a.download = 'powerlens-correction.json';
@@ -71,7 +123,7 @@
       status.textContent = 'File prepared on your device. To deliver this copy, share it with your editorial contact.';
       return;
     }
-    send.disabled = true; save.disabled = true; status.textContent = 'Sending to the editorial queue…';
+    send.disabled = true; status.textContent = 'Sending to the editorial queue…';
     try {
       requestId ||= Array.from(crypto.getRandomValues(new Uint8Array(16)), b => b.toString(16).padStart(2,'0')).join('');
       const result = await readJSON('/corrections/intake', {
@@ -82,6 +134,6 @@
       link.textContent = 'Open and save your private status link';
       status.replaceChildren('The editorial queue received your correction. ', link);
     } catch { status.textContent = 'Receipt unconfirmed. Retry the submission or download a copy for your editorial contact.'; }
-    finally { send.disabled = false; save.disabled = false; }
+    finally { send.disabled = false; }
   });
 })();

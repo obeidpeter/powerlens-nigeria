@@ -25,4 +25,26 @@
   if(!document.querySelector('.pl-foot')){
     const f=document.createElement('footer');f.className='pl-foot';f.innerHTML='<div class="pl-foot-inner">'+logo+'<nav aria-label="Footer">'+navlinks([routes[6],routes[14],routes[15],routes[16]])+'</nav></div>';document.body.append(f);
   }
+  // Keep public evidence identifiers in the correction draft. Personal calculator inputs
+  // and free-text library searches stay out of the referral URL.
+  if (location.pathname !== '/corrections.html') {
+    const keys = ['state', 'layer', 'disco', 'series', 'range', 'edition', 'item', 'lesson', 'model'];
+    function setCorrectionContext(link) {
+      if (!link || !(link.getAttribute('href') === '/corrections.html' || link.hasAttribute('data-page-correction'))) return;
+      link.setAttribute('data-page-correction','');
+      const from = new URL(location.href);
+      const ref = new URL(from.pathname, location.origin);
+      for (const key of keys) {
+        const value = from.searchParams.get(key);
+        if (value && /^[A-Za-z0-9_-]{1,80}$/.test(value)) ref.searchParams.set(key,value);
+      }
+      if (/^#[A-Za-z][\w-]{0,79}$/.test(from.hash) && document.getElementById(from.hash.slice(1))) ref.hash = from.hash;
+      const page = ref.pathname + ref.search + ref.hash;
+      link.href = '/corrections.html?' + new URLSearchParams({page:page.length <= 320 ? page : ref.pathname});
+    }
+    document.querySelectorAll('a[href="/corrections.html"]').forEach(setCorrectionContext);
+    for (const action of ['focusin', 'pointerdown', 'click']) {
+      document.addEventListener(action, event => setCorrectionContext(event.target.closest?.('a')));
+    }
+  }
 })();

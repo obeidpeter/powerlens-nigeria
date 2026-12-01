@@ -279,7 +279,7 @@ Compare today’s backup with a proposed improvement. Count the contribution los
 
 ### Business calculator guided entry
 
-Enter opening hours and hours without grid supply on a typical trading day. Enter one month of variable backup fuel or electricity spending and low/high contribution lost per unserved hour. Contribution is lost sales less costs avoided. Monthly receipt spending divided by estimated backup kWh gives the existing variable backup price. Estimated backup kWh = monthly trading days × daily outage hours × existing backup coverage fraction × average operating load. Enter maintenance and fixed overhead separately in advanced assumptions. The guide displays annual running cash expense, trading contribution recovered, the annual equivalent of the upfront upgrade, and net economic gain or loss at the low and high contribution estimates. The detailed comparison uses the high estimate. Shared links and JSON downloads preserve the sensitivity range.
+Enter opening hours and hours without grid supply on a typical trading day. Enter one month of variable backup fuel or electricity spending and low/high contribution lost per unserved hour. Contribution is lost sales less costs avoided. Monthly receipt spending divided by estimated backup kWh gives the existing variable backup price. Estimated backup kWh = monthly trading days × daily outage hours × existing backup coverage fraction × average operating load. Enter maintenance and fixed overhead separately in advanced assumptions. The guide displays annual running cash expense, trading contribution recovered, the annual equivalent of the upfront upgrade, and net economic gain or loss at the low and high contribution estimates. The detailed comparison uses the high estimate. The break-even result compares the change in total annual cost with the trading hours recovered. The one-page summary includes the assumptions, result range and a link to reopen the scenario. Readers can print or save a PDF, copy the text or open it in WhatsApp. Shared links and JSON downloads preserve the sensitivity range.
 
 ### Inputs and starting example
 
@@ -310,6 +310,8 @@ Enter opening hours and hours without grid supply on a typical trading day. Ente
 - Annual economic cost = grid energy cost + backup energy cost + fixed overhead + unserved hours × lost contribution. Upgrade economic cost also includes additional equipment × CRF.
 
 - Annual economic saving = current economic cost − upgrade economic cost. Simple payback = additional investment / annual operating and trading benefit before financing, when positive.
+
+- Break-even trading contribution per recovered hour = (change in annual running cash expense + annualised equipment cost) / reduction in unserved trading hours. If the upgrade loses hours, an annual cost saving sets a maximum contribution per lost hour. With equal hours, compare annual costs directly.
 
 
 

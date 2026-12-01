@@ -1,0 +1,9 @@
+{
+  "name": "powerlens-nigeria",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-worker.mjs",
+    "dev": "node scripts/preview-worker.mjs"
+  }
+}

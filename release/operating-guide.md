@@ -3,7 +3,9 @@
 
 ## Run the public site
 
-Extract the project archive. In its top-level PowerLens_Nigeria directory run the following with Python 3. Open the displayed local address. The server serves only the dist tree. Data and module fetches require HTTP.
+From the project root, run `npm run dev` with Node.js 24 or later. This builds the Worker, serves the reader pages and keeps a local SQLite corrections database in `.sites-runtime/`. The development server strips identity headers, so reviewer-only operations require the authenticated hosted site. Make a production build with `npm run build`. The Sites deployment applies the checked-in Drizzle migrations to its D1 database.
+
+To read just the static edition, serve the public documents over HTTP with Python 3. The hosted corrections queue and its receipt pages use the Worker.
 
 ```sh
 python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
@@ -33,11 +35,17 @@ python3 blueprint/verify_scenarios.py
 
 Run the newsroom tests from the editorial directory using `python3 -m unittest -v test_editorial`. Its documentation gives the JavaScript DOM integration command. The included acceptance ledger records the evidence for this edition only. Re-evaluate the criteria for a new release before regenerating the weighted score.
 
-## Deploy the static frontend
+## Deploy the managed Site
 
-Use the tracked static hosting manifest in the existing managed Site, or upload the **contents of dist** to an HTTPS static host that handles index.html for directories. Preserve filenames, subdirectories and query strings. For another host change the configured origin in scripts/pages.py, scripts/catalogue.py and editorial export settings, then rebuild canonical URLs, sitemap and RSS. Configure correct HTML, SVG, JS, MJS, JSON, GeoJSON, media and font MIME types. Apply compression and release-aware caching. A new staff service requires separately managed restricted hosting and secrets.
+The tracked `.openai/hosting.json` selects the existing PowerLens Site, the `DB` D1 binding and its MCP capability. After regenerating the reader pages, run `npm run build` and `node --test tests/worker-assets.test.mjs tests/hosted-corrections.test.mjs`. The build embeds the approved reader files in `dist/server/index.js` and stages the hosting manifest and Drizzle migrations in `dist/.openai/`. Package that exact pushed revision and publish through the managed Sites workflow to the existing audience. Store the authorized review account in the server-side `POWERLENS_REVIEW_OWNER_EMAIL` setting.
 
-Validate the home, static state directory, data centre, library, media and one model after deployment. Check the provider's access setting. An owner-private review site still requires the owner's account. Public availability is an explicit launch decision and needs the editorial, rights and organisational gates in the backlog.
+After publication, confirm the homepage, state directory, data centre, library, downloads and a calculator. Check the corrections channel, an authorized review session and its receipt workflow. Previous static releases remain available in their archived versions. Access for additional readers requires a separate audience decision.
+
+## Standalone static export
+
+An HTTPS static host can serve the reader documents and assets from `dist/`. Copy the public files into a separate directory, omitting the Worker build directory `server/` and all dot-directories including `.openai/`. Keep `data/correction-channel.json` set to `{"enabled":false}` for this export. Readers can download a correction file locally. The managed edition provides D1 intake, receipt tracking, the review queue and its MCP tools.
+
+Preserve filenames, query strings and directory index pages. When moving to a different origin, update the canonical URLs, sitemap and feed generators before rebuilding. Configure the host to serve JavaScript modules, fonts, GeoJSON, documents and media with their appropriate content types.
 
 ## Backups and a failed update
 

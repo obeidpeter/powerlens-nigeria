@@ -1,8 +1,29 @@
+import {figureRecords, citationText} from './figure-search.mjs';
+import {displayDate} from './review-calendar.mjs';
+
 const readerCollection = 'Electricity evidence';
 const projectCollection = 'Project materials';
 export const pageSize = 12;
 const preferredTypes = new Set(['State profile', 'Calculator', 'Lesson', 'Commitment']);
-const normalise = (value) => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const filler = new Set('a an are as at can did do does for from have how i in is it me my of on our so the to what why with were was'.split(' '));
+const questions = {
+  '/learn.html?lesson=meter': [
+    'Why is my electricity bill so high?', 'Why is my light bill too high?', 'Why did my bill go up?',
+    'How do I check my estimated bill?', 'Why did I get fewer units?', 'How do I check my prepaid meter?'
+  ],
+  '/learn.html?lesson=tariffs': ['What is Band A?', 'What is my service band?', 'How does my electricity tariff work?'],
+  '/learn.html?lesson=grid': ['Why did my light go off?', 'Why is there no light?', 'Why does NEPA take light?', 'Why are there power cuts?'],
+  '/learn.html?lesson=units': ['How much power does my appliance use?', 'What is a kilowatt hour?'],
+  '/models.html?model=solar': ['How long until solar pays for itself?', 'solar payback'],
+  '/models.html?model=sme': ['What do power cuts cost my business?', 'How much do I spend on backup power?']
+};
+const normalise = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
+  .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/%/g,' percent ').replace(/\bper cent\b/g,'percent').replace(/₦/g,' naira ')
+  .replace(/(\d)(?=\p{L})/gu,'$1 ').replace(/\b(\d+)\.(\d+)\b/g, (_,whole,fraction) => {
+    const digits = fraction.replace(/0+$/,'');
+    return digits ? whole + '.' + digits : whole;
+  })
+  .replace(/[^\p{L}\p{N}.]+/gu,' ').replace(/(?<!\d)\.|\.(?!\d)/g,' ').replace(/\s+/g,' ').trim();
 const unique = (items) => [...new Set(items.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en'));
 
 // A distributor's territory can cross state lines. Keep that filter distinct from host-state records.
@@ -26,14 +47,17 @@ export function geographicAreas(scope, stateNames, title='') {
   return ['Other documented areas'];
 }
 
-export function prepareRecords(records) {
+export function prepareRecords(records, figures) {
   const states = unique(records.filter(item => item.type === 'State profile').map(item => item.geography));
-  return records.map(item => {
+  return [...records, ...figureRecords(figures)].map(item => {
+    const description = item.url === '/learn.html?lesson=meter'
+      ? 'Compare the billing period, units used and price per unit with your last bill or vending receipt. Then check whether the total includes arrears, tax or other deductions.'
+      : item.description;
     const title = normalise(item.title);
-    const aliases = (item.aliases || []).map(normalise);
-    const haystack = normalise([item.title, ...aliases, item.description, item.topic, item.organisation,
-      item.geography, item.type, item.period, item.date].filter(Boolean).join(' '));
-    return {...item, titleKey:title, aliasKeys:aliases, haystack, areas:geographicAreas(item.geography,states,item.title),
+    const aliases = [...(item.aliases || []), ...(questions[item.url] || [])].map(normalise);
+    const haystack = normalise([item.title, ...aliases, description, item.topic, item.organisation,
+      item.geography, item.type, item.period, item.date, item.reference?.[0]].filter(Boolean).join(' '));
+    return {...item, description, titleKey:title, aliasKeys:aliases, haystack, areas:geographicAreas(item.geography,states,item.title),
       year:String(item.date || '').match(/(?:19|20)\d{2}/)?.[0] || ''};
   });
 }
@@ -41,7 +65,10 @@ export function prepareRecords(records) {
 function relevance(record, query, words) {
   if (!query) return 1;
   if (record.titleKey === query || record.aliasKeys.includes(query)) return 500;
-  if (!words.every(word => record.haystack.includes(word))) return 0;
+  if (!words.every(word => {
+    if (/^\d+(?:\.\d+)?$/.test(word)) return (' ' + record.haystack + ' ').includes(' ' + word + ' ');
+    return record.haystack.includes(word);
+  })) return 0;
   let score = preferredTypes.has(record.type) ? 5 : 0;
   if (record.titleKey.includes(query)) score += 65;
   if (record.aliasKeys.some(term => term.includes(query))) score += 40;
@@ -51,7 +78,9 @@ function relevance(record, query, words) {
 
 export function findRecords(records, filters = {}) {
   const query = normalise(filters.q);
-  const terms = query ? query.split(' ') : [];
+  const words = query ? query.split(' ') : [];
+  const meaningful = words.filter(term => !filler.has(term));
+  const terms = meaningful.length ? meaningful : words;
   const collection = filters.collection ?? readerCollection;
   return records.filter(row =>
     (!collection || row.collection === collection) &&
@@ -80,10 +109,51 @@ function makeCard(record) {
   heading.append(link);
   card.append(element('span',[record.type,record.topic].filter(Boolean).join(' · '),'pl-cap'),heading);
   if (record.description) card.append(element('p',record.description));
-  const dateLabel = record.type === 'Source publication' ? 'Publication' : 'Edition';
-  const metadata = [record.organisation, record.date && (dateLabel+' '+record.date),
+  const dateLabel = ['Source publication','Figure'].includes(record.type) ? 'Publication' : 'Edition';
+  const metadata = [record.organisation, record.date && (dateLabel+' '+displayDate(record.date)),
     record.period && ('Reporting period: '+record.period), record.geography && ('Coverage: '+record.geography)];
   card.append(element('p',metadata.filter(Boolean).join(' · '),'pl-source'));
+  if (record.reference) {
+    if (record.classification) card.append(element('p',record.classification,'pl-source'));
+    const source = element('a', record.reference[0]);
+    source.href = record.reference[1];
+    const original = element('p', 'Original source · ', 'pl-source');
+    original.append(source);
+    card.append(original);
+    const actions = element('div','','pl-tools');
+    const copy = element('button','Copy citation','pl-secondary');
+    copy.type = 'button';
+    copy.setAttribute('aria-label','Copy citation for ' + record.title);
+    const status = element('div');
+    status.setAttribute('role','status');
+    copy.addEventListener('click', async () => {
+      const citation = citationText(record, location.origin);
+      try {
+        await navigator.clipboard.writeText(citation);
+        status.textContent = 'Citation copied.';
+      } catch {
+        const manual = element('textarea');
+        manual.value = citation;
+        manual.readOnly = true;
+        manual.setAttribute('aria-label','Citation to copy');
+        manual.rows = 4;
+        manual.style.width = '100%';
+        status.replaceChildren(element('p','Select and copy the citation below.'),manual);
+        manual.focus();
+        manual.select();
+      }
+    });
+    actions.append(copy);
+    if (record.type === 'Figure') {
+      const correct = element('a','Suggest a correction');
+      const page = '/library.html?q=' + encodeURIComponent(record.title);
+      correct.href = '/corrections.html?' + new URLSearchParams({
+        page, claim:record.title + '. ' + record.description, period:record.period, source:record.reference[1]
+      });
+      actions.append(correct);
+    }
+    card.append(actions,status);
+  }
   return card;
 }
 
@@ -93,14 +163,15 @@ async function mount() {
   try {
     const response = await fetch('/data/catalogue.json');
     if (!response.ok) throw Error('Catalogue unavailable');
-    const records = prepareRecords((await response.json()).records);
+    const catalogue = await response.json();
+    const records = prepareRecords(catalogue.records, catalogue.figures);
     const address = new URL(location.href);
     const fields = {};
     const form = element('form','','library-form');
     const searchRow = element('div','','library-searchrow');
     const searchLabel = element('label','Find evidence or a tool');
     const search = element('input');
-    search.type = 'search'; search.name = 'q'; search.placeholder = 'Try Abuja, grid collapse or SME calculator';
+    search.type = 'search'; search.name = 'q'; search.placeholder = 'Try a figure, Abuja or a question about your bill';
     search.value = address.searchParams.get('q') || '';
     searchLabel.append(search); searchRow.append(searchLabel); fields.q = search;
     const reset = element('button','Reset','pl-secondary');

@@ -6,7 +6,7 @@ The website connects three questions. How much electricity is generated and paid
 ## Available in this edition
 
 - Five presidential administrations from 1999 with access comparisons and dated capacity, production, investment and legislative evidence. Historic budget coverage is partial.
-- A national data centre with 26 indicators and seven historical series, plus an eleven-company distribution download, reform tracker, six country studies and original human-impact investigation.
+- A national data centre with 26 indicators and eight historical series, plus an eleven-company distribution download, reform tracker, six country studies and original human-impact investigation.
 - All 36 states and the FCT, 774 local boundaries and 23 selectable atlas layers. Compare up to four jurisdictions. Regional terrain, night illumination, settlements, solar yields and documented infrastructure categories complement household surveys. State-hosted generation, DisCo service territories and state service remain distinguished.
 - Independent review of 31 groups of claims in the attached proposal, 13 solution portfolios, six implementation phases and 18 horizon/scenario combinations. The model retains its cost perimeter and uncertainty assumptions in CSV.
 - Seven functional simulators, eight interactive education lessons, a source-linked financial flow, illustrated infrastructure, searchable reports and a working media reader. Twenty proposed programmes and five scripts are available. The release includes no original guest interview or recording.
