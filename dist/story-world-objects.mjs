@@ -43,7 +43,7 @@ export function panel(m,x,y,z,w=1.75,d=1.14){
 }
 export function battery(m,x,z,level=1,y=.12) {
   m.box(x,y,z,.73,.89,.52,C.cream);m.box(x,y+.69,z+.267,.54,.12,.025,C.dark);
-  for(let i=0;i<4;i++)m.box(x-.20+i*.13,y+.72,z+.287,.087,.054,.012,(i+.5)/4<=level?C.gold:C.metal);
+  if(level!==null)for(let i=0;i<4;i++)m.box(x-.20+i*.13,y+.72,z+.287,.087,.054,.012,(i+.5)/4<=level?C.gold:C.metal);
   for(let i=0;i<4;i++)m.box(x,y+.16+i*.095,z+.268,.44,.027,.02,C.metal);
 }
 export function generator(m,x,z,active=false) {

@@ -5,20 +5,20 @@ function gudu(m,v){
   platform(m,0,0,stage===2?12.1:stage===1?10.65:8.70,stage===2?8.9:stage===1?6.1:4.85);
   if(stage===2){
     powerPlant(m,-4.12,-2.6,.95);pylon(m,-1.92,-2.64,.78);pylon(m,.43,-2.75,.74);
-    wire(m,[-2.58,2.02,-2.65],[-.25,1.9,-2.75]);transformer(m,3.48,-2.70,0,1.45,v.network);
+    wire(m,[-2.58,2.02,-2.65],[-.25,1.9,-2.75]);transformer(m,3.48,-2.70,0,1.45,v.upstreamAvailable);
     tree(m,4.96,-2.62,.82);
   }
   const z=stage===2?1.66:stage===1?.35:0;
   m.local(0,0,z,1,()=>{
     paving(m,0,1.37,7.95,1.15);
     store(m,-1.58,-.15,'light',v.lit,!!v.solar);
-    store(m,1.86,-.14,'tailor',v.lit,!!v.solar);
+    store(m,1.86,-.14,'tailor',v.tailorLit);
     person(m,-2.14,.76,C.blue,'point',.9);person(m,-.96,1.25,C.rust,'point',.91);
     m.box(-.47,1.08,1.36,.125,.195,.045,C.dark);m.box(-.47,1.10,1.387,.095,.155,.013,C.glass);
     m.oval(-.96,1.42,1.25,.158,.098,.158,C.gold,9);
     person(m,2.16,-.45,C.green,'stand',.79);
     if(v.meter)meter(m,.18,1.28,.67);
-    if(v.battery)battery(m,2.97,1.18,v.level);
+    if(v.battery)battery(m,-2.84,1.65,v.level);
     for(let i=0;i<3;i++)m.box(-3.45+i*.26,.16,1.15,.23,.23+(i%2)*.13,.27,C.paper);
   });
   if(stage>=1){pole(m,-4.32,z-.64,3.56);pole(m,4.39,z+.28,3.54);wire(m,[-4.70,3.47,z-.64],[4.02,3.44,z+.28],.39);
@@ -84,20 +84,28 @@ function hours(m,v,focus){
   }
 }
 function fish(m,v){
+  const equipmentView=!!v.equipmentPortrait;
   platform(m,0,0,9.17,6.00,0,C.soil);
   m.box(0,.025,1.86,9.05,.065,2.22,C.water);
   for(let i=0;i<14;i++){const x=-4+i*.6,z=1.25+(i%4)*.44;m.box(x,.093,z,.27+.10*(i%3),.007,.027,'#a6d4c8');}
-  m.local(-1.68,.08,-.95,1.18,()=>store(m,0,0,'ice',v.lit,!!v.solar));
-  if(v.insulated)for(let i=0;i<6;i++)m.box(-3.45,.34,-2.17+i*.34,.24,3.22,.29,C.mint);
-  if(v.battery)battery(m,.10,-.07,v.batteryLevel??1);
-  generator(m,2.68,-1.16,v.generator??v.option==='generator');
-  if((v.panelKW||0)>=6)panel(m,1.39,.83,-2.03,1.72,.86);
-  if((v.panelKW||0)>=9)panel(m,3.07,.84,-2.05,1.50,.87);
-  if((v.capacityKwh||0)>=8)battery(m,.89,-1.40,v.batteryLevel??1);
-  if((v.capacityKwh||0)>=12)battery(m,1.69,-1.42,v.batteryLevel??1);
+  m.local(-1.68,.08,-.95,1.18,()=>store(m,0,0,'ice',!equipmentView&&v.lit,!!v.solar));
+  if(v.insulated){
+    for(let i=0;i<6;i++)m.box(-3.45,.34,-2.17+i*.34,.24,3.22,.29,C.mint);
+    for(const x of [-3.24,-.12])m.box(x,.38,.02,.19,2.90,.18,C.mint);
+  }
+  if(v.battery)battery(m,.10,-.07,equipmentView?null:v.batteryLevel??1);
+  generator(m,2.68,-1.16,!equipmentView&&(v.generator??v.option==='generator'));
+  if(!equipmentView){
+    if((v.panelKW||0)>=6)panel(m,1.39,.83,-2.03,1.72,.86);
+    if((v.panelKW||0)>=9)panel(m,3.07,.84,-2.05,1.50,.87);
+    if((v.capacityKwh||0)>=8)battery(m,.89,-1.40,v.batteryLevel??1);
+    if((v.capacityKwh||0)>=12)battery(m,1.69,-1.42,v.batteryLevel??1);
+  }
   m.box(1.53,.12,-1.62,1.54,.31,.93,C.wood);
-  m.box(1.53,.30,-1.149,.18,.09,.024,v.iceOn?C.gold:C.metal);
+  m.box(1.53,.30,-1.149,.18,.09,.024,!equipmentView&&v.iceOn?C.gold:C.metal);
   for(let j=0;j<4;j++)m.box(1.06+(j%2)*.64,.43,-1.86+Math.floor(j/2)*.44,.51,.30,.36,v.iceDay?C.glass:C.paper);
+  m.post(1.49,.13,-.91,.045,1.28,C.wood,6);
+  sign(m,1.49,1.15,-.91,1.86,v.iceDay?'ICE NOON':'ICE NIGHT');
   m.box(1.35,.10,.13,1.77,.78,.78,C.timber);
   for(let i=0;i<5;i++){const xx=.79+(i%3)*.44,zz=-.035+Math.floor(i/3)*.29;
     m.oval(xx,.92,zz,.21,.073,.095,C.glass,7);
@@ -218,10 +226,11 @@ function futures(m,v,focus){
         const farms=option==='combined'?[.29,1.42]:[-1.37,-.13,1.10];
         for(const xx of farms){m.box(xx,.07,1.10,.17,.38,.52,C.metal);panel(m,xx,.46,1.10,1.05,.82);}
       }
-      if(s.battery)battery(m,2.15,.63,s.level??1);
+      // Local supply hours do not determine a battery's state of charge.
+      if(s.battery)battery(m,2.15,.63,null);
       if(s.network){pole(m,-2.42,-.98,2.73);transformer(m,1.44,.49,.06,.64,true);}
-      if(option==='baseline'||option==='gradual')generator(m,-1.35,1.02,!s.lit);
-      for(let j=0;j<8;j++)m.box(-1.95+j*.54,.065,2.21,.45,.055,.15,j<Math.round((s.localHours||0)/3)?C.gold:C.metal);
+      if(option==='baseline'||option==='gradual')generator(m,-1.35,1.02,false);
+      if(!v.equipmentPortrait)for(let j=0;j<8;j++)m.box(-1.95+j*.54,.065,2.21,.45,.055,.15,j<Math.round((s.localHours||0)/3)?C.gold:C.metal);
     });
   }
 }

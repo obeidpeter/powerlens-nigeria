@@ -32,9 +32,8 @@ function guduResult(state = {}) {
 
   const context = [
     'The buyer is waiting on a video call to see the chandelier.',
-    localFault ? 'At street level, neighbouring shops on this same local circuit also lose grid service.'
-      : 'At street level, the local circuit is intact but its incoming supply is interrupted.',
-    localFault ? 'The wider system has power in this example. The interruption is on the local delivery circuit.'
+    'The lighting shop and the tailor next door share a grid circuit. Each has its own wall switch.',
+    localFault ? 'The wider system has power in this example. The interruption began on the local delivery circuit.'
       : 'In this example the interruption begins upstream of the shops. Local equipment still needs incoming electricity.'
   ][stage];
 
@@ -45,12 +44,12 @@ function guduResult(state = {}) {
       break;
     case 'battery':
       effect = batteryReady
-        ? `A battery supplies the shop independently of the street circuit. At the assumed half-kilowatt load, its remaining charge covers ${energyLeft / shopLoadKW} more ${energyLeft / shopLoadKW === 1 ? 'hour' : 'hours'}.`
+        ? `Only the lighting shop has backup. The tailor’s lamp stays dark. At the assumed half-kilowatt lighting-shop load, the battery can supply ${energyLeft / shopLoadKW} more ${energyLeft / shopLoadKW === 1 ? 'hour' : 'hours'}.`
         : 'The modelled load has used all 2 kWh of evening backup. Without charging or another supply, the demonstration must wait.';
       break;
     case 'repair':
       effect = localFault
-        ? 'The completed local repair restores the path from a working supply to all the shops on this circuit.'
+        ? 'The local repair restores grid supply to both shops. The tailor’s switch was already on, so the workshop lamp lights. The lighting shop’s switch controls its own display.'
         : 'The local repair still leaves the shops waiting for upstream supply to return.';
       break;
     case 'settle':
@@ -68,11 +67,13 @@ function guduResult(state = {}) {
     headline: switchOn ? (lit ? 'The buyer can see the chandelier light up.' : 'The switch clicks. The chandelier stays dark.')
       : 'The chandelier switch is off.',
     body: `${context} ${effect}`,
-    metrics: [metric('Shop supply', sourceLabel), metric('Wall switch', switchOn ? 'On' : 'Off'), extraMetric],
+    metrics: [metric('Shop supply', sourceLabel), metric('Wall switch', switchOn ? 'On' : 'Off'),
+      metric('Tailor’s lamp', networkReady ? 'Lit on grid power' : 'Dark'), extraMetric],
     visual: {
       stage, option: change, lit, available, hour: (18 + elapsed) % 24,
       level: battery ? energyLeft / usableBatteryKWh : Number(networkReady),
-      battery, solar: battery, network: networkReady, meter: change === 'meter',
+      battery, solar: battery, network: networkReady, tailorLit: networkReady,
+      upstreamAvailable: localFault, meter: change === 'meter',
       bottleneck: localFault ? 'local' : 'upstream'
     }
   };
@@ -100,7 +101,7 @@ export const gudu = {
     source(references.chain), source(references.battery),
     {label:'Compare business backup costs', url:'/models.html?model=sme'}
   ],
-  note: 'Illustrative storefront and outage. The battery starts with 2 kWh deliverable to the shop, which draws 0.5 kW continuously for its other equipment. There is no evening recharge in this example. Gudu’s field diary can supply observed trading hours when traders contribute them.'
+  note: 'The tailor leaves the workshop lamp switched on and relies on grid supply. The lighting shop has its own switch. Its optional battery starts with 2 kWh of usable energy. The shop draws an assumed 0.5 kW continuously, including when the display is off, with no evening recharge. Gudu’s field diary can supply observed trading hours when traders contribute them.'
 };
 
 // These dated ledgers describe different payment bases and must not be summed.

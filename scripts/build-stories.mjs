@@ -7,7 +7,7 @@ const site='https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const route=s=>'/stories/'+s.id+'.html';
 const passages={
-  gudu:[['At the counter','The buyer wants to see the fitting lit. Switching it on requires a working source of power at the shop.'],['At the meter','A working meter can record delivered electricity. A charged battery can serve the shop temporarily while the network is unavailable.'],['Out on the street','Repairing the local network helps when it is the constraint. An upstream supply problem needs a different intervention.']],
+  gudu:[['At the counter','The buyer wants to see the fitting lit. Both shops have lost grid supply. Pressing the lighting shop’s switch leaves the chandelier dark.'],['Using shop backup','The lighting shop’s charged battery lets the buyer see the chandelier. The tailor has no backup, so the workshop lamp stays dark.'],['Repairing the street circuit','A local repair restores both shops when incoming power is available. The tailor’s switch is already on. The lighting shop controls its own chandelier.']],
   street:[['At the socket','Power passes through the supply network before the customer can use it.'],['At the billing desk','Energy delivered and the amount billed are different measurements. A bill issued is a claim for payment.'],['In the drawer','Trace receipts, verified wholesale invoices, funded support and historical debt on their own records. They have different dates and obligations.']],
   hours:[['Two markets','Each has six hours of electricity in the example. One receives it overnight and the other over lunchtime and the afternoon.'],['Open the workshop','A tailor with daytime orders can use supply that overlaps opening hours. A cold room may also need power while the market is shut.'],['Move the clock','Compare useful hours, additional backup or missed work. The total number of grid hours can stay the same.']],
   fish:[['At noon','A cold room requires energy while the sun is up. Solar generation can serve the load and charge a battery when output exceeds it.'],['After sunset','A battery has finite usable energy. Insulation reduces demand and moving ice-making changes when the load is needed.'],['At sunrise','Read backup energy, cost and operating hours across the period. These are electricity estimates for an illustrative market.']],
@@ -68,6 +68,7 @@ function workbench(scene,story){
     </div>
     <section class="control-panel" id="control-panel" hidden>
       <h2>${esc(story.question)}</h2><div id="story-controls"></div>
+      <span id="story-announcement" class="story-announcement" role="status" aria-atomic="true"></span>
       <div class="panel-foot"><button type="button" id="reset-scene">Reset this scene</button><a href="#outcome-title">View results</a></div>
     </section>
   </section>`;
@@ -86,7 +87,7 @@ function storyPage(scene,story,next){
     ${workbench(scene,story)}
     <section class="outcomes" aria-labelledby="outcome-title">
       <p class="result-basis">${esc(basis[scene.id])}</p>
-      <div class="outcome-message" role="status" aria-live="polite"><h2 id="outcome-title">${esc(result.headline)}</h2><p id="outcome-body">${esc(result.body)}</p></div>
+      <div class="outcome-message"><h2 id="outcome-title">${esc(result.headline)}</h2><p id="outcome-body">${esc(result.body)}</p></div>
       <dl id="metrics">${metrics}</dl>
     </section>
     <section class="story-notes">
@@ -104,7 +105,7 @@ async function buildStories(){
     <div class="exhibit-lead"><a class="studio-crumb" href="/">PowerLens Nigeria</a>
       <h1>Electricity <em>in 3D</em></h1><p>Enter a Nigerian market, open a shared meter or turn over a street to see how electricity reaches people and who pays for it.</p>
       <a class="pl-primary" href="${route(lead)}">Enter the Gudu lighting shop</a>
-    </div><a class="index-image" href="${route(lead)}" aria-label="Explore the Gudu lighting shop">${img('/assets/gudu-on.webp',lead.alt)}</a>
+    </div><a class="index-image" href="${route(lead)}" aria-label="Explore the Gudu lighting shop">${img('/assets/gudu-on.webp','The lighting shop’s chandelier shines on its own battery while the tailor’s lamp next door stays dark.')}</a>
   </header><section class="scene-list" aria-label="Explore the eight stories">${scenes.map(card).join('')}</section>`;
   await writeFile(output+'/stories.html',shell('Electricity in 3D','Explore eight interactive Nigerian electricity stories.','/stories.html',landing));
   const blueprint=JSON.parse(await readFile(output+'/data/blueprint.json'));

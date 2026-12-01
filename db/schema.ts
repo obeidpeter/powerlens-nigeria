@@ -12,6 +12,11 @@ export const corrections = sqliteTable('reader_corrections', {
   note: text('note'),
   reviewSource: text('review_source'),
   triagedAt: text('triaged_at'),
+  closedAt: text('closed_at'),
+  closedBy: text('closed_by'),
+  decision: text('decision'),
+  publicNote: text('public_note'),
+  publishedPage: text('published_page'),
 }, (row) => [
   uniqueIndex('correction_request').on(row.actor,row.requestKey),
   index('correction_queue').on(row.status,row.receivedAt),

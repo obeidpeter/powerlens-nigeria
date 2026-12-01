@@ -59,6 +59,20 @@
         return;
       }
       line.append('Review closed ' + record.closedAt.slice(0,10) + '. ');
+      if (record.decision === 'amended' || record.decision === 'no_change') {
+        const amended = record.decision === 'amended';
+        line.append(amended ? 'The editor amended the publication. ' : 'The editor kept the publication as written. ');
+        if (record.publicNote) line.append(record.publicNote + ' ');
+        if (amended && typeof record.publishedPage === 'string' && /^\/(?!\/)/.test(record.publishedPage)) {
+          const article = new URL(record.publishedPage, location.origin);
+          if (article.origin === location.origin) {
+            const link = document.createElement('a');
+            link.href = article.href; link.textContent = 'Read the amended page'; line.append(link);
+          }
+        }
+        return;
+      }
+      // Local editorial-desk receipts identify an approved revision by record ID.
       if (!record.revision) { line.append('The desk closed the request without a revised record.'); return; }
       line.append('An editor linked approved revision ' + record.revision + '. ');
       const release = await readJSON('/data/editorial.json').catch(() => null);
@@ -77,7 +91,7 @@
     if (info.enabled !== true) return;
     online = true; send.hidden = false; copy.classList.add('secondary');
     document.querySelector('#channel-info').textContent = info.mode === 'interim-ai'
-      ? 'Send a correction for preliminary AI-assisted evidence review. Keep the private receipt link to check progress. The site owner decides whether to publish a correction.'
+      ? 'Send a correction for preliminary AI-assisted evidence review. Keep your private receipt link to see the site owner’s final decision and any amended page.'
       : 'Submit to the editorial queue to receive a private status link. You can also copy the note or download it for an editor.';
     document.querySelector('#review-queue').hidden = !info.reviewer;
   }).catch(() => {});

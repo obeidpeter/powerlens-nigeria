@@ -1,5 +1,6 @@
 import {scenes,initialState} from './registry.mjs';
 import {illustrationFor} from './illustrations.mjs';
+import {controlFeedback} from './control-feedback.mjs';
 
 const root=document.querySelector('[data-scene]');
 const scene=scenes.find(entry=>entry.id===root?.dataset.scene);
@@ -12,6 +13,10 @@ function el(tag,props={},content=''){
 }
 function valueText(control,value){
   return control.format ? String(control.format(value)) : String(value);
+}
+function showImage(image,illustration){
+  if(image.getAttribute('src')!==illustration.src)image.src=illustration.src;
+  image.alt=illustration.alt;
 }
 function controlValue(control,raw){
   if(control.type==='checkbox')return raw==='true'||raw==='1';
@@ -30,6 +35,16 @@ async function mount(){
   const query=new URLSearchParams(location.search);
   for(const c of story.controls)if(query.has(c.id))state[c.id]=controlValue(c,query.get(c.id));
   const form=byId('story-controls'),mode=byId('view-mode'),canvas=byId('world'),poster=byId('poster');
+  let streetPortraits;
+  if(scene.id==='futures'){
+    streetPortraits=el('div',{className:'street-portraits',hidden:true});
+    for(const street of ['A','B']){
+      const figure=el('figure');
+      figure.append(el('img',{decoding:'async'}),el('figcaption',{},'Street '+street));
+      streetPortraits.append(figure);
+    }
+    poster.after(streetPortraits);
+  }
   const camera={yaw:0,zoom:1,focus:'both'};
   const paired=scene.id==='hours'||scene.id==='futures';
   let focusControl;
@@ -40,7 +55,8 @@ async function mount(){
   mode.value=(query.get('viewMode')==='light'||savedView==='light'||navigator.connection?.saveData)?'light':'3d';
   function noteView(){
     const three=mode.value==='3d'&&!graphicsFailed;
-    canvas.hidden=!three;poster.hidden=three;
+    canvas.hidden=!three;poster.hidden=three||!!streetPortraits;
+    if(streetPortraits)streetPortraits.hidden=three;
     byId('camera-tools').hidden=!three;
     if(focusControl)focusControl.parentElement.hidden=!three;
     let caption=three?'Drag sideways to turn the model, or use the camera controls.':'Illustrated view · '+scene.section+'. Your choices update the results below.';
@@ -51,8 +67,13 @@ async function mount(){
     byId('scene-summary').textContent=caption;
     if(!three){
       const illustration=illustrationFor(scene.id,state,result);
-      if(poster.getAttribute('src')!==illustration.src)poster.src=illustration.src;
-      poster.alt=illustration.alt;
+      if(streetPortraits){
+        illustration.streets.forEach((street,i)=>{
+          const figure=streetPortraits.children[i];
+          showImage(figure.querySelector('img'),street);
+          figure.querySelector('figcaption').textContent=street.label;
+        });
+      }else showImage(poster,illustration);
       byId('scene-summary').textContent=(graphicsFailed?'Illustrated view · ':'')+illustration.caption;
     }
   }
@@ -77,8 +98,17 @@ async function mount(){
   }
   const linkNav=el('nav',{className:'scenario-links'});linkNav.setAttribute('aria-label','Explore this calculation');
   byId('metrics').after(linkNav);
-  function render(){
+  const nearbyResult=el('p',{className:'control-feedback'});
+  nearbyResult.setAttribute('aria-hidden','true');
+  const announcement=byId('story-announcement');
+  function render(activeRow){
+    const previous=result;
     result=story.evaluate(state);
+    const feedback=controlFeedback(result,previous);
+    nearbyResult.textContent=feedback;
+    const anchor=activeRow||form.firstElementChild;
+    if(anchor.nextElementSibling!==nearbyResult)anchor.after(nearbyResult);
+    if(activeRow&&announcement.textContent!==feedback)announcement.textContent=feedback;
     byId('outcome-title').textContent=result.headline;
     byId('outcome-body').textContent=result.body;
     byId('metrics').replaceChildren(...result.metrics.map(metric=>{
@@ -100,7 +130,7 @@ async function mount(){
     const id='setting-'+c.id;
     if(c.type==='button'){
       const b=el('button',{id,type:'button',className:'scene-action'},c.label);
-      b.addEventListener('click',()=>{state[c.id]++;render()});
+      b.addEventListener('click',()=>{state[c.id]++;render(row)});
       fields.set(c.id,{field:b});row.append(b);
     }else{
       const title=el('label',{htmlFor:id},c.label);
@@ -108,12 +138,12 @@ async function mount(){
       if(c.type==='select')for(const option of c.options)field.add(new Option(option.label,option.value));
       let out;
       if(c.type==='range'){
-        Object.assign(field,{min:c.min,max:c.max,step:c.step||1});out=el('output');out.setAttribute('for',id);
+        Object.assign(field,{min:c.min,max:c.max,step:c.step||1});out=el('output');out.setAttribute('for',id);out.setAttribute('aria-hidden','true');
         const heading=el('div',{className:'range-line'});heading.append(title,out);row.append(heading,field);
       }else if(c.type==='checkbox'){row.append(field,title)}else row.append(title,field);
       field.addEventListener(c.type==='range'?'input':'change',()=>{
         state[c.id]=c.type==='checkbox'?field.checked:c.type==='range'?Number(field.value):field.value;
-        render();
+        render(row);
       });
       fields.set(c.id,{field,out});
     }
@@ -146,7 +176,8 @@ async function mount(){
   canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,yaw:camera.yaw};canvas.setPointerCapture(e.pointerId)});
   canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;camera.yaw=drag.yaw+(e.clientX-drag.x)*.009;paint()});
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{drag=null});
-  byId('reset-scene').addEventListener('click',()=>{Object.assign(state,initialState(story));Object.assign(camera,{yaw:0,zoom:1,focus:'both'});if(focusControl)focusControl.value='both';render()});
+  const reset=byId('reset-scene');
+  reset.addEventListener('click',()=>{Object.assign(state,initialState(story));Object.assign(camera,{yaw:0,zoom:1,focus:'both'});if(focusControl)focusControl.value='both';render(reset.parentElement)});
   byId('control-panel').hidden=false;byId('view-bar').hidden=false;
   render();await ensureRenderer();
   if(globalThis.ResizeObserver)new ResizeObserver(paint).observe(canvas.parentElement);

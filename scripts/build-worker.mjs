@@ -58,7 +58,7 @@ ${staticHandler}
 ${correctionsHandler}
 export default {
   async fetch(request, env, ctx) {
-    const response = await handleCorrections(request, env);
+    const response = await handleCorrections(request, env, powerLensPublicFiles);
     return response ?? servePowerLensAsset(request, powerLensPublicFiles);
   }
 };

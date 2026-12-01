@@ -73,7 +73,7 @@
   const steps = [
     {button: 'Press the switch', text: 'The shopkeeper reaches for the light switch.'},
     {button: 'Try charged backup', text: 'The switch is on. The chandelier stays dark because grid supply is interrupted in this example.'},
-    {button: 'Replay the switch', text: 'With a charged battery supplying the shop, the buyer can see the chandelier lit. Available hours depend on the battery and the equipment in use.'},
+    {button: 'Replay the switch', text: 'The lighting shop’s battery powers its chandelier. The tailor next door still has no grid supply and the workshop lamp stays dark.'},
   ];
   let step = 0;
   button.hidden = false;
@@ -82,7 +82,7 @@
     const lit = step === 2;
     image.src = lit ? '/assets/gudu-on.webp' : '/assets/gudu-off.webp';
     image.alt = lit
-      ? 'The shop chandelier and workshop lamp are lit in a model with solar panels and battery storage.'
+      ? 'A glowing chandelier in the lighting shop powered by its own solar battery. The tailor next door has an unlit workshop lamp.'
       : 'An illustrated Gudu lighting shop with its brass chandelier unlit beside a tailor’s workshop.';
     button.textContent = steps[step].button;
     result.textContent = steps[step].text;
