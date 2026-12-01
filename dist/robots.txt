@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/sitemap.xml

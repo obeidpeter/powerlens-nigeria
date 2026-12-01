@@ -1,0 +1,111 @@
+﻿id,label,unit,period,value,sourceId
+access,Population with electricity access,%,1999,44.9,wdi-access
+access,Population with electricity access,%,2000,43.2,wdi-access
+access,Population with electricity access,%,2001,43.9,wdi-access
+access,Population with electricity access,%,2002,44.6,wdi-access
+access,Population with electricity access,%,2003,52.2,wdi-access
+access,Population with electricity access,%,2004,46.1,wdi-access
+access,Population with electricity access,%,2005,46.8,wdi-access
+access,Population with electricity access,%,2006,47.6,wdi-access
+access,Population with electricity access,%,2007,50.1,wdi-access
+access,Population with electricity access,%,2008,50.3,wdi-access
+access,Population with electricity access,%,2009,50,wdi-access
+access,Population with electricity access,%,2010,48,wdi-access
+access,Population with electricity access,%,2011,55.9,wdi-access
+access,Population with electricity access,%,2012,53,wdi-access
+access,Population with electricity access,%,2013,55.6,wdi-access
+access,Population with electricity access,%,2014,54.2,wdi-access
+access,Population with electricity access,%,2015,52.5,wdi-access
+access,Population with electricity access,%,2016,59.3,wdi-access
+access,Population with electricity access,%,2017,54.4,wdi-access
+access,Population with electricity access,%,2018,56.5,wdi-access
+access,Population with electricity access,%,2019,55.4,wdi-access
+access,Population with electricity access,%,2020,55.4,wdi-access
+access,Population with electricity access,%,2021,59.5,wdi-access
+access,Population with electricity access,%,2022,60.5,wdi-access
+access,Population with electricity access,%,2023,61.2,wdi-access
+access,Population with electricity access,%,2024,62.5,wdi-access
+rural,Rural population with electricity access,%,1999,24.3267900721401,wdi-rural
+rural,Rural population with electricity access,%,2000,21.5,wdi-rural
+rural,Rural population with electricity access,%,2001,21.8,wdi-rural
+rural,Rural population with electricity access,%,2002,22.1,wdi-rural
+rural,Rural population with electricity access,%,2003,32.7,wdi-rural
+rural,Rural population with electricity access,%,2004,22.8,wdi-rural
+rural,Rural population with electricity access,%,2005,23.1,wdi-rural
+rural,Rural population with electricity access,%,2006,23.5,wdi-rural
+rural,Rural population with electricity access,%,2007,25.3,wdi-rural
+rural,Rural population with electricity access,%,2008,25.6,wdi-rural
+rural,Rural population with electricity access,%,2009,24.6,wdi-rural
+rural,Rural population with electricity access,%,2010,23.5,wdi-rural
+rural,Rural population with electricity access,%,2011,31,wdi-rural
+rural,Rural population with electricity access,%,2012,27,wdi-rural
+rural,Rural population with electricity access,%,2013,31.6,wdi-rural
+rural,Rural population with electricity access,%,2014,27.1,wdi-rural
+rural,Rural population with electricity access,%,2015,25.9,wdi-rural
+rural,Rural population with electricity access,%,2016,34,wdi-rural
+rural,Rural population with electricity access,%,2017,22.6,wdi-rural
+rural,Rural population with electricity access,%,2018,31,wdi-rural
+rural,Rural population with electricity access,%,2019,25.5,wdi-rural
+rural,Rural population with electricity access,%,2020,24.6,wdi-rural
+rural,Rural population with electricity access,%,2021,26.3,wdi-rural
+rural,Rural population with electricity access,%,2022,27,wdi-rural
+rural,Rural population with electricity access,%,2023,32.9,wdi-rural
+rural,Rural population with electricity access,%,2024,23.5,wdi-rural
+urban,Urban population with electricity access,%,1999,84.3,wdi-urban
+urban,Urban population with electricity access,%,2000,83.8,wdi-urban
+urban,Urban population with electricity access,%,2001,83.8,wdi-urban
+urban,Urban population with electricity access,%,2002,83.8,wdi-urban
+urban,Urban population with electricity access,%,2003,84.9,wdi-urban
+urban,Urban population with electricity access,%,2004,83.8,wdi-urban
+urban,Urban population with electricity access,%,2005,83.8,wdi-urban
+urban,Urban population with electricity access,%,2006,83.9,wdi-urban
+urban,Urban population with electricity access,%,2007,86.2,wdi-urban
+urban,Urban population with electricity access,%,2008,84.8,wdi-urban
+urban,Urban population with electricity access,%,2009,84.1,wdi-urban
+urban,Urban population with electricity access,%,2010,79.8,wdi-urban
+urban,Urban population with electricity access,%,2011,87.1,wdi-urban
+urban,Urban population with electricity access,%,2012,84.5,wdi-urban
+urban,Urban population with electricity access,%,2013,83.6,wdi-urban
+urban,Urban population with electricity access,%,2014,84.7,wdi-urban
+urban,Urban population with electricity access,%,2015,81.5,wdi-urban
+urban,Urban population with electricity access,%,2016,86,wdi-urban
+urban,Urban population with electricity access,%,2017,86.8,wdi-urban
+urban,Urban population with electricity access,%,2018,81.7,wdi-urban
+urban,Urban population with electricity access,%,2019,83.9,wdi-urban
+urban,Urban population with electricity access,%,2020,83.9,wdi-urban
+urban,Urban population with electricity access,%,2021,89.2,wdi-urban
+urban,Urban population with electricity access,%,2022,89,wdi-urban
+urban,Urban population with electricity access,%,2023,85,wdi-urban
+urban,Urban population with electricity access,%,2024,85.5,wdi-urban
+generation-annual,Annual average grid generation,MW,2015,3557,market23
+generation-annual,Annual average grid generation,MW,2016,3217,market23
+generation-annual,Annual average grid generation,MW,2017,3562,market23
+generation-annual,Annual average grid generation,MW,2018,3804,market23
+generation-annual,Annual average grid generation,MW,2019,3764,market23
+generation-annual,Annual average grid generation,MW,2020,4009,market23
+generation-annual,Annual average grid generation,MW,2021,4117,market23
+generation-annual,Annual average grid generation,MW,2022,3892,market23
+generation-annual,Annual average grid generation,MW,2023,4191,market23
+generation-annual,Annual average grid generation,MW,2024,4222.87,annual24
+generation-annual,Annual average grid generation,MW,2025,4475.88,annual25-copy
+generation-month,Monthly average grid generation,MW,2026-01,4421,nerc-q2
+generation-month,Monthly average grid generation,MW,2026-02,4102,nerc-q2
+generation-month,Monthly average grid generation,MW,2026-03,3815,nerc-q2
+generation-month,Monthly average grid generation,MW,2026-04,4048,nerc-q2
+generation-month,Monthly average grid generation,MW,2026-05,4128,nerc-q2
+generation-month,Monthly average grid generation,MW,2026-06,3892,nerc-q2
+generation-month,Monthly average grid generation,MW,2026-08,4102,op-aug
+generation-month,Monthly average grid generation,MW,2026-09,4089,op-sep
+generation-month,Monthly average grid generation,MW,2026-10,4047,op-oct
+available-month,Monthly average available grid capacity,MW,2026-01,4901,nerc-q2
+available-month,Monthly average available grid capacity,MW,2026-02,4384,nerc-q2
+available-month,Monthly average available grid capacity,MW,2026-03,4089,nerc-q2
+available-month,Monthly average available grid capacity,MW,2026-04,4286,nerc-q2
+available-month,Monthly average available grid capacity,MW,2026-05,4587,nerc-q2
+available-month,Monthly average available grid capacity,MW,2026-06,4489,nerc-q2
+available-month,Monthly average available grid capacity,MW,2026-08,4758,op-aug
+available-month,Monthly average available grid capacity,MW,2026-09,5038,op-sep
+available-month,Monthly average available grid capacity,MW,2026-10,4744,op-oct
+metering,Active customer accounts metered,%,2026-06,61.51,nerc-q2
+metering,Active customer accounts metered,%,2026-09,63.99,meter-oct
+metering,Active customer accounts metered,%,2026-10,64.69,meter-oct

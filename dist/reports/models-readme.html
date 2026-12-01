@@ -1,0 +1,71 @@
+<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Models and electricity education | PowerLens Nigeria</title><meta name="description" content="Models and electricity education. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reports/models-readme.html"><script defer src="/shell.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a><div class="pl-tools"><a class="pl-secondary" download href="/reports/downloads/models-readme.md">Download editable text</a></div><h1 id="models-and-electricity-education">Models and electricity education</h1>
+<p>The working public entry points are <code>/models.html</code> and <code>/learn.html</code>. The calculator runs locally in a standards-based browser and supports an exportable JSON scenario and a shareable URL. The education centre presents eight accessible lessons, a rotatable generic 3D scene, an interactive financial-flow diagram, four editable energy and billing worked examples, an illustrative supply and demand balance and service-band charts.</p>
+<h2 id="files-and-maintenance">Files and maintenance</h2>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dist/model-engine.mjs</code></td>
+<td>Input specifications, validation, numerical models, source links and limitations. Exports <code>models</code>, <code>defaults</code> and <code>evaluate</code>.</td>
+</tr>
+<tr class="even">
+<td><code>dist/models-ui.mjs</code></td>
+<td>User inputs, comparison with the original baseline, responsive result charts, solar cash-flow curve, exports and shareable URLs.</td>
+</tr>
+<tr class="odd">
+<td><code>dist/models.html</code></td>
+<td>Public calculator route and seven direct model links.</td>
+</tr>
+<tr class="even">
+<td><code>dist/lesson-data.mjs</code></td>
+<td>Versioned lesson text and citations.</td>
+</tr>
+<tr class="odd">
+<td><code>dist/learn-ui.mjs</code></td>
+<td>Accessible interactive teaching features, observed DisCo flow and generic rotated geometry.</td>
+</tr>
+<tr class="even">
+<td><code>dist/learn.html</code></td>
+<td>Public education route, glossary, and eight direct lesson links.</td>
+</tr>
+<tr class="odd">
+<td><code>dist/model-pages.css</code></td>
+<td>Mobile and desktop layouts for both routes.</td>
+</tr>
+<tr class="even">
+<td><code>dist/data/model-methods.md</code></td>
+<td>Downloadable equations, inputs, worked results, scope and source explanations.</td>
+</tr>
+<tr class="odd">
+<td><code>dist/data/electricity-lessons.md</code></td>
+<td>Downloadable text edition of the lessons.</td>
+</tr>
+<tr class="even">
+<td><code>models/teaching-and-validation.md</code></td>
+<td>Classroom investigations, model acceptance checks and interpretation guidance.</td>
+</tr>
+<tr class="odd">
+<td><code>models/evidence.csv</code></td>
+<td>Source register for all lessons and background concepts.</td>
+</tr>
+<tr class="even">
+<td><code>models/build-handbooks.mjs</code></td>
+<td>Rebuild both handbooks from versioned data.</td>
+</tr>
+<tr class="odd">
+<td><code>models/test-models.mjs</code></td>
+<td>Closed-form numerical tests, boundary cases, input validation and navigation coverage.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="updating-and-testing">Updating and testing</h2>
+<p>From the project root, run <code>node --test models/test-models.mjs</code> after a model change. Run <code>node models/build-handbooks.mjs</code> to regenerate the plain-text editions. Numeric inputs accept finite values within the displayed interval. Percentages use 0–100. The engine converts percentages to fractions exactly once. For rates subject to compounding, the zero-rate limit is handled explicitly. The generation calculator caps a target full-year capacity factor at physical availability, avoiding multiplication of two overlapping full-year measures.</p>
+<p>The months in the household and business tools are converted to 12 operating months. Generation scenarios use an ordinary 8,760-hour year. State and solar use 365 days. Electricity market volumes are whole-system annual totals. All seven models begin from illustrative assumptions. Any new observed baseline must carry its source, unit, geographic definition and reporting date.</p>
+<h2 id="user-privacy-and-failure-handling">User privacy and failure handling</h2>
+<p>Calculation uses no network call and no browser storage. Any scenario URL produced by the copy action includes the edited values and can be opened by its recipient. Scenario inputs are validated on load as well as on edit. Document titles and application-generated numbers are rendered via text nodes. Education illustrations use fixed in-code labels and bounded numeric input. An invalid assumption removes stale results and displays an error. Direct navigation with an unrecognised model falls back to the tariff page. JavaScript-disabled visitors can download the methods and lessons directly.</p>
+</main></body></html>

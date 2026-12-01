@@ -1,0 +1,149 @@
+deliverable_id,gate,passed,evidence_or_gap
+1,Deliverable present,1,research/Nigeria_Electricity_Sector_Study.docx
+1,Documented or implemented behaviour inspected,1,research/Nigeria_Electricity_Sector_Study.docx
+1,Supporting test or evidence inspected,1,research/validate-national-data.py
+1,Coverage or release condition reached,0,Audited annual budget and service-hour histories across tenures are incomplete.
+2,Deliverable present,1,research/administrations.md
+2,Documented or implemented behaviour inspected,1,research/administrations.md
+2,Supporting test or evidence inspected,1,release/browser-review.md
+2,Coverage or release condition reached,0,Comparable handover-day supply and fiscal data do not exist in the located records.
+3,Deliverable present,1,research/financial-flows.md
+3,Documented or implemented behaviour inspected,1,research/financial-flows.md
+3,Supporting test or evidence inspected,1,research/national-source-register.csv
+3,Coverage or release condition reached,0,Supplier-level cash settlements and complete expenditure ledgers remain unavailable.
+4,Deliverable present,1,research/systems-and-human-cost.md
+4,Documented or implemented behaviour inspected,1,research/systems-and-human-cost.md
+4,Supporting test or evidence inspected,1,research/human-impact-sources.csv
+4,Coverage or release condition reached,1,No open condition in this deliverable scope
+5,Deliverable present,1,blueprint/02_Solutions_Assessment.docx
+5,Documented or implemented behaviour inspected,1,blueprint/02_Solutions_Assessment.docx
+5,Supporting test or evidence inspected,1,blueprint/solutions_matrix.csv
+5,Coverage or release condition reached,0,Site-specific tenders and risk-adjusted cost curves require local feasibility data.
+6,Deliverable present,1,research/international-cases.md
+6,Documented or implemented behaviour inspected,1,research/international-cases.md
+6,Supporting test or evidence inspected,1,research/validate-national-data.py
+6,Coverage or release condition reached,1,No open condition in this deliverable scope
+7,Deliverable present,1,blueprint/01_National_Reform_Blueprint.docx
+7,Documented or implemented behaviour inspected,1,blueprint/01_National_Reform_Blueprint.docx
+7,Supporting test or evidence inspected,1,blueprint/verify_scenarios.py
+7,Coverage or release condition reached,0,"Counsel review, ledger reconciliation and supplier quotations are outstanding."
+8,Deliverable present,1,blueprint/03_Electricity_Futures.docx
+8,Documented or implemented behaviour inspected,1,blueprint/03_Electricity_Futures.docx
+8,Supporting test or evidence inspected,1,blueprint/verify_scenarios.py
+8,Coverage or release condition reached,1,No open condition in this deliverable scope
+9,Deliverable present,1,release/source-register.csv
+9,Documented or implemented behaviour inspected,1,release/source-register.csv
+9,Supporting test or evidence inspected,1,tests/site_checks.py
+9,Coverage or release condition reached,1,No open condition in this deliverable scope
+10,Deliverable present,1,dist/data/atlas-states.json
+10,Documented or implemented behaviour inspected,1,dist/data/atlas-states.json
+10,Supporting test or evidence inspected,1,atlas/test_atlas.py
+10,Coverage or release condition reached,0,"State-wide hours, demand, customer-specific tariffs and operating inventory are incomplete."
+11,Deliverable present,1,institution/brand-and-naming.md
+11,Documented or implemented behaviour inspected,1,institution/brand-and-naming.md
+11,Supporting test or evidence inspected,1,institution/institution-media-sources.csv
+11,Coverage or release condition reached,0,Formal name and trademark clearance and final adoption remain open.
+12,Deliverable present,1,product/product-and-design.md
+12,Documented or implemented behaviour inspected,1,product/product-and-design.md
+12,Supporting test or evidence inspected,1,release/requirements-detail.csv
+12,Coverage or release condition reached,1,No open condition in this deliverable scope
+13,Deliverable present,1,dist/shell.js
+13,Documented or implemented behaviour inspected,1,dist/shell.js
+13,Supporting test or evidence inspected,1,tests/site_checks.py
+13,Coverage or release condition reached,1,No open condition in this deliverable scope
+14,Deliverable present,1,dist/style.css
+14,Documented or implemented behaviour inspected,1,dist/style.css
+14,Supporting test or evidence inspected,1,release/browser-review.md
+14,Coverage or release condition reached,1,No open condition in this deliverable scope
+15,Deliverable present,1,product/responsive-wireframes.pdf
+15,Documented or implemented behaviour inspected,1,product/responsive-wireframes.pdf
+15,Supporting test or evidence inspected,1,release/browser-review.md
+15,Coverage or release condition reached,0,Physical-device and user field testing remain open.
+16,Deliverable present,1,atlas/README.md
+16,Documented or implemented behaviour inspected,1,atlas/README.md
+16,Supporting test or evidence inspected,1,atlas/test_atlas.py
+16,Coverage or release condition reached,1,No open condition in this deliverable scope
+17,Deliverable present,1,dist/index.html
+17,Documented or implemented behaviour inspected,1,dist/index.html
+17,Supporting test or evidence inspected,1,tests/site_checks.py
+17,Coverage or release condition reached,1,No open condition in this deliverable scope
+18,Deliverable present,1,editorial/publication.py
+18,Documented or implemented behaviour inspected,1,editorial/publication.py
+18,Supporting test or evidence inspected,1,editorial/test_editorial.py
+18,Coverage or release condition reached,0,Private newsroom has not been hosted with real staff accounts.
+19,Deliverable present,1,editorial/migrations
+19,Documented or implemented behaviour inspected,1,editorial/migrations
+19,Supporting test or evidence inspected,1,editorial/test_editorial.py
+19,Coverage or release condition reached,1,No open condition in this deliverable scope
+20,Deliverable present,1,dist/data/atlas-boundaries.geojson
+20,Documented or implemented behaviour inspected,1,dist/data/atlas-boundaries.geojson
+20,Supporting test or evidence inspected,1,atlas/test_atlas.py
+20,Coverage or release condition reached,0,The published inventory is a sourced selection and is geographically generalised.
+21,Deliverable present,1,editorial/intake.py
+21,Documented or implemented behaviour inspected,1,editorial/intake.py
+21,Supporting test or evidence inspected,1,editorial/test_editorial.py
+21,Coverage or release condition reached,0,"A production host, source-check timer and operations monitoring have not been commissioned."
+22,Deliverable present,1,dist/model-engine.mjs
+22,Documented or implemented behaviour inspected,1,dist/model-engine.mjs
+22,Supporting test or evidence inspected,1,models/test-models.mjs
+22,Coverage or release condition reached,1,No open condition in this deliverable scope
+23,Deliverable present,1,editorial/admin
+23,Documented or implemented behaviour inspected,1,editorial/admin
+23,Supporting test or evidence inspected,1,editorial/ASSESSMENT.md
+23,Coverage or release condition reached,0,Tenant identities and graphical end-to-end verification on the intended staff host remain open.
+24,Deliverable present,1,editorial/API.md
+24,Documented or implemented behaviour inspected,1,editorial/API.md
+24,Supporting test or evidence inspected,1,editorial/test_editorial.py
+24,Coverage or release condition reached,1,No open condition in this deliverable scope
+25,Deliverable present,1,product/technical-architecture.md
+25,Documented or implemented behaviour inspected,1,product/technical-architecture.md
+25,Supporting test or evidence inspected,1,editorial/README.md
+25,Coverage or release condition reached,1,No open condition in this deliverable scope
+26,Deliverable present,1,tests/site_checks.py
+26,Documented or implemented behaviour inspected,1,tests/site_checks.py
+26,Supporting test or evidence inspected,1,release/test-results.txt
+26,Coverage or release condition reached,0,An independent multi-engine and assistive-technology suite remains open.
+27,Deliverable present,1,editorial/ASSESSMENT.md
+27,Documented or implemented behaviour inspected,1,editorial/ASSESSMENT.md
+27,Supporting test or evidence inspected,1,release/browser-review.md
+27,Coverage or release condition reached,0,"Independent deployment security, WCAG and actual-device network performance review is outstanding."
+28,Deliverable present,1,release/operating-guide.md
+28,Documented or implemented behaviour inspected,1,release/operating-guide.md
+28,Supporting test or evidence inspected,1,editorial/ops/host-setup.md
+28,Coverage or release condition reached,0,"Off-host backup, monitoring and production restoration rehearsal remain open."
+29,Deliverable present,1,institution/podcast-production-pack.md
+29,Documented or implemented behaviour inspected,1,institution/podcast-production-pack.md
+29,Supporting test or evidence inspected,1,dist/data/media.json
+29,Coverage or release condition reached,1,No open condition in this deliverable scope
+30,Deliverable present,1,dist/data/media.json
+30,Documented or implemented behaviour inspected,1,dist/data/media.json
+30,Supporting test or evidence inspected,1,tests/site_checks.py
+30,Coverage or release condition reached,1,No open condition in this deliverable scope
+31,Deliverable present,1,institution/PowerLens_Podcast_Handbook.docx
+31,Documented or implemented behaviour inspected,1,institution/PowerLens_Podcast_Handbook.docx
+31,Supporting test or evidence inspected,1,dist/data/media.json
+31,Coverage or release condition reached,1,No open condition in this deliverable scope
+32,Deliverable present,1,institution/editorial-calendar.csv
+32,Documented or implemented behaviour inspected,1,institution/editorial-calendar.csv
+32,Supporting test or evidence inspected,1,dist/data/media.json
+32,Coverage or release condition reached,1,No open condition in this deliverable scope
+33,Deliverable present,1,institution/launch-and-partnerships.md
+33,Documented or implemented behaviour inspected,1,institution/launch-and-partnerships.md
+33,Supporting test or evidence inspected,1,institution/institution-media-sources.csv
+33,Coverage or release condition reached,1,No open condition in this deliverable scope
+34,Deliverable present,1,institution/launch-and-partnerships.md
+34,Documented or implemented behaviour inspected,1,institution/launch-and-partnerships.md
+34,Supporting test or evidence inspected,1,institution/ownership-and-editorial-charter.md
+34,Coverage or release condition reached,1,No open condition in this deliverable scope
+35,Deliverable present,1,institution/PowerLens_Operating_Budget.xlsx
+35,Documented or implemented behaviour inspected,1,institution/PowerLens_Operating_Budget.xlsx
+35,Supporting test or evidence inspected,1,institution/budget-summary.csv
+35,Coverage or release condition reached,1,No open condition in this deliverable scope
+36,Deliverable present,1,institution/PowerLens_Operations_Handbook.docx
+36,Documented or implemented behaviour inspected,1,institution/PowerLens_Operations_Handbook.docx
+36,Supporting test or evidence inspected,1,institution/launch-and-partnerships.md
+36,Coverage or release condition reached,1,No open condition in this deliverable scope
+37,Deliverable present,1,release/operating-guide.md
+37,Documented or implemented behaviour inspected,1,release/operating-guide.md
+37,Supporting test or evidence inspected,1,institution/launch-and-partnerships.md
+37,Coverage or release condition reached,1,No open condition in this deliverable scope

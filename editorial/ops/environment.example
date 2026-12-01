@@ -1,0 +1,3 @@
+POWERLENS_DB=/var/lib/powerlens-editorial/editorial.sqlite
+SITE_ORIGIN=https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site
+PYTHONDONTWRITEBYTECODE=1

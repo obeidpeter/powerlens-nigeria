@@ -1,0 +1,52 @@
+scenario,kind,group,driver,unit,unit_rate_ngn_2027,qty_2027,qty_2028,qty_2029,basis
+Low,cost,oneoff,Initial development and deployment engineering,day,80000,24,0,0,"Initial build, migration, release and independent acceptance. Cash cost for a team reproducing or commissioning the first release. Set to zero for verified sunk or donated work."
+Low,cost,oneoff,"Audio kit, workstation and backup power allowance",kit,550000,1,0,0,Get local equipment quotations. Use existing kit if available and authorized.
+Low,cost,editorial,Managing editor and research oversight,person-month,390000,12,12,12,Loaded planning fee including leave or contract cover. Confirm engagement and payroll treatment.
+Low,cost,editorial,Researchers and data editors,person-month,320000,6,9,12,"Research, review, data entry, source reconciliation and maps. Low case combines part-time contracts."
+Low,cost,technical,Engineering maintenance and security,day,80000,18,24,24,"Test, patch, restore, resolve feed failures and maintain access controls."
+Low,cost,editorial,"Freelance reporting, travel and fact checks",commission,110000,12,12,18,"Per field item, local travel and fact-checking fees. Include travel safety and accessibility in quote."
+Low,cost,media,"Audio editing, captioning and transcript review",episode,85000,12,18,20,"Allowance per produced episode, including accessible transcript. Low case defers eight of the twenty concepts initially."
+Low,cost,media,Documentary production,production,500000,0,0,1,"Location permissions, production crew, postproduction and captions."
+Low,cost,technical,"Hosting, delivery and backups",month,45000,12,12,12,"Planning envelope for server, asset delivery, storage, bandwidth and offsite backups. Check usage and currency exposure monthly."
+Low,cost,technical,"Data acquisition, tools and connectivity",month,60000,12,12,12,"Data bundles, research tools, archive storage and licensed material if authorized."
+Low,cost,governance,"Bookkeeping, review, legal and insurance",quarter,260000,4,4,4,Includes professional review. Taxes and employment costs must be re-estimated from actual entity status.
+Low,cost,outreach,"Partnerships, reader clinics and sales",month,120000,12,12,12,"Part-time relationship development, venue contributions, accessibility and follow-up; no rented head office assumed."
+Low,income,sponsorship,Series or educational underwriting,signed package,1200000,1,2,3,Net usable cash assumption per independently screened package. No contracts.
+Low,income,advertising,Contextual advertising slots,sold slot,180000,4,8,12,Fixed qualified placement. No programmatic volume assumed.
+Low,income,services,Methods training or research contracts,commission,450000,2,4,6,"Contract packs, methods clinics and optional briefings. Core research remains free."
+Low,income,grant,Eligible institutional grant receipts,award paid,3000000,0,1,1,Modelled cash assumption. Count restricted awards only for eligible work and after signed award and payment.
+Low,income,events,Paid institutional workshop places,seat,25000,0,16,30,Optional professional workshops. Free public events generate no revenue.
+Medium,cost,oneoff,Initial development and deployment engineering,day,110000,48,0,0,"Initial build, migration, release and independent acceptance. Cash cost for a team reproducing or commissioning the first release. Set to zero for verified sunk or donated work."
+Medium,cost,oneoff,"Audio kit, workstation and backup power allowance",kit,950000,2,0,0,Get local equipment quotations. Use existing kit if available and authorized.
+Medium,cost,editorial,Managing editor and research oversight,person-month,600000,12,12,12,Loaded planning fee including leave or contract cover. Confirm engagement and payroll treatment.
+Medium,cost,editorial,Researchers and data editors,person-month,420000,24,24,36,"Research, review, data entry, source reconciliation and maps. Low case combines part-time contracts."
+Medium,cost,technical,Engineering maintenance and security,day,110000,36,48,60,"Test, patch, restore, resolve feed failures and maintain access controls."
+Medium,cost,editorial,"Freelance reporting, travel and fact checks",commission,170000,24,36,48,"Per field item, local travel and fact-checking fees. Include travel safety and accessibility in quote."
+Medium,cost,media,"Audio editing, captioning and transcript review",episode,140000,20,24,30,"Allowance per produced episode, including accessible transcript. Low case defers eight of the twenty concepts initially."
+Medium,cost,media,Documentary production,production,950000,1,2,3,"Location permissions, production crew, postproduction and captions."
+Medium,cost,technical,"Hosting, delivery and backups",month,95000,12,12,12,"Planning envelope for server, asset delivery, storage, bandwidth and offsite backups. Check usage and currency exposure monthly."
+Medium,cost,technical,"Data acquisition, tools and connectivity",month,120000,12,12,12,"Data bundles, research tools, archive storage and licensed material if authorized."
+Medium,cost,governance,"Bookkeeping, review, legal and insurance",quarter,500000,4,4,4,Includes professional review. Taxes and employment costs must be re-estimated from actual entity status.
+Medium,cost,outreach,"Partnerships, reader clinics and sales",month,290000,12,12,12,"Part-time relationship development, venue contributions, accessibility and follow-up; no rented head office assumed."
+Medium,income,sponsorship,Series or educational underwriting,signed package,2300000,2,4,6,Net usable cash assumption per independently screened package. No contracts.
+Medium,income,advertising,Contextual advertising slots,sold slot,320000,8,16,24,Fixed qualified placement. No programmatic volume assumed.
+Medium,income,services,Methods training or research contracts,commission,850000,4,8,12,"Contract packs, methods clinics and optional briefings. Core research remains free."
+Medium,income,grant,Eligible institutional grant receipts,award paid,8500000,1,2,2,Modelled cash assumption. Count restricted awards only for eligible work and after signed award and payment.
+Medium,income,events,Paid institutional workshop places,seat,45000,20,40,60,Optional professional workshops. Free public events generate no revenue.
+Ambitious,cost,oneoff,Initial development and deployment engineering,day,150000,80,0,0,"Initial build, migration, release and independent acceptance. Cash cost for a team reproducing or commissioning the first release. Set to zero for verified sunk or donated work."
+Ambitious,cost,oneoff,"Audio kit, workstation and backup power allowance",kit,1600000,4,0,0,Get local equipment quotations. Use existing kit if available and authorized.
+Ambitious,cost,editorial,Managing editor and research oversight,person-month,800000,12,12,12,Loaded planning fee including leave or contract cover. Confirm engagement and payroll treatment.
+Ambitious,cost,editorial,Researchers and data editors,person-month,620000,48,60,72,"Research, review, data entry, source reconciliation and maps. Low case combines part-time contracts."
+Ambitious,cost,technical,Engineering maintenance and security,day,150000,96,120,144,"Test, patch, restore, resolve feed failures and maintain access controls."
+Ambitious,cost,editorial,"Freelance reporting, travel and fact checks",commission,230000,48,72,96,"Per field item, local travel and fact-checking fees. Include travel safety and accessibility in quote."
+Ambitious,cost,media,"Audio editing, captioning and transcript review",episode,230000,24,36,48,"Allowance per produced episode, including accessible transcript. Low case defers eight of the twenty concepts initially."
+Ambitious,cost,media,Documentary production,production,2600000,4,6,8,"Location permissions, production crew, postproduction and captions."
+Ambitious,cost,technical,"Hosting, delivery and backups",month,220000,12,12,12,"Planning envelope for server, asset delivery, storage, bandwidth and offsite backups. Check usage and currency exposure monthly."
+Ambitious,cost,technical,"Data acquisition, tools and connectivity",month,300000,12,12,12,"Data bundles, research tools, archive storage and licensed material if authorized."
+Ambitious,cost,governance,"Bookkeeping, review, legal and insurance",quarter,950000,4,4,4,Includes professional review. Taxes and employment costs must be re-estimated from actual entity status.
+Ambitious,cost,outreach,"Partnerships, reader clinics and sales",month,550000,24,24,24,"Part-time relationship development, venue contributions, accessibility and follow-up; no rented head office assumed."
+Ambitious,income,sponsorship,Series or educational underwriting,signed package,4500000,3,6,9,Net usable cash assumption per independently screened package. No contracts.
+Ambitious,income,advertising,Contextual advertising slots,sold slot,550000,12,24,36,Fixed qualified placement. No programmatic volume assumed.
+Ambitious,income,services,Methods training or research contracts,commission,1900000,6,12,18,"Contract packs, methods clinics and optional briefings. Core research remains free."
+Ambitious,income,grant,Eligible institutional grant receipts,award paid,16000000,2,3,4,Modelled cash assumption. Count restricted awards only for eligible work and after signed award and payment.
+Ambitious,income,events,Paid institutional workshop places,seat,70000,50,100,160,Optional professional workshops. Free public events generate no revenue.

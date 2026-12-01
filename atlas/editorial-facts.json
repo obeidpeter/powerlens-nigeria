@@ -1,0 +1,944 @@
+{
+  "sources": [
+    {
+      "id": "mics",
+      "title": "Nigeria 2021 MICS/NICS Survey Findings Report, table SR.2.1, PDF pp. 41–42",
+      "organisation": "NBS and UNICEF",
+      "url": "https://www.unicef.org/nigeria/media/6316/file/2021%20MICS%20full%20report%20.pdf#page=41",
+      "publication": "2022-08",
+      "period": "2021",
+      "accessed": "2026-12-01",
+      "geography": "36 states and FCT, partial Borno",
+      "units": "%",
+      "method": "Weighted survey. Member access and dwelling connection use different denominators.",
+      "limitations": "Borno covers only seven LGAs. Sampling error, unknowns and one-decimal rounding apply. The interview cannot measure service hours.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "census",
+      "title": "Annual Abstract of Statistics 2012, table 15",
+      "organisation": "NBS and National Population Commission",
+      "url": "https://nigerianstat.gov.ng/pdfuploads/annual_abstract_2012.pdf#page=37",
+      "publication": "2012 edition",
+      "period": "2006",
+      "accessed": "2026-12-01",
+      "geography": "37 jurisdictions",
+      "units": "persons",
+      "method": "Total male and female residents counted by jurisdiction.",
+      "limitations": "Historical census. Density divides this count by the area in the HDX state boundary file.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "pilot",
+      "title": "Nigeria Residential Energy Demand-Side Survey, report p. 52",
+      "organisation": "NBS",
+      "url": "https://nigerianstat.gov.ng/pdfuploads/NIGERIA_RESIDENTIAL_ENERGY_DEMAND_SIDE_SURVEY_2024.pdf#page=62",
+      "publication": "2024-08",
+      "period": "2024-04-19 to 2024-05-05",
+      "accessed": "2026-12-01",
+      "geography": "Nine selected states",
+      "units": "%",
+      "method": "Weighted dwelling connection, and any electricity in previous 30 days among connected households; billing type among supplied households.",
+      "limitations": "Selected states only. A single instance in 30 days can count as supply. The field instrument and period differ from MICS.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "boundary",
+      "title": "Nigeria subnational administrative boundaries, COD-AB v01",
+      "organisation": "OSGOF, Ehealth, UNCS, OCHA Nigeria, OCHA FIS and HDX",
+      "url": "https://data.humdata.org/dataset/cod-ab-nga",
+      "publication": "2019-04-17 valid for humanitarian use",
+      "period": "Reviewed 2025-10-30",
+      "accessed": "2026-12-01",
+      "geography": "Nigeria ADM1 and ADM2",
+      "units": "WGS84 longitude/latitude and km²",
+      "method": "Cartographic boundaries, simplified for display; areas copied from full-resolution source attributes.",
+      "limitations": "Boundaries illustrate administrative areas. Display generalisation can produce tiny gaps between independently simplified polygons.",
+      "classification": "Published reference geography",
+      "licence": "CC BY 3.0 IGO. https://creativecommons.org/licenses/by/3.0/igo/ . Derived, simplified, filtered and repackaged by PowerLens."
+    },
+    {
+      "id": "solar",
+      "title": "Global Solar Atlas 2.0, Nigeria annual PVOUT grid",
+      "organisation": "Solargis © 2019, World Bank Group, ESMAP",
+      "url": "https://globalsolaratlas.info/downloads/nigeria",
+      "publication": "2019-10",
+      "period": "1994–2018 long-term model",
+      "accessed": "2026-12-01",
+      "geography": "Nigeria, valid raster cells within state polygons",
+      "units": "kWh/kWp/year",
+      "method": "Area-weighted mean modelled annual yield for an optimally tilted free-standing plant. Centre-in-polygon and cosine-latitude weights.",
+      "limitations": "Land-area average does not account for roof orientation, local shading, financing or particular battery systems. Missing coastal cells excluded.",
+      "classification": "Calculated from modelled resource",
+      "licence": "CC BY 4.0 with World Bank dispute-resolution provision in original raster metadata. PowerLens computed state summaries. https://creativecommons.org/licenses/by/4.0/"
+    },
+    {
+      "id": "night",
+      "title": "Black Marble flat maps, grayscale nighttime composites",
+      "organisation": "NASA Earth Observatory, NASA/NOAA Suomi NPP VIIRS",
+      "url": "https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/",
+      "publication": "2017 release",
+      "period": "2012 and 2016",
+      "accessed": "2026-12-01",
+      "geography": "Nigeria crop from published 3 km global composites",
+      "units": "display brightness",
+      "method": "Earth Observatory composited night imagery. PowerLens cropped the published grayscale maps to the same WGS84 extent.",
+      "limitations": "Illumination includes flaring and several light sources. Atmospheric effects and imagery processing limit year-to-year interpretation. Direct household access, outages and supply are outside its scope.",
+      "classification": "Satellite-derived illustration",
+      "licence": "NASA media usage guidelines. Attribution retained. https://www.nasa.gov/nasa-brand-center/images-and-media/"
+    },
+    {
+      "id": "generation",
+      "title": "NERC Annual Report 2024, table 4.3",
+      "organisation": "NERC",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report.pdf#page=92",
+      "publication": "2025-07",
+      "period": "2024-12",
+      "accessed": "2026-12-01",
+      "geography": "Selected Nigerian grid-connected plants, host state",
+      "units": "MW nameplate",
+      "method": "Selected unambiguous state rows. Nameplate is rated installed capacity.",
+      "limitations": "Register differs from annual report for some plants. Selected rows only. Excluded unclear state labels and conflicting site assignments. Does not allocate output to local customers.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "distribution",
+      "title": "Meter Acquisition Fund tranche C order, schedule 2",
+      "organisation": "NERC",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/11/ORDER-ON-OPERATIONALISATION-OF-MAF-TRANCHE-C.pdf#page=8",
+      "publication": "2026-11",
+      "period": "2026-11 schedule",
+      "accessed": "2026-12-01",
+      "geography": "DisCo operational areas",
+      "units": "state overlap",
+      "method": "Names for which an operational-area row exists. Read together with the 2024 licence table and Eko operating area.",
+      "limitations": "A state can overlap several companies. Local subsidiaries, isolated operators and exact street boundaries are outside this table. Reports are dated snapshots.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "aba",
+      "title": "NERC Annual Report 2024, table 4.4",
+      "organisation": "NERC",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report.pdf#page=94",
+      "publication": "2025-07",
+      "period": "2024-12",
+      "accessed": "2026-12-01",
+      "geography": "Aba ring-fenced area",
+      "units": "licence area",
+      "method": "Annual report lists nine LGAs for Aba Power.",
+      "limitations": "Shows that franchise areas can occupy a subset of a state.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "eko",
+      "title": "Eko Distribution operating area",
+      "organisation": "Eko Electricity Distribution",
+      "url": "https://ekedp.com/our-operations",
+      "publication": "Undated",
+      "period": "Operating area description",
+      "accessed": "2026-12-01",
+      "geography": "Lagos and Ogun",
+      "units": "licence area",
+      "method": "Operator identifies southern Lagos and part of Ogun.",
+      "limitations": "Exact catchments and state subsidiaries require address-specific checks.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "transfer",
+      "title": "States confirmed as having transitioned to state regulation",
+      "organisation": "NERC",
+      "url": "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/",
+      "publication": "2026-05-04",
+      "period": "2024-10 to 2026-02",
+      "accessed": "2026-12-01",
+      "geography": "15 named states",
+      "units": "dates",
+      "method": "NERC confirmation of effective transitions.",
+      "limitations": "Snapshot of cases independently reviewed, separate from order issuance.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "gombe",
+      "title": "Gombe transfer order",
+      "organisation": "NERC",
+      "url": "https://nerc.gov.ng/media/transfer-of-regulatory-oversight-of-the-electricity-market-in-gombe-state-to-goserc/",
+      "publication": "2026-01-07",
+      "period": "2026 order",
+      "accessed": "2026-12-01",
+      "geography": "Gombe",
+      "units": "date",
+      "method": "Order and scheduled transfer date.",
+      "limitations": "Publication establishes the order, not execution of every milestone.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "akwa",
+      "title": "Akwa Ibom transfer order",
+      "organisation": "NERC",
+      "url": "https://nerc.gov.ng/media/transfer-order-of-regulatory-oversight-to-akwa-ibom-state-electricity-regulatory-commission-akserc/",
+      "publication": "2026-08-19",
+      "period": "2026 order",
+      "accessed": "2026-12-01",
+      "geography": "Akwa Ibom",
+      "units": "date",
+      "method": "Order publication.",
+      "limitations": "Separate completion evidence required.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "eep",
+      "title": "EEP phase II programme brochure, printed p. 11",
+      "organisation": "REA",
+      "url": "https://nep.rea.gov.ng/assets/docs/university-of-abuja-commissioning/brochure.pdf#page=12",
+      "publication": "2026 brochure",
+      "period": "Phase II",
+      "accessed": "2026-12-01",
+      "geography": "Seven host jurisdictions",
+      "units": "programme inclusion",
+      "method": "State-level record of campus project portfolio.",
+      "limitations": "Reported inclusion distinct from commissioning, output and uptime.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "dares",
+      "title": "DARES mini-grid component, public institutions solar programme",
+      "organisation": "REA",
+      "url": "https://nep.rea.gov.ng/mini-grid.html",
+      "publication": "Undated",
+      "period": "Project selection",
+      "accessed": "2026-12-01",
+      "geography": "Four host jurisdictions",
+      "units": "selection",
+      "method": "State-level aggregation of selected institutions.",
+      "limitations": "Selection does not establish installation or operation.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "mini",
+      "title": "ESMAP Global Facility on Mini Grids",
+      "organisation": "World Bank",
+      "url": "https://www.worldbank.org/en/results/2020/11/11/esmap-global-facility-on-mini-grids-scaling-up-mini-grid-markets-to-provide-electricity-to-half-a-billion-people-by-2030",
+      "publication": "2020-11-11",
+      "period": "2019-12",
+      "accessed": "2026-12-01",
+      "geography": "Niger State",
+      "units": "milestone",
+      "method": "Documented commissioning example.",
+      "limitations": "Selected project, without more recent operating verification.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "jica",
+      "title": "Lagos and Ogun Power Transmission System Improvement Project loan agreement",
+      "organisation": "JICA",
+      "url": "https://www.jica.go.jp/english/information/press/2022/20221216_21.html",
+      "publication": "2022-12-16",
+      "period": "2022-12-15",
+      "accessed": "2026-12-01",
+      "geography": "Lagos and Ogun",
+      "units": "milestone",
+      "method": "JICA identifies two participating states and industrial hub.",
+      "limitations": "Loan signing proves finance agreement, with no delivery inference.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "wapp",
+      "title": "North Core interconnection project, Nigerian section resettlement action plan",
+      "organisation": "World Bank and TCN",
+      "url": "https://documents1.worldbank.org/curated/en/099182503072325511/pdf/P16293301d7e5d0f095c10c5bd4f1e84e7.pdf",
+      "publication": "2023",
+      "period": "2023",
+      "accessed": "2026-12-01",
+      "geography": "Kebbi",
+      "units": "project footprint",
+      "method": "State-level project documentation.",
+      "limitations": "Planning document does not certify commissioning.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "stations",
+      "title": "Nigeria Electricity Transmission Project restructuring paper, table 1",
+      "organisation": "World Bank",
+      "url": "https://documents1.worldbank.org/curated/en/099120224072031864/pdf/P1463301da431f0511a37a169d96d232866.pdf#page=7",
+      "publication": "2024-12",
+      "period": "2024 status review",
+      "accessed": "2026-12-01",
+      "geography": "Selected states in P146330",
+      "units": "milestone",
+      "method": "A state is flagged where a clearly identified commission record appears in the project report.",
+      "limitations": "Selected unambiguous entries only. Inconsistent state names are excluded. No total state inventory or present operating claim.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "gas",
+      "title": "AKK environmental impact assessment, project overview",
+      "organisation": "Federal Ministry of Environment and NNPC",
+      "url": "https://ead.gov.ng/wp-content/uploads/2025/03/AKK-EIA-Report.pdf#page=27",
+      "publication": "2015 assessment",
+      "period": "Proposed Phase I project",
+      "accessed": "2026-12-01",
+      "geography": "Five host jurisdictions",
+      "units": "project footprint",
+      "method": "Public environmental assessment identifies the participating jurisdictions.",
+      "limitations": "Footprint is a planning record. It cannot establish current gas volumes or service.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "nep-nasarawa",
+      "title": "Five isolated solar hybrid mini-grids",
+      "organisation": "REA",
+      "url": "https://nep.rea.gov.ng/posts/view.php?slug=fg-commissions-1-15mw-of-combined-solar-hybrid-mini-grid-capacity-across-five-nasarawa-communities-advances-rural-econom",
+      "publication": "2026-11-05",
+      "period": "2026-11-05",
+      "accessed": "2026-12-01",
+      "geography": "Nasarawa",
+      "units": "historical milestone",
+      "method": "State-level editorial extraction of the documented event.",
+      "limitations": "Milestone evidence cannot verify current service hours or statewide project coverage.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Factual milestone summarised with attribution."
+    },
+    {
+      "id": "nep-ogun",
+      "title": "Interconnected solar hybrid mini-grid",
+      "organisation": "REA",
+      "url": "https://nep.rea.gov.ng/posts/view.php?slug=feature-article-beyond-power-supply",
+      "publication": "2026-01-28",
+      "period": "2026-01-28",
+      "accessed": "2026-12-01",
+      "geography": "Ogun",
+      "units": "historical milestone",
+      "method": "State-level editorial extraction of the documented event.",
+      "limitations": "Milestone evidence cannot verify current service hours or statewide project coverage.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Factual milestone summarised with attribution."
+    },
+    {
+      "id": "dares-grant",
+      "title": "DARES isolated mini-grid programme",
+      "organisation": "REA",
+      "url": "https://nep.rea.gov.ng/posts/news_2ND_PBG_GRANT_SIGNING_FOR_NIGERIA_DARES.html",
+      "publication": "2025-06-27",
+      "period": "2025-06-27",
+      "accessed": "2026-12-01",
+      "geography": "Oyo, Delta, Bayelsa, Imo, Rivers, Abia, Cross River",
+      "units": "historical milestone",
+      "method": "State-level editorial extraction of the documented event.",
+      "limitations": "Milestone evidence cannot verify current service hours or statewide project coverage.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Factual milestone summarised with attribution."
+    },
+    {
+      "id": "wind",
+      "title": "Katsina wind farm rehabilitation proposal",
+      "organisation": "Federal Ministry of Information and National Orientation",
+      "url": "https://fmino.gov.ng/abandoned-project-ktsg-revamps-10mw-lambar-rimi-wind-project/",
+      "publication": "2024-12-01",
+      "period": "2024-12-01",
+      "accessed": "2026-12-01",
+      "geography": "Katsina",
+      "units": "historical milestone",
+      "method": "State-level editorial extraction of the documented event.",
+      "limitations": "Milestone evidence cannot verify current service hours or statewide project coverage.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Factual milestone summarised with attribution."
+    },
+    {
+      "id": "settlements",
+      "title": "GRID3 NGA Settlement Extents v4.1",
+      "organisation": "CIESIN, Columbia University / GRID3",
+      "url": "https://data.humdata.org/dataset/debb5cee-855b-433f-acc0-6a8127cd8805",
+      "publication": "2026-08",
+      "period": "August 2026 dataset release",
+      "accessed": "2026-12-01",
+      "geography": "37 Nigerian jurisdictions",
+      "units": "mapped blocks and km²",
+      "method": "Sum of block surface area by morphology for blocks wholly contained in each simplified state polygon. Shares use total classified settlement block area in that state.",
+      "limitations": "Blocks crossing the generalised state boundary are excluded. Morphological classes and administrative urban or rural designations have distinct definitions. No ownership, service connection or electricity use is inferred.",
+      "classification": "Calculated geographic indicators",
+      "licence": "Separate derivatives CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/ . CIESIN, Columbia University (2026), GRID3 NGA Settlement Extents v4.1. PowerLens spatial aggregation."
+    },
+    {
+      "id": "q2transfer",
+      "title": "NERC 2026 second-quarter report, printed p. 59",
+      "organisation": "NERC",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf#page=66",
+      "publication": "2026-09",
+      "period": "End of 2026 Q2",
+      "accessed": "2026-12-01",
+      "geography": "16 named states",
+      "units": "milestone status",
+      "method": "NERC explicitly lists the jurisdictions whose regulatory transfer it had completed at the reporting cut-off.",
+      "limitations": "The date is the confirmation cut-off. Operational readiness and the exact individual effective date require separate evidence.",
+      "classification": "Official publication",
+      "licence": "Publisher retains rights. Original figures or milestone summaries with attribution. Link to publisher for full text."
+    },
+    {
+      "id": "terrain",
+      "title": "ETOPO1 global relief model, 1 arc-minute source",
+      "organisation": "NOAA NGDC, Amante and Eakins",
+      "url": "https://doi.org/10.7289/V5C8276M",
+      "publication": "2009",
+      "period": "2009 source compilation",
+      "accessed": "2026-12-01",
+      "geography": "Nigeria and immediate regional context",
+      "units": "metres above sea level",
+      "method": "Sample the published grid every 15 arc minutes in latitude and longitude. Triangulate the samples and clip to Nigerian state outlines for display.",
+      "limitations": "Quarter-degree spacing smooths local relief and misses narrow valleys or peaks. Vertical scale is exaggerated in the oblique view. Unsuitable for site design, flood modelling or power routing.",
+      "classification": "Published geographic reference",
+      "licence": "NOAA public-domain data. Amante and Eakins (2009), DOI 10.7289/V5C8276M. PowerLens resampled, triangulated and clipped the grid."
+    }
+  ],
+  "territories": {
+    "Aba Power (ring-fenced area)": [
+      "Abia"
+    ],
+    "Abuja DisCo": [
+      "Federal Capital Territory",
+      "Kogi",
+      "Nasarawa",
+      "Niger"
+    ],
+    "Benin DisCo": [
+      "Delta",
+      "Edo",
+      "Ekiti",
+      "Ondo"
+    ],
+    "Eko DisCo": [
+      "Lagos",
+      "Ogun"
+    ],
+    "Enugu DisCo": [
+      "Abia",
+      "Anambra",
+      "Ebonyi",
+      "Enugu",
+      "Imo"
+    ],
+    "Ibadan DisCo": [
+      "Ekiti",
+      "Kogi",
+      "Kwara",
+      "Niger",
+      "Ogun",
+      "Osun",
+      "Oyo"
+    ],
+    "Ikeja Electric": [
+      "Lagos",
+      "Ogun"
+    ],
+    "Jos DisCo": [
+      "Bauchi",
+      "Benue",
+      "Gombe",
+      "Plateau"
+    ],
+    "Kaduna DisCo": [
+      "Kaduna",
+      "Kebbi",
+      "Sokoto",
+      "Zamfara"
+    ],
+    "Kano DisCo": [
+      "Jigawa",
+      "Kano",
+      "Katsina"
+    ],
+    "Port Harcourt DisCo": [
+      "Akwa Ibom",
+      "Bayelsa",
+      "Cross River",
+      "Rivers"
+    ],
+    "Yola DisCo": [
+      "Adamawa",
+      "Borno",
+      "Taraba",
+      "Yobe"
+    ]
+  },
+  "zones": {
+    "North Central": [
+      "Benue",
+      "Federal Capital Territory",
+      "Kogi",
+      "Kwara",
+      "Nasarawa",
+      "Niger",
+      "Plateau"
+    ],
+    "North East": [
+      "Adamawa",
+      "Bauchi",
+      "Borno",
+      "Gombe",
+      "Taraba",
+      "Yobe"
+    ],
+    "North West": [
+      "Jigawa",
+      "Kaduna",
+      "Kano",
+      "Katsina",
+      "Kebbi",
+      "Sokoto",
+      "Zamfara"
+    ],
+    "South East": [
+      "Abia",
+      "Anambra",
+      "Ebonyi",
+      "Enugu",
+      "Imo"
+    ],
+    "South South": [
+      "Akwa Ibom",
+      "Bayelsa",
+      "Cross River",
+      "Delta",
+      "Edo",
+      "Rivers"
+    ],
+    "South West": [
+      "Ekiti",
+      "Lagos",
+      "Ogun",
+      "Ondo",
+      "Osun",
+      "Oyo"
+    ]
+  },
+  "transfers": {
+    "Enugu": {
+      "date": "2024-10-22",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Ekiti": {
+      "date": "2024-10-22",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Ondo": {
+      "date": "2024-10-23",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Imo": {
+      "date": "2024-12-31",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Oyo": {
+      "date": "2025-02-05",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Edo": {
+      "date": "2025-02-20",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Kogi": {
+      "date": "2025-03-12",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Lagos": {
+      "date": "2025-06-04",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Ogun": {
+      "date": "2025-06-23",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Niger": {
+      "date": "2025-07-09",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Plateau": {
+      "date": "2025-09-12",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Abia": {
+      "date": "2025-12-24",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Nasarawa": {
+      "date": "2026-02-03",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Anambra": {
+      "date": "2026-01-01",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Bayelsa": {
+      "date": "2026-02-20",
+      "status": "Transition confirmed",
+      "source": "transfer"
+    },
+    "Gombe": {
+      "status": "Transition confirmed",
+      "date": "by 2026-06-30",
+      "source": "q2transfer"
+    },
+    "Akwa Ibom": {
+      "date": "2026-08-19",
+      "status": "Transfer order published",
+      "source": "akwa"
+    }
+  },
+  "plants": [
+    {
+      "name": "Alaoji",
+      "state": "Abia",
+      "mw": 500,
+      "fuel": "gas"
+    },
+    {
+      "name": "Ibom Power",
+      "state": "Akwa Ibom",
+      "mw": 190,
+      "fuel": "gas"
+    },
+    {
+      "name": "Odukpani",
+      "state": "Cross River",
+      "mw": 625,
+      "fuel": "gas"
+    },
+    {
+      "name": "Okpai",
+      "state": "Delta",
+      "mw": 480,
+      "fuel": "gas"
+    },
+    {
+      "name": "Sapele ST",
+      "state": "Delta",
+      "mw": 720,
+      "fuel": "gas"
+    },
+    {
+      "name": "Sapele GT NIPP",
+      "state": "Delta",
+      "mw": 500,
+      "fuel": "gas"
+    },
+    {
+      "name": "Delta Gas",
+      "state": "Delta",
+      "mw": 900,
+      "fuel": "gas"
+    },
+    {
+      "name": "Ihovbor NIPP",
+      "state": "Edo",
+      "mw": 500,
+      "fuel": "gas"
+    },
+    {
+      "name": "Geregu",
+      "state": "Kogi",
+      "mw": 435,
+      "fuel": "gas"
+    },
+    {
+      "name": "Geregu NIPP",
+      "state": "Kogi",
+      "mw": 435,
+      "fuel": "gas"
+    },
+    {
+      "name": "Egbin",
+      "state": "Lagos",
+      "mw": 1320,
+      "fuel": "gas"
+    },
+    {
+      "name": "AES",
+      "state": "Lagos",
+      "mw": 294,
+      "fuel": "gas"
+    },
+    {
+      "name": "Olorunsogo",
+      "state": "Ogun",
+      "mw": 335,
+      "fuel": "gas"
+    },
+    {
+      "name": "Olorunsogo NIPP",
+      "state": "Ogun",
+      "mw": 750,
+      "fuel": "gas"
+    },
+    {
+      "name": "Omotosho",
+      "state": "Ondo",
+      "mw": 335,
+      "fuel": "gas"
+    },
+    {
+      "name": "Omotosho NIPP",
+      "state": "Ondo",
+      "mw": 500,
+      "fuel": "gas"
+    },
+    {
+      "name": "Afam IV–V",
+      "state": "Rivers",
+      "mw": 726,
+      "fuel": "gas"
+    },
+    {
+      "name": "Afam VI",
+      "state": "Rivers",
+      "mw": 650,
+      "fuel": "gas"
+    },
+    {
+      "name": "Omoku",
+      "state": "Rivers",
+      "mw": 150,
+      "fuel": "gas"
+    },
+    {
+      "name": "Trans Amadi",
+      "state": "Rivers",
+      "mw": 100,
+      "fuel": "gas"
+    },
+    {
+      "name": "Rivers IPP",
+      "state": "Rivers",
+      "mw": 180,
+      "fuel": "gas"
+    },
+    {
+      "name": "Dadin Kowa",
+      "state": "Gombe",
+      "mw": 40,
+      "fuel": "hydro"
+    },
+    {
+      "name": "Kainji",
+      "state": "Niger",
+      "mw": 760,
+      "fuel": "hydro"
+    },
+    {
+      "name": "Jebba",
+      "state": "Niger",
+      "mw": 578,
+      "fuel": "hydro"
+    },
+    {
+      "name": "Shiroro",
+      "state": "Niger",
+      "mw": 600,
+      "fuel": "hydro"
+    },
+    {
+      "name": "Zungeru",
+      "state": "Niger",
+      "mw": 700,
+      "fuel": "hydro"
+    }
+  ],
+  "projects": [
+    {
+      "layer": "solar",
+      "title": "Energizing Education Programme, phase II",
+      "status": "Listed in programme portfolio",
+      "period": "Phase II",
+      "source": "eep",
+      "states": [
+        "Federal Capital Territory",
+        "Kaduna",
+        "Abia",
+        "Cross River",
+        "Ogun",
+        "Borno",
+        "Yobe"
+      ]
+    },
+    {
+      "layer": "solar",
+      "title": "DARES public institution solar programme",
+      "status": "Institution selected",
+      "period": "DARES programme",
+      "source": "dares",
+      "states": [
+        "Kwara",
+        "Ekiti",
+        "Kano",
+        "Gombe"
+      ]
+    },
+    {
+      "layer": "mini",
+      "title": "Community solar hybrid mini-grid",
+      "status": "Commissioning reported",
+      "period": "2019-12",
+      "source": "mini",
+      "states": [
+        "Niger"
+      ]
+    },
+    {
+      "layer": "hub",
+      "title": "Lagos–Ogun industrial hub",
+      "status": "Identified in loan agreement",
+      "period": "2022-12-15",
+      "source": "jica",
+      "states": [
+        "Lagos",
+        "Ogun"
+      ]
+    },
+    {
+      "layer": "line",
+      "title": "Lagos and Ogun transmission improvements",
+      "status": "Loan agreement signed",
+      "period": "2022-12-15",
+      "source": "jica",
+      "states": [
+        "Lagos",
+        "Ogun"
+      ]
+    },
+    {
+      "layer": "line",
+      "title": "North Core interconnector, Nigerian component",
+      "status": "Resettlement plan published",
+      "period": "2023",
+      "source": "wapp",
+      "states": [
+        "Kebbi"
+      ]
+    },
+    {
+      "layer": "station",
+      "title": "Electricity Transmission Project substation upgrades",
+      "status": "Commissioned works reported",
+      "period": "2024 restructuring paper",
+      "source": "stations",
+      "states": [
+        "Ogun",
+        "Lagos",
+        "Kano",
+        "Katsina",
+        "Edo",
+        "Kwara",
+        "Gombe",
+        "Ondo",
+        "Rivers",
+        "Enugu",
+        "Federal Capital Territory",
+        "Yobe",
+        "Abia",
+        "Benue",
+        "Borno"
+      ]
+    },
+    {
+      "layer": "pipeline",
+      "title": "AKK gas project footprint",
+      "status": "Environmental assessment published",
+      "period": "2015 assessment",
+      "source": "gas",
+      "states": [
+        "Kogi",
+        "Federal Capital Territory",
+        "Niger",
+        "Kaduna",
+        "Kano"
+      ]
+    },
+    {
+      "layer": "mini",
+      "title": "Five isolated solar hybrid mini-grids",
+      "states": [
+        "Nasarawa"
+      ],
+      "status": "Commissioning reported",
+      "period": "2026-11-05",
+      "source": "nep-nasarawa"
+    },
+    {
+      "layer": "mini",
+      "title": "Interconnected solar hybrid mini-grid",
+      "states": [
+        "Ogun"
+      ],
+      "status": "Project assessment visit",
+      "period": "2026-01-28",
+      "source": "nep-ogun"
+    },
+    {
+      "layer": "mini",
+      "title": "DARES isolated mini-grid programme",
+      "states": [
+        "Oyo",
+        "Delta",
+        "Bayelsa",
+        "Imo",
+        "Rivers",
+        "Abia",
+        "Cross River"
+      ],
+      "status": "Grant agreements signed",
+      "period": "2025-06-27",
+      "source": "dares-grant"
+    },
+    {
+      "layer": "wind",
+      "title": "Katsina wind farm rehabilitation proposal",
+      "states": [
+        "Katsina"
+      ],
+      "status": "Rehabilitation plan announced",
+      "period": "2024-12-01",
+      "source": "wind"
+    }
+  ],
+  "gaps": {
+    "Current population": "The atlas uses the published 2006 census by state. A comparable contemporary population series needs a dated estimation method.",
+    "Urban and rural access within this state": "The MICS state table supplies an overall state result. National urban and rural values cannot be divided among states.",
+    "Average daily supply hours and outages": "The selected sources do not supply comparable state-level service logs. The nine-state question records any supply in 30 days.",
+    "Total and industrial electricity demand": "Contracted load, unserved demand and delivered energy require separate coverage and units.",
+    "Available or actual generation by state": "The licensed-plant selection identifies historical nameplate capacity. Dispatch and consumption have different boundaries.",
+    "Metered and unmetered customer counts": "NERC series primarily use DisCos. The nine-state billing survey describes households using particular billing systems.",
+    "Electricity tariff for a particular customer": "Price depends on provider, billing period, tariff class and applicable order. There is no single statewide price.",
+    "Statewide distribution, substation and mini-grid totals": "Selected public projects establish documented activity. A reconciled, dated complete inventory is unavailable.",
+    "State industrial demand and settlements by urban/rural class": "The GRID3 layer describes built-up, small-settlement and hamlet morphology. Administrative urban/rural population and industrial electricity demand require other evidence.",
+    "State legislation and regulatory institution details": "The atlas shows selected dated transition evidence. Current state law, authority names, commencement and licence boundaries require jurisdiction-by-jurisdiction verification."
+  }
+}

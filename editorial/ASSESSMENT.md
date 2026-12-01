@@ -1,0 +1,37 @@
+# Editorial service release assessment
+
+**Scope and date.** On 1 December 2026, the private Python/SQLite newsroom, its HTTP API, static publication output and the World Bank intake were evaluated locally. The hosted public edition uses static content and has no remote staff login. Tenant-specific infrastructure, identity recovery, scheduled jobs, off-host backups and staff assignment require the operator named in the deployment runbook.
+
+## Results
+
+| Check | Result and evidence |
+| --- | --- |
+| Anonymous or revoked account | API denied access. Rotation invalidated old token. Tests cover authentication, role restrictions and administrator-only routes. |
+| Independent approval | Submitting editor cannot approve their own revision. Competing approvals return a conflict; historical restoration requires a fresh second reviewer. |
+| Audit and publication boundary | Tests show pending or rejected content excluded. Public snapshot excludes reviewer notes, internal aliases and tokens. Approved sources, revision ID and review date remain visible. |
+| Import consistency | Invalid and duplicate rows roll back their whole batch. Duplicate approved and queued content is idempotent. XLSX import rejects formulas. |
+| Source collection | Fixed provider returned Nigeria series EG.ELC.ACCS.ZS, API version 2026-11-11. 35 non-null annual observations passed range and identity checks. See `source-baseline/source-check.json` and the raw source response. |
+| Source failure | Simulated missing values left previously published records intact and a failed check appeared in the release. A changed source value entered the queue without changing the current public record. |
+| Corrections | Duplicate reader files deduplicate. Only editors/admins can close a correction. Any supplied revised reference must already be approved. |
+| Uploaded reports | Staged text remained private until attached to an approved research record. Rejected binary payloads. SHA-256 names and fixed .txt extension avoid user-controlled paths. |
+| Public record and RSS | Approved media yielded a real enclosure, byte length, type and canonical episode address. Test content stayed in temporary fixture storage. The actual public feed contains zero fictional recordings. |
+| National projection | Exact record ID, coverage and unit updated the dashboard once. Source and prior JSON archived. Same-ID record with different geographic denominator left the dashboard intact. |
+| Service transport | Loopback HTTP integration verified sign-in controls, editor approval, revision list and public export. HTTP response included restrictive content-security policy. The local Chromium wrapper lacks its engine; the included optional graphical admin check requires a host with a complete browser installation. |
+| JavaScript interactions | The DOM test exercised the real HTTP service with research and reviewer logins, form submission, independent approval and history. Additional fixtures verified transcript search, click-to-load YouTube and the visible last-approved warning after a failed source check. This DOM harness does not measure device layout. |
+| Static code checks | All four JS entry files passed Node syntax checking. Python source passed lint checks. The command `python -m unittest -v test_editorial` reruns 19 distinct repository and integration tests. |
+
+## Performance observation
+
+An isolated local run used the 35 genuine input rows, disposable test staff and fixture review decisions. Submitting and reviewing them in one local transaction took 2.18 ms. Exporting their individual HTML pages, JSON release, RSS and immutable copy took 4.90 ms. The current JSON was 43,232 bytes; the entire fixture publication was 141,831 bytes. These figures describe one warm local execution on this workspace. They are not user-perceived network latency or a concurrency benchmark. Public JS loads once per relevant section, media uses `preload="none"` and YouTube loads only on deliberate activation. Test older mobile browsers and real low-bandwidth links before public sign-off.
+
+## Security and privacy review
+
+Tokens use 48 random bytes and are stored only as SHA-256 digests in the database. Staff token files are created exclusively with 0600 mode; the browser retains the token in working memory until sign-out or navigation. Protected routes validate the caller’s role. SQL uses parameterized values. Writes and independent approvals are atomic. The API provides no cookie-backed write endpoints, disables cross-origin reads by default and uses no-referrer, nosniff, frame restrictions and no-store headers. Sensitive payloads never enter HTTP access logs. The desk limits requests by immediate peer, bounds payload size, caps reader and workbook input, and uses fixed local paths. A VPN or trusted SSH tunnel terminates remote access. An Internet-facing reverse proxy requires its own authentication, TLS, request limits and logging review. A single proxy appears as one peer to the desk, so its rate limits must be configured at that gateway. [OWASP REST security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html) · [OWASP file upload guidance](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html)
+
+The fixed upstream connector follows only HTTPS redirects to the expected host and limits response size and duration. Active content formats are hosted externally; local report uploads are text only. HTML exports escape supplied strings and public JS creates text nodes. Exact infrastructure locations have no structured input in the editorial layers. An editor must separately review free text and external sources for sensitive content and publication rights. A database administrator with host access can alter SQLite; the application audit trail is attributable history, not an independent tamper-evident record. Keep access-controlled, encrypted off-host copies if evidence retention is required.
+
+Public evidence access requires no visitor account. The newsroom stores staff aliases, sources, review notes and correction evidence for editorial traceability. The public correction form requests no email or name and stores its draft on the reader’s device. Avoid personal identifiers in submissions, establish a named data controller, define retention and deletion, and publish rights and correction contacts before broad collection. Record consent, guest releases and licensing for outside media, source documents and sponsorship. At public launch, review the operator’s hosting and analytics practices, genuine third-party embeds and any cross-border processing against applicable law. [Nigeria Data Protection Act 2023](https://ndpc.gov.ng/wp-content/uploads/2024/03/Nigeria_Data_Protection_Act_2023.pdf) · [Nigeria Copyright Act 2022](https://copyright.gov.ng/CopyrightAct/)
+
+## Ownership before public operation
+
+The host owner provisions encrypted storage, restricted network access, patching, time synchronization, credential rotation, off-host backups and service alerts. The managing editor assigns reviewers, checks licence terms and settles correction dispositions. The publisher supplies real media assets, guest consents, accessibility review and a staffed contact route. The data editor checks source failures and approves comparable series updates. The documented checks establish local function; no claim of formal penetration testing, WCAG certification or production operations follows from them.

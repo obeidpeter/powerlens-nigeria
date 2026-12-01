@@ -1,0 +1,8 @@
+private/
+__pycache__/
+*.token
+*.sqlite*
+*.backup
+.env
+release.lock
+.ruff_cache/

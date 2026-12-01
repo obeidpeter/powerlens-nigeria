@@ -1,0 +1,4 @@
+scenario,annual_cost_escalation,annual_price_escalation,contingency
+Low,0.1,0.08,0.08
+Medium,0.1,0.08,0.08
+Ambitious,0.1,0.08,0.08

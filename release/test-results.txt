@@ -1,0 +1,98 @@
+models | node --test models/test-models.mjs | exit 0
+✔ tariff accepts every documented default and returns finite meaningful values (1.251351ms)
+✔ tariff rejects empty, out-of-range and non-finite numeric fields (0.267866ms)
+✔ generation accepts every documented default and returns finite meaningful values (0.272884ms)
+✔ generation rejects empty, out-of-range and non-finite numeric fields (0.188619ms)
+✔ reform accepts every documented default and returns finite meaningful values (0.373713ms)
+✔ reform rejects empty, out-of-range and non-finite numeric fields (1.135039ms)
+✔ household accepts every documented default and returns finite meaningful values (0.302487ms)
+✔ household rejects empty, out-of-range and non-finite numeric fields (0.138415ms)
+✔ sme accepts every documented default and returns finite meaningful values (0.390097ms)
+✔ sme rejects empty, out-of-range and non-finite numeric fields (0.260776ms)
+✔ solar accepts every documented default and returns finite meaningful values (0.288657ms)
+✔ solar rejects empty, out-of-range and non-finite numeric fields (0.131624ms)
+✔ state accepts every documented default and returns finite meaningful values (0.232904ms)
+✔ state rejects empty, out-of-range and non-finite numeric fields (0.19589ms)
+✔ tariff reconciles public obligation and received cash separately from levy (0.73667ms)
+✔ tariff above accounted cost shows positive surplus and no negative subsidy (0.185424ms)
+✔ generation does not double-discount observed utilisation by availability (0.232714ms)
+✔ national reform honours network ceiling and uses separate arrears appropriation (0.283229ms)
+✔ zero-rate CRF and discounted future battery replacement match independent arithmetic (0.274446ms)
+✔ petrol and diesel consumption are compared for the same annual energy (0.125045ms)
+✔ SME lost contribution, capex recovery, and non-positive benefit handling (0.157853ms)
+✔ solar without storage has zero battery cost and closed-form payback (0.211923ms)
+✔ battery charge and discharge losses increase PV size and physically usable capacity (0.197582ms)
+✔ state caps delivered energy, correctly converts GWh to naira and handles zero cash denominator (1.563563ms)
+✔ guard missing models, supported life intervals and tiny rates (0.104254ms)
+✔ article and simulator navigation covers all topics, links and sources (0.550785ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 129.129311
+
+
+atlas | python atlas/test_atlas.py | exit 0
+test_boundaries (__main__.AtlasTests.test_boundaries) ... ok
+test_census_and_solar (__main__.AtlasTests.test_census_and_solar) ... ok
+test_fallback_pages_and_downloads (__main__.AtlasTests.test_fallback_pages_and_downloads) ... ok
+test_percentages_and_denomination (__main__.AtlasTests.test_percentages_and_denomination) ... ok
+test_project_locations (__main__.AtlasTests.test_project_locations) ... ok
+test_settlement_aggregates (__main__.AtlasTests.test_settlement_aggregates) ... ok
+test_sources_and_records (__main__.AtlasTests.test_sources_and_records) ... ok
+test_state_territories (__main__.AtlasTests.test_state_territories) ... ok
+test_terrain (__main__.AtlasTests.test_terrain) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.039s
+
+OK
+
+
+policy | python blueprint/verify_scenarios.py | exit 0
+Verified 18 scenario rows across six pathways and four audit identities.
+
+
+national | python research/validate-national-data.py | exit 0
+Verified 26 indicators, 7 time series, 52 national dossier sources, 14 timeline entries, 8 reform records, 6 comparisons and 44 unique linked sources in the Word study.
+
+
+newsroom | python -m unittest -v test_editorial | exit 0
+test_http_staff_flow (test_editorial.ApiTests.test_http_staff_flow) ... ok
+test_changed_upstream_value_queued_only (test_editorial.RepositoryTests.test_changed_upstream_value_queued_only) ... ok
+test_competing_corrections (test_editorial.RepositoryTests.test_competing_corrections) ... ok
+test_dashboard_projection_preserves_history_and_sources (test_editorial.RepositoryTests.test_dashboard_projection_preserves_history_and_sources) ... ok
+test_dual_review_dedup_and_release (test_editorial.RepositoryTests.test_dual_review_dedup_and_release) ... ok
+test_editor_may_not_self_approve (test_editorial.RepositoryTests.test_editor_may_not_self_approve) ... ok
+test_empty_release (test_editorial.RepositoryTests.test_empty_release) ... ok
+test_identity_rotation (test_editorial.RepositoryTests.test_identity_rotation) ... ok
+test_import_csv_atomic_and_duplicates (test_editorial.RepositoryTests.test_import_csv_atomic_and_duplicates) ... ok
+test_indicator_bounds_and_absence (test_editorial.RepositoryTests.test_indicator_bounds_and_absence) ... ok
+test_media_feed_and_validation (test_editorial.RepositoryTests.test_media_feed_and_validation) ... ok
+test_rate_limit (test_editorial.RepositoryTests.test_rate_limit) ... ok
+test_reader_correction_review (test_editorial.RepositoryTests.test_reader_correction_review) ... ok
+test_rejected_corrections_never_publish (test_editorial.RepositoryTests.test_rejected_corrections_never_publish) ... ok
+test_source_failure_preserves_published_value (test_editorial.RepositoryTests.test_source_failure_preserves_published_value) ... ok
+test_sponsorship_roles (test_editorial.RepositoryTests.test_sponsorship_roles) ... ok
+test_switch_kind_or_geography (test_editorial.RepositoryTests.test_switch_kind_or_geography) ... ok
+test_upload_and_release (test_editorial.RepositoryTests.test_upload_and_release) ... ok
+test_workbook_values (test_editorial.RepositoryTests.test_workbook_values) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.568s
+
+OK
+
+
+browser-dom | node verify_ui_dom.cjs (jsdom 26+ on module path) | exit 0
+PASS: JS DOM + actual HTTP staff workflow; transcript search and embed consent; last approved value with failed-source warning.
+
+
+release | python tests/site_checks.py | exit 0
+78 public HTML files. 4606 assertions.
+HTML: 750, JSON: 6, SEO: 81, catalogue: 439, external sources: 169, external syntax: 997, fragments: 60, images: 2, labels: 21, local links: 934, media: 78, profiles: 188, reference: 849, tables: 32
+PASS
+

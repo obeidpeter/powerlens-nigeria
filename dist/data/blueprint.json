@@ -1,0 +1,1150 @@
+{
+  "title": "A practical reform programme for Nigerian electricity",
+  "summary": "Pay verified current bills, improve service on the same timetable, protect existing lifeline users and finance local supply where it can deliver sooner. Measure what arrives at the meter.",
+  "asOf": "2026-12-01",
+  "sources": [
+    {
+      "id": "Q1",
+      "title": "NERC first-quarter report, p. 27",
+      "publication": "2026-07-02",
+      "period": "January–March 2026",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf"
+    },
+    {
+      "id": "DIS",
+      "title": "World Bank DISREP implementation status",
+      "publication": "2026-03-24",
+      "period": "10 March 2026 observation, December 2027 target",
+      "url": "https://documents1.worldbank.org/curated/en/099032426142099000/pdf/P172891-e9852201-ce59-45f1-bfed-bb1a35f0bdeb.pdf"
+    },
+    {
+      "id": "Q2",
+      "title": "NERC second-quarter report, pp. 2–7 and 35–42",
+      "publication": "2026-09-29",
+      "period": "Apr–Jun 2026",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf"
+    },
+    {
+      "id": "AR",
+      "title": "NERC Annual Report and Accounts 2025",
+      "publication": "2026-08-25",
+      "period": "Calendar 2025",
+      "url": "https://nerc.gov.ng/resources/2025-annual-report-accounts/"
+    },
+    {
+      "id": "M",
+      "title": "NERC September and October metering factsheet",
+      "publication": "2026-11-26",
+      "period": "October 2026 month-end",
+      "url": "https://nerc.gov.ng/resources/metering-factsheet-for-september-and-october-2026/"
+    },
+    {
+      "id": "G",
+      "title": "NERC October operational factsheet",
+      "publication": "2026-11-11",
+      "period": "October 2026",
+      "url": "https://nerc.gov.ng/media/nerc-publishes-october-operational-performance-factsheet/"
+    },
+    {
+      "id": "COMM",
+      "title": "NERC September commercial factsheet",
+      "publication": "2026-11-27",
+      "period": "September 2026",
+      "url": "https://nerc.gov.ng/media/nerc-publishes-september-commercial-performance-factsheet/"
+    },
+    {
+      "id": "T",
+      "title": "NERC Ibadan April MYTO order",
+      "publication": "2026-04",
+      "period": "April 2026, Ibadan holding company scope",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/04/IBEDC_MYTO_APR_2026.pdf"
+    },
+    {
+      "id": "PT",
+      "title": "NERC PHED May MYTO order, customer classes and schedule",
+      "publication": "2026-05",
+      "period": "May 2026, PHED holding company scope",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/05/PHED_MYTO_MAY_2026.pdf"
+    },
+    {
+      "id": "D",
+      "title": "State House legacy settlement release",
+      "publication": "2026-04-06",
+      "period": "February 2015–March 2025 claims",
+      "url": "https://statehouse.gov.ng/power-sector-reform-president-tinubu-approves-n3-3-trillion-payment-plan-to-restore-reliable-electricity/"
+    },
+    {
+      "id": "B",
+      "title": "Africa Finance Corporation, Series 2 transaction close",
+      "publication": "2026-09-23",
+      "period": "September 2026 cumulative issuance",
+      "url": "https://www.africafc.org/news-and-insights/news/afc-supports-successful-close-of-729-billion-series-2-bonds-to-advance-nigerias-power-sector-reforms"
+    },
+    {
+      "id": "GAS",
+      "title": "NUPRC domestic gas delivery workshop report",
+      "publication": "2026-07-31",
+      "period": "H1 2026, all domestic obligations",
+      "url": "https://www.nuprc.gov.ng/media/news/69074c661e68a8070c6745ed"
+    },
+    {
+      "id": "C",
+      "title": "Constitution of Nigeria, sections 80–81, 120–121 and 162",
+      "publication": "2023 revision",
+      "period": "Federation and states",
+      "url": "https://constituteproject.org/constitution/Nigeria_2023"
+    },
+    {
+      "id": "J",
+      "title": "Supreme Court, AG Federation v AG Abia & Others",
+      "publication": "2002-04-04",
+      "period": "Federation Account litigation",
+      "url": "https://nigerialii.org/akn/ng/judgment/ngsc/2002/4/eng%402002-04-04"
+    },
+    {
+      "id": "REG",
+      "title": "NERC public notice on multiple tariff regimes",
+      "publication": "2025-07-24",
+      "period": "Federal wholesale and state retail scope",
+      "url": "https://nerc.gov.ng/media/application-of-multiple-tariff-regimes-inthe-nesi/"
+    },
+    {
+      "id": "EL",
+      "title": "NERC Eligible Customer Regulations, regulations 25–27",
+      "publication": "2024",
+      "period": "Eligible customers and network charges",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2024/04/2024-NERC-ELEIGIBLE-CUSTOMER-REGULATIONS.pdf"
+    },
+    {
+      "id": "MAF",
+      "title": "NERC Order 2026/121, Meter Acquisition Fund tranche C",
+      "publication": "2026-11-02",
+      "period": "November 2026 onward, 11 DisCos",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/11/ORDER-ON-OPERATIONALISATION-OF-MAF-TRANCHE-C.pdf"
+    },
+    {
+      "id": "MID",
+      "title": "NERC metering consumer factsheet",
+      "publication": "2026-10-13",
+      "period": "Meter programmes and rights",
+      "url": "https://nerc.gov.ng/resources/meteringfactsheet/"
+    },
+    {
+      "id": "MK",
+      "title": "NERC interim Kaduna order",
+      "publication": "2026-08-10",
+      "period": "Kaduna DisCo",
+      "url": "https://nerc.gov.ng/media/nerc-issues-interim-order-on-kaduna-electricity-distribution-plc-kaedc/"
+    },
+    {
+      "id": "O",
+      "title": "NERC revised order for earned non-admin OpEx",
+      "publication": "2026-09",
+      "period": "Distribution operating expenditure",
+      "url": "https://nerc.gov.ng/media/revised-order-on-utilisation-of-earned-non-admin-operating-expenditure-by-distribution-companies/"
+    },
+    {
+      "id": "MG",
+      "title": "NERC Mini-Grid Regulations 2026, scope and permit guide",
+      "publication": "2026",
+      "period": "NERC-regulated markets",
+      "url": "https://nerc.gov.ng/need-help/services/apply-for-mini-grid-permit-2/"
+    },
+    {
+      "id": "NEP",
+      "title": "World Bank, Expanding Nigeria’s mini grid market",
+      "publication": "2025-03-07",
+      "period": "NEP 2018–2024",
+      "url": "https://www.worldbank.org/en/news/feature/2025/03/07/expanding-nigeria-s-mini-grid-market"
+    },
+    {
+      "id": "DA",
+      "title": "REA DARES project description",
+      "publication": "Undated",
+      "period": "DARES programme target",
+      "url": "https://www.nep.rea.gov.ng/dares.html"
+    },
+    {
+      "id": "ISR",
+      "title": "World Bank DARES implementation status report",
+      "publication": "2026-06",
+      "period": "June 2026 progress and December 2028 target",
+      "url": "https://documents1.worldbank.org/curated/en/099061026041524274/pdf/P179687-ff9ef17a-7efb-45fa-a486-9e8cb4b5a152.pdf"
+    },
+    {
+      "id": "CAP",
+      "title": "Federal Government National Energy Compact, table 1.1",
+      "publication": "2025-01",
+      "period": "2030 ambitions and funding needs",
+      "url": "https://thedocs.worldbank.org/en/doc/2340747bcba6747a15a4ff8cba935fce-0010012025/original/M300-AES-Compact-Nigeria.pdf"
+    },
+    {
+      "id": "REN",
+      "title": "IRENA Renewable power generation costs in 2024, Table S1",
+      "publication": "2025-07",
+      "period": "New global utility-scale projects in 2024",
+      "url": "https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf"
+    },
+    {
+      "id": "NUC",
+      "title": "IAEA, resource requirements for nuclear infrastructure",
+      "publication": "2021-05",
+      "period": "International planning guidance",
+      "url": "https://www.iaea.org/sites/default/files/21/05/pc_8650_nes_resource_requirements_for_np_infrastructure_development_working_material_.pdf"
+    },
+    {
+      "id": "PH",
+      "title": "Philippines Republic Act 11552, enhanced lifeline eligibility",
+      "publication": "2021-05-27",
+      "period": "Philippines",
+      "url": "https://lawphil.net/statutes/repacts/ra2021/ra_11552_2021.html"
+    },
+    {
+      "id": "IN",
+      "title": "Government of India, review of late-payment surcharge rules",
+      "publication": "2026-03",
+      "period": "India, June 2022–February 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2241822&lang=2&reg=3"
+    },
+    {
+      "id": "F",
+      "title": "Budget Office, 2026–2028 Medium-Term Expenditure Framework",
+      "publication": "2025-12-17",
+      "period": "Fiscal planning projections",
+      "url": "https://budgetoffice.gov.ng/index.php/2026-2028-mtef-fsp"
+    },
+    {
+      "id": "PF",
+      "title": "The Conclave on the proposed Federation Account deduction",
+      "publication": "2025-12",
+      "period": "MTEF reporting, no bank evidence",
+      "url": "https://www.theconclaveng.com/fg-to-deduct-n3-6trn-from-faac-to-fund-power-subsidies/"
+    },
+    {
+      "id": "PAY",
+      "title": "Pulse Nigeria on budget release and 2025 subsidy",
+      "publication": "2026-03-30",
+      "period": "2025 reported releases",
+      "url": "https://www.pulse.ng/story/electricity-crisis-worsens-funding-gap-2026033008402929233"
+    },
+    {
+      "id": "PAY2",
+      "title": "Daily Trust syndicated on allAfrica on GenCo subsidy receipts",
+      "publication": "2026-04-01",
+      "period": "2025 reported receipts",
+      "url": "https://allafrica.com/stories/202604010562.html"
+    },
+    {
+      "id": "GD",
+      "title": "ThisDay report of GenCo debt claim",
+      "publication": "2026-07-23",
+      "period": "GenCo statement, July 2026",
+      "url": "https://www.thisdaylive.com/2026/07/23/gencos-power-sector-debt-may-hit-n17-1trn-by-2033-despite-ongoing-bond-issuance/"
+    },
+    {
+      "id": "GX",
+      "title": "ThisDay report on gas exports",
+      "publication": "2026-03-30",
+      "period": "January–February 2026 gas utilisation",
+      "url": "https://www.thisdaylive.com/2026/03/30/nigeria-exports-over-45-of-gas-despite-deepening-power-supply-crisis/"
+    },
+    {
+      "id": "TC",
+      "title": "ThisDay interview/report of TCN financing",
+      "publication": "2026-08-28",
+      "period": "TCN project portfolio reported in August 2026",
+      "url": "https://www.thisdaylive.com/2026/08/28/tcns-1-4bn-funding-lifts-power-grid-as-transformer-capacity-rises-to-8500mva/"
+    },
+    {
+      "id": "JAN",
+      "title": "TheCable report on January system disturbances",
+      "publication": "2026-01-27",
+      "period": "23 and 27 January 2026",
+      "url": "https://www.thecable.ng/breaking-national-grid-collapses-second-time-in-five-days/"
+    },
+    {
+      "id": "NB",
+      "title": "Nairametrics on NBET settlement commencement",
+      "publication": "2026-10-09",
+      "period": "October 2026",
+      "url": "https://nairametrics.com/2026/10/09/nbet-begins-n729-billion-debt-settlement-for-gencos-gas-suppliers/"
+    },
+    {
+      "id": "Q4",
+      "title": "NERC 2025 Q4 report, table 10 and explanatory notes",
+      "publication": "2026-04-08",
+      "period": "October–December 2025",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/04/2025_Q4-Report.pdf"
+    },
+    {
+      "id": "ROLE",
+      "title": "NERC, institutional responsibilities under Electricity Act",
+      "publication": "Undated",
+      "period": "Institutional roles",
+      "url": "https://nerc.gov.ng/need-help/services/who-does-what-under-the-electricity-act-2023/"
+    }
+  ],
+  "phases": [
+    {
+      "period": "Immediate",
+      "title": "Establish the opening position",
+      "action": "Write to Treasury, NBET, GenCos, DisCos and bilateral purchasers for matched invoice IDs, amounts due, receipts, offset agreements and disputes. Publish preliminary aggregates and missing confirmations.",
+      "owner": "Federal Ministry of Finance (joint data owners listed in disclosure)",
+      "cost": "Use existing teams first. Illustrative 10 analysts × 30 days × ₦120,000 = ₦36m before audit, systems and tax; price separately.",
+      "funding": "Federal operating appropriation and existing regulatory budgets",
+      "dependencies": "Access to ledgers, consistent cut-off and authorised privacy-preserving data exchange",
+      "kpi": "Unreconciled amount, age and share of balance reported for each payer class",
+      "sources": [
+        "D",
+        "B",
+        "Q2"
+      ]
+    },
+    {
+      "period": "First 100 days",
+      "title": "Fund a bounded settlement trial",
+      "action": "Cost-test wholesale obligations and produce two appropriated options. Pilot monthly deposits, restricted uses and verified releases. Run service and affordability baselines in consenting areas and register complaints before changing bills.",
+      "owner": "Federal Ministry of Finance for settlement; each competent regulator for tariffs",
+      "cost": "Quarter of H1 run-rate ₦339.79bn nationwide; price a pilot at its contracted share. An optional 90-day reserve is ₦335.14bn at that assumed run-rate; split capital from expense.",
+      "funding": "Time-limited appropriation for federal shortfall, state budgets only for approved state interventions",
+      "dependencies": "Treasury controls, independent cost check, regulator consultation, contract consents and demand samples",
+      "kpi": "Share of undisputed shortfall deposited before delivery and independently reconciled after delivery; baseline published",
+      "sources": [
+        "Q2",
+        "C",
+        "REG"
+      ]
+    },
+    {
+      "period": "First year",
+      "title": "Prove that paying and repairing improves service",
+      "action": "Track gas nominations and delivered volumes in aggregate, restore available plant, prioritise network maintenance, meter households and validate service hours. Protect existing lifeline households through appeals and pay service refunds from a separately identified budget.",
+      "owner": "TCN for transmission assets, NISO for system service, DisCos for local service, regulators for consumer redress",
+      "cost": "At unchanged H1 shortfall ₦1.359tn for the year. Repair costs require project bills of quantities. Example 100,000 first-time activations × assumed ₦140,000 all-in = ₦14bn; test ₦100,000–200,000 (₦10–20bn).",
+      "funding": "Current federal and state appropriations where applicable, funded DisCo investment plans, restricted 2026 meter programme where eligible",
+      "dependencies": "Regulatory order or state equivalent, commissioning evidence, spares and installer capacity, no double reimbursement",
+      "kpi": "Twelve-month arrears by age, active metering coverage by class, median and worst-decile hours, refunds paid and neighbouring-area trend",
+      "sources": [
+        "MAF",
+        "M",
+        "G",
+        "REG",
+        "O"
+      ]
+    },
+    {
+      "period": "Years two and three",
+      "title": "Expand verified repairs and targeted support",
+      "action": "Add a cohort after three clean billing cycles and a seasonal performance check. Enrol vulnerable households with assisted appeals and landlord safeguards. Test least-cost connections and interconnected mini-grids with community agreements.",
+      "owner": "State regulators and DisCos for local service; REA for applicable electrification programmes",
+      "cost": "At the observed register-growth assumption, 24-month full metering needs ~6.36m additional metered accounts. At ₦100k–200k each, indicative ₦636bn–1.27tn before replacements, finance and exceptional network work.",
+      "funding": "Eligible DARES grants, committed private equity, DisCo finance and approved tariff-supported investment",
+      "dependencies": "Meter supply, rural demand and service agreements, battery replacement plan, regulator jurisdiction and finance close",
+      "kpi": "Installed-to-active conversion, first-vend and 90-day activity; complaints resolved, sustained cold-chain/clinic service, receivables ageing",
+      "sources": [
+        "M",
+        "AR",
+        "DA",
+        "MG"
+      ]
+    },
+    {
+      "period": "Five-year objective",
+      "title": "Connect financing decisions to delivered service",
+      "action": "Publish sustained annual accessible service by area, fuel availability and technical system losses. Competition for network and distributed expansion should price delivered reliable power and connection affordability.",
+      "owner": "Federal power ministry coordinating NISO, TCN, state planners, REA and regulators",
+      "cost": "The National Energy Compact lists US$32.7bn of needs to 2030 including US$1.2bn clean cooking. This benchmark is not a funded appropriation or a five-year budget.",
+      "funding": "Concessional and private investment, viable offtake agreements, competitively awarded connection grants",
+      "dependencies": "Demand modelling, priority public loads, lender due diligence, transparent tender and land/environment approvals",
+      "kpi": "Twelve-month outage duration and frequency, net new households served and low-income bill burden; uncertainty and geographic coverage shown",
+      "sources": [
+        "CAP",
+        "AR",
+        "DA"
+      ]
+    },
+    {
+      "period": "Ten-year objective",
+      "title": "Expand reliable industry and household supply",
+      "action": "Update demand and least-cost expansion annually. Add storage, interconnection and flexible demand only where firm capacity and stability studies justify them. Independently retire assets and adjust subsidies after service is demonstrated.",
+      "owner": "Federal and state power planners with NISO, TCN, competent regulators and communities",
+      "cost": "Price each investment lot using updated bids and refinancing scenarios. Long-lived assets require decommissioning, FX and major replacement reserves. An aggregate national total lacks a bottom-up investment pipeline.",
+      "funding": "Auctions, commercial capital where credible, climate and access finance for social externalities",
+      "dependencies": "Credible revenue, demand, security of supply, risk allocation, replacement funding and climate assessment",
+      "kpi": "Firm capacity at peak, productive-use service, emissions intensity, household affordability, physical losses and verified cash coverage",
+      "sources": [
+        "CAP",
+        "REN",
+        "ROLE"
+      ]
+    }
+  ],
+  "solutions": [
+    {
+      "title": "Gas rehabilitation",
+      "where": "Existing thermal supply with dependable fuel and viable offtake",
+      "benefit": "Recover usable capacity before new builds",
+      "tradeoff": "Gas, overhaul, transport and FX exposure can erase gains; methane and CO₂ remain",
+      "gate": "Meter delivered fuel; compare ₦/net MWh for each overhaul, forecast downtime and payment discipline",
+      "finance": "8 MMBtu/MWh × $2.18 = $17.44/MWh fuel only, before delivery, O&M and finance; illustrative heat rate.",
+      "timing": "1–3 years proposed engineering window; earliest work can start after contracted spares.",
+      "sources": [
+        "T",
+        "GAS"
+      ]
+    },
+    {
+      "title": "Grid dispatch and network rehabilitation",
+      "where": "Areas where available energy is curtailed or distribution acceptance is insufficient",
+      "benefit": "Recover service from existing assets and reduce interruption duration",
+      "tradeoff": "Requires coordinated maintenance and procurement; works can interrupt existing service",
+      "gate": "Commission the full delivery chain and publish monthly aggregated service results.",
+      "finance": "Engineer-priced lots with contingencies. MW of usable transfer, delivered MWh and outage duration are separate outputs.",
+      "timing": "Stage existing repairs this year; expand after measured results.",
+      "sources": [
+        "G",
+        "O",
+        "ROLE"
+      ]
+    },
+    {
+      "title": "Solar rooftops and solar home systems",
+      "where": "Daytime loads, dispersed homes and small businesses",
+      "benefit": "Displace generator fuel or provide first service without extending a feeder",
+      "tradeoff": "Upfront cost, unsafe installations, seasonal yield, financing and evening needs limit performance",
+      "gate": "Size from measured demand; compare total cost, warranties, household affordability and safe end-of-life recovery.",
+      "finance": "1 kWp × 8,760h × assumed 17% = 1.49 MWh/year before additional losses if factor is gross; no battery assumed. Obtain installed retail quotes.",
+      "timing": "Weeks to months after survey and finance; bundled credit needs consumer protection.",
+      "sources": [
+        "REN",
+        "NEP"
+      ]
+    },
+    {
+      "title": "Solar mini-grids and public institutions",
+      "where": "Remote settlements, markets, clinics, campuses and agricultural loads",
+      "benefit": "Serve distinct service needs and anchor productive demand",
+      "tradeoff": "Weak evening utilisation, battery renewal and unaffordable connection fees threaten viability",
+      "gate": "Confirm demand, community tariff agreement, competent permit, grid-arrival terms and contracted critical-load hours.",
+      "finance": "250 kWp × assumed 18% × 8,760 = 394.2 MWh/yr gross. Distribution, reserve, replacement, losses and storage priced separately.",
+      "timing": "Illustrative 1–2 years from surveys; site rights and grant timings matter.",
+      "sources": [
+        "MG",
+        "NEP",
+        "DA"
+      ]
+    },
+    {
+      "title": "Utility-scale solar and storage",
+      "where": "Sites with connection access, daytime demand and flexibility",
+      "benefit": "Displace marginal fuel at scale; storage can shift a portion to peak",
+      "tradeoff": "Energy-only prices omit backup, network, FX protection, flexibility and social costs",
+      "gate": "Procure delivered energy and flexibility separately; track curtailment, land access and recycling.",
+      "finance": "Global 2024 PV average $691/kW, 17% capacity factor and 4.3 US cents/kWh. These are comparisons, not Nigerian bids.",
+      "timing": "Illustrative 2–4 years for utility procurement and evacuation.",
+      "sources": [
+        "REN",
+        "CAP"
+      ]
+    },
+    {
+      "title": "Existing hydro, small hydro and new reservoirs",
+      "where": "Existing facilities and sites with gauged flows and environmental clearance",
+      "benefit": "Refurbishment can yield dependable long-lived capacity; reservoir operations can balance other sources",
+      "tradeoff": "Drought, flood, resettlement and compulsory flows alter yield and cost",
+      "gate": "Use monthly hydrology and dry-year firm yield, social consent, compensation and catchment stewardship.",
+      "finance": "Global new hydro $2,267/kW in 2024; at assumed 45% CF a 10 MW plant generates 39.42 GWh/yr. Refurbishment requires specific assessment.",
+      "timing": "Refurbishment 1–4 years illustrative; new dams require longer appraisal.",
+      "sources": [
+        "REN",
+        "AR"
+      ]
+    },
+    {
+      "title": "Wind",
+      "where": "Sites supported by measured hub-height wind and an affordable grid connection",
+      "benefit": "Can complement solar or hydro at sites with suitable hourly profiles",
+      "tradeoff": "Maps alone cannot support bankable forecasts; crane access, downtime and FX matter",
+      "gate": "Request multi-season site assessment, interconnection study, environmental clearance and firm O&M coverage.",
+      "finance": "Global new onshore wind $1,041/kW and 34% CF in 2024. Model 10 MW at 20–35% = 17.5–30.7 GWh/year.",
+      "timing": "Measurement, contracting and construction can span several years.",
+      "sources": [
+        "REN"
+      ]
+    },
+    {
+      "title": "Batteries, pumped hydro and flexible demand",
+      "where": "Sites with documented peak shortfalls and time-varying marginal costs",
+      "benefit": "Shift energy or reduce peak requirement; protect essential loads",
+      "tradeoff": "Storage consumes energy; round-trip losses, battery replacement, reservoir ecology and financing matter",
+      "gate": "Compare duration-specific storage against load shifting and grid repairs. Contract availability and replacement obligations.",
+      "finance": "4 MWh usable capacity at 1 MW covers ~4h before reserve; at 85% round-trip efficiency replenishing 4 MWh delivered requires 4.71 MWh. Pumped-hydro costs need terrain/water studies.",
+      "timing": "Demand response can pilot within months; pumped storage normally needs multi-year approval.",
+      "sources": [
+        "CAP",
+        "REN"
+      ]
+    },
+    {
+      "title": "Biomass and waste-to-energy",
+      "where": "Food-processing residues with reliable collection, measured moisture and competing-use assessment",
+      "benefit": "Potential firm local output beside an anchor process and waste treatment",
+      "tradeoff": "Unsustainable harvesting, waste contracts, handling and emissions threaten bankability",
+      "gate": "Weigh sustainable feedstock, secure lawful disposal and continuous pollution controls first.",
+      "finance": "Global new bioenergy $3,242/kW in 2024; size from tonnes, heating value, conversion efficiency and planned downtime.",
+      "timing": "Often multi-year procurement and environmental approval; prioritise industrial residues.",
+      "sources": [
+        "REN"
+      ]
+    },
+    {
+      "title": "Regional interconnection and bilateral supply",
+      "where": "Cross-border trade and eligible industrial loads with feasible network service",
+      "benefit": "Trade can diversify supply and improve asset utilisation",
+      "tradeoff": "Neighbouring demand peaks, currency risk, settlement failures and transmission limits constrain dependable imports",
+      "gate": "Agree credit support, firm transfer rights and service interruptions. Include wheeling and assistance-fund charges where applicable.",
+      "finance": "MW of contract × actual available hours = MWh, with border-meter and loss reconciliation. Quote tariff and reserves for each contract.",
+      "timing": "Bilateral contracting can be faster than new lines; monitor service separately.",
+      "sources": [
+        "EL",
+        "CAP",
+        "REG"
+      ]
+    },
+    {
+      "title": "Efficiency, smart meters and aggregated demand",
+      "where": "SMEs, schools, markets, public facilities and controllable loads",
+      "benefit": "Reduce demand, reveal billing errors and shift peak usage",
+      "tradeoff": "First cost and rebound consumption can reduce savings; vendor lock-in and poor data quality threaten scaling",
+      "gate": "Pay for measured savings using a weather/occupancy-adjusted baseline, consent and appeal. Pilot virtual power aggregation before contracted capacity.",
+      "finance": "For 100 × 40 W saved × 6h/day × 365, gross saving is 8.76 MWh/yr. Attribute shared savings explicitly.",
+      "timing": "Months for lighting and demand pilots; full smart-grid build depends on interoperability and tender cycles.",
+      "sources": [
+        "MAF",
+        "O",
+        "CAP"
+      ]
+    },
+    {
+      "title": "Nuclear and emerging firm technologies",
+      "where": "Long-horizon national options after financing, regulatory and institutional readiness",
+      "benefit": "Potential firm low-carbon generation",
+      "tradeoff": "Large capital commitments, waste, security, water, liability and first-project risks compete with urgent service repairs",
+      "gate": "Apply IAEA milestones, independent safety governance and least-cost alternatives. Compare unit size with system reserve capability without exposing operational details.",
+      "finance": "Use no national price assumption without a tender and financing structure; price fuel, decommissioning, waste and contingency fully.",
+      "timing": "IAEA indicative 10–15 years from initial consideration for a newcomer; no delivery promise or near-term contribution in this model.",
+      "sources": [
+        "NUC",
+        "CAP"
+      ]
+    },
+    {
+      "title": "Tariff redesign, escrow and targeted support",
+      "where": "Regulated retail and wholesale markets with identified counterparties",
+      "benefit": "Pay current invoices, protect vulnerable consumers and make costs visible",
+      "tradeoff": "Unfunded discounts create arrears; a high levy can erode collection or push customers off grid",
+      "gate": "Define subsidy source, cap, credit test, compensation, appeals and reserve before changing prices. Publish after-tax bill examples by class.",
+      "finance": "₦411bn/yr at 5m eligible homes × 50 kWh × ₦137 × 12, assuming full uptake. Rebuild with billing microdata.",
+      "timing": "Pilot and seasonal review before national expansion; align with regulatory calendar.",
+      "sources": [
+        "Q2",
+        "REG",
+        "EL",
+        "PH"
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "name": "Business as usual",
+      "year": 2030,
+      "growth": 1.0,
+      "grossGridTWh": 41.21,
+      "newDistributedGrossTWh": 0.37,
+      "netTWh": 34.95,
+      "lowTWh": 32.0,
+      "highTWh": 39.99,
+      "illustrativeNewDistributedCapexLowUSDbn": 0.23,
+      "illustrativeNewDistributedCapexHighUSDbn": 0.5,
+      "note": "Low investment with limited additional distributed capacity; arrears can recur."
+    },
+    {
+      "name": "Business as usual",
+      "year": 2035,
+      "growth": 1.0,
+      "grossGridTWh": 43.31,
+      "newDistributedGrossTWh": 0.74,
+      "netTWh": 37.05,
+      "lowTWh": 32.23,
+      "highTWh": 46.73,
+      "illustrativeNewDistributedCapexLowUSDbn": 0.45,
+      "illustrativeNewDistributedCapexHighUSDbn": 1.0,
+      "note": "Low investment with limited additional distributed capacity; arrears can recur."
+    },
+    {
+      "name": "Business as usual",
+      "year": 2040,
+      "growth": 1.0,
+      "grossGridTWh": 45.52,
+      "newDistributedGrossTWh": 1.12,
+      "netTWh": 39.24,
+      "lowTWh": 32.47,
+      "highTWh": 54.47,
+      "illustrativeNewDistributedCapexLowUSDbn": 0.68,
+      "illustrativeNewDistributedCapexHighUSDbn": 1.5,
+      "note": "Low investment with limited additional distributed capacity; arrears can recur."
+    },
+    {
+      "name": "Gradual reform",
+      "year": 2030,
+      "growth": 3.0,
+      "grossGridTWh": 45.45,
+      "newDistributedGrossTWh": 0.95,
+      "netTWh": 39.94,
+      "lowTWh": 34.81,
+      "highTWh": 45.66,
+      "illustrativeNewDistributedCapexLowUSDbn": 0.54,
+      "illustrativeNewDistributedCapexHighUSDbn": 1.2,
+      "note": "Routine repairs and settlement bring incremental gains; network performance varies by area."
+    },
+    {
+      "name": "Gradual reform",
+      "year": 2035,
+      "growth": 3.0,
+      "grossGridTWh": 52.69,
+      "newDistributedGrossTWh": 1.89,
+      "netTWh": 47.02,
+      "lowTWh": 37.15,
+      "highTWh": 59.09,
+      "illustrativeNewDistributedCapexLowUSDbn": 1.08,
+      "illustrativeNewDistributedCapexHighUSDbn": 2.4,
+      "note": "Routine repairs and settlement bring incremental gains; network performance varies by area."
+    },
+    {
+      "name": "Gradual reform",
+      "year": 2040,
+      "growth": 3.0,
+      "grossGridTWh": 61.09,
+      "newDistributedGrossTWh": 2.84,
+      "netTWh": 55.09,
+      "lowTWh": 39.59,
+      "highTWh": 75.92,
+      "illustrativeNewDistributedCapexLowUSDbn": 1.62,
+      "illustrativeNewDistributedCapexHighUSDbn": 3.6,
+      "note": "Routine repairs and settlement bring incremental gains; network performance varies by area."
+    },
+    {
+      "name": "Gas and grid investment",
+      "year": 2030,
+      "growth": 6.0,
+      "grossGridTWh": 52.47,
+      "newDistributedGrossTWh": 0.79,
+      "netTWh": 46.36,
+      "lowTWh": 40.57,
+      "highTWh": 52.79,
+      "illustrativeNewDistributedCapexLowUSDbn": 0.45,
+      "illustrativeNewDistributedCapexHighUSDbn": 1.0,
+      "note": "Fuel delivery, overhaul and network acceptance govern the central-grid trajectory."
+    },
+    {
+      "name": "Gas and grid investment",
+      "year": 2035,
+      "growth": 6.0,
+      "grossGridTWh": 70.22,
+      "newDistributedGrossTWh": 1.58,
+      "netTWh": 62.51,
+      "lowTWh": 49.76,
+      "highTWh": 78.06,
+      "illustrativeNewDistributedCapexLowUSDbn": 0.9,
+      "illustrativeNewDistributedCapexHighUSDbn": 2.0,
+      "note": "Fuel delivery, overhaul and network acceptance govern the central-grid trajectory."
+    },
+    {
+      "name": "Gas and grid investment",
+      "year": 2040,
+      "growth": 6.0,
+      "grossGridTWh": 93.97,
+      "newDistributedGrossTWh": 2.37,
+      "netTWh": 83.88,
+      "lowTWh": 60.82,
+      "highTWh": 114.75,
+      "illustrativeNewDistributedCapexLowUSDbn": 1.35,
+      "illustrativeNewDistributedCapexHighUSDbn": 3.0,
+      "note": "Fuel delivery, overhaul and network acceptance govern the central-grid trajectory."
+    },
+    {
+      "name": "Renewables and storage",
+      "year": 2030,
+      "growth": 4.0,
+      "grossGridTWh": 47.7,
+      "newDistributedGrossTWh": 3.74,
+      "netTWh": 44.87,
+      "lowTWh": 38.75,
+      "highTWh": 51.67,
+      "illustrativeNewDistributedCapexLowUSDbn": 2.02,
+      "illustrativeNewDistributedCapexHighUSDbn": 4.5,
+      "note": "Higher solar additions require flexible capacity and replacement reserves; grid growth includes central renewables."
+    },
+    {
+      "name": "Renewables and storage",
+      "year": 2035,
+      "growth": 4.0,
+      "grossGridTWh": 58.04,
+      "newDistributedGrossTWh": 7.49,
+      "netTWh": 57.23,
+      "lowTWh": 44.92,
+      "highTWh": 72.09,
+      "illustrativeNewDistributedCapexLowUSDbn": 4.05,
+      "illustrativeNewDistributedCapexHighUSDbn": 9.0,
+      "note": "Higher solar additions require flexible capacity and replacement reserves; grid growth includes central renewables."
+    },
+    {
+      "name": "Renewables and storage",
+      "year": 2040,
+      "growth": 4.0,
+      "grossGridTWh": 70.61,
+      "newDistributedGrossTWh": 11.23,
+      "netTWh": 71.54,
+      "lowTWh": 51.49,
+      "highTWh": 97.91,
+      "illustrativeNewDistributedCapexLowUSDbn": 6.08,
+      "illustrativeNewDistributedCapexHighUSDbn": 13.5,
+      "note": "Higher solar additions require flexible capacity and replacement reserves; grid growth includes central renewables."
+    },
+    {
+      "name": "Decentralised development",
+      "year": 2030,
+      "growth": 2.5,
+      "grossGridTWh": 44.36,
+      "newDistributedGrossTWh": 4.73,
+      "netTWh": 41.96,
+      "lowTWh": 35.98,
+      "highTWh": 48.62,
+      "illustrativeNewDistributedCapexLowUSDbn": 2.7,
+      "illustrativeNewDistributedCapexHighUSDbn": 6.0,
+      "note": "New independent systems grow faster; anchor loads and equitable connection charges determine service."
+    },
+    {
+      "name": "Decentralised development",
+      "year": 2035,
+      "growth": 2.5,
+      "grossGridTWh": 50.19,
+      "newDistributedGrossTWh": 9.46,
+      "netTWh": 51.18,
+      "lowTWh": 39.83,
+      "highTWh": 64.82,
+      "illustrativeNewDistributedCapexLowUSDbn": 5.4,
+      "illustrativeNewDistributedCapexHighUSDbn": 12.0,
+      "note": "New independent systems grow faster; anchor loads and equitable connection charges determine service."
+    },
+    {
+      "name": "Decentralised development",
+      "year": 2040,
+      "growth": 2.5,
+      "grossGridTWh": 56.79,
+      "newDistributedGrossTWh": 14.19,
+      "netTWh": 61.04,
+      "lowTWh": 43.7,
+      "highTWh": 83.63,
+      "illustrativeNewDistributedCapexLowUSDbn": 8.1,
+      "illustrativeNewDistributedCapexHighUSDbn": 18.0,
+      "note": "New independent systems grow faster; anchor loads and equitable connection charges determine service."
+    },
+    {
+      "name": "Comprehensive reform",
+      "year": 2030,
+      "growth": 7.0,
+      "grossGridTWh": 54.99,
+      "newDistributedGrossTWh": 5.41,
+      "netTWh": 53.81,
+      "lowTWh": 46.48,
+      "highTWh": 61.92,
+      "illustrativeNewDistributedCapexLowUSDbn": 2.93,
+      "illustrativeNewDistributedCapexHighUSDbn": 6.5,
+      "note": "Concurrent payment, plant, network and access improvements. Delivery and financing risks rise with pace."
+    },
+    {
+      "name": "Comprehensive reform",
+      "year": 2035,
+      "growth": 7.0,
+      "grossGridTWh": 77.13,
+      "newDistributedGrossTWh": 10.82,
+      "netTWh": 78.38,
+      "lowTWh": 61.82,
+      "highTWh": 98.24,
+      "illustrativeNewDistributedCapexLowUSDbn": 5.85,
+      "illustrativeNewDistributedCapexHighUSDbn": 13.0,
+      "note": "Concurrent payment, plant, network and access improvements. Delivery and financing risks rise with pace."
+    },
+    {
+      "name": "Comprehensive reform",
+      "year": 2040,
+      "growth": 7.0,
+      "grossGridTWh": 108.18,
+      "newDistributedGrossTWh": 16.23,
+      "netTWh": 110.88,
+      "lowTWh": 80.45,
+      "highTWh": 150.66,
+      "illustrativeNewDistributedCapexLowUSDbn": 8.78,
+      "illustrativeNewDistributedCapexHighUSDbn": 19.5,
+      "note": "Concurrent payment, plant, network and access improvements. Delivery and financing risks rise with pace."
+    }
+  ],
+  "findings": [
+    {
+      "title": "Payment as the main cause",
+      "verdict": "Partly supported",
+      "detail": "Liquidity constrains fuel and maintenance. October capacity averaged 4,744 MW and dispatched output 4,047 MW. Separately measure unavailable plant, contracted gas, network delivery and distribution service. Evidence does not rank a single national cause.",
+      "sources": [
+        "Q2",
+        "G",
+        "GAS"
+      ]
+    },
+    {
+      "title": "Only 4% paid in 2025; 39% of plant invoices paid",
+      "verdict": "Reported, reconciliation required",
+      "detail": "NERC records ₦1,928.31bn of subsidy obligations. Press reports ₦71.49bn received or ₦76.9bn released, equal to 3.71% or 3.99% of obligations. ₦76.9bn/₦958bn budgeted is 8.03%. The denominator changes the answer. Obtain Treasury releases, NBET bank receipts and GenCo settlement dates before asserting cash recovery of 39%.",
+      "sources": [
+        "AR",
+        "PAY",
+        "PAY2"
+      ]
+    },
+    {
+      "title": "Q2 remittance, billing and collection",
+      "verdict": "Supported with scope",
+      "detail": "94% refers to the combined DRO-adjusted NBET and market operator invoices. ATC&C was 36.23% versus 16.92% allowed. Collection was about 81% of invoices to consumers. These percentages have different denominators. September collection reached 82.39%.",
+      "sources": [
+        "Q2",
+        "COMM"
+      ]
+    },
+    {
+      "title": "FX, gas benchmarks and efficient losses",
+      "verdict": "Supported with limits",
+      "detail": "April Ibadan MYTO used US$2.18/MMBtu and ₦1,392.01/US$. Wholesale fuel costs also depend on heat rate, transport and contracted volumes. State or DisCo-specific cost-reflective and allowed prices differ. Treat allowed loss as an incentive subject to rate-setting and oversight.",
+      "sources": [
+        "T",
+        "REG"
+      ]
+    },
+    {
+      "title": "46% gas exported, 2.05/3.16 domestic quota, 57% unpaid",
+      "verdict": "Mixed",
+      "detail": "The domestic ratio is 64.9% in H1 2026 and covers multiple users. Export share of 45.8% is press-reported for two earlier months. Neither proves that payment problems diverted particular molecules. The supplied 57% unpaid lacks a verified invoice ledger by payer and date.",
+      "sources": [
+        "GAS",
+        "GX"
+      ]
+    },
+    {
+      "title": "Two January failures, 5.8 GW ceiling, $1.4bn funding, Lagos restoration",
+      "verdict": "Mixed",
+      "detail": "NERC classifies 23 January as a total collapse and 27 January as partial. Observed record, engineering capacity, transformer MVA and delivered MW measure different things. $1.4bn is a reported financing portfolio, not unspent cash. Itemise lenders, undisbursed balance and ongoing commitments. November Lagos delivery claim awaits a time series.",
+      "sources": [
+        "Q1",
+        "JAN",
+        "TC",
+        "G"
+      ]
+    },
+    {
+      "title": "One 30-day debt statement; three distinct pots; independent cost audit",
+      "verdict": "Adopt with staged evidence",
+      "detail": "Publish a preliminary receivables ledger by age, payer, contract and dispute status in 30 days. Request confirmations from Treasury, NBET, bilateral counterparties and GenCos. Mark unconfirmed balances and give auditors a further 60 days. Keep reserve assets, current subsidy expense, capital and debt service distinct.",
+      "sources": [
+        "D",
+        "B",
+        "Q2"
+      ]
+    },
+    {
+      "title": "₦1.3–1.4tn annual subsidy, ₦1.9tn at higher volume, ₦1.2tn covers 88% or 63%",
+      "verdict": "Reproducible scenarios",
+      "detail": "Q1+Q2 obligations total ₦679.58bn. Annualising gives ₦1.35916tn; multiplying by 1.40 gives ₦1.902824tn. Coverage by ₦1.2tn is 88.29% and 63.06%. Q2 alone gives ₦1.28504tn. Output, FX, tariff, fuel mix, losses and collection change independently. No year-one liability or future disbursement is verified.",
+      "sources": [
+        "Q2",
+        "F"
+      ]
+    },
+    {
+      "title": "₦958bn budget, ₦77bn release, ₦1.2tn FAAC deduction, 53% share, one-third retained",
+      "verdict": "Reported and legally contingent",
+      "detail": "The MTEF documents planning; the ₦1.2tn annual deduction is press-reported. A budget entry is distinct from cash release. Gross versus distributable account totals contain legitimate adjustments and are insufficient proof of any specific debit. Revenue types have distinct sharing rules; 53% cannot price every revenue stream. Actual commencements await accredited statements.",
+      "sources": [
+        "F",
+        "PF",
+        "PAY",
+        "C"
+      ]
+    },
+    {
+      "title": "Deduct after sharing, statutory first charge, state standing order",
+      "verdict": "Revise",
+      "detail": "Section 162 and the 2002 judgment create material concerns for pre-distribution deductions. Federal spending must separately meet ss. 80–81; state spending ss. 120–121. Existing pension practice or a mandate from a governor does not by itself authorise electricity deductions. Define payer, appropriation, escrow, call limits, expiry, review, default rights and participating legislature before signing.",
+      "sources": [
+        "C",
+        "J",
+        "REG"
+      ]
+    },
+    {
+      "title": "150 kWh example and assertion every low-use home pays the same",
+      "verdict": "Correct arithmetic, inequitable generalisation",
+      "detail": "At assumed prices of ₦63 and ₦200, the old bill is ₦9,450 and the block bill is ₦23,150, or ₦26,150–26,850 with a ₦30–37 levy on 100 kWh. Existing R1 at ₦4 would pay ₦200 for 50 kWh compared with ₦3,150 at ₦63. Preserve existing eligibility and check customer class, territory and date. These calculations exclude VAT and fixed charges.",
+      "sources": [
+        "PT",
+        "REG"
+      ]
+    },
+    {
+      "title": "45% national rise, Bands B–E 2–3 times more, Band A tripled",
+      "verdict": "Scenario without weights",
+      "detail": "At ₦63, ₦200 is 3.17×. At 150 kWh with the block, monthly spend is 2.45× before levy. Aggregation needs band-by-band units, effective rates, elasticity, eligibility and collections. Use dated tariffs and actual supply, independently sample non-pilot areas and rebate claims. Q4 2025 attributes the 40→45% allocation change to Band A alone.",
+      "sources": [
+        "T",
+        "PT",
+        "Q4"
+      ]
+    },
+    {
+      "title": "Quarterly auto-increase, ceiling, reserve, emergency curtailment",
+      "verdict": "Conditional policy proposal",
+      "detail": "Ninety days of the H1 annualised gap is ₦335.14bn on an actual/365 basis; one quarter is ₦339.79bn. Carry the reserve as a liquidity asset and disclose top-ups and cost of finance. Price or curtailment cannot bypass notice, delegated jurisdiction, consumer protections, reliability obligations or emergency loads. Stockpiling behaviour cannot fix the duration of a shortfall.",
+      "sources": [
+        "Q2",
+        "C",
+        "REG",
+        "MID"
+      ]
+    },
+    {
+      "title": "India cleared old dues through 2022 late-payment rules",
+      "verdict": "Supported in direction",
+      "detail": "Government of India records ₹1.4 lakh crore in June 2022 declining to ₹4,109 crore in February 2026. Separate the later March ₹33bn claim from this verified date. Instalments, discipline and settlement verification are transferable; system structure and enforcement powers differ.",
+      "sources": [
+        "IN"
+      ]
+    },
+    {
+      "title": "Gas paid first and reserve grid/distribution shares",
+      "verdict": "Revise",
+      "detail": "Check each supply contract and creditor priority, including bilateral contracts. For direct gas settlement verify delivery, offset the same value from the generator invoice, and reconcile on both ledgers. Define essential network O&M, dispute rights and cash waterfall. NUPRC and NMDPRA have distinct upstream obligation and pricing roles.",
+      "sources": [
+        "GAS",
+        "T",
+        "ROLE"
+      ]
+    },
+    {
+      "title": "₦3.3tn legacy, ₦1.23tn issued, ₦2tn unpaid, ₦2.5–3tn newer debt",
+      "verdict": "Separate stocks and cash",
+      "detail": "State House accepted ₦3.3tn through March 2025, initially ₦2.3tn signed and ₦223bn disbursed. AFC confirms ₦501bn + ₦728.9bn issuance, including cash and non-cash tranches. Difference of ₦2.0701tn is a programme face-value comparison, not verified unpaid cash. Reconcile the industry gross claim and subsequent invoices, repayments, offsets, dates and disputes.",
+      "sources": [
+        "D",
+        "B",
+        "GD",
+        "NB"
+      ]
+    },
+    {
+      "title": "Interest on remaining or new bonds",
+      "verdict": "Conditional arithmetic",
+      "detail": "At assumed 17.5–17.95% an illustrative ₦2tn costs ₦350–359bn per full year before amortisation; ₦2.0701tn costs ₦362.27–371.58bn. ₦2.5–3tn costs ₦437.5–538.5bn. ₦3.3tn costs ₦577.5–592.35bn. Obtain definitive coupons, maturities, cash vs non-cash allocation, fees and amortisation for each series.",
+      "sources": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "title": "November spot output and October payments",
+      "verdict": "Partial",
+      "detail": "NBET commencement is reported in October. A short early-November window cannot measure bond impact. Use NERC October average 4,047 MW and follow rolling 12-month generation plus outages, demand, hydrology, dispatch and fuel. Do not interpret a coincident change causally.",
+      "sources": [
+        "NB",
+        "G"
+      ]
+    },
+    {
+      "title": "6,500 MW average by 2030 and twelve months without collapse",
+      "verdict": "Stress target",
+      "detail": "6,500/4,047−1 = 60.61%. Full year at 6,500 MW equals 56.94 TWh. At 85% utilisation of available capacity, 7,647 MW must be available on average. Frequency, network acceptance, reserves and fuel need joint planning. Compare annual averages and both national and customer-level outages.",
+      "sources": [
+        "G",
+        "AR"
+      ]
+    },
+    {
+      "title": "4.7m unmetered, 270k installs/month and 2032, 90% Eko",
+      "verdict": "Update baseline",
+      "detail": "October unmetered accounts equal 4,559,400, Eko coverage 91.68%. Dec 2025–Oct 2026 register grew 74,870/month and metered register grew 138,613/month; net gap shrinkage 63,743/month. Closing in 24 months with unchanged register growth needs about 264,845 net additions to metered accounts/month; old unmetered as denominator only. Distinguish replacements, deactivations and first coverage. 70% subsidy concentration remains a third-party estimate.",
+      "sources": [
+        "M",
+        "AR",
+        "Q2"
+      ]
+    },
+    {
+      "title": "₦30bn, 70/30, 31 May 2027; ₦700bn and 750,000; private 280, DISREP 23%",
+      "verdict": "Partially verified",
+      "detail": "NERC tranche C approves ₦30bn, free Band A/B meters, 70% upon checked delivery, 30% at complete installation, and 31 May 2027 deadline. NERC describes a first 750,000-meter phase starting 2027. Procurement and arrival differ. Q2 records 280 vendor-financed installations that quarter alone. World Bank logged 265,000/3.2m programme installations on 10 March 2026. The draft’s 23% needs a date and denominator. Avoid adding overlapping funding envelopes.",
+      "sources": [
+        "MAF",
+        "MID",
+        "AR",
+        "Q2",
+        "DIS"
+      ]
+    },
+    {
+      "title": "Cap until meter offered, refusal penalty, shared meter IDs and appeals",
+      "verdict": "Modify",
+      "detail": "Document appointments and a no-charge, tested installation; distinguish tenant, landlord, absence and infrastructure failure. No automatic penalty based on an unverified refusal or suspicion. Use notice, independent appeal and privacy protection. A three-family limit risks exclusion in compounds; pilot household registration and billing verification before scale.",
+      "sources": [
+        "MID",
+        "MAF",
+        "REG"
+      ]
+    },
+    {
+      "title": "All missed loss targets; Kaduna board, ownership and repair ringfence",
+      "verdict": "Mixed",
+      "detail": "All DisCos missed Q2 ATC&C targets. NERC confirmed ₦118.6bn additional Kaduna debt by May and dissolved its board in August under EA ss.75–79. It also issued an earned non-admin OpEx order. Its Kaduna action demonstrates a particular intervention, not general authority for automatic seizure or fee clawback. Reconcile loss by DisCo, debts by period and equity against each current share register. Historical federal 40% is not a cap table for every subsidiary.",
+      "sources": [
+        "MK",
+        "O",
+        "Q2"
+      ]
+    },
+    {
+      "title": "Eligible customers bypass retail; contribution to assistance fund",
+      "verdict": "Conditionally supported",
+      "detail": "NERC regulations set network and market fees and permit contributions to the assistance fund. Rates and eligible classes need a valid determination. Quantify sales erosion, twice-charged fees, changes in coincident peak, stranded costs and private generation. No automatic liability on all off-grid consumption follows.",
+      "sources": [
+        "EL",
+        "REG"
+      ]
+    },
+    {
+      "title": "At least 16 state transfers, Enugu assumes ₦67/kWh subsidy",
+      "verdict": "Jurisdiction matters",
+      "detail": "Q2 confirms 16 completed transfers at June end. Date each subsequent order and handover separately. NERC identified an assumed ₦66.85/kWh generation subsidy in the July 2025 Enugu order (₦112.60 less ₦45.75). This is a dated regulator interpretation; check subsequent wholesale and retail orders. An obligation to cover a deviation is different from a federal authority to debit state accounts.",
+      "sources": [
+        "REG",
+        "C",
+        "Q2"
+      ]
+    },
+    {
+      "title": "Five million reached, 125 linked sites planned, 1 MW each",
+      "verdict": "Correct scope",
+      "detail": "World Bank reports over 5.5m people served by NEP through mini-grids and solar home systems combined; 125 mini-grids were supported under NEP. DARES had a separate 125 interconnected site target for Dec 2028. NERC 2026 permits isolated up to 5 MW and interconnected up to 10 MW in its jurisdiction; a programme’s project sizes may differ.",
+      "sources": [
+        "NEP",
+        "ISR",
+        "MG"
+      ]
+    },
+    {
+      "title": "50 units, ₦30–37/₦18/₦50 levy, projected ₦0.8tn",
+      "verdict": "Denominator missing",
+      "detail": "At ₦137/kWh gap and 50 qualifying units each month, 5m households cost ₦411bn/year, requiring 22.83 TWh of collected levy-bearing energy at ₦18/kWh. At 85% of October active accounts, gross upper bound is ₦902.17bn/year if all are households taking all 50 units. Customers include non-households. Use metered household counts, actual block take-up and levy-bearing paid kWh. Avoid double subsidy.",
+      "sources": [
+        "M",
+        "EL",
+        "PH",
+        "PT"
+      ]
+    },
+    {
+      "title": "Assistance fund has statutory basis, politics unsettled, Philippines comparator",
+      "verdict": "Supported in design only",
+      "detail": "NERC eligible customer rules reference §123 and contributions. This does not demonstrate that a fund is operating or funded. Verify rulemaking, accounts, appeal route and eligibility. Philippine law focuses on marginalised consumers below a threshold, including programme beneficiaries; transfer targeting and grievance design, not rates.",
+      "sources": [
+        "EL",
+        "PH"
+      ]
+    },
+    {
+      "title": "6–10 service pilots and ten areas of 50k cover <4%",
+      "verdict": "Scenario",
+      "detail": "500,000/12,912,114 = 3.87% of October active accounts. Share of accounts differs from energy or population. Pre-register seasonal baseline and comparison areas. Track service, costs, refunds and displacement for three billing cycles, then a wet/dry follow-up.",
+      "sources": [
+        "M",
+        "Q4"
+      ]
+    },
+    {
+      "title": "Named institutional owners; start in May 2027",
+      "verdict": "Change implementation trigger",
+      "detail": "Use approval and funded service start as day zero. Legal enactment, lender consents and regulated tariff decisions are independent dependencies. Existing customer protections, baseline measurement and funded repairs can proceed while Parliament considers changes. NISO, TCN, trade purchasers and regulators have different functions.",
+      "sources": [
+        "ROLE",
+        "C",
+        "REG"
+      ]
+    },
+    {
+      "title": "One-in-ten chance, seven to ten years, loss/coverage/arrears thresholds",
+      "verdict": "Retain thresholds as proposals only",
+      "detail": "0.30 × one-third ≈ 0.10 only if the second number is conditional on the first. Neither probability is estimated from comparable projects. Metering and availability do not imply hours delivered. Replace odds with criteria, rolling evidence, pilot-level distribution of outcomes and explicit missing values.",
+      "sources": [
+        "Q2",
+        "M",
+        "G"
+      ]
+    }
+  ],
+  "scenarioAssumptions": [
+    {
+      "name": "Business as usual",
+      "growth": "1",
+      "physicalLoss": "16",
+      "distributedGWPerYear": "0.05",
+      "distributedCF": "0.17",
+      "note": "Low investment with limited additional distributed capacity; arrears can recur."
+    },
+    {
+      "name": "Gradual reform",
+      "growth": "3",
+      "physicalLoss": "14",
+      "distributedGWPerYear": "0.12",
+      "distributedCF": "0.18",
+      "note": "Routine repairs and settlement bring incremental gains; network performance varies by area."
+    },
+    {
+      "name": "Gas and grid investment",
+      "growth": "6",
+      "physicalLoss": "13",
+      "distributedGWPerYear": "0.10",
+      "distributedCF": "0.18",
+      "note": "Fuel delivery, overhaul and network acceptance govern the central-grid trajectory."
+    },
+    {
+      "name": "Renewables and storage",
+      "growth": "4",
+      "physicalLoss": "13",
+      "distributedGWPerYear": "0.45",
+      "distributedCF": "0.19",
+      "note": "Higher solar additions require flexible capacity and replacement reserves; grid growth includes central renewables."
+    },
+    {
+      "name": "Decentralised development",
+      "growth": "2.5",
+      "physicalLoss": "15",
+      "distributedGWPerYear": "0.60",
+      "distributedCF": "0.18",
+      "note": "New independent systems grow faster; anchor loads and equitable connection charges determine service."
+    },
+    {
+      "name": "Comprehensive reform",
+      "growth": "7",
+      "physicalLoss": "11",
+      "distributedGWPerYear": "0.65",
+      "distributedCF": "0.19",
+      "note": "Concurrent payment, plant, network and access improvements. Delivery and financing risks rise with pace."
+    }
+  ],
+  "scenarioMethod": "Grid generation starts at 39.20868 TWh in 2025 and grows at the stated annual rate. Net TWh = gross grid (1 − assumed physical loss) + new independent solar GW × 8.76 × utilisation × 0.90. Existing off-grid and captive output are excluded."
+}

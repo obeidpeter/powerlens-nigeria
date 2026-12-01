@@ -1,0 +1,38 @@
+id,pcode,name,zone,partial,member_access_pct,hh_grid_pct,hh_offgrid_pct,hh_none_pct,hh_missing_pct,census_people,area_sqkm,census_density,lga_count,pilot_grid_pct,pilot_supply_pct,pilot_estimated_billing_pct,pvout_year
+abia,NG001,Abia,South East,False,92.3,80.2,11.2,8.5,0.0,2845380,4859.5,585.5,17,,,,1324
+adamawa,NG002,Adamawa,North East,False,36.3,28.8,6.8,64.0,0.4,3178950,37821.67,84.1,21,,,,1659
+akwa-ibom,NG003,Akwa Ibom,South South,False,59.1,52.3,4.5,42.9,0.4,3902051,6739.36,579.0,31,69.4,90.0,95.1,1273
+anambra,NG004,Anambra,South East,False,93.9,91.0,1.3,7.7,0.0,4177828,4805.52,869.4,21,,,,1359
+bauchi,NG005,Bauchi,North East,False,21.3,17.2,3.1,79.5,0.3,4653066,48516.71,95.9,20,31.6,92.8,97.9,1704
+bayelsa,NG006,Bayelsa,South South,False,72.0,47.6,22.8,29.4,0.1,1704515,9529.02,178.9,8,,,,1266
+benue,NG007,Benue,North Central,False,37.6,33.2,4.4,62.1,0.4,4253641,31483.34,135.1,23,,,,1459
+borno,NG008,Borno,North East,True,52.0,45.3,4.4,50.2,0.1,4171104,72156.6,57.8,27,,,,1711
+cross-river,NG009,Cross River,South South,False,50.6,28.2,21.1,50.7,0.0,2892988,20954.93,138.1,18,,,,1360
+delta,NG010,Delta,South South,False,82.2,72.5,9.4,18.0,0.0,4112445,17076.84,240.8,25,,,,1318
+ebonyi,NG011,Ebonyi,South East,False,55.7,48.4,8.0,43.5,0.0,2176947,6339.61,343.4,13,,,,1384
+edo,NG012,Edo,South South,False,93.3,88.9,3.9,7.2,0.0,3233366,19514.44,165.7,18,,,,1360
+ekiti,NG013,Ekiti,South West,False,65.8,64.3,1.7,34.0,0.1,2398957,5754.12,416.9,16,79.7,66.6,95.7,1428
+enugu,NG014,Enugu,South East,False,84.7,81.1,2.0,16.9,0.0,3267837,7636.12,427.9,17,72.2,85.8,86.0,1378
+fct,NG015,Federal Capital Territory,North Central,False,76.5,76.1,0.8,23.2,0.0,1406239,7386.68,190.4,6,,,,1489
+gombe,NG016,Gombe,North East,False,44.4,40.2,3.4,55.9,0.5,2365040,17426.65,135.7,11,,,,1683
+imo,NG017,Imo,South East,False,84.5,74.7,8.4,16.9,0.0,3927563,5073.68,774.1,27,,,,1332
+jigawa,NG018,Jigawa,North West,False,15.1,12.7,2.8,84.3,0.2,4361002,23216.19,187.8,27,,,,1724
+kaduna,NG019,Kaduna,North West,False,71.1,69.5,2.2,28.1,0.1,6113503,44155.31,138.5,23,,,,1641
+kano,NG020,Kano,North West,False,53.5,49.2,4.3,46.5,0.0,9401288,20324.55,462.6,44,58.9,75.9,93.7,1720
+katsina,NG021,Katsina,North West,False,34.9,29.7,1.6,68.2,0.5,5801584,23962.64,242.1,34,,,,1733
+kebbi,NG022,Kebbi,North West,False,44.9,38.9,5.4,55.7,0.1,3256541,36596.59,89.0,21,,,,1643
+kogi,NG023,Kogi,North Central,False,60.6,58.2,2.8,38.8,0.2,3314043,28899.47,114.7,21,,,,1442
+kwara,NG024,Kwara,North Central,False,77.7,78.9,1.1,19.9,0.0,2365353,33643.67,70.3,16,65.7,90.0,82.3,1492
+lagos,NG025,Lagos,South West,False,99.5,98.9,0.4,0.6,0.1,9113605,3671.48,2482.3,20,,,,1357
+nasarawa,NG026,Nasarawa,North Central,False,46.9,44.6,3.2,52.0,0.2,1869377,26763.89,69.8,13,,,,1499
+niger,NG027,Niger,North Central,False,60.9,57.0,2.9,40.0,0.2,3954772,71934.48,55.0,25,,,,1544
+ogun,NG028,Ogun,South West,False,65.7,60.2,5.1,34.4,0.3,3751140,16667.91,225.1,20,,,,1331
+ondo,NG029,Ondo,South West,False,43.0,43.2,4.4,52.2,0.1,3460877,15075.83,229.6,18,,,,1357
+osun,NG030,Osun,South West,False,80.9,78.6,1.1,20.1,0.2,3416959,8598.81,397.4,30,,,,1360
+oyo,NG031,Oyo,South West,False,75.2,71.9,2.6,25.1,0.4,5580894,27603.42,202.2,33,77.3,94.5,72.4,1397
+plateau,NG032,Plateau,North Central,False,28.9,31.2,0.6,68.0,0.2,3206531,26506.67,121.0,17,35.4,95.7,69.1,1629
+rivers,NG033,Rivers,South South,False,89.1,84.0,4.7,11.3,0.0,5198716,10183.26,510.5,23,,,,1280
+sokoto,NG034,Sokoto,North West,False,46.6,36.9,6.3,56.3,0.5,3702676,32153.05,115.2,23,23.1,95.1,97.3,1699
+taraba,NG035,Taraba,North East,False,21.2,14.7,3.3,82.0,0.1,2294800,58545.66,39.2,16,,,,1565
+yobe,NG036,Yobe,North East,False,26.4,22.3,0.9,76.3,0.5,2321339,44843.52,51.8,17,,,,1727
+zamfara,NG037,Zamfara,North West,False,43.7,35.8,5.0,58.9,0.3,3278873,33511.59,97.8,14,,,,1684

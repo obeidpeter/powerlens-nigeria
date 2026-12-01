@@ -1,0 +1,34 @@
+✔ tariff accepts every documented default and returns finite meaningful values (1.597483ms)
+✔ tariff rejects empty, out-of-range and non-finite numeric fields (0.346503ms)
+✔ generation accepts every documented default and returns finite meaningful values (0.271983ms)
+✔ generation rejects empty, out-of-range and non-finite numeric fields (0.193265ms)
+✔ reform accepts every documented default and returns finite meaningful values (0.328065ms)
+✔ reform rejects empty, out-of-range and non-finite numeric fields (0.953861ms)
+✔ household accepts every documented default and returns finite meaningful values (0.317019ms)
+✔ household rejects empty, out-of-range and non-finite numeric fields (0.350518ms)
+✔ sme accepts every documented default and returns finite meaningful values (3.689288ms)
+✔ sme rejects empty, out-of-range and non-finite numeric fields (0.471408ms)
+✔ solar accepts every documented default and returns finite meaningful values (0.301096ms)
+✔ solar rejects empty, out-of-range and non-finite numeric fields (0.272954ms)
+✔ state accepts every documented default and returns finite meaningful values (0.254497ms)
+✔ state rejects empty, out-of-range and non-finite numeric fields (0.273885ms)
+✔ tariff reconciles public obligation and received cash separately from levy (1.017355ms)
+✔ tariff above accounted cost shows positive surplus and no negative subsidy (0.241427ms)
+✔ generation does not double-discount observed utilisation by availability (0.368045ms)
+✔ national reform honours network ceiling and uses separate arrears appropriation (0.419912ms)
+✔ zero-rate CRF and discounted future battery replacement match independent arithmetic (0.354254ms)
+✔ petrol and diesel consumption are compared for the same annual energy (0.216129ms)
+✔ SME lost contribution, capex recovery, and non-positive benefit handling (0.286013ms)
+✔ solar without storage has zero battery cost and closed-form payback (0.360514ms)
+✔ battery charge and discharge losses increase PV size and physically usable capacity (0.249789ms)
+✔ state caps delivered energy, correctly converts GWh to naira and handles zero cash denominator (2.165233ms)
+✔ guard missing models, supported life intervals and tiny rates (0.097464ms)
+✔ article and simulator navigation covers all topics, links and sources (0.470206ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 131.683197

@@ -1,0 +1,261 @@
+{
+  "1": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "research/Nigeria_Electricity_Sector_Study.docx",
+    "test": "research/validate-national-data.py",
+    "remaining": "Audited annual budget and service-hour histories across tenures are incomplete."
+  },
+  "2": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "research/administrations.md",
+    "test": "release/browser-review.md",
+    "remaining": "Comparable handover-day supply and fiscal data do not exist in the located records."
+  },
+  "3": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "research/financial-flows.md",
+    "test": "research/national-source-register.csv",
+    "remaining": "Supplier-level cash settlements and complete expenditure ledgers remain unavailable."
+  },
+  "4": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "research/systems-and-human-cost.md",
+    "test": "research/human-impact-sources.csv",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "5": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "blueprint/02_Solutions_Assessment.docx",
+    "test": "blueprint/solutions_matrix.csv",
+    "remaining": "Site-specific tenders and risk-adjusted cost curves require local feasibility data."
+  },
+  "6": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "research/international-cases.md",
+    "test": "research/validate-national-data.py",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "7": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "blueprint/01_National_Reform_Blueprint.docx",
+    "test": "blueprint/verify_scenarios.py",
+    "remaining": "Counsel review, ledger reconciliation and supplier quotations are outstanding."
+  },
+  "8": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "blueprint/03_Electricity_Futures.docx",
+    "test": "blueprint/verify_scenarios.py",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "9": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "release/source-register.csv",
+    "test": "tests/site_checks.py",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "10": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "dist/data/atlas-states.json",
+    "test": "atlas/test_atlas.py",
+    "remaining": "State-wide hours, demand, customer-specific tariffs and operating inventory are incomplete."
+  },
+  "11": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "institution/brand-and-naming.md",
+    "test": "institution/institution-media-sources.csv",
+    "remaining": "Formal name and trademark clearance and final adoption remain open."
+  },
+  "12": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "product/product-and-design.md",
+    "test": "release/requirements-detail.csv",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "13": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "dist/shell.js",
+    "test": "tests/site_checks.py",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "14": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "dist/style.css",
+    "test": "release/browser-review.md",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "15": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "product/responsive-wireframes.pdf",
+    "test": "release/browser-review.md",
+    "remaining": "Physical-device and user field testing remain open."
+  },
+  "16": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "atlas/README.md",
+    "test": "atlas/test_atlas.py",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "17": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "dist/index.html",
+    "test": "tests/site_checks.py",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "18": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "editorial/publication.py",
+    "test": "editorial/test_editorial.py",
+    "remaining": "Private newsroom has not been hosted with real staff accounts."
+  },
+  "19": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "editorial/migrations",
+    "test": "editorial/test_editorial.py",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "20": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "dist/data/atlas-boundaries.geojson",
+    "test": "atlas/test_atlas.py",
+    "remaining": "The published inventory is a sourced selection and is geographically generalised."
+  },
+  "21": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "editorial/intake.py",
+    "test": "editorial/test_editorial.py",
+    "remaining": "A production host, source-check timer and operations monitoring have not been commissioned."
+  },
+  "22": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "dist/model-engine.mjs",
+    "test": "models/test-models.mjs",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "23": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "editorial/admin",
+    "test": "editorial/ASSESSMENT.md",
+    "remaining": "Tenant identities and graphical end-to-end verification on the intended staff host remain open."
+  },
+  "24": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "editorial/API.md",
+    "test": "editorial/test_editorial.py",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "25": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "product/technical-architecture.md",
+    "test": "editorial/README.md",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "26": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "tests/site_checks.py",
+    "test": "release/test-results.txt",
+    "remaining": "An independent multi-engine and assistive-technology suite remains open."
+  },
+  "27": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "editorial/ASSESSMENT.md",
+    "test": "release/browser-review.md",
+    "remaining": "Independent deployment security, WCAG and actual-device network performance review is outstanding."
+  },
+  "28": {
+    "credit": 0.75,
+    "status": "Implemented",
+    "evidence": "release/operating-guide.md",
+    "test": "editorial/ops/host-setup.md",
+    "remaining": "Off-host backup, monitoring and production restoration rehearsal remain open."
+  },
+  "29": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "institution/podcast-production-pack.md",
+    "test": "dist/data/media.json",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "30": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "dist/data/media.json",
+    "test": "tests/site_checks.py",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "31": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "institution/PowerLens_Podcast_Handbook.docx",
+    "test": "dist/data/media.json",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "32": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "institution/editorial-calendar.csv",
+    "test": "dist/data/media.json",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "33": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "institution/launch-and-partnerships.md",
+    "test": "institution/institution-media-sources.csv",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "34": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "institution/launch-and-partnerships.md",
+    "test": "institution/ownership-and-editorial-charter.md",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "35": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "institution/PowerLens_Operating_Budget.xlsx",
+    "test": "institution/budget-summary.csv",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "36": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "institution/PowerLens_Operations_Handbook.docx",
+    "test": "institution/launch-and-partnerships.md",
+    "remaining": "None for the stated deliverable scope."
+  },
+  "37": {
+    "credit": 1.0,
+    "status": "Verified",
+    "evidence": "release/operating-guide.md",
+    "test": "institution/launch-and-partnerships.md",
+    "remaining": "None for the stated deliverable scope."
+  }
+}

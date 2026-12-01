@@ -1,0 +1,110 @@
+"""Regression checks for geographic scope, survey denominators, files and source integrity."""
+import json, csv, unittest, re
+from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
+SITE=Path(__file__).resolve().parents[1]
+D=SITE/'dist'/'data'
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__(); self.values=[]
+    def handle_starttag(self,tag,attrs):
+        self.values.extend(v for k,v in attrs if k in ('href','src') and v)
+class AtlasTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.bundle=json.loads((D/'atlas-states.json').read_text())
+        cls.states={s['id']:s for s in cls.bundle['states']}
+        cls.geo=json.loads((D/'atlas-boundaries.geojson').read_text())
+    def test_state_territories(self):
+        self.assertEqual(len(self.states),37);self.assertEqual(len({s['pcode'] for s in self.states.values()}),37)
+        self.assertEqual(sum(s['lga_count'] for s in self.states.values()),774)
+        self.assertEqual(self.states['fct']['lga_count'],6)
+        self.assertEqual({f['properties']['id'] for f in self.geo['features']},set(self.states))
+    def test_boundaries(self):
+        local=set()
+        for k,s in self.states.items():
+            l=json.loads((D/'atlas-lga'/f'{k}.geojson').read_text())
+            self.assertEqual(len(l['features']),s['lga_count'])
+            self.assertTrue(l['license'].startswith('https://creativecommons.org/licenses/by/3.0/igo'))
+            for f in l['features']:
+                self.assertEqual(f['properties']['state_id'],k);self.assertNotIn(f['properties']['pcode'],local)
+                local.add(f['properties']['pcode'])
+        for f in self.geo['features']:
+            g=f['geometry'];polys=g['coordinates'] if g['type']=='MultiPolygon' else [g['coordinates']]
+            for poly in polys:
+                for r in poly:
+                    self.assertTrue(len(r)>=4 and r[0]==r[-1])
+                    self.assertTrue(all(2<=x<=15 and 4<=y<=14.1 for x,y in r))
+    def test_census_and_solar(self):
+        self.assertEqual(sum(s['census_people'] for s in self.states.values()),140431790)
+        for s in self.states.values():
+            self.assertGreater(s['pv_valid_cells'],100)
+            self.assertLessEqual(1100,s['pvout_year']);self.assertLessEqual(s['pvout_year'],1900)
+            self.assertAlmostEqual(s['census_density'],s['census_people']/s['area_sqkm'],delta=.06)
+    def test_percentages_and_denomination(self):
+        for s in self.states.values():
+            totals=sum(s[f'hh_{k}_pct'] for k in ['grid','offgrid','none','missing'])
+            self.assertAlmostEqual(totals,100,delta=.201)
+            self.assertTrue(0<=s['member_access_pct']<=100)
+        self.assertEqual(self.states['abia']['member_access_pct'],92.3)
+        self.assertEqual(self.states['abia']['hh_grid_pct'],80.2)
+        self.assertEqual(self.states['lagos']['member_access_pct'],99.5)
+        self.assertEqual(self.states['fct']['member_access_pct'],76.5)
+        self.assertEqual([s['id'] for s in self.states.values() if s['partial']],['borno'])
+        self.assertEqual(sum(s['pilot_grid_pct'] is not None for s in self.states.values()),9)
+        self.assertEqual(self.states['ekiti']['pilot_supply_pct'],66.6)
+        self.assertEqual(self.states['ekiti']['pilot_estimated_billing_pct'],95.7)
+        self.assertIsNone(self.states['fct']['pilot_supply_pct'])
+    def test_sources_and_records(self):
+        sources={r['id'] for r in self.bundle['sources']}
+        self.assertEqual(len(sources),len(self.bundle['sources']))
+        for r in self.bundle['sources']:
+            self.assertTrue(all(r[k] for k in ['url','period','geography','method','licence','classification','limitations','publication','accessed','units']))
+            self.assertTrue(r['url'].startswith('https://'))
+        for s in self.states.values():
+            self.assertTrue(s['distributors'])
+            if s['transfer']: self.assertIn(s['transfer']['source'],sources)
+            for p in s['projects']:self.assertIn(p['source'],sources);self.assertIn(s['name'],p['states'])
+        self.assertEqual(self.states['akwa-ibom']['transfer']['status'],'Transfer order published')
+        self.assertEqual(self.states['bayelsa']['transfer']['status'],'Transition confirmed')
+        self.assertEqual(self.states['gombe']['transfer']['status'],'Transition confirmed')
+        self.assertEqual(sum(s['transfer'] is not None and s['transfer']['status']=='Transition confirmed' for s in self.states.values()),16)
+        self.assertEqual(len(self.states['ogun']['distributors']),3)
+    def test_fallback_pages_and_downloads(self):
+        tree=SITE/'dist'
+        for f in list((tree/'states').glob('*.html'))+[tree/'atlas.html']:
+            doc=f.read_text();parser=Links();parser.feed(doc)
+            for href in parser.values:
+                if href.startswith('/'):
+                    path=tree/urlsplit(href).path.lstrip('/')
+                    self.assertTrue(path.exists(),f'{f.name}: {href}')
+        self.assertEqual(len(list((tree/'states').glob('*.html'))),38)
+        for k in self.states:
+            self.assertIn('Electricity at home',(tree/'states'/f'{k}.html').read_text())
+        with (D/'atlas-state-indicators.csv').open() as f:self.assertEqual(len(list(csv.DictReader(f))),37)
+        with (D/'atlas-data-gaps.csv').open() as f:
+            records=list(csv.DictReader(f));self.assertGreaterEqual(len(records),370);self.assertEqual({r['state'] for r in records},{s['name'] for s in self.states.values()})
+        for y in [2012,2016]:self.assertEqual((D/f'atlas-night-{y}.png').read_bytes()[:8],b'\x89PNG\r\n\x1a\n')
+    def test_terrain(self):
+        d=json.loads((D/'atlas-terrain.json').read_text())
+        self.assertEqual((d['cols'],d['rows'],d['step'],d['west'],d['south']),(53,41,.25,2,4))
+        self.assertEqual(len(d['altitude']),53*41)
+        self.assertTrue(max(d['altitude'])>1300 and min(d['altitude'])<0)
+        self.assertEqual(d['units'],'metres')
+    def test_settlement_aggregates(self):
+        payload=json.loads((D/'atlas-settlements.json').read_text())
+        self.assertEqual(set(payload['states']),set(self.states))
+        self.assertIn('CC BY-SA 4.0',payload['metadata']['license'])
+        for classes in payload['states'].values():
+            self.assertEqual(set(classes),{'Hamlet','Small Settlement Area','Built-up Area'})
+            self.assertTrue(all(t['blocks']>0 and t['area_km2']>0 for t in classes.values()))
+        for key in ['lagos','fct']:
+            self.assertGreater(payload['states'][key]['Built-up Area']['area_km2'],payload['states'][key]['Hamlet']['area_km2'])
+    def test_project_locations(self):
+        for s in self.states.values():
+            for p in s['projects']:
+                self.assertTrue(set(p).issubset({'layer','title','status','period','source','states'}))
+            for p in s['selected_plants']:
+                self.assertEqual(p['state'],s['name']);self.assertTrue(set(p).issubset({'name','state','mw','fuel'}))
+if __name__=='__main__':unittest.main(verbosity=2)

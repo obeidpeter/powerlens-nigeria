@@ -1,0 +1,231 @@
+const $ = id => document.getElementById(id);
+const svgNS='http://www.w3.org/2000/svg';
+const url = new URL(location.href);
+const palette = ['#cfe4d3','#9fcbb2','#72b091','#488b75','#24644f'];
+const binary = ['#e5e6dc','#326d59'];
+const missing = 'url(#missing-hatch)';
+const percent = [0,20,40,60,80];
+const layers = {
+  member:{label:'People with household electricity',period:'2021 MICS',key:'member_access_pct',source:'mics',limits:percent,unit:'%',note:'Weighted share of household members with access. Borno’s results cover seven LGAs and are shown only in its profile.'},
+  grid:{label:'Households on the grid',period:'2021 MICS',key:'hh_grid_pct',source:'mics',limits:percent,unit:'%',note:'Share of households reporting an interconnected grid connection. A connection can coexist with long outages.'},
+  offgrid:{label:'Households reporting off-grid electricity',period:'2021 MICS',key:'hh_offgrid_pct',source:'mics',limits:[0,3,6,10,20],unit:'%',note:'Share of households that reported off-grid electricity in the survey’s mutually exclusive categories.'},
+  pilot:{label:'Homes with a national grid connection',period:'2024 NBS · 9 states',key:'pilot_grid_pct',source:'pilot',limits:percent,unit:'%',note:'Nine-state survey of dwellings. Hatching marks states outside the sample. This is a separate survey from MICS.'},
+  receipt:{label:'Connected homes receiving any power',period:'2024 NBS · 9 states',key:'pilot_supply_pct',source:'pilot',limits:[0,60,75,85,95],unit:'%',note:'Any electricity received in the previous 30 days among connected households. One brief period of supply can qualify.'},
+  billing:{label:'Homes on estimated billing',period:'2024 NBS · 9 states',key:'pilot_estimated_billing_pct',source:'pilot',limits:[0,60,75,85,95],unit:'%',note:'Share of supplied survey households reporting estimated billing. A household billing response and a DisCo customer count use different denominators.'},
+  pv:{label:'Solar electricity potential',period:'1994–2018 model',key:'pvout_year',source:'solar',limits:[0,1350,1450,1550,1650],unit:'kWh/kWp/yr',note:'Modelled annual electricity from one kWp of optimally tilted PV, averaged over the state. A site’s shading, design and losses can change its yield.'},
+  density:{label:'Historical population density',period:'2006 census',key:'census_density',source:'census',limits:[0,75,150,300,600],unit:'people/km²',note:'Census population divided by full-resolution administrative polygon area. This is a historical baseline.'},
+  built:{label:'Built-up share of settlement land',period:'GRID3 · Aug 2026',key:'land_built_pct',source:'settlements',limits:percent,unit:'%',note:'Share of mapped settlement-block area classed as built-up. Denominator excludes unclassified land and cross-border blocks. CIESIN / GRID3, adapted under CC BY-SA 4.0.'},
+  hamlet:{label:'Hamlet share of settlement land',period:'GRID3 · Aug 2026',key:'land_hamlet_pct',source:'settlements',limits:[0,10,20,30,40],unit:'%',note:'Share of mapped settlement-block area classified as hamlets. It describes settlement morphology, not the share of people living rurally. CIESIN / GRID3, adapted under CC BY-SA 4.0.'},
+  gas:{label:'Gas-fired generation',period:'December 2024 · selected plants',source:'generation',note:'Highlights states hosting a selected grid-connected gas plant in NERC’s annual inventory. Nameplate capacity is a plant rating, irrespective of which state uses the electricity.'},
+  hydro:{label:'Hydroelectric generation',period:'December 2024 · selected plants',source:'generation',note:'States hosting hydro plants in the reviewed NERC table. See each profile for plant names and historical installed capacities.'},
+  solar:{label:'Public-institution solar projects',period:'EEP II / DARES',source:'eep',note:'Highlights selected programme jurisdictions. A selected institution can still be awaiting installation.'},
+  mini:{label:'Community mini-grid projects',period:'2019–26 · selected records',source:'nep-nasarawa',note:'Selected commissioning events, grant agreements and assessment visits. See each state’s dated record before interpreting its status.'},
+  wind:{label:'Other generation · wind projects',period:'2024 government report',source:'wind',note:'Highlights a documented wind rehabilitation proposal. Check the project milestone before interpreting delivery.'},
+  line:{label:'Transmission investment areas',period:'2022–23 project documents',source:'jica',note:'Broad footprints of published line-investment projects. Status refers to the dated financing or resettlement milestone.'},
+  station:{label:'Substation upgrade areas',period:'2024 project review',source:'stations',note:'States with clearly identified commissioning entries in the reviewed World Bank project table. This layer covers selected projects, not the entire network.'},
+  pipeline:{label:'Gas-supply development areas',period:'AKK project · EIA',source:'gas',note:'Participating jurisdictions named in the public environmental assessment. The footprint provides historical project context.'},
+  hub:{label:'Industrial development areas',period:'JICA · 2022',source:'jica',note:'Selected industrial hub jurisdictions identified in JICA’s project documents. State shading carries no implication about the industrial share of electricity use.'},
+  disco:{label:'Distribution company coverage',period:'2024–26 source records',source:'distribution',note:'Select a company to see states containing any part of its documented area. Several operators can overlap a state. Confirm a street’s provider separately.'},
+  market:{label:'State market transitions',period:'Dated NERC milestones',source:'q2transfer',note:'A confirmed transition and a transfer order are different milestones. Empty records represent gaps in this review.'},
+  terrain:{label:'Regional terrain relief',period:'ETOPO1 · 2009',source:'terrain',note:'Sampled terrain elevation at 0.25° spacing. Select 3D to explore the terrain surface and rotate the view. Vertical relief is exaggerated; the coarse grid cannot support local siting.'},
+  night:{label:'Satellite night lights',period:'NASA imagery',source:'night',note:'Choose a year to explore NASA’s grayscale night-light composite. Gas flaring, urban lighting and image processing affect brightness. It cannot measure a household’s access or outages.'}
+};
+let dataset, states, sources, shapes, byId, selected, layer, compared, disco;
+let terrain=null, terrainRequest=null;
+let view3d=false, angle=0, zoom=1, pan=[0,0], selectionSeq=0;
+const cache=new Map(); let localShapes=[], drag=null, suppressClickUntil=0;
+const el=(name,content,cls) => {const n=document.createElement(name);if(content!==undefined)n.textContent=content;if(cls)n.className=cls;return n;};
+const tag=(name,attrs={}) => {const n=document.createElementNS(svgNS,name);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);return n;};
+const link=(text,href) => {const a=el('a',text);a.href=href;return a;};
+function sourceLink(id,label) {const src=sources.get(id);return link(label||src.organisation,src.url);}
+function line(parent,text,id){const p=el('p',text);if(id){p.append(' ',sourceLink(id));}parent.append(p);return p;}
+function options(select,items){select.replaceChildren(...items.map(([key,label])=>{const o=el('option',label);o.value=key;return o;}));}
+function name(s){return s.id==='fct'?'FCT · Abuja':s.name;}
+const num=(value,digits=0)=>Number(value).toLocaleString('en-NG',{maximumFractionDigits:digits,minimumFractionDigits:digits});
+function value(s,l=layer){
+  const def=layers[l];
+  if(def.key) return s.partial&&def.source==='mics'?null:s[def.key];
+  if(l==='gas'||l==='hydro') return s.selected_plants.some(p=>p.fuel===l);
+  if(l==='disco') return s.distributors.includes(disco);
+  if(l==='market') return s.transfer?.status||null;
+  if(l==='night') return null;
+  return s.projects.some(p=>p.layer===l);
+}
+function bin(v,limits){for(let i=limits.length-1;i>=0;i--)if(v>=limits[i])return i;return 0;}
+function fill(s){const v=value(s);if(layer==='night'||layer==='terrain')return 'transparent';if(v===null||v===undefined)return missing;
+  if(layer==='market') return v==='Transition confirmed'?'#32735d':'#e2a769';
+  return layers[layer].limits?palette[bin(v,layers[layer].limits)]:binary[Number(v)];}
+function height(s){if(!view3d)return 0;const v=value(s);if(v===null||v===undefined)return 2;
+  const d=layers[layer];if(d.key){const max=Math.max(...states.map(x=>value(x)||0));return max?55*v/max:0;}
+  if(layer==='market')return v==='Transition confirmed'?49:24;return v?46:3;}
+const mapPoint=([lon,lat])=>[(lon-2)*48+18,(14.3-lat)*46+14];
+function projected(p,elevation=0){const [x,y]=mapPoint(p); if(!view3d)return [x,y];
+  const a=angle*Math.PI/180,dx=x-336,dy=y-260;
+  return [336+dx*Math.cos(a)-dy*Math.sin(a),280+(dx*Math.sin(a)+dy*Math.cos(a))*.70-elevation];}
+const coord=p=>p.map(x=>x.toFixed(1)).join(',');
+function rings(geom){return geom.type==='Polygon'?geom.coordinates:geom.coordinates.flat();}
+function outline(g,z=0){return rings(g).map(r=>'M'+r.map(p=>coord(projected(p,z))).join('L')+'Z').join(' ');}
+function terrainHeight(lon,lat){
+  if(!terrain)return 0;
+  const x=clamp((lon-terrain.west)/terrain.step,0,terrain.cols-1.001),y=clamp((lat-terrain.south)/terrain.step,0,terrain.rows-1.001);
+  const i=Math.floor(x),j=Math.floor(y),dx=x-i,dy=y-j,offset=j*terrain.cols+i;
+  const a=terrain.altitude;return Math.max(0,(1-dy)*((1-dx)*a[offset]+dx*a[offset+1])+dy*((1-dx)*a[offset+terrain.cols]+dx*a[offset+terrain.cols+1]));
+}
+function terrainOutline(g){
+  return rings(g).map(r=>'M'+r.map(p=>coord(projected(p,.023*terrainHeight(...p)))).join('L')+'Z').join(' ');
+}
+function drawTerrain(vp){
+  const clip=tag('clipPath',{id:'relief-domain'});clip.append(tag('path',{d:shapes.features.map(f=>terrainOutline(f.geometry)).join(' '),'clip-rule':'nonzero'}));vp.append(clip);
+  const mesh=tag('g',{'clip-path':'url(#relief-domain)','pointer-events':'none'});vp.append(mesh);
+  const shades=['#dbe9d0','#b8d3a5','#87b18f','#5e927d','#376e67'];
+  const bins=[0,200,400,800,1200];
+  const points=terrain.altitude.map((v,i)=>coord(projected([terrain.west+(i%terrain.cols)*terrain.step,terrain.south+Math.floor(i/terrain.cols)*terrain.step],Math.max(0,v)*.023)));
+  const paths=shades.map(()=>[]);
+  for(let j=0;j<terrain.rows-1;j++)for(let i=0;i<terrain.cols-1;i++){
+    const k=j*terrain.cols+i,n=k+terrain.cols;
+    for(const triangle of [[k,k+1,n],[k+1,n+1,n]]){
+      const v=triangle.reduce((sum,m)=>sum+Math.max(0,terrain.altitude[m]),0)/3;
+      paths[bin(v,bins)].push('M'+triangle.map(m=>points[m]).join('L')+'Z');}}
+  paths.forEach((a,i)=>mesh.append(tag('path',{d:a.join(''),fill:shades[i],stroke:shades[i],'stroke-width':.4})));
+}
+function loadTerrain(){
+  if(terrain||terrainRequest)return;
+  terrainRequest=fetch('/data/atlas-terrain.json').then(r=>{if(!r.ok)throw Error('terrain');return r.json();}).then(d=>{terrain=d;if(layer==='terrain')drawMap();}).catch(()=>{if(layer==='terrain'){
+    $('layer-note').append(' The terrain file could not be loaded. Switch layers and return to retry.');notice('Terrain file unavailable.');}}).finally(()=>{terrainRequest=null;});
+}
+function sides(g,h){return rings(g).map(r=>{const segments=[];for(let i=1;i<r.length;i++){const a=projected(r[i-1]),b=projected(r[i]);segments.push('M'+coord(a)+'L'+coord(b)+'l0,'+-h+'L'+coord([a[0],a[1]-h])+'Z');}return segments.join('');}).join('');}
+function applyView(){const w=675/zoom,h=520/zoom;$('map').setAttribute('viewBox',[337.5+pan[0]-w/2,260+pan[1]-h/2,w,h].join(' '));}
+function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+function drawMap(){
+  const vp=$('viewport');vp.replaceChildren();
+  if(layer==='terrain'){if(terrain)drawTerrain(vp);else loadTerrain();}
+  if(layer==='night'){const b=dataset.night_extent;const [x,y]=mapPoint([b[0],b[3]]),[ex,ey]=mapPoint([b[2],b[1]]);const image=tag('image',{href:'/data/atlas-night-'+$('night-year').value+'.png',x,y,width:ex-x,height:ey-y,preserveAspectRatio:'none'});vp.append(image);}
+  const ordered=shapes.features.map(f=>{const s=byId.get(f.properties.id);const r=rings(f.geometry)[0];const center=r[Math.floor(r.length/2)];return {f,s,sort:projected(center)[1]};});
+  if(view3d)ordered.sort((a,b)=>a.sort-b.sort);
+  for(const {f,s} of ordered){const z=height(s),g=tag('g');g.dataset.state=s.id;
+    if(view3d&&layer!=='terrain')g.append(tag('path',{d:sides(f.geometry,z),fill:'#72897e',stroke:'none','pointer-events':'none'}));
+    const shape=tag('path',{d:layer==='terrain'?terrainOutline(f.geometry):outline(f.geometry,z),fill:fill(s),class:'map-state'+(s.id===selected?' selected':''),'fill-rule':'evenodd',tabindex:'0',role:'button','aria-label':'Open '+name(s)+' profile','aria-pressed':s.id===selected});
+    if(layer==='terrain')shape.style.stroke=s.id===selected?'#aa4517':'#617c69';
+    if(layer==='night')shape.style.stroke=s.id===selected?'#ffa24f':'#a7c4b5';
+    const title=tag('title');title.textContent=name(s);shape.append(title);g.append(shape);
+    shape.addEventListener('click',()=>{if(performance.now()>=suppressClickUntil)choose(s.id);});
+    shape.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(s.id);const node=$('viewport').querySelector('[data-state="'+s.id+'"] [role="button"]');node?.focus();}});
+    vp.append(g);}
+  if(!view3d&&$('lga').checked)for(const f of localShapes){const p=tag('path',{d:outline(f.geometry),fill:'none',stroke:layer==='night'?'#e3c8a1':'#314e46','stroke-width':.72,'vector-effect':'non-scaling-stroke','pointer-events':'none'});vp.append(p);}
+  applyView();
+}
+function legend(){
+  const d=layers[layer];$('map-title').textContent=d.label;$('map-period').textContent=layer==='night'?'NASA · '+$('night-year').value:d.period;
+  const l=$('legend');l.replaceChildren();let items=[];
+  if(d.limits)items=d.limits.map((v,i)=>[palette[i],i===0&&layer==='pv'?'Below '+num(d.limits[1]):d.limits[i+1]!==undefined?num(v)+'–<'+num(d.limits[i+1]):num(v)+'+']);
+  else if(layer==='terrain')items=[['#dbe9d0','Below 200 m'],['#b8d3a5','200–<400 m'],['#87b18f','400–<800 m'],['#5e927d','800–<1,200 m'],['#376e67','1,200+ m']];
+  else if(layer==='market')items=[['#32735d','Transition confirmed'],['#e2a769','Order published'],['#cecec2','Status unverified']];
+  else if(layer!=='night')items=[[binary[1],layer==='disco'?'State overlap':'Documented here'],[binary[0],'No entry in reviewed source']];
+  if(d.key&&states.some(s=>value(s)==null))items.push(['#cecec2','Limited / unavailable']);
+  items.forEach(([color,t])=>{const span=el('span'),i=el('i');i.style.background=color;span.append(i,t);l.append(span);});
+  $('layer-note').replaceChildren(document.createTextNode(d.note+' '),sourceLink(d.source,'Source'));
+  if(view3d&&layer!=='terrain')$('layer-note').append(' Height represents the selected indicator within this layer. It does not represent elevation.');
+}
+function preview(s){
+  const box=$('profile');box.replaceChildren();box.append(el('div',s.zone+' · '+s.lga_count+' '+(s.id==='fct'?'area councils':'LGAs'),'atlas-meta'),el('h2',name(s)));
+  const d=layers[layer];const metric=el('div',undefined,'atlas-metric');
+  if(d.key){const v=s[d.key];metric.append(el('b',v==null?'—':num(v,d.unit==='%'||layer==='density'?1:0)+(d.unit==='%'?'%':'')),el('span',d.label+' · '+(d.unit==='%'?'':d.unit+' · ')+d.period));}
+  else {metric.append(el('b',num(s.member_access_pct,1)+'%'),el('span','People with household electricity · 2021 MICS'));}
+  box.append(metric);
+  if(s.partial)line(box,'Borno’s 2021 household survey covered seven LGAs. The displayed MICS values describe that sample. Whole-state comparisons omit them.','mics').className='atlas-warning';
+  if(d.key&&s[d.key]===null)line(box,d.source==='pilot'?'This state was outside the nine-state 2024 survey.':'The selected indicator could not be loaded.',d.source);
+  box.append(el('h3','People and households'));
+  line(box,'In 2021, '+num(s.hh_grid_pct,1)+'% of surveyed households reported a grid connection and '+num(s.hh_offgrid_pct,1)+'% reported off-grid electricity.','mics');
+  line(box,'The 2006 census counted '+num(s.census_people)+' residents.','census');
+  box.append(el('h3','Distribution and regulation'));line(box,s.distributors.join(' · ')+'. These are documented operating-area overlaps.','distribution');
+  if(s.transfer)line(box,s.transfer.status+' · '+s.transfer.date+'.',s.transfer.source);
+  else line(box,'A completed transfer has yet to be verified in the source records reviewed for this profile.');
+  const details=el('details');details.append(el('summary','Infrastructure and planning'));line(details,'Modelled solar yield averages '+num(s.pvout_year)+' kWh per installed kWp per year across valid land cells.','solar');
+  if(s.selected_plants.length)line(details,'Selected grid-connected plants in December 2024 include '+s.selected_plants.map(p=>p.name+' ('+num(p.mw)+' MW)').join(', ')+'. These are historical nameplate ratings.','generation');
+  for(const p of s.projects)line(details,p.title+' · '+p.status+' · '+p.period+'.',p.source);
+  box.append(details);
+  const more=el('p');more.append(link('Read full state profile','/states/'+s.id+'.html'));box.append(more);
+}
+function updateURL(){url.searchParams.set('state',selected);url.searchParams.set('layer',layer);url.searchParams.set('compare',compared.join(','));history.replaceState(null,'',url);}
+async function localBounds(){
+  const seq=++selectionSeq,id=selected;localShapes=[];
+  if(view3d||!$('lga').checked){drawMap();return;}
+  try{if(!cache.has(id)){const r=await fetch('/data/atlas-lga/'+id+'.geojson');if(!r.ok)throw new Error('download');cache.set(id,await r.json());}
+    if(seq!==selectionSeq)return;localShapes=cache.get(id).features;drawMap();}
+  catch{if(seq===selectionSeq){$('lga').checked=false;drawMap();notice('Local boundaries could not load. Select the layer to retry.');}}
+}
+function notice(msg){$('atlas-status').textContent=msg;}
+function choose(id){if(!byId.has(id))return;selected=id;$('state').value=id;updateURL();preview(byId.get(id));drawMap();localBounds();notice(name(byId.get(id))+' profile selected.');}
+function controls(){
+  const d=layers[layer];$('disco-control').hidden=layer!=='disco';$('year-control').hidden=layer!=='night';
+  if(layer==='night')view3d=false;
+  $('flat').setAttribute('aria-pressed',!view3d);$('raised').setAttribute('aria-pressed',view3d);$('raised').disabled=layer==='night';
+  $('rotation-control').hidden=!view3d;$('lga').disabled=view3d;if(view3d)$('lga').checked=false;
+  legend();preview(byId.get(selected));localBounds();updateURL();
+}
+const measures=[
+ ['People with household electricity · MICS 2021','member_access_pct','%',true],['Grid-connected households · MICS 2021','hh_grid_pct','%',true],['Off-grid households · MICS 2021','hh_offgrid_pct','%',true],['Census residents · 2006','census_people','',false],['Population density · 2006','census_density',' people/km²',false],['Annual modelled PV yield · 1994–2018','pvout_year',' kWh/kWp',false],['Connected dwellings · 2024 nine-state survey','pilot_grid_pct','%',false],['Any supply in previous 30 days among connected homes · 2024','pilot_supply_pct','%',false],['Built-up share of mapped settlement land · GRID3 2026','land_built_pct','%',false],['Operating-area overlaps · NERC 2024–26','distributors','',false],['Latest reviewed state-market milestone','transfer','',false]];
+function compare(){
+  const list=$('compared');list.replaceChildren();for(const id of compared){const s=byId.get(id);const b=el('button',name(s)+' ×');b.type='button';b.setAttribute('aria-label','Remove '+name(s));b.disabled=compared.length===1;b.onclick=()=>{compared=compared.filter(x=>x!==id);compare();};list.append(b);}
+  const available=states.filter(s=>!compared.includes(s.id));options($('comparison-state'),available.map(s=>[s.id,name(s)]));$('add-state').disabled=compared.length>=4;
+  const table=el('table'),thead=el('thead'),tr=el('tr');tr.append(el('th','Indicator'));
+  for(const id of compared){const th=el('th',name(byId.get(id)));th.scope='col';tr.append(th);}thead.append(tr);table.append(thead);const body=el('tbody');
+  for(const [title,key,unit,mics] of measures){const row=el('tr'),h=el('th',title);h.scope='row';row.append(h);
+    for(const id of compared){const s=byId.get(id),v=s[key];const td=el('td');
+      if(mics&&s.partial)td.textContent='Partial · 7 LGAs';
+      else if(v==null)td.textContent=key==='transfer'?'Status unverified':key.startsWith('pilot_')?'Outside survey':'Unavailable';
+      else if(key==='distributors')td.textContent=v.join(', ');
+      else if(key==='transfer')td.textContent=v.status+' · '+v.date;
+      else {td.textContent=num(v,unit==='%'||key==='census_density'?1:0)+unit;
+        if(unit==='%'){const bar=el('span',undefined,'atlas-bar');bar.setAttribute('aria-hidden','true');bar.style.width=v+'%';td.append(bar);}}
+      row.append(td);}
+    body.append(row);}table.append(body);$('comparison-table').replaceChildren(table);updateURL();
+}
+function bind(){
+  $('state').onchange=()=>choose($('state').value);
+  $('state-search').onsubmit=e=>{e.preventDefault();const q=$('state-query').value.trim().toLowerCase();
+    const found=states.find(s=>s.name.toLowerCase()===q||s.id===q||(s.id==='fct'&&['abuja','fct · abuja','fct abuja'].includes(q)));
+    if(found){$('state-query').setCustomValidity('');choose(found.id);$('state-query').value='';}
+    else{$('state-query').setCustomValidity('Choose a state from the suggestions or type its full name.');$('state-query').reportValidity();}};
+  $('state-query').oninput=()=>$('state-query').setCustomValidity('');
+  $('layer').onchange=()=>{layer=$('layer').value;controls();};$('disco').onchange=()=>{disco=$('disco').value;controls();};$('lga').onchange=localBounds;
+  $('night-year').onchange=()=>{legend();drawMap();};$('flat').onclick=()=>{view3d=false;controls();};$('raised').onclick=()=>{view3d=true;controls();};
+  $('rotation').oninput=()=>{angle=+$('rotation').value;drawMap();};
+  const zoomBy=f=>{zoom=clamp(zoom*f,1,8);if(zoom===1)pan=[0,0];applyView();};
+  $('zoom-in').onclick=()=>zoomBy(1.4);$('zoom-out').onclick=()=>zoomBy(1/1.4);
+  $('focus-state').onclick=()=>{const f=shapes.features.find(g=>g.properties.id===selected),pts=rings(f.geometry).flat().map(p=>projected(p,height(byId.get(selected))));
+    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
+    zoom=clamp(Math.min(540/(right-left),390/(bottom-top)),1,8);pan=[(right+left)/2-337.5,(top+bottom)/2-260];applyView();};
+  $('reset-map').onclick=()=>{zoom=1;pan=[0,0];angle=0;$('rotation').value=0;drawMap();};
+  $('add-state').onclick=()=>{const id=$('comparison-state').value;if(compared.length<4&&byId.has(id)&&!compared.includes(id)){compared.push(id);compare();}};
+  $('map').onkeydown=e=>{if(e.key==='+'||e.key==='='){e.preventDefault();zoomBy(1.4);}else if(e.key==='-'){e.preventDefault();zoomBy(1/1.4);}else if(e.key.startsWith('Arrow')){e.preventDefault();const step=30/zoom;pan[0]=clamp(pan[0]+({ArrowLeft:-step,ArrowRight:step}[e.key]||0),-270,270);pan[1]=clamp(pan[1]+({ArrowUp:-step,ArrowDown:step}[e.key]||0),-210,210);applyView();}};
+  $('map').onpointerdown=e=>{if(e.button===0)drag={x:e.clientX,y:e.clientY,pan:[...pan],moved:false,pointer:e.pointerId};};
+  $('map').onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.hypot(dx,dy)>6&&!drag.moved){drag.moved=true;$('map').setPointerCapture(e.pointerId);$('map').classList.add('dragging');}
+    if(drag.moved){const b=$('map').getBoundingClientRect();const scale=Math.min(b.width/675,b.height/520)*zoom;pan=[clamp(drag.pan[0]-dx/scale,-270,270),clamp(drag.pan[1]-dy/scale,-210,210)];applyView();}};
+  const end=e=>{if(!drag)return;if(drag.moved){suppressClickUntil=performance.now()+200;if($('map').hasPointerCapture(e.pointerId))$('map').releasePointerCapture(e.pointerId);}
+    drag=null;$('map').classList.remove('dragging');};
+  $('map').onpointerup=end;$('map').onpointercancel=end;$('map').onpointerleave=e=>{if(drag&&!drag.moved)end(e);};
+}
+async function start(){
+  const get=async path=>{const r=await fetch('/data/'+path);if(!r.ok)throw Error(path);return r.json();};
+  let settlementData;
+  [dataset,shapes,settlementData]=await Promise.all([get('atlas-states.json'),get('atlas-boundaries.geojson'),get('atlas-settlements.json').catch(()=>null)]);
+  for(const s of dataset.states){
+    const classes=settlementData?.states[s.id];
+    const total=classes?Object.values(classes).reduce((a,v)=>a+v.area_km2,0):0;
+    s.land_built_pct=total?100*classes['Built-up Area'].area_km2/total:null;
+    s.land_hamlet_pct=total?100*classes.Hamlet.area_km2/total:null;
+  }
+  states=dataset.states;byId=new Map(states.map(s=>[s.id,s]));sources=new Map(dataset.sources.map(s=>[s.id,s]));
+  selected=byId.has(url.searchParams.get('state'))?url.searchParams.get('state'):'fct';
+  layer=Object.hasOwn(layers,url.searchParams.get('layer'))?url.searchParams.get('layer'):'member';
+  compared=[...new Set((url.searchParams.get('compare')||'fct,lagos').split(',').filter(id=>byId.has(id)))].slice(0,4);if(!compared.length)compared=[selected];
+  options($('atlas-names'),states.map(s=>[name(s),s.id==='fct'?'Abuja':s.name]));
+  options($('state'),states.map(s=>[s.id,name(s)]));$('state').value=selected;
+  options($('layer'),Object.entries(layers).map(([k,v])=>[k,v.label]));$('layer').value=layer;
+  const companies=[...new Set(states.flatMap(s=>s.distributors))].sort();disco='Abuja DisCo';options($('disco'),companies.map(x=>[x,x]));$('disco').value=disco;
+  const srcList=el('ul');for(const src of dataset.sources){const li=el('li');li.append(link(src.title,src.url),document.createTextNode(' · '+src.period+'. '+src.limitations));srcList.append(li);}$('source-notes').append(srcList);
+  $('state-directory').replaceChildren(...states.map(s=>link(name(s),'/states/'+s.id+'.html')));
+  bind();controls();compare();
+}
+start().catch(()=>{$('profile').replaceChildren(el('h2','Data could not load'),link('Open all state profiles in text','/states/'));notice('The interactive atlas could not load.');});

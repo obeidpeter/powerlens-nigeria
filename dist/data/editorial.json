@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "release": "c074b0c2359893714bef",
+  "generatedAt": "2026-12-01T14:13:22Z",
+  "checks": [
+    {
+      "source": "World Bank electricity access (Nigeria)",
+      "checkedAt": "2026-12-01T14:13:22Z",
+      "ok": true
+    }
+  ],
+  "items": []
+}

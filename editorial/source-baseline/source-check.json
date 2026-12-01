@@ -1,0 +1,14 @@
+{
+  "upstreamUrl": "https://api.worldbank.org/v2/country/NGA/indicator/EG.ELC.ACCS.ZS?format=json&per_page=100",
+  "metadataUrl": "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=NG",
+  "licence": "CC BY 4.0",
+  "capturedAt": "2026-12-01T14:08:05Z",
+  "upstreamVersion": "2026-11-11",
+  "sha256": "7be12820ede0f90191398d34ec1199eb801ce760b6af2a55f517d7eb388071a1",
+  "receivedRows": 66,
+  "validNonNull": 35,
+  "firstYear": "1990",
+  "lastYear": "2024",
+  "definition": "Population with electricity access as a share of total population, SDG 7.1.1. Country estimate. Excludes any inference about continuity or prices.",
+  "verification": "Fixed HTTPS endpoint responded. NGA scope, indicator ID, year uniqueness, row count and percent bounds passed. Original values retained; null years omitted from derived CSV."
+}

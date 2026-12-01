@@ -1,0 +1,22 @@
+[Unit]
+Description=Queue PowerLens electricity-access source changes for editorial review
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=powerlens-editorial
+Group=powerlens-editorial
+WorkingDirectory=/opt/powerlens/editorial
+StateDirectory=powerlens-editorial
+StateDirectoryMode=0700
+Environment=POWERLENS_DB=/var/lib/powerlens-editorial/editorial.sqlite
+Environment=PYTHONDONTWRITEBYTECODE=1
+LoadCredential=intake.token:/etc/powerlens/intake.token
+ExecStart=/usr/bin/python3 /opt/powerlens/editorial/manage.py sync-wdi --token-file %d/intake.token
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX

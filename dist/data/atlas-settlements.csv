@@ -1,0 +1,112 @@
+state_id,extent_type,mapped_blocks,contained_block_area_km2,release,license
+abia,Built-up Area,21633,1028.314,August 2026 data release,CC BY-SA 4.0
+abia,Hamlet,1575,38.554,August 2026 data release,CC BY-SA 4.0
+abia,Small Settlement Area,5111,255.81,August 2026 data release,CC BY-SA 4.0
+adamawa,Built-up Area,23295,487.544,August 2026 data release,CC BY-SA 4.0
+adamawa,Hamlet,20602,487.201,August 2026 data release,CC BY-SA 4.0
+adamawa,Small Settlement Area,40980,978.876,August 2026 data release,CC BY-SA 4.0
+akwa-ibom,Built-up Area,23052,1430.67,August 2026 data release,CC BY-SA 4.0
+akwa-ibom,Hamlet,2249,71.759,August 2026 data release,CC BY-SA 4.0
+akwa-ibom,Small Settlement Area,9006,481.019,August 2026 data release,CC BY-SA 4.0
+anambra,Built-up Area,30067,1339.551,August 2026 data release,CC BY-SA 4.0
+anambra,Hamlet,2542,63.83,August 2026 data release,CC BY-SA 4.0
+anambra,Small Settlement Area,2433,106.761,August 2026 data release,CC BY-SA 4.0
+bauchi,Built-up Area,16606,341.264,August 2026 data release,CC BY-SA 4.0
+bauchi,Hamlet,67440,1639.643,August 2026 data release,CC BY-SA 4.0
+bauchi,Small Settlement Area,64940,1469.143,August 2026 data release,CC BY-SA 4.0
+bayelsa,Built-up Area,2712,118.974,August 2026 data release,CC BY-SA 4.0
+bayelsa,Hamlet,1977,41.565,August 2026 data release,CC BY-SA 4.0
+bayelsa,Small Settlement Area,3205,117.805,August 2026 data release,CC BY-SA 4.0
+benue,Built-up Area,29919,1186.86,August 2026 data release,CC BY-SA 4.0
+benue,Hamlet,41859,1230.808,August 2026 data release,CC BY-SA 4.0
+benue,Small Settlement Area,59977,2468.775,August 2026 data release,CC BY-SA 4.0
+borno,Built-up Area,24649,416.54,August 2026 data release,CC BY-SA 4.0
+borno,Hamlet,18836,485.675,August 2026 data release,CC BY-SA 4.0
+borno,Small Settlement Area,29350,526.904,August 2026 data release,CC BY-SA 4.0
+cross-river,Built-up Area,8330,337.547,August 2026 data release,CC BY-SA 4.0
+cross-river,Hamlet,6117,149.658,August 2026 data release,CC BY-SA 4.0
+cross-river,Small Settlement Area,10552,592.901,August 2026 data release,CC BY-SA 4.0
+delta,Built-up Area,25513,941.961,August 2026 data release,CC BY-SA 4.0
+delta,Hamlet,5466,131.572,August 2026 data release,CC BY-SA 4.0
+delta,Small Settlement Area,9442,462.592,August 2026 data release,CC BY-SA 4.0
+ebonyi,Built-up Area,16223,816.196,August 2026 data release,CC BY-SA 4.0
+ebonyi,Hamlet,8841,319.193,August 2026 data release,CC BY-SA 4.0
+ebonyi,Small Settlement Area,20772,971.731,August 2026 data release,CC BY-SA 4.0
+edo,Built-up Area,37762,1110.785,August 2026 data release,CC BY-SA 4.0
+edo,Hamlet,6518,138.895,August 2026 data release,CC BY-SA 4.0
+edo,Small Settlement Area,8868,397.822,August 2026 data release,CC BY-SA 4.0
+ekiti,Built-up Area,9603,383.658,August 2026 data release,CC BY-SA 4.0
+ekiti,Hamlet,3295,63.602,August 2026 data release,CC BY-SA 4.0
+ekiti,Small Settlement Area,2391,104.87,August 2026 data release,CC BY-SA 4.0
+enugu,Built-up Area,26426,1311.294,August 2026 data release,CC BY-SA 4.0
+enugu,Hamlet,4228,122.066,August 2026 data release,CC BY-SA 4.0
+enugu,Small Settlement Area,8542,468.998,August 2026 data release,CC BY-SA 4.0
+fct,Built-up Area,32327,727.097,August 2026 data release,CC BY-SA 4.0
+fct,Hamlet,4105,102.034,August 2026 data release,CC BY-SA 4.0
+fct,Small Settlement Area,6652,184.855,August 2026 data release,CC BY-SA 4.0
+gombe,Built-up Area,17072,253.382,August 2026 data release,CC BY-SA 4.0
+gombe,Hamlet,12888,274.231,August 2026 data release,CC BY-SA 4.0
+gombe,Small Settlement Area,26478,498.054,August 2026 data release,CC BY-SA 4.0
+imo,Built-up Area,32481,1749.97,August 2026 data release,CC BY-SA 4.0
+imo,Hamlet,1813,50.689,August 2026 data release,CC BY-SA 4.0
+imo,Small Settlement Area,4799,253.672,August 2026 data release,CC BY-SA 4.0
+jigawa,Built-up Area,11393,192.27,August 2026 data release,CC BY-SA 4.0
+jigawa,Hamlet,30605,764.726,August 2026 data release,CC BY-SA 4.0
+jigawa,Small Settlement Area,59970,1104.381,August 2026 data release,CC BY-SA 4.0
+kaduna,Built-up Area,34434,712.522,August 2026 data release,CC BY-SA 4.0
+kaduna,Hamlet,28820,715.558,August 2026 data release,CC BY-SA 4.0
+kaduna,Small Settlement Area,49069,1188.342,August 2026 data release,CC BY-SA 4.0
+kano,Built-up Area,66057,744.41,August 2026 data release,CC BY-SA 4.0
+kano,Hamlet,28682,673.393,August 2026 data release,CC BY-SA 4.0
+kano,Small Settlement Area,91069,1743.578,August 2026 data release,CC BY-SA 4.0
+katsina,Built-up Area,26807,390.118,August 2026 data release,CC BY-SA 4.0
+katsina,Hamlet,38556,917.226,August 2026 data release,CC BY-SA 4.0
+katsina,Small Settlement Area,82552,1576.535,August 2026 data release,CC BY-SA 4.0
+kebbi,Built-up Area,15302,337.126,August 2026 data release,CC BY-SA 4.0
+kebbi,Hamlet,16989,403.693,August 2026 data release,CC BY-SA 4.0
+kebbi,Small Settlement Area,41534,815.584,August 2026 data release,CC BY-SA 4.0
+kogi,Built-up Area,12594,509.372,August 2026 data release,CC BY-SA 4.0
+kogi,Hamlet,10079,241.075,August 2026 data release,CC BY-SA 4.0
+kogi,Small Settlement Area,11944,566.814,August 2026 data release,CC BY-SA 4.0
+kwara,Built-up Area,20520,538.233,August 2026 data release,CC BY-SA 4.0
+kwara,Hamlet,26457,590.736,August 2026 data release,CC BY-SA 4.0
+kwara,Small Settlement Area,12193,462.693,August 2026 data release,CC BY-SA 4.0
+lagos,Built-up Area,52174,1292.833,August 2026 data release,CC BY-SA 4.0
+lagos,Hamlet,1429,34.814,August 2026 data release,CC BY-SA 4.0
+lagos,Small Settlement Area,1788,88.752,August 2026 data release,CC BY-SA 4.0
+nasarawa,Built-up Area,15976,425.658,August 2026 data release,CC BY-SA 4.0
+nasarawa,Hamlet,14075,340.782,August 2026 data release,CC BY-SA 4.0
+nasarawa,Small Settlement Area,15784,524.002,August 2026 data release,CC BY-SA 4.0
+niger,Built-up Area,30044,597.331,August 2026 data release,CC BY-SA 4.0
+niger,Hamlet,45706,1146.436,August 2026 data release,CC BY-SA 4.0
+niger,Small Settlement Area,59099,1295.175,August 2026 data release,CC BY-SA 4.0
+ogun,Built-up Area,65089,2075.965,August 2026 data release,CC BY-SA 4.0
+ogun,Hamlet,12703,299.955,August 2026 data release,CC BY-SA 4.0
+ogun,Small Settlement Area,7802,340.884,August 2026 data release,CC BY-SA 4.0
+ondo,Built-up Area,19139,719.805,August 2026 data release,CC BY-SA 4.0
+ondo,Hamlet,6617,145.456,August 2026 data release,CC BY-SA 4.0
+ondo,Small Settlement Area,6151,267.676,August 2026 data release,CC BY-SA 4.0
+osun,Built-up Area,26025,787.993,August 2026 data release,CC BY-SA 4.0
+osun,Hamlet,7628,161.649,August 2026 data release,CC BY-SA 4.0
+osun,Small Settlement Area,5065,188.591,August 2026 data release,CC BY-SA 4.0
+oyo,Built-up Area,62006,1480.558,August 2026 data release,CC BY-SA 4.0
+oyo,Hamlet,21861,535.877,August 2026 data release,CC BY-SA 4.0
+oyo,Small Settlement Area,9038,327.375,August 2026 data release,CC BY-SA 4.0
+plateau,Built-up Area,19416,618.823,August 2026 data release,CC BY-SA 4.0
+plateau,Hamlet,26179,679.232,August 2026 data release,CC BY-SA 4.0
+plateau,Small Settlement Area,41166,1236.366,August 2026 data release,CC BY-SA 4.0
+rivers,Built-up Area,27584,768.952,August 2026 data release,CC BY-SA 4.0
+rivers,Hamlet,3214,67.763,August 2026 data release,CC BY-SA 4.0
+rivers,Small Settlement Area,7010,320.229,August 2026 data release,CC BY-SA 4.0
+sokoto,Built-up Area,22833,331.641,August 2026 data release,CC BY-SA 4.0
+sokoto,Hamlet,11437,221.398,August 2026 data release,CC BY-SA 4.0
+sokoto,Small Settlement Area,51640,866.66,August 2026 data release,CC BY-SA 4.0
+taraba,Built-up Area,13690,381.54,August 2026 data release,CC BY-SA 4.0
+taraba,Hamlet,32367,761.565,August 2026 data release,CC BY-SA 4.0
+taraba,Small Settlement Area,28938,952.551,August 2026 data release,CC BY-SA 4.0
+yobe,Built-up Area,14620,232.181,August 2026 data release,CC BY-SA 4.0
+yobe,Hamlet,35081,795.06,August 2026 data release,CC BY-SA 4.0
+yobe,Small Settlement Area,33012,534.017,August 2026 data release,CC BY-SA 4.0
+zamfara,Built-up Area,14205,221.921,August 2026 data release,CC BY-SA 4.0
+zamfara,Hamlet,15903,340.973,August 2026 data release,CC BY-SA 4.0
+zamfara,Small Settlement Area,34387,580.639,August 2026 data release,CC BY-SA 4.0

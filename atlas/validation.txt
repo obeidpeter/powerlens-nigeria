@@ -1,0 +1,14 @@
+test_boundaries (__main__.AtlasTests.test_boundaries) ... ok
+test_census_and_solar (__main__.AtlasTests.test_census_and_solar) ... ok
+test_fallback_pages_and_downloads (__main__.AtlasTests.test_fallback_pages_and_downloads) ... ok
+test_percentages_and_denomination (__main__.AtlasTests.test_percentages_and_denomination) ... ok
+test_project_locations (__main__.AtlasTests.test_project_locations) ... ok
+test_settlement_aggregates (__main__.AtlasTests.test_settlement_aggregates) ... ok
+test_sources_and_records (__main__.AtlasTests.test_sources_and_records) ... ok
+test_state_territories (__main__.AtlasTests.test_state_territories) ... ok
+test_terrain (__main__.AtlasTests.test_terrain) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.048s
+
+OK

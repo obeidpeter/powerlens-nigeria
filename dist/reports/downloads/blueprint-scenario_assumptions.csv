@@ -1,0 +1,7 @@
+﻿name,growth,physicalLoss,distributedGWPerYear,distributedCF,note
+Business as usual,1,16,0.05,0.17,Low investment with limited additional distributed capacity; arrears can recur.
+Gradual reform,3,14,0.12,0.18,Routine repairs and settlement bring incremental gains; network performance varies by area.
+Gas and grid investment,6,13,0.10,0.18,"Fuel delivery, overhaul and network acceptance govern the central-grid trajectory."
+Renewables and storage,4,13,0.45,0.19,Higher solar additions require flexible capacity and replacement reserves; grid growth includes central renewables.
+Decentralised development,2.5,15,0.60,0.18,New independent systems grow faster; anchor loads and equitable connection charges determine service.
+Comprehensive reform,7,11,0.65,0.19,"Concurrent payment, plant, network and access improvements. Delivery and financing risks rise with pace."

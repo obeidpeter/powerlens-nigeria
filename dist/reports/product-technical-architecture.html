@@ -1,0 +1,158 @@
+<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Technical architecture and deployment boundaries | PowerLens Nigeria</title><meta name="description" content="Technical architecture and deployment boundaries. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reports/product-technical-architecture.html"><script defer src="/shell.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a><div class="pl-tools"><a class="pl-secondary" download href="/reports/downloads/product-technical-architecture.md">Download editable text</a></div><h1 id="technical-architecture-and-deployment-boundaries">Technical architecture and deployment boundaries</h1>
+<p><strong>Edition 1.0 · 1 December 2026.</strong> PowerLens publishes a static public edition with browser-side charts, models and maps. A private, loopback-only Python application manages reviewed updates in SQLite and exports approved material. Readers request files from the static host without contacting the staff application. A page can show a verified historical observation while the publisher investigates a delayed source.</p>
+<h2 id="components-and-data-contracts">Components and data contracts</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Implemented responsibility</th>
+<th>Principal source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Public shell and pages</td>
+<td>Semantic HTML, shared navigation, local font, responsive styles, metadata and sectional entry points. Most interactive sections fetch their edition from local JSON.</td>
+<td><code>dist/index.html</code>, <code>dist/shell.js</code>, <code>dist/style.css</code>, <code>scripts/pages.py</code></td>
+</tr>
+<tr class="even">
+<td>Evidence pages and library</td>
+<td>Render section-specific records, source links, filters, cases, downloadable data, historical series and accessible tables.</td>
+<td><code>dist/explore.js</code>, <code>dist/chart.js</code>, <code>dist/data/global.json</code>, <code>dist/data/blueprint.json</code> and generated catalogue</td>
+</tr>
+<tr class="odd">
+<td>Geography</td>
+<td>Read reviewed state and FCT records and simplified administrative boundaries. Render selectable SVG polygons, keyboard navigation, comparison, angle/height view and optional LGA files. Historical raster night lights load only when selected.</td>
+<td><code>atlas/build_atlas.py</code>, <code>atlas/source-checksums.json</code>, <code>dist/atlas.js</code>, <code>dist/data/atlas-*</code></td>
+</tr>
+<tr class="even">
+<td>Calculator and education UI</td>
+<td>Validate controlled inputs, compute scenarios locally using pure functions, update accessible result text and generate shareable query strings.</td>
+<td><code>dist/model-engine.mjs</code>, <code>dist/models-ui.mjs</code>, <code>dist/learn-ui.mjs</code>, <code>models/test-models.mjs</code></td>
+</tr>
+<tr class="odd">
+<td>Editorial API and database</td>
+<td>Serve a separate operator console, exercise role controls, keep pending revisions, reject obsolete approvals and maintain a private audit trail. Foreign keys and transactional writes protect related records.</td>
+<td><code>editorial/server.py</code>, <code>editorial/store.py</code>, <code>editorial/migrations/001.sql</code>, <code>editorial/API.md</code></td>
+</tr>
+<tr class="even">
+<td>Source ingestion</td>
+<td>Import CSV/TSV or values-only XLSX, validate id/geography/period/evidence; stage official World Bank access observations. Failed batches roll back.</td>
+<td><code>editorial/intake.py</code>, <code>editorial/source-baseline/</code>, <code>editorial/manage.py</code></td>
+</tr>
+<tr class="odd">
+<td>Release and publication</td>
+<td>Export approved current records, immutable versioned JSON, pages and media RSS. An approved change still requires deployment of the reviewed edition.</td>
+<td><code>editorial/publication.py</code>, <code>editorial/release.py</code>, <code>dist/data/releases/</code>, <code>dist/media/feed.xml</code></td>
+</tr>
+<tr class="even">
+<td>Corrections and media</td>
+<td>Readers generate a sourced correction file for editorial handover. The separate desk records the disposition. Approved media can have a genuine enclosure URL, transcript, chapters and credits.</td>
+<td><code>dist/correction.js</code>, <code>dist/media-player.js</code>, <code>editorial/API.md</code></td>
+</tr>
+<tr class="odd">
+<td>Static hosting</td>
+<td>The source manifest points to <code>dist</code>. Its contents are the public deployment payload. Site access is a hosting-layer setting.</td>
+<td><code>.openai/hosting.json</code> and the release documentation</td>
+</tr>
+</tbody>
+</table>
+<p>The source register and research data distinguish national years, DisCo regions, state/FCT profiles, surveyed households, active accounts, power plants and individual programmes. Keys and units must agree before projecting a new approved value into an existing dashboard. Missing observations retain their explicit gap treatment. Model inputs belong to a separate record class.</p>
+<h2 id="why-this-stack">Why this stack</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Decision area</th>
+<th>Selected for this release</th>
+<th>Alternatives and conditions for change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Public interface</td>
+<td>Buildless HTML/CSS and standard JavaScript modules. The first view uses a local font and responsive illustrations. Article content can be served as ordinary HTML.</td>
+<td>Next.js/React can introduce larger app-level composition, routing and a component ecosystem. Static export can host HTML/CSS/JS on a file server; server-only features require different hosting. Choose it if real component duplication or a multi-team deployment justifies migration. <a href="https://nextjs.org/docs/pages/guides/static-exports">Next.js static exports</a></td>
+</tr>
+<tr class="even">
+<td>Database</td>
+<td>SQLite WAL on a trusted local disk, individual short transactions and one private operator service. Public traffic never introduces database writers.</td>
+<td>Client/server PostgreSQL becomes more suitable for independently scaled writers and high concurrent write demand. SQLite’s concurrency model allows concurrent readers and serialises writers. Avoid placing the live database on an unreliable network filesystem. <a href="https://www.sqlite.org/whentouse.html">SQLite deployment guidance</a></td>
+</tr>
+<tr class="odd">
+<td>GIS</td>
+<td>Reviewed fixed geographic inventories, simplified GeoJSON, raster context and native SVG. This supports selection, pan/zoom, comparisons and a raised-indicator view without GPU map libraries or paid basemap keys.</td>
+<td>PostGIS adds spatial reference management, indexed queries and large geometry joins. MapLibre GL JS renders styled vector tiles in a WebGL browser. Commission full-resolution review, licensing, tile hosting, an accessibility fallback and device tests before adding either. <a href="https://postgis.net/docs/using_postgis_dbmanagement.html">PostGIS spatial indexing</a> · <a href="https://maplibre.org/maplibre-gl-js/docs/">MapLibre GL JS</a></td>
+</tr>
+<tr class="even">
+<td>3D and analytical graphics</td>
+<td>SVG profiles, layer-dependent extrusion, charts and complementary data tables offer legible exact values.</td>
+<td>Three.js can handle spatial models and GPU-rendered scenes, while deck.gl or Cesium can support larger geospatial workloads. True terrain requires an independently licensed elevation model, facilities require verified geometry and model detail needs a specific explanatory purpose. GPU output also needs a written equivalent. <a href="https://threejs.org/manual/pages/responsive.html">Three.js responsive rendering</a> · <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></td>
+</tr>
+<tr class="odd">
+<td>Backend and content management</td>
+<td>Project-specific role-controlled Python and SQLite cover nine kinds of publication content and ensure separate-author approval. Keep the bundled server bound to loopback.</td>
+<td>Managed CMS products can simplify contributor accounts and asset workflows but add subscription, hosting and migration costs. For a remotely accessible newsroom, use an audited application server and identity provider, TLS, logging and private networking; FastAPI/ASGI is one option. Python’s basic HTTP server is unsuitable for general public production exposure. <a href="https://docs.python.org/3/library/http.server.html">Python HTTP server</a> · <a href="https://fastapi.tiangolo.com/deployment/https/">FastAPI deployment and HTTPS</a></td>
+</tr>
+<tr class="even">
+<td>Data and jobs</td>
+<td>A scripted fetch for the World Bank series, manual approved imports for reports and programme records, checksums and metadata. A proposed systemd timer can enqueue updates on an operator-owned host.</td>
+<td>A managed task queue becomes valuable for many independently rate-limited sources, media processing or long-running GIS transformations. Require defensible provider licensing and actual endpoint access before selecting a connector.</td>
+</tr>
+<tr class="odd">
+<td>Search and media</td>
+<td>In-browser multi-field search allows small evidence collections to work from local edition files. RSS and HTML audio/video/YouTube controls consume separately hosted, rights-cleared media.</td>
+<td>A server search index becomes relevant as downloading the catalogue materially affects measured mobile performance. Large media files require an approved rights/retention policy, object storage and CDN budget.</td>
+</tr>
+<tr class="even">
+<td>Analytics and privacy</td>
+<td>Public reading and estimation work without subscriber registration or an external analytics dependency. Do not include personally identifiable meter, customer or billing records in public JSON.</td>
+<td>Measure basic adoption with aggregate, consent-appropriate analytics once the owner selects an operating policy and controls retention. Sponsor reporting must not introduce hidden third-party tracking in core research.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="release-flow-and-failure-handling">Release flow and failure handling</h2>
+<ol type="1">
+<li><strong>Capture and classify.</strong> Save a provider snapshot, source identifier, observation period, geographic scope, unit, licence and next review date. For a published PDF, extract/verify figures manually if no dependable API exists. Write source checks and time of retrieval.</li>
+<li><strong>Review.</strong> A researcher or data manager stages a draft using the latest base revision. A separate editor or administrator approves or rejects it. A stale base causes an explicit conflict. Only editors and administrators can submit sponsorship placements. An editor can restore a historical record through a new approved revision.</li>
+<li><strong>Export.</strong> Run the console’s data check, export the approved bundle into a clean checkout with the deployment origin, and regenerate controlled public outputs. Each snapshot records provenance and only approved records. A read-only release provides an audit point for rollback.</li>
+<li><strong>Test the edition.</strong> Validate state/FCT coverage, boundaries and unit handling. Test model defaults, extremes and invalid values, ensure a bad import rolls back, and inspect approval rejection when a different editor has already changed the base. Verify core pages and share links on mobile and keyboard, and run a public/private file boundary scan. Failed source checks preserve the last approved value and require a freshness explanation.</li>
+<li><strong>Deploy and recover.</strong> Publish a versioned static payload. Verification for a host deployment is the host status and actual version identifier. Restore a known-good static version if presentation breaks. For a bad datum, restore an older revision through independent review and export a corrected release. Use the SQLite-aware backup operation for the live newsroom rather than copying only the primary database file during writes.</li>
+</ol>
+<p>The site never performs public writes directly to the newsroom. Public correction capture currently prepares a JSON file. A production submission service would need an authorised domain, named recipient, privacy basis and moderation workflow. The supplied host units can be installed later by an operator with access to durable storage and a private staff connection. One-shot successful intake proves the observed connector, while regular unattended performance requires an operating schedule, alerts and monitored refreshes. Editorial API · Host configuration</p>
+<h2 id="data-minimisation-and-infrastructure-safeguards">Data minimisation and infrastructure safeguards</h2>
+<p>Keep editor tokens, unpublished drafts, identifiable corrections, household records, detailed invoices and source contracts outside the public payload. A static asset filename, hidden HTML element or unlinked path cannot provide access control. Source and data rights govern whether to provide a file, redacted/reaggregated observations or an external link.</p>
+<p>Infrastructure layers describe publicly documented, jurisdiction-scale presence or selected programme investment. The atlas intentionally avoids publishing precise operational vulnerabilities and restricted details. Public state boundaries, population, access indicators, historical night-light images and selected host states give useful public-interest context. The release does not certify a complete network asset inventory or indicate operational status from a project announcement.</p>
+<h2 id="operational-responsibilities">Operational responsibilities</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Owner</th>
+<th>Regular responsibility</th>
+<th>Escalation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Data editor</td>
+<td>Check overdue sources, failed snapshots, indicator definitions and comparable time windows.</td>
+<td>Suppress a misleading comparison, keep the last approved value with context, open a revision.</td>
+</tr>
+<tr class="even">
+<td>Field/research editor</td>
+<td>Check legal changes, regulator handovers, source rights, corrections and programme status.</td>
+<td>Obtain testimony or records through authorised channels; privately log unresolved evidence.</td>
+</tr>
+<tr class="odd">
+<td>Technical operator</td>
+<td>Maintain host patches, credential rotation, durable backups, release exercises and source-check alerts.</td>
+<td>Roll back failed editions, isolate a compromised staff device/account and restore known-good state through documented controls.</td>
+</tr>
+<tr class="even">
+<td>Publisher</td>
+<td>Approve legal identity, domain, public access mode, host budget, sponsor rules and any third-party services.</td>
+<td>Record the decision and required operational dependency before changing audience or incurring costs.</td>
+</tr>
+</tbody>
+</table>
+<p>Primary references were reviewed on 1 December 2026. This document records implementation boundaries and significant stack decisions. Production readiness evidence and pending acceptance criteria belong to the release tracker and test records. Project tracker</p>
+</main></body></html>

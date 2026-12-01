@@ -1,0 +1,74 @@
+state,category,item,milestone,period,source
+Abia,solar,"Energizing Education Programme, phase II",Listed in programme portfolio,Phase II,eep
+Abia,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Abia,mini,DARES isolated mini-grid programme,Grant agreements signed,2025-06-27,dares-grant
+Bayelsa,mini,DARES isolated mini-grid programme,Grant agreements signed,2025-06-27,dares-grant
+Benue,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Borno,solar,"Energizing Education Programme, phase II",Listed in programme portfolio,Phase II,eep
+Borno,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Cross River,solar,"Energizing Education Programme, phase II",Listed in programme portfolio,Phase II,eep
+Cross River,mini,DARES isolated mini-grid programme,Grant agreements signed,2025-06-27,dares-grant
+Delta,mini,DARES isolated mini-grid programme,Grant agreements signed,2025-06-27,dares-grant
+Edo,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Ekiti,solar,DARES public institution solar programme,Institution selected,DARES programme,dares
+Enugu,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Federal Capital Territory,solar,"Energizing Education Programme, phase II",Listed in programme portfolio,Phase II,eep
+Federal Capital Territory,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Federal Capital Territory,pipeline,AKK gas project footprint,Environmental assessment published,2015 assessment,gas
+Gombe,solar,DARES public institution solar programme,Institution selected,DARES programme,dares
+Gombe,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Imo,mini,DARES isolated mini-grid programme,Grant agreements signed,2025-06-27,dares-grant
+Kaduna,solar,"Energizing Education Programme, phase II",Listed in programme portfolio,Phase II,eep
+Kaduna,pipeline,AKK gas project footprint,Environmental assessment published,2015 assessment,gas
+Kano,solar,DARES public institution solar programme,Institution selected,DARES programme,dares
+Kano,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Kano,pipeline,AKK gas project footprint,Environmental assessment published,2015 assessment,gas
+Katsina,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Katsina,wind,Katsina wind farm rehabilitation proposal,Rehabilitation plan announced,2024-12-01,wind
+Kebbi,line,"North Core interconnector, Nigerian component",Resettlement plan published,2023,wapp
+Kogi,pipeline,AKK gas project footprint,Environmental assessment published,2015 assessment,gas
+Kwara,solar,DARES public institution solar programme,Institution selected,DARES programme,dares
+Kwara,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Lagos,hub,Lagos–Ogun industrial hub,Identified in loan agreement,2022-12-15,jica
+Lagos,line,Lagos and Ogun transmission improvements,Loan agreement signed,2022-12-15,jica
+Lagos,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Nasarawa,mini,Five isolated solar hybrid mini-grids,Commissioning reported,2026-11-05,nep-nasarawa
+Niger,mini,Community solar hybrid mini-grid,Commissioning reported,2019-12,mini
+Niger,pipeline,AKK gas project footprint,Environmental assessment published,2015 assessment,gas
+Ogun,solar,"Energizing Education Programme, phase II",Listed in programme portfolio,Phase II,eep
+Ogun,hub,Lagos–Ogun industrial hub,Identified in loan agreement,2022-12-15,jica
+Ogun,line,Lagos and Ogun transmission improvements,Loan agreement signed,2022-12-15,jica
+Ogun,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Ogun,mini,Interconnected solar hybrid mini-grid,Project assessment visit,2026-01-28,nep-ogun
+Ondo,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Oyo,mini,DARES isolated mini-grid programme,Grant agreements signed,2025-06-27,dares-grant
+Rivers,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Rivers,mini,DARES isolated mini-grid programme,Grant agreements signed,2025-06-27,dares-grant
+Yobe,solar,"Energizing Education Programme, phase II",Listed in programme portfolio,Phase II,eep
+Yobe,station,Electricity Transmission Project substation upgrades,Commissioned works reported,2024 restructuring paper,stations
+Abia,gas,Alaoji,"Listed, selected grid-connected plants",December 2024,generation
+Akwa Ibom,gas,Ibom Power,"Listed, selected grid-connected plants",December 2024,generation
+Cross River,gas,Odukpani,"Listed, selected grid-connected plants",December 2024,generation
+Delta,gas,Okpai,"Listed, selected grid-connected plants",December 2024,generation
+Delta,gas,Sapele ST,"Listed, selected grid-connected plants",December 2024,generation
+Delta,gas,Sapele GT NIPP,"Listed, selected grid-connected plants",December 2024,generation
+Delta,gas,Delta Gas,"Listed, selected grid-connected plants",December 2024,generation
+Edo,gas,Ihovbor NIPP,"Listed, selected grid-connected plants",December 2024,generation
+Kogi,gas,Geregu,"Listed, selected grid-connected plants",December 2024,generation
+Kogi,gas,Geregu NIPP,"Listed, selected grid-connected plants",December 2024,generation
+Lagos,gas,Egbin,"Listed, selected grid-connected plants",December 2024,generation
+Lagos,gas,AES,"Listed, selected grid-connected plants",December 2024,generation
+Ogun,gas,Olorunsogo,"Listed, selected grid-connected plants",December 2024,generation
+Ogun,gas,Olorunsogo NIPP,"Listed, selected grid-connected plants",December 2024,generation
+Ondo,gas,Omotosho,"Listed, selected grid-connected plants",December 2024,generation
+Ondo,gas,Omotosho NIPP,"Listed, selected grid-connected plants",December 2024,generation
+Rivers,gas,Afam IV–V,"Listed, selected grid-connected plants",December 2024,generation
+Rivers,gas,Afam VI,"Listed, selected grid-connected plants",December 2024,generation
+Rivers,gas,Omoku,"Listed, selected grid-connected plants",December 2024,generation
+Rivers,gas,Trans Amadi,"Listed, selected grid-connected plants",December 2024,generation
+Rivers,gas,Rivers IPP,"Listed, selected grid-connected plants",December 2024,generation
+Gombe,hydro,Dadin Kowa,"Listed, selected grid-connected plants",December 2024,generation
+Niger,hydro,Kainji,"Listed, selected grid-connected plants",December 2024,generation
+Niger,hydro,Jebba,"Listed, selected grid-connected plants",December 2024,generation
+Niger,hydro,Shiroro,"Listed, selected grid-connected plants",December 2024,generation
+Niger,hydro,Zungeru,"Listed, selected grid-connected plants",December 2024,generation

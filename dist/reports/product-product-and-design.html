@@ -1,0 +1,235 @@
+<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PowerLens Nigeria product and interface specification | PowerLens Nigeria</title><meta name="description" content="PowerLens Nigeria product and interface specification. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reports/product-product-and-design.html"><script defer src="/shell.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a><div class="pl-tools"><a class="pl-secondary" download href="/reports/downloads/product-product-and-design.md">Download editable text</a></div><h1 id="powerlens-nigeria-product-and-interface-specification">PowerLens Nigeria product and interface specification</h1>
+<p><strong>Edition 1.0 · 1 December 2026.</strong> The site lets a reader answer a specific electricity question, see the evidence behind the answer and understand its limits. The first edition prioritises a household or business reader arriving on a phone. Researchers, teachers and public officials can reach the same underlying evidence, units and methods without a separate membership.</p>
+<h2 id="questions-and-success-criteria">Questions and success criteria</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Reader task</th>
+<th>Product requirement</th>
+<th>Acceptance criterion</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Understand why supply falls short</td>
+<td>A readable lead investigation, eight interactive lessons and dated examples</td>
+<td>The user can distinguish power in MW from energy in kWh and can follow payments from the retail bill to the wholesale invoice. A glossary and written reports are available.</td>
+</tr>
+<tr class="even">
+<td>Investigate a state</td>
+<td>Every state and the FCT has a functioning profile with comparable survey evidence, relevant project records and explicit gaps</td>
+<td>The selected geography matches the heading and table. Missing data has text or hatching. An industry figure measured across a DisCo remains at that geographic scope.</td>
+</tr>
+<tr class="odd">
+<td>Compare places</td>
+<td>A map, keyboard controls, 2D and raised-indicator views, and up to four independent selections</td>
+<td>Selected states survive a shared URL. Time period and measurement definition are available on the map and comparison table. State-hosted generation is distinguished from electricity supplied to residents.</td>
+</tr>
+<tr class="even">
+<td>Verify a claim</td>
+<td>Search by title or topic, source, year, geography and publication type</td>
+<td>Original source links retain date and scope. Search has a clear zero-results state. External source documents are linked according to their usage conditions.</td>
+</tr>
+<tr class="odd">
+<td>Compare policy choices</td>
+<td>Seven assumption-driven calculators, six reform pathways, a proposal audit and dated commitments</td>
+<td>A changed input produces a calculable result and invalid inputs receive a visible message. Assumptions remain distinct from measured data.</td>
+</tr>
+<tr class="even">
+<td>Trace a correction or release</td>
+<td>A public correction-file builder and a separate staff desk with revision history</td>
+<td>The reader can export the evidence, URL and proposed change. The staff desk can import, decide and associate an approved revision. A downloaded file still requires delivery to an editor through an established channel.</td>
+</tr>
+<tr class="odd">
+<td>Publish legitimate media</td>
+<td>Planned programmes remain labelled as planned. Staff can publish real, cleared audio, video and transcripts</td>
+<td>Release data, dates, credits, contents and media rights can be reviewed before export. RSS and searchable transcripts operate on approved material.</td>
+</tr>
+<tr class="even">
+<td>Keep public access free</td>
+<td>Reading and calculators require no editorial account. Private-preview access remains host-controlled.</td>
+<td>Administrative credentials and raw personal or billing records stay outside public release files. Sponsorship is labelled and editorial approval is independent.</td>
+</tr>
+</tbody>
+</table>
+<p>A genuinely current feed requires a functioning provider, verified automated ingest, an authorised update schedule and operational monitoring. Reviewed data is labelled with its actual period. Public-domain status, a map symbol or a new report date cannot independently establish live operations.</p>
+<h2 id="information-architecture">Information architecture</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Public route</th>
+<th>Purpose and interactions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>/</code></td>
+<td>Lead investigation, four separately dated national indicators and entry points into the analysis, atlas and tools.</td>
+</tr>
+<tr class="even">
+<td><code>/investigation.html</code></td>
+<td>Lead article explaining where technical service and payment can break down.</td>
+</tr>
+<tr class="odd">
+<td><code>/history.html</code></td>
+<td>Chronological reform record with an administration filter.</td>
+</tr>
+<tr class="even">
+<td><code>/learn.html</code></td>
+<td>Eight lessons covering power flow, money, grid/outages, units, metering, tariffs, solar/storage and efficiency. A lesson is shareable with the <code>lesson</code> query parameter.</td>
+</tr>
+<tr class="odd">
+<td><code>/atlas.html</code></td>
+<td>Map, state/FCT profile, state comparison, method notes, downloadable geographic/data files. The <code>state</code>, <code>layer</code> and comma-separated <code>compare</code> query parameters retain the chosen scope.</td>
+</tr>
+<tr class="even">
+<td><code>/data.html</code> and <code>/chart.html</code></td>
+<td>Dated national observations, historical series, table and accessible chart view. Select a data series by its published ID. Embed availability depends on site access settings.</td>
+</tr>
+<tr class="odd">
+<td><code>/solutions.html</code></td>
+<td>Search 13 technology, institutional and investment options. Expand cost basis, time frame, dependencies and trade-offs.</td>
+</tr>
+<tr class="even">
+<td><code>/blueprint.html</code></td>
+<td>Browse six implementation phases and grouped proposal findings, with evidence and institutional responsibilities.</td>
+</tr>
+<tr class="odd">
+<td><code>/models.html</code></td>
+<td>Choose tariff, generation, reform, household, SME, solar or state planning model. Change inputs, examine method and share a scenario link.</td>
+</tr>
+<tr class="even">
+<td><code>/tracker.html</code></td>
+<td>Search commitments by institution/title and filter by documented status. Owner, deadline, latest evidence and source are visible.</td>
+</tr>
+<tr class="odd">
+<td><code>/cases.html</code></td>
+<td>International cases with a transferable practice and conditions requiring adaptation.</td>
+</tr>
+<tr class="even">
+<td><code>/future.html</code></td>
+<td>Compare six conditional pathways in 2030, 2035 or 2040. Costs refer to the stated component and model boundaries.</td>
+</tr>
+<tr class="odd">
+<td><code>/media.html</code> and <code>/media/feed.xml</code></td>
+<td>Programme development calendar, media publishing area and public feed for releases. Public playback requires a cleared media item.</td>
+</tr>
+<tr class="even">
+<td><code>/library.html</code> and <code>/reports/</code></td>
+<td>Filter the source and original-report catalogue. Reports provide a lower-bandwidth reading route.</td>
+</tr>
+<tr class="odd">
+<td><code>/about.html</code> and <code>/corrections.html</code></td>
+<td>Ownership and methods, rights, sponsorship disclosures and sourced corrections.</td>
+</tr>
+<tr class="even">
+<td>Private staff desk</td>
+<td>Loopback application on the operator’s system. The public navigation leads to content. Staff sign in individually on the private host.</td>
+</tr>
+</tbody>
+</table>
+<p>Header navigation gives direct access to state atlas, data centre, reform tracker and reform blueprint. Search opens the library. The Menu gives access to all subject areas and preserves focus on Escape. The footer points to history, media, methods and corrections.</p>
+<h2 id="representative-journeys">Representative journeys</h2>
+<p><strong>A trader deciding what to power.</strong> From the homepage choose the everyday-cost calculator, select the SME model and enter demand, opening hours, fuel use and tariff. Look up procurement or fuel prices locally. Review the units and scenario assumptions, compare costs and retain the shareable link. For a change affecting a whole market, consult the distributed-energy solution and the rules applicable to the state.</p>
+<p><strong>A secondary-school teacher discussing blackouts.</strong> Open the investigation and then the power-flow lesson. Ask pupils how a 1 kW appliance used for two hours changes the energy bill. Use the money lesson to distinguish a household paying a supplier from a distributor settling an upstream invoice. Offer the written lesson download where classroom connectivity is weak.</p>
+<p><strong>An Abuja reader checking a claim about access.</strong> Choose FCT in the atlas and the 2021 member-access layer. Add Lagos and select the same indicator for both. Read the denominator in the legend, open the jurisdiction profile, and follow the survey. Change to the nine-state 2024 pilot layer and note where a true like-for-like comparison is unavailable. A dated grid-access survey cannot answer how many hours the reader received yesterday.</p>
+<p><strong>A reporter following a policy promise.</strong> Find the commitment by subject in the tracker. Check the public evidence for its status, institution and deadline. Follow the linked source before describing a loan, contract signature or commissioning as operational service. If the source conflicts with the record, download a correction with its evidence and arrange delivery to the editorial contact.</p>
+<p><strong>A data editor publishing a correction.</strong> Use the desk to prepare a revision against the latest approved base. Keep the old source and revision in the historical record. A different authorised editor checks the data and verifies year, jurisdiction, licence and unit. Export the release into a clean checkout and verify the public page, dashboard and downloadable files before deployment. Editorial workflow</p>
+<h2 id="visual-identity-and-implementation">Visual identity and implementation</h2>
+<p>The working masthead reads <em>PowerLens Nigeria</em>. The favicon and masthead icon use two pale angular strokes inside a rounded forest-green tile. The wordmark is a serif lock-up with a separate uppercase geographic identifier. The public launch naming study recommends <strong>LightCount Nigeria</strong> subject to clearance. Alternative mark concepts include an open lens or a simple meter dial. Test them at favicon size, in monochrome and with an accessible text name. A change of name would need one coordinated update to the masthead, page metadata, feed, editorial labels and site ownership details. Naming study</p>
+<table>
+<thead>
+<tr class="header">
+<th>Token or component</th>
+<th>Implemented specification</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Paper / ink</td>
+<td>Background <code>#faf9f5</code>, main text <code>#202820</code>. Warm paper keeps the long-read layout legible.</td>
+</tr>
+<tr class="even">
+<td>Primary / muted</td>
+<td>Forest <code>#173f34</code> for links and buttons. Secondary text <code>#57635c</code> for context and source notes.</td>
+</tr>
+<tr class="odd">
+<td>Accent / divider</td>
+<td>Burnt orange <code>#a14320</code> for section accents. Additional orange <code>#e48654</code> is available in the token set. Rules use <code>#d8d8ca</code>.</td>
+</tr>
+<tr class="even">
+<td>Type</td>
+<td>Local Inter WOFF2 with Arial fallback for body and controls. Serif stack prefers Baskervville when available, then Georgia and Times New Roman. Body starts at 16 px, 1.55 line height. Article copy uses more leading.</td>
+</tr>
+<tr class="odd">
+<td>Layout</td>
+<td>Main shell is 92% wide, capped at 1,352 px. Narrow-screen main width is 91%. Desktop hero columns are 1:1.05, including a responsive original illustration.</td>
+</tr>
+<tr class="even">
+<td>Controls and feedback</td>
+<td>43 px minimum on shared primary controls, 4 px corner radius, labelled selects, focus ring in <code>#cf6732</code>, explicit selected state. Use textual errors and status messages.</td>
+</tr>
+<tr class="odd">
+<td>Responsive breakpoints</td>
+<td>At 800 px and below, direct main-nav links give way to Search and Menu. At 640 px and below, hero and story columns stack and the four-number strip becomes a 2 × 2 grid. The atlas map and profile stack at 770 px and below.</td>
+</tr>
+<tr class="even">
+<td>Images and motion</td>
+<td>Responsive 500/960 px WebP hero images with dimensions and an illustration caption. Secondary images load lazily. Shared CSS honours reduced motion.</td>
+</tr>
+<tr class="odd">
+<td>Interface states</td>
+<td>Initial loading, data availability, empty results, invalid input, stale source and failed-load states get explicit labels. A failed public data fetch offers the lightweight reports route where implemented.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="page-composition-and-wireframes">Page composition and wireframes</h2>
+<p>The accompanying two-page drawing shows the component hierarchy on wide and narrow devices. The implemented HTML and CSS are the high-fidelity reference. The wireframes use shortened text to make the order, controls and reading path visible. Responsive interface wireframes</p>
+<table>
+<thead>
+<tr class="header">
+<th>Template</th>
+<th>Desktop composition</th>
+<th>Phone composition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Homepage</td>
+<td>Masthead above two-column question and illustration, four indicators with sources, three research entry points, reform tools and footer.</td>
+<td>Question and actions, illustration, 2 × 2 indicator strip, single-column features, reform links and footer.</td>
+</tr>
+<tr class="even">
+<td>Atlas</td>
+<td>Layer and area selection above wide map and narrower profile, then state-comparison controls/table and sources.</td>
+<td>Selection controls wrap, map precedes profile, comparison table scrolls horizontally within its own container. Either dropdown or map selection updates the same state.</td>
+</tr>
+<tr class="odd">
+<td>Indicator and chart</td>
+<td>Series and period controls, labelled plot and data table, source and download.</td>
+<td>Labels wrap. The table keeps its units and periods and scrolls within the content area.</td>
+</tr>
+<tr class="even">
+<td>Model</td>
+<td>Model selector, labelled adjustable inputs, results and method.</td>
+<td>Inputs stack, outputs retain their labelled unit and sensitivity assumptions, sharing follows the recalculation.</td>
+</tr>
+<tr class="odd">
+<td>Long read</td>
+<td>Narrow readable text column, evidence and source close to each claim, tables for explicit comparisons.</td>
+<td>Single column with responsive headings, stacked definitions, disclosure controls and inline references.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="chart-and-map-standards">Chart and map standards</h2>
+<ol type="1">
+<li>Pair every observed measure with unit, period, denominator/geography and source. Financial markers distinguish commitment, issuance, cash disbursement and verified service. A calculated value identifies its formula and measurement boundary. A modelled horizon identifies inputs and uncertainty.</li>
+<li>Plot comparable units on common scales. Use numerical labels and table data for historical series. For chart shares and relative bars, state the denominator. On the homepage, commercial flow bars for September 2026 use value of energy received as 100%, billed value at 79.31% and cash received at roughly 65.35% of received value.</li>
+<li>The state atlas uses five ordered green fills (<code>#cfe4d3</code>, <code>#9fcbb2</code>, <code>#72b091</code>, <code>#488b75</code>, <code>#24644f</code>), layer-specific class breaks and separate binary presence colours. A hatch identifies unavailable comparable values. Text, legend and table accompany colour encoding. A highlighted host state indicates a reviewed location or programme jurisdiction, not national-grid power delivered to that state.</li>
+<li>Local boundaries load per selected jurisdiction. The 3D view projects and extrudes selected indicators. Height represents a value or selected feature category rather than terrain. Night-time illumination is a historical, indirect signal and has separate imagery years. DisCo coverage means some documented service area overlaps a state. Avoid false precision, attribution to individual households or operational critical-infrastructure detail.</li>
+<li>Keep comparison selection independent from the current state profile. Present the reference-year data gaps, including limited survey coverage, alongside the exact download. A no-record result in a selective project inventory leaves open whether a project exists. Atlas implementation</li>
+</ol>
+<h2 id="accessibility-and-release-evidence">Accessibility and release evidence</h2>
+<p>WCAG 2.2 AA is a product target. Inspect semantics, focus visibility and order, keyboard interaction, input names, visible errors, motion preference, colour contrast, zoom/reflow, media transcripts and accessible tables. Useful test combinations include 320 CSS px reflow, 200% zoom, screen reader plus keyboard, and a low-bandwidth mobile connection. A passing automated check provides evidence for the conditions tested. A complete conformance claim requires human evaluation of the remaining criteria and actual published media. <a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a></p>
+<p>Use the master tracker for evidence status and remaining acceptance tests. The operating desk, one reviewed intake connector and immutable release bundles give a path to controlled updates. Unattended hosting, live operations data, recordings and formal name clearance each depend on a separate external step. Master tracker</p>
+</main></body></html>

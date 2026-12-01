@@ -1,0 +1,154 @@
+scenario,year,kind,group,driver,quantity,unit,unit_rate_ngn,total_ngn
+Low,2027,cost,oneoff,Initial development and deployment engineering,24,day,80000,1920000
+Low,2027,cost,oneoff,"Audio kit, workstation and backup power allowance",1,kit,550000,550000
+Low,2027,cost,editorial,Managing editor and research oversight,12,person-month,390000,4680000
+Low,2027,cost,editorial,Researchers and data editors,6,person-month,320000,1920000
+Low,2027,cost,technical,Engineering maintenance and security,18,day,80000,1440000
+Low,2027,cost,editorial,"Freelance reporting, travel and fact checks",12,commission,110000,1320000
+Low,2027,cost,media,"Audio editing, captioning and transcript review",12,episode,85000,1020000
+Low,2027,cost,media,Documentary production,0,production,500000,0
+Low,2027,cost,technical,"Hosting, delivery and backups",12,month,45000,540000
+Low,2027,cost,technical,"Data acquisition, tools and connectivity",12,month,60000,720000
+Low,2027,cost,governance,"Bookkeeping, review, legal and insurance",4,quarter,260000,1040000
+Low,2027,cost,outreach,"Partnerships, reader clinics and sales",12,month,120000,1440000
+Low,2027,income,sponsorship,Series or educational underwriting,1,signed package,1200000,1200000
+Low,2027,income,advertising,Contextual advertising slots,4,sold slot,180000,720000
+Low,2027,income,services,Methods training or research contracts,2,commission,450000,900000
+Low,2027,income,grant,Eligible institutional grant receipts,0,award paid,3000000,0
+Low,2027,income,events,Paid institutional workshop places,0,seat,25000,0
+Low,2028,cost,oneoff,Initial development and deployment engineering,0,day,88000,0
+Low,2028,cost,oneoff,"Audio kit, workstation and backup power allowance",0,kit,605000,0
+Low,2028,cost,editorial,Managing editor and research oversight,12,person-month,429000,5148000
+Low,2028,cost,editorial,Researchers and data editors,9,person-month,352000,3168000
+Low,2028,cost,technical,Engineering maintenance and security,24,day,88000,2112000
+Low,2028,cost,editorial,"Freelance reporting, travel and fact checks",12,commission,121000,1452000
+Low,2028,cost,media,"Audio editing, captioning and transcript review",18,episode,93500,1683000
+Low,2028,cost,media,Documentary production,0,production,550000,0
+Low,2028,cost,technical,"Hosting, delivery and backups",12,month,49500,594000
+Low,2028,cost,technical,"Data acquisition, tools and connectivity",12,month,66000,792000
+Low,2028,cost,governance,"Bookkeeping, review, legal and insurance",4,quarter,286000,1144000
+Low,2028,cost,outreach,"Partnerships, reader clinics and sales",12,month,132000,1584000
+Low,2028,income,sponsorship,Series or educational underwriting,2,signed package,1296000,2592000
+Low,2028,income,advertising,Contextual advertising slots,8,sold slot,194400,1555200
+Low,2028,income,services,Methods training or research contracts,4,commission,486000,1944000
+Low,2028,income,grant,Eligible institutional grant receipts,1,award paid,3240000,3240000
+Low,2028,income,events,Paid institutional workshop places,16,seat,27000,432000
+Low,2029,cost,oneoff,Initial development and deployment engineering,0,day,96800,0
+Low,2029,cost,oneoff,"Audio kit, workstation and backup power allowance",0,kit,665500,0
+Low,2029,cost,editorial,Managing editor and research oversight,12,person-month,471900,5662800
+Low,2029,cost,editorial,Researchers and data editors,12,person-month,387200,4646400
+Low,2029,cost,technical,Engineering maintenance and security,24,day,96800,2323200
+Low,2029,cost,editorial,"Freelance reporting, travel and fact checks",18,commission,133100,2395800
+Low,2029,cost,media,"Audio editing, captioning and transcript review",20,episode,102850,2057000
+Low,2029,cost,media,Documentary production,1,production,605000,605000
+Low,2029,cost,technical,"Hosting, delivery and backups",12,month,54450,653400
+Low,2029,cost,technical,"Data acquisition, tools and connectivity",12,month,72600,871200
+Low,2029,cost,governance,"Bookkeeping, review, legal and insurance",4,quarter,314600,1258400
+Low,2029,cost,outreach,"Partnerships, reader clinics and sales",12,month,145200,1742400
+Low,2029,income,sponsorship,Series or educational underwriting,3,signed package,1399680,4199040
+Low,2029,income,advertising,Contextual advertising slots,12,sold slot,209952,2519424
+Low,2029,income,services,Methods training or research contracts,6,commission,524880,3149280
+Low,2029,income,grant,Eligible institutional grant receipts,1,award paid,3499200,3499200
+Low,2029,income,events,Paid institutional workshop places,30,seat,29160,874800
+Medium,2027,cost,oneoff,Initial development and deployment engineering,48,day,110000,5280000
+Medium,2027,cost,oneoff,"Audio kit, workstation and backup power allowance",2,kit,950000,1900000
+Medium,2027,cost,editorial,Managing editor and research oversight,12,person-month,600000,7200000
+Medium,2027,cost,editorial,Researchers and data editors,24,person-month,420000,10080000
+Medium,2027,cost,technical,Engineering maintenance and security,36,day,110000,3960000
+Medium,2027,cost,editorial,"Freelance reporting, travel and fact checks",24,commission,170000,4080000
+Medium,2027,cost,media,"Audio editing, captioning and transcript review",20,episode,140000,2800000
+Medium,2027,cost,media,Documentary production,1,production,950000,950000
+Medium,2027,cost,technical,"Hosting, delivery and backups",12,month,95000,1140000
+Medium,2027,cost,technical,"Data acquisition, tools and connectivity",12,month,120000,1440000
+Medium,2027,cost,governance,"Bookkeeping, review, legal and insurance",4,quarter,500000,2000000
+Medium,2027,cost,outreach,"Partnerships, reader clinics and sales",12,month,290000,3480000
+Medium,2027,income,sponsorship,Series or educational underwriting,2,signed package,2300000,4600000
+Medium,2027,income,advertising,Contextual advertising slots,8,sold slot,320000,2560000
+Medium,2027,income,services,Methods training or research contracts,4,commission,850000,3400000
+Medium,2027,income,grant,Eligible institutional grant receipts,1,award paid,8500000,8500000
+Medium,2027,income,events,Paid institutional workshop places,20,seat,45000,900000
+Medium,2028,cost,oneoff,Initial development and deployment engineering,0,day,121000,0
+Medium,2028,cost,oneoff,"Audio kit, workstation and backup power allowance",0,kit,1045000,0
+Medium,2028,cost,editorial,Managing editor and research oversight,12,person-month,660000,7920000
+Medium,2028,cost,editorial,Researchers and data editors,24,person-month,462000,11088000
+Medium,2028,cost,technical,Engineering maintenance and security,48,day,121000,5808000
+Medium,2028,cost,editorial,"Freelance reporting, travel and fact checks",36,commission,187000,6732000
+Medium,2028,cost,media,"Audio editing, captioning and transcript review",24,episode,154000,3696000
+Medium,2028,cost,media,Documentary production,2,production,1045000,2090000
+Medium,2028,cost,technical,"Hosting, delivery and backups",12,month,104500,1254000
+Medium,2028,cost,technical,"Data acquisition, tools and connectivity",12,month,132000,1584000
+Medium,2028,cost,governance,"Bookkeeping, review, legal and insurance",4,quarter,550000,2200000
+Medium,2028,cost,outreach,"Partnerships, reader clinics and sales",12,month,319000,3828000
+Medium,2028,income,sponsorship,Series or educational underwriting,4,signed package,2484000,9936000
+Medium,2028,income,advertising,Contextual advertising slots,16,sold slot,345600,5529600
+Medium,2028,income,services,Methods training or research contracts,8,commission,918000,7344000
+Medium,2028,income,grant,Eligible institutional grant receipts,2,award paid,9180000,18360000
+Medium,2028,income,events,Paid institutional workshop places,40,seat,48600,1944000
+Medium,2029,cost,oneoff,Initial development and deployment engineering,0,day,133100,0
+Medium,2029,cost,oneoff,"Audio kit, workstation and backup power allowance",0,kit,1149500,0
+Medium,2029,cost,editorial,Managing editor and research oversight,12,person-month,726000,8712000
+Medium,2029,cost,editorial,Researchers and data editors,36,person-month,508200,18295200
+Medium,2029,cost,technical,Engineering maintenance and security,60,day,133100,7986000
+Medium,2029,cost,editorial,"Freelance reporting, travel and fact checks",48,commission,205700,9873600
+Medium,2029,cost,media,"Audio editing, captioning and transcript review",30,episode,169400,5082000
+Medium,2029,cost,media,Documentary production,3,production,1149500,3448500
+Medium,2029,cost,technical,"Hosting, delivery and backups",12,month,114950,1379400
+Medium,2029,cost,technical,"Data acquisition, tools and connectivity",12,month,145200,1742400
+Medium,2029,cost,governance,"Bookkeeping, review, legal and insurance",4,quarter,605000,2420000
+Medium,2029,cost,outreach,"Partnerships, reader clinics and sales",12,month,350900,4210800
+Medium,2029,income,sponsorship,Series or educational underwriting,6,signed package,2682720,16096320
+Medium,2029,income,advertising,Contextual advertising slots,24,sold slot,373248,8957952
+Medium,2029,income,services,Methods training or research contracts,12,commission,991440,11897280
+Medium,2029,income,grant,Eligible institutional grant receipts,2,award paid,9914400,19828800
+Medium,2029,income,events,Paid institutional workshop places,60,seat,52488,3149280
+Ambitious,2027,cost,oneoff,Initial development and deployment engineering,80,day,150000,12000000
+Ambitious,2027,cost,oneoff,"Audio kit, workstation and backup power allowance",4,kit,1600000,6400000
+Ambitious,2027,cost,editorial,Managing editor and research oversight,12,person-month,800000,9600000
+Ambitious,2027,cost,editorial,Researchers and data editors,48,person-month,620000,29760000
+Ambitious,2027,cost,technical,Engineering maintenance and security,96,day,150000,14400000
+Ambitious,2027,cost,editorial,"Freelance reporting, travel and fact checks",48,commission,230000,11040000
+Ambitious,2027,cost,media,"Audio editing, captioning and transcript review",24,episode,230000,5520000
+Ambitious,2027,cost,media,Documentary production,4,production,2600000,10400000
+Ambitious,2027,cost,technical,"Hosting, delivery and backups",12,month,220000,2640000
+Ambitious,2027,cost,technical,"Data acquisition, tools and connectivity",12,month,300000,3600000
+Ambitious,2027,cost,governance,"Bookkeeping, review, legal and insurance",4,quarter,950000,3800000
+Ambitious,2027,cost,outreach,"Partnerships, reader clinics and sales",24,month,550000,13200000
+Ambitious,2027,income,sponsorship,Series or educational underwriting,3,signed package,4500000,13500000
+Ambitious,2027,income,advertising,Contextual advertising slots,12,sold slot,550000,6600000
+Ambitious,2027,income,services,Methods training or research contracts,6,commission,1900000,11400000
+Ambitious,2027,income,grant,Eligible institutional grant receipts,2,award paid,16000000,32000000
+Ambitious,2027,income,events,Paid institutional workshop places,50,seat,70000,3500000
+Ambitious,2028,cost,oneoff,Initial development and deployment engineering,0,day,165000,0
+Ambitious,2028,cost,oneoff,"Audio kit, workstation and backup power allowance",0,kit,1760000,0
+Ambitious,2028,cost,editorial,Managing editor and research oversight,12,person-month,880000,10560000
+Ambitious,2028,cost,editorial,Researchers and data editors,60,person-month,682000,40920000
+Ambitious,2028,cost,technical,Engineering maintenance and security,120,day,165000,19800000
+Ambitious,2028,cost,editorial,"Freelance reporting, travel and fact checks",72,commission,253000,18216000
+Ambitious,2028,cost,media,"Audio editing, captioning and transcript review",36,episode,253000,9108000
+Ambitious,2028,cost,media,Documentary production,6,production,2860000,17160000
+Ambitious,2028,cost,technical,"Hosting, delivery and backups",12,month,242000,2904000
+Ambitious,2028,cost,technical,"Data acquisition, tools and connectivity",12,month,330000,3960000
+Ambitious,2028,cost,governance,"Bookkeeping, review, legal and insurance",4,quarter,1045000,4180000
+Ambitious,2028,cost,outreach,"Partnerships, reader clinics and sales",24,month,605000,14520000
+Ambitious,2028,income,sponsorship,Series or educational underwriting,6,signed package,4860000,29160000
+Ambitious,2028,income,advertising,Contextual advertising slots,24,sold slot,594000,14256000
+Ambitious,2028,income,services,Methods training or research contracts,12,commission,2052000,24624000
+Ambitious,2028,income,grant,Eligible institutional grant receipts,3,award paid,17280000,51840000
+Ambitious,2028,income,events,Paid institutional workshop places,100,seat,75600,7560000
+Ambitious,2029,cost,oneoff,Initial development and deployment engineering,0,day,181500,0
+Ambitious,2029,cost,oneoff,"Audio kit, workstation and backup power allowance",0,kit,1936000,0
+Ambitious,2029,cost,editorial,Managing editor and research oversight,12,person-month,968000,11616000
+Ambitious,2029,cost,editorial,Researchers and data editors,72,person-month,750200,54014400
+Ambitious,2029,cost,technical,Engineering maintenance and security,144,day,181500,26136000
+Ambitious,2029,cost,editorial,"Freelance reporting, travel and fact checks",96,commission,278300,26716800
+Ambitious,2029,cost,media,"Audio editing, captioning and transcript review",48,episode,278300,13358400
+Ambitious,2029,cost,media,Documentary production,8,production,3146000,25168000
+Ambitious,2029,cost,technical,"Hosting, delivery and backups",12,month,266200,3194400
+Ambitious,2029,cost,technical,"Data acquisition, tools and connectivity",12,month,363000,4356000
+Ambitious,2029,cost,governance,"Bookkeeping, review, legal and insurance",4,quarter,1149500,4598000
+Ambitious,2029,cost,outreach,"Partnerships, reader clinics and sales",24,month,665500,15972000
+Ambitious,2029,income,sponsorship,Series or educational underwriting,9,signed package,5248800,47239200
+Ambitious,2029,income,advertising,Contextual advertising slots,36,sold slot,641520,23094720
+Ambitious,2029,income,services,Methods training or research contracts,18,commission,2216160,39890880
+Ambitious,2029,income,grant,Eligible institutional grant receipts,4,award paid,18662400,74649600
+Ambitious,2029,income,events,Paid institutional workshop places,160,seat,81648,13063680

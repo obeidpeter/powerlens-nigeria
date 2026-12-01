@@ -1,0 +1,173 @@
+<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nigerian Electricity Atlas | PowerLens Nigeria</title><meta name="description" content="Nigerian Electricity Atlas. PowerLens Nigeria research and methods, December 2026 edition."><link rel="stylesheet" href="/style.css"><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/reports/atlas-readme.html"><script defer src="/shell.js"></script></head><body><main class="pl-article"><a href="/library.html">Research library</a><div class="pl-tools"><a class="pl-secondary" download href="/reports/downloads/atlas-readme.md">Download editable text</a></div><h1 id="nigerian-electricity-atlas">Nigerian Electricity Atlas</h1>
+<p><strong>Edition reviewed 1 December 2026.</strong> The atlas covers 36 states, the Federal Capital Territory and all 774 local government areas or area councils. Open <code>/atlas.html</code> for the interactive edition and <code>/states/</code> for the lightweight directory. Every jurisdiction has a separate HTML profile. State and comparison links retain the selected jurisdiction and map layer.</p>
+<h2 id="what-the-maps-measure">What the maps measure</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Layer family</th>
+<th>Period and geography</th>
+<th>How to interpret it</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Household member access</td>
+<td>Nigeria MICS 2021, state tables SR.2.1</td>
+<td>The proportion of household members living in a household with electricity. The 2021 national urban/rural figures use different geography. Borno interviews covered seven LGAs. Its district-limited values appear in its profile and are excluded from whole-state comparisons and state-wide colour fills.</td>
+</tr>
+<tr class="even">
+<td>Interconnected and off-grid dwellings</td>
+<td>MICS 2021, state tables</td>
+<td>These categories count households. Household size can change the relationship between these shares and the member-based indicator. Four published categories sum to approximately 100% after rounding.</td>
+</tr>
+<tr class="odd">
+<td>National grid connection, recent service and billing</td>
+<td>NBS interviews, 19 April–5 May 2024, nine states</td>
+<td>Connection uses all sampled dwellings. Recent supply uses connected dwellings. Billing type uses supplied dwellings. Any supply in the past 30 days is a very low service threshold. Do not infer hours, uninterrupted service or a nationwide estimate.</td>
+</tr>
+<tr class="even">
+<td>Population and density</td>
+<td>2006 census</td>
+<td>A historical baseline by state. Density is the census total divided by full-resolution boundary area. A current population projection requires an identified base, growth assumptions and date.</td>
+</tr>
+<tr class="odd">
+<td>Solar resource</td>
+<td>Solargis/ESMAP Global Solar Atlas 2.0, 1994–2018 long-term model</td>
+<td>State mean of modelled annual kWh per installed kWp for an optimally tilted free-standing plant. Weight valid cell centres by the cosine of latitude. Exclude missing and non-positive values, including coastal gaps. The symbols do not represent an engineering design.</td>
+</tr>
+<tr class="even">
+<td>Grid-connected generation</td>
+<td>NERC Annual Report 2024, table 4.3</td>
+<td>Selected unambiguous state rows covering gas and hydro. Historical installed MW can differ from available MW and metered generation. Show selected names, fuel and installed MW. An omitted host state or plant does not indicate zero generation.</td>
+</tr>
+<tr class="odd">
+<td>Distribution coverage</td>
+<td>NERC's November 2026 MAF schedule, 2024 franchise table and Eko operations</td>
+<td>A state colour indicates an overlap with a parent operator’s documented area. The scope includes Aba’s ring-fenced licence; Ekiti, Kogi, Niger, Lagos and Ogun illustrate why forcing one operator per state would be misleading. Use provider and regulator notices for local subsidiaries or exact service boundaries.</td>
+</tr>
+<tr class="even">
+<td>Selected project areas</td>
+<td>Public documents dated 2015–26</td>
+<td>Independently sourced state footprints for substation investment, transmission investment, gas development, public-institution solar, community mini-grids, a wind rehabilitation proposal and an industrial hub. The profiles preserve whether evidence is a plan, financing, commissioning or a reported visit. Historical milestones do not establish current operation.</td>
+</tr>
+<tr class="odd">
+<td>State markets</td>
+<td>NERC’s May 2026 confirmation list, Q2 2026 report and individual transfer orders</td>
+<td>A dated completed transition and an issued transfer order have separate colours. NERC records 16 completed transfers by the end of Q2, including Gombe. Akwa Ibom’s August order is separately identified. Jurisdictions absent from this reviewed evidence are marked unverified.</td>
+</tr>
+<tr class="even">
+<td>Night-time illumination</td>
+<td>NASA Earth Observatory Black Marble 2012 and 2016 global 3 km grayscale composites</td>
+<td>Both images use the same native-pixel crop. Switch years in 2D. Brightness can reflect several sources, including gas flaring. Image processing and atmospheric corrections also affect comparison. No access or reliability estimate is derived from these images.</td>
+</tr>
+<tr class="odd">
+<td>Regional terrain</td>
+<td>NOAA ETOPO1, 2009 compilation</td>
+<td>Download the quarter-degree source subset when requested. Triangulate grid nodes and clip the mesh to state outlines. The 3D view exaggerates height to make broad relief visible. No quantitative local site or line-routing conclusions follow from this coarse surface.</td>
+</tr>
+<tr class="even">
+<td>Administrative reference</td>
+<td>OSGOF/Ehealth/UNCS, OCHA/HDX COD-AB v01</td>
+<td>Source polygons are WGS84. Boundaries were made valid for humanitarian use on 17 April 2019 and reviewed on 30 October 2025. Historical boundaries and electoral constituencies require separate sources.</td>
+</tr>
+<tr class="odd">
+<td>Settlement morphology</td>
+<td>GRID3 Nigeria Settlement Extents v4.1, August 2026</td>
+<td>The separately licensed state table measures area represented by mapped settlement blocks. Built-up areas, small settlement areas and hamlets are morphology categories. Blocks crossing the simplified state boundary are excluded. These statistics cannot establish an administrative urban/rural population share.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="geographic-processing-and-display">Geographic processing and display</h2>
+<p>The display simplifies state and local boundaries with OGR’s topology-preserving algorithm at 0.008 and 0.006 degrees respectively, then rounds to four decimals. Processing retains each jurisdiction and each LGA. These polygons are for state-scale exploration. Adjacent independently generalised rings may show slight seams at large zoom. Source area attributes and full-resolution polygons are used for density and solar aggregation. GIS feature names, IDs and source P-codes remain separate from survey labels. The crosswalk normalises Nassarawa/Nasarawa and FCT Abuja. Borno’s qualifier is preserved as a boolean coverage flag in the data.</p>
+<p>The 2D atlas uses a local equirectangular projection suited to national comparison. Lightweight SVG rendering requires no external map provider, WebGL or tile token. The optional 3D view rotates around the map centre, applies an oblique projection and extrudes each polygon by the selected observation. Height is scaled within each layer. In indicator layers it depicts the selected statistic. In the dedicated terrain layer the geometry follows the sampled local altitude, coloured in metres and vertically exaggerated. Night imagery and local overlays are accessible in 2D; the local overlay downloads only the selected state's file. Controls support mouse, touch, keyboard and native state selection. Readers can bypass cartography with the independent HTML directory.</p>
+<p>Project footprints are published as broad participating jurisdictions. State shading does not map a physical corridor, facility footprint, operating topology or demand met by that asset. An adjacent shaded state need not be directly connected. Unverified records never receive a zero or a completed-project label. For two entries in the 2024 World Bank substation table the state field is ambiguous, so the footprint uses unambiguous rows only. NERC's plant table and licence inventory differ on some state labels and capacities, including Gbarain. The selected plant comparison excludes such records. State profile planning questions are conditional proposals that depend on local measurement and financing.</p>
+<h2 id="files-used-by-readers">Files used by readers</h2>
+<table>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>dist/atlas.html</code>, <code>dist/atlas.js</code>, <code>dist/atlas.css</code></td>
+<td>Application and controls</td>
+</tr>
+<tr class="even">
+<td><code>dist/states/*.html</code></td>
+<td>37 independent profiles and one directory</td>
+</tr>
+<tr class="odd">
+<td><code>dist/data/atlas-boundaries.geojson</code></td>
+<td>Simplified, attributed, machine-readable state boundaries</td>
+</tr>
+<tr class="even">
+<td><code>dist/data/atlas-lga/{state}.geojson</code></td>
+<td>Local boundaries, split by parent state</td>
+</tr>
+<tr class="odd">
+<td><code>dist/data/atlas-state-indicators.csv</code></td>
+<td>37 state rows, survey categories, census, area, historical density and solar potential</td>
+</tr>
+<tr class="even">
+<td><code>dist/data/atlas-states.json</code></td>
+<td>Versioned editorial geography, sources, gaps, plants, projects and survey data</td>
+</tr>
+<tr class="odd">
+<td><code>dist/data/atlas-sources.csv</code></td>
+<td>Publication dates, reporting periods, URLs, geography, units, methods, rights and limitations</td>
+</tr>
+<tr class="even">
+<td><code>dist/data/atlas-public-assets.csv</code></td>
+<td>Reviewed public asset or programme facts, aggregated by state; milestones and source IDs</td>
+</tr>
+<tr class="odd">
+<td><code>dist/data/atlas-data-gaps.csv</code></td>
+<td>Unavailable state metrics, survey exclusions and coverage reasons</td>
+</tr>
+<tr class="even">
+<td><code>dist/data/atlas-settlements.csv</code>, <code>atlas-settlements.json</code></td>
+<td>Separately licensed GRID3 morphology summaries</td>
+</tr>
+<tr class="odd">
+<td><code>dist/data/atlas-night-2012.png</code>, <code>atlas-night-2016.png</code></td>
+<td>Credited, cropped NASA black-and-white night composites</td>
+</tr>
+<tr class="even">
+<td><code>dist/data/atlas-terrain.json</code>, <code>atlas/terrain.py</code></td>
+<td>Lazy-loaded relief grid and NOAA subset downloader</td>
+</tr>
+<tr class="odd">
+<td><code>dist/data/atlas-preview.svg</code></td>
+<td>Static choropleth preview of 2021 household member access</td>
+</tr>
+<tr class="even">
+<td><code>atlas/editorial-facts.json</code>, <code>source-checksums.json</code></td>
+<td>Source metadata, transcribed project milestones and reviewed source file SHA-256 hashes</td>
+</tr>
+<tr class="odd">
+<td><code>atlas/build_atlas.py</code>, <code>build_profiles.py</code>, <code>settlements.py</code>, <code>test_atlas.py</code></td>
+<td>Rebuild scripts and data validation</td>
+</tr>
+</tbody>
+</table>
+<h2 id="reproduce-an-edition">Reproduce an edition</h2>
+<p>Use Linux with Python 3, Python GDAL/OGR bindings, NumPy and Poppler’s <code>pdftotext</code>. Save the inputs outside the web root. The source register provides the human-readable records. Retain a previous checked-out release for rollback.</p>
+<ol type="1">
+<li>Download the HDX COD-AB Nigeria v01 GeoJSON archive through its resource list. Verify its SHA-256 against the manifest before reproducing this exact edition.</li>
+<li>Obtain the August 2022 NBS/UNICEF MICS full PDF, the NBS 2012 Annual Abstract PDF and the August 2024 NBS residential energy survey PDF. Check the table headers and the Borno footnote. The MICS results here are transcribed from PDF pages 41 and 42, the census from PDF page 37 and the nine-state results from PDF page 62.</li>
+<li>Download Nigeria’s <code>Nigeria_GISdata_LTAym_YearlyMonthlyTotals_GlobalSolarAtlas-v2_AAIGRID.zip</code> from Global Solar Atlas. The yearly and monthly totals archive contains annual PVOUT values in kWh/kWp/year. The similarly named <strong>AvgDailyTotals</strong> file uses a different time basis. The annual raster range check detects misinterpreted units. Refer to Solargis metadata for the dispute-resolution provision attached to CC BY 4.0.</li>
+<li>Obtain NASA's global grayscale <code>BlackMarble_2012_3km_gray.jpg</code> and <code>BlackMarble_2016_3km_gray.jpg</code> from its flat-map catalogue. Each is 13,500 × 6,750 pixels. The crop is 487 × 375 pixels against both datasets; no brightness adjustment or quantitative reclassification has been applied.</li>
+<li>Run the build and the tests in a temporary release directory. If a publisher revises a PDF or spreadsheet layout, inspect the field extraction before approving release. Missing input, changed record counts, or unexpected percentages halt the rebuild. Upload only the validated output as one release.</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/usr/bin/python3</span> atlas/build_atlas.py <span class="at">--boundaries</span> input/ng-cod.geojson.zip <span class="at">--mics</span> input/mics.pdf <span class="at">--census</span> input/census.pdf <span class="at">--pilot</span> input/nreds.pdf <span class="at">--night</span> input/2016.jpg <span class="at">--night12</span> input/2012.jpg <span class="at">--pv</span> input/pv-annual.zip</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">/usr/bin/python3</span> atlas/settlements.py</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> atlas/terrain.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> atlas/build_profiles.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> atlas/test_atlas.py</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> <span class="at">--check</span> dist/atlas.js</span></code></pre></div>
+<p>The settlement update uses only public ArcGIS server-side aggregate queries on GRID3’s published layer. It limits concurrency to four and retries failed reads. An incomplete 37-state set is rejected before publication. No individual building geometry or site list is stored. Keep the last verified release available when an upstream dataset is unavailable.</p>
+<h2 id="attribution">Attribution</h2>
+<p>Administrative boundaries are derived from OSGOF, Ehealth and UNCS, contributed by OCHA Nigeria and distributed by OCHA FIS/HDX under <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>. PowerLens simplified and regrouped the records. Solar potential data © 2019 Solargis on behalf of the World Bank Group and ESMAP, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> with additional dispute-resolution terms in the <a href="https://globalsolaratlas.info/downloads/nigeria">source download</a>. PowerLens calculated the state averages. Relief data derive from <a href="https://doi.org/10.7289/V5C8276M">NOAA ETOPO1</a>, Amante and Eakins (2009), distributed as a public-domain product. Night imagery is credited to NASA Earth Observatory and NASA/NOAA Suomi NPP VIIRS, subject to <a href="https://www.nasa.gov/nasa-brand-center/images-and-media/">NASA media use guidance</a>. The settlement summaries are separately released under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, adapted from GRID3 Nigeria Settlement Extents v4.1. Official text and full PDFs remain at their publishers. The source register identifies all factual extractions.</p>
+</main></body></html>
