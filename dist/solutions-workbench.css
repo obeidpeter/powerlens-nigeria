@@ -129,3 +129,5 @@
   .lab-inputs label { margin-top: .35rem; }
 }
 .opt > .lab-workbench { margin: 0 0 2rem; }
+
+.lab-window-link { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; font-weight: 700; }

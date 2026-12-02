@@ -12,12 +12,12 @@
     ['Overview','/'],['State atlas','/atlas.html'],['Data centre','/data.html'],['Reform tracker','/tracker.html'],['Research library','/library.html'],['The lead story','/investigation.html'],['How we got here','/history.html'],['Education centre','/learn.html'],['Where does the money go?','/learn.html?lesson=money'],['Solutions lab','/solutions.html'],['Reform blueprint','/blueprint.html'],['Policy simulators','/models.html'],['Future scenarios','/future.html'],['International cases','/cases.html'],['Podcast and film','/media.html'],['About and methods','/about.html'],['Corrections','/corrections.html'],['Market power planner','/market.html'],['Street outage mystery','/street-mystery.html'],['Who gains from reform?','/reform-effects.html'],['Compare two headlines','/headlines.html'],['Gudu market diary','/gudu-week.html']
   ];
   const sectionRoutes = {
-    '/atlas.html': ['/atlas-compare.html', '/atlas-coverage.html', '/states/'],
-    '/history.html': ['/history/'],
+    '/atlas.html': ['/atlas-compare.html', '/atlas-coverage.html', '/night-lights.html', '/states/'],
+    '/history.html': ['/history/', '/hydropower.html'],
     '/intelligence.html': ['/intelligence/'],
-    '/solutions.html': ['/market-power-options.html', '/market.html', '/models.html'],
+    '/solutions.html': ['/market-power-options.html', '/service-window.html', '/market.html', '/models.html'],
     '/tracker.html': ['/bayelsa-grant.html', '/monitor-ledger.html'],
-    '/media.html': ['/media/']
+    '/media.html': ['/media/', '/gudu-report.html']
   };
   function navlinks(pairs) {
     const hasExactPage = pairs.some(([, path]) => path === location.pathname);

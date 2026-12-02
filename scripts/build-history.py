@@ -154,6 +154,12 @@ def milestone_rail(project, data):
 <div class="hy-milestone-panels">{"".join(panels)}</div></section>'''
 
 
+def hydro_link():
+    return '''<a class="hy-hydro-link" href="/hydropower.html">
+<img src="/history/hydropower-cutaway.webp" width="1100" height="520" alt="" loading="lazy">
+<span><strong>Inside a hydroelectric station</strong><span>Rotate the cutaway and change the flow through the turbine.</span></span></a>'''
+
+
 def project_body(project, data):
     stages = []
     for ch, rec, source in project_records(project, data):
@@ -163,6 +169,7 @@ def project_body(project, data):
         <div><p class="hy-small">{escape(rec["kind"])}</p><h3>{escape(rec["title"])}</h3><p>{escape(rec["body"])}</p>{source_line(source)}</div></li>''')
     return f'''<p class="hy-crumb">{anchor("/history.html","PowerLens History")} / Project history</p>
 {milestone_rail(project, data)}
+{hydro_link()}
 <h2 class="hy-further-title">Financing and generation</h2>
 <ol class="hy-trail">{"".join(stages)}</ol>
 <aside class="hy-gap"><h2>Where did the power go?</h2><p>The national grid connects customers in many states. Zungeru’s generation figures establish output at the plant. Local supply hours would need dated observations from a named feeder or customer. Final project expenditure would need reconciled payment records.</p><p>{anchor("/states/niger.html","Explore Niger State in the Atlas")}</p></aside>
@@ -181,6 +188,7 @@ def update_hub(data):
         tracks.append(f'<details name="hy-theme"><summary>{track}</summary><ol>{"".join(entries)}</ol></details>')
     panel = f'''<!--history-chapters:start-->{milestone_rail(project, data)}
 <p class="hy-full-project">{anchor(project["url"], "Explore Zungeru’s financing and generation records")}</p>
+{hydro_link()}
 <section class="hy-hub" aria-labelledby="hy-chapter-title"><h2 id="hy-chapter-title">Read by administration</h2>
 {chapter_nav(data["chapters"])}
 <section class="hy-themes"><h2>Follow a theme across administrations</h2>{"".join(tracks)}</section></section>

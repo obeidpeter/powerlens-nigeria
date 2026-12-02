@@ -1,0 +1,31 @@
+.atlas-pair-actions { display:flex; flex-wrap:wrap; gap:.45rem 1rem; }
+.atlas-finding {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.86fr);
+  align-items:center; gap:clamp(1.25rem,5vw,4.5rem);
+  padding:clamp(1.25rem,3.5vw,3.5rem); margin:2rem 0;
+  background:linear-gradient(120deg,#102334,#091523 80%); border:1px solid var(--line);
+  border-radius:.6rem;
+}
+.atlas-finding h2 { margin:0; font:700 clamp(2.2rem,4.5vw,4rem)/1 var(--display); letter-spacing:-.025em; }
+.atlas-finding .finding-controls { min-width:0; }
+.atlas-finding .finding-controls > p { color:var(--muted); max-width:47ch; }
+.atlas-finding label { display:block; margin:1.4rem 0 .35rem; font-weight:650; }
+.atlas-finding select, .atlas-finding textarea {
+  width:100%; max-width:32rem; padding:.7rem; border:1px solid #60768b;
+  border-radius:.27rem; background:var(--paper); color:var(--ink); font:inherit;
+}
+.atlas-finding #finding-paragraph { color:var(--ink); }
+.finding-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin:1.1rem 0 .65rem; }
+.finding-actions button {
+  padding:.65rem 1rem; min-height:44px; border:1px solid var(--accent); border-radius:.3rem;
+  background:var(--accent); color:var(--on-accent); font-weight:650;
+}
+.finding-actions button + button { border-color:#60768b; background:var(--surface); color:var(--ink); }
+.finding-actions button:disabled { opacity:.55; cursor:default; }
+.finding-actions button:enabled:hover { filter:brightness(1.12); }
+.atlas-finding textarea { height:8rem; font-size:.95rem; }
+.atlas-finding .finding-status { min-height:1.5em; margin:.5rem 0 0; font-size:.9rem; }
+.finding-image { width:100%; max-width:31rem; justify-self:center; border:1px solid #466277; }
+.finding-image canvas { display:block; width:100%; height:auto; }
+@media(max-width:760px) { .atlas-finding { grid-template-columns:minmax(0,1fr); } }
+@media print { .atlas-finding label,.atlas-finding select,.finding-actions,.finding-status { display:none; } }

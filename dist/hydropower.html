@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inside a hydroelectric station | PowerLens Nigeria</title>
+  <meta name="description" content="Trace water through a rotatable hydro station, test how flow changes electrical output and read Zungeru’s first export and generation records.">
+  <link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/hydropower.html">
+  <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/history/hydropower.css">
+  <script defer src="/shell.js"></script><script type="module" src="/history/hydropower.mjs"></script>
+</head>
+<body>
+  <noscript><nav class="pl-wrap"><a href="/">Home</a> · <a href="/history.html">PowerLens History</a></nav></noscript>
+  <main id="content" class="pl-wrap pl-page hyd">
+    <header class="hyd-head">
+      <nav aria-label="Breadcrumb"><a href="/history.html">PowerLens History</a> / <a href="/history/zungeru.html">Zungeru</a></nav>
+      <h1>Inside a hydroelectric station</h1>
+      <p>Follow water down to the turbine, then follow electricity out to the grid. This cutaway shows a teaching station. Zungeru’s measured output appears in the <a href="#zungeru-records">project records</a>.</p>
+    </header>
+    <section class="hyd-lab" aria-label="Explore the hydro station">
+      <div class="hyd-scene">
+        <div class="hyd-stage" id="station-view">
+          <img src="/history/hydropower-cutaway.webp" width="1100" height="520" alt="Station cutaway showing the raised reservoir, sloping penstock, turbine shaft beneath the generator, transformer and grid tower.">
+          <canvas hidden width="950" height="470" aria-label="Hydroelectric station in 3D. Use arrow keys to rotate or tilt the model. Home restores the initial view." aria-describedby="hyd-view-guide"></canvas>
+          <span class="hyd-pin" hidden aria-hidden="true"></span>
+        </div>
+        <div class="hyd-tools" id="hyd-orbit" hidden>
+          <span id="hyd-view-guide">Drag to rotate</span>
+          <div role="group" aria-label="Camera controls">
+            <button type="button" data-orbit="left" aria-label="Rotate left">↶</button><button type="button" data-orbit="right" aria-label="Rotate right">↷</button>
+            <button type="button" data-orbit="higher" aria-label="Tilt view up">↑</button><button type="button" data-orbit="lower" aria-label="Tilt view down">↓</button>
+            <button type="button" data-orbit="reset">Reset view</button>
+          </div>
+        </div>
+        <p id="hyd-static" class="hyd-static">Static cutaway. Read each component’s role below.</p>
+      </div>
+      <aside class="hyd-controls" aria-labelledby="hyd-flow-title">
+        <h2 id="hyd-flow-title">Change the water flow</h2>
+        <p>Hold net head at 40 m and turbine–generator efficiency at 90%. How much electricity does the station produce?</p>
+        <label for="hyd-flow">Turbine flow <output id="hyd-flow-value" for="hyd-flow">50 m³/s</output></label>
+        <input type="range" min="0" max="100" step="1" value="50" id="hyd-flow" disabled>
+        <div class="hyd-limits" aria-hidden="true"><span>0 m³/s</span><span>100 m³/s</span></div>
+        <dl class="hyd-readout"><div><dt>Electrical output</dt><dd><output for="hyd-flow" id="hyd-power">17.7 MW</output></dd></div><div><dt>Energy in one hour at this flow</dt><dd><output for="hyd-flow" id="hyd-energy">17.7 MWh</output></dd></div></dl>
+        <details><summary>How the estimate works</summary><p>Electrical power in watts equals water density × gravity × flow × net head × efficiency. We use 1,000 kg/m³ and 9.81 m/s². Net head is the effective height drop after hydraulic losses. The model holds it and efficiency constant, so doubling flow doubles power.</p><a href="https://www1.eere.energy.gov/water/pdfs/doewater-10107-vol.1-pt1.pdf#page=47">U.S. Department of Energy · Microhydropower Handbook, §2.5</a></details>
+        <noscript><p>The example shows the result for 50 m³/s. Enable JavaScript to try other flows.</p></noscript>
+      </aside>
+    </section>
+    <section class="hyd-components" aria-labelledby="parts-heading">
+      <h2 id="parts-heading">Trace the machinery</h2>
+      <div class="hyd-parts" id="hyd-parts" role="group" aria-label="Locate a component on the cutaway" hidden>
+        <button data-part="intake" aria-controls="part-intake" aria-pressed="true">Intake gate</button>
+        <button data-part="penstock" aria-controls="part-penstock" aria-pressed="false">Penstock</button>
+        <button data-part="runner" aria-controls="part-runner" aria-pressed="false">Turbine runner</button>
+        <button data-part="generator" aria-controls="part-generator" aria-pressed="false">Generator</button>
+        <button data-part="transformer" aria-controls="part-transformer" aria-pressed="false">Transformer</button>
+        <button data-part="tailrace" aria-controls="part-tailrace" aria-pressed="false">Tailrace</button>
+      </div>
+      <div class="hyd-part-detail" id="part-intake"><h3>Intake gate</h3><p>Water stored at the higher level enters the penstock through an intake. The gate can open or close the water passage.</p></div>
+      <div class="hyd-part-detail" id="part-penstock"><h3>Penstock</h3><p>This pressure pipe carries water down from the reservoir to the turbine. The difference in water level gives the water energy to turn the runner.</p></div>
+      <div class="hyd-part-detail" id="part-runner"><h3>Turbine runner</h3><p>Water pushes the curved turbine blades and turns the central shaft. That shaft carries mechanical power up to the generator.</p></div>
+      <div class="hyd-part-detail" id="part-generator"><h3>Generator</h3><p>The shaft turns a magnetic rotor inside stationary windings. The changing magnetic field induces an alternating voltage at the generator terminals.</p></div>
+      <div class="hyd-part-detail" id="part-transformer"><h3>Transformer</h3><p>The step-up transformer raises voltage for transmission. At a given power, higher voltage allows a lower current, reducing resistive losses in the line.</p></div>
+      <div class="hyd-part-detail" id="part-tailrace"><h3>Tailrace</h3><p>Water passes beneath the runner through the draft tube and rejoins the downstream river through the open channel.</p></div>
+    </section>
+    <section id="zungeru-records" class="hyd-records" aria-labelledby="hyd-record-title">
+      <h2 id="hyd-record-title">What Zungeru’s records show</h2>
+      <div class="hyd-record-grid">
+        <article><h3>Installed capacity</h3><strong>700 MW</strong><p>NERC lists Zungeru Hydro’s rated capacity in its second-quarter 2024 plant table. This is the plant’s capacity rating.</p><a href="https://nerc.gov.ng/wp-content/uploads/2024/10/NERC_2024_Q2_Report.pdf#page=24">NERC Q2 2024 · Table 1</a></article>
+        <article><h3>First grid export</h3><strong>29 April 2024</strong><p>NERC records the first day electricity flowed from the plant onto the national grid.</p><a href="https://nerc.gov.ng/wp-content/uploads/2024/10/NERC_2024_Q2_Report.pdf#page=8">NERC Q2 2024 · Operational summary</a></article>
+        <article><h3>Recorded generation</h3><strong>357.92 MWh/h</strong><p>Zungeru’s average hourly generation in Q3 2024, up from 336.56 MWh/h in Q2. NERC reports energy generated per hour for each reporting period.</p><a href="https://nerc.gov.ng/wp-content/uploads/2024/12/2024_Q3-Report.pdf#page=27">NERC Q3 2024 · Table 2</a></article>
+      </div>
+      <p><a href="/history/zungeru.html">Read Zungeru’s financing, concession and generation timeline</a> · <a href="/states/niger.html">Explore Niger State in the Atlas</a></p>
+    </section>
+  </main>
+</body></html>

@@ -56,6 +56,20 @@ def library_entries():
     ]:
         yield dict(title=label,url=url,type='Dataset',topic=topic,description=description,
                    organisation='PowerLens Nigeria',geography='Nigeria',date='2026-12-01')
+    for title, url, topic, kind, geography, description, aliases in [
+        ('Share a state comparison', '/atlas-compare.html#share-finding', 'PowerLens Atlas', 'Interactive comparison', 'Nigeria',
+         'Save a picture or copy a finding with survey values, their denominators and the coverage of each state.', ['Share this finding', 'WhatsApp', 'MICS']),
+        ('Nigeria after dark', '/night-lights.html', 'PowerLens Atlas', 'Interactive map', 'Nigeria',
+         'Slide between NASA’s 2012 and 2016 night images and zoom into the Niger Delta to interpret light near gas flares.', ['night lights', 'Black Marble', 'gas flaring']),
+        ('Inside a hydropower station', '/hydropower.html', 'PowerLens History', 'Interactive model', 'Niger State, Nigeria',
+         'Turn a turbine cutaway, change water flow and compare modeled output with the record for Zungeru.', ['Zungeru', 'dam', 'turbine', '3D']),
+        ('Plan power for the hours you need', '/service-window.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
+         'Choose when equipment needs to run and compare hours supplied and costs for grid power, diesel and solar with storage.', ['evening power', '6 to 10 p.m.', 'service window']),
+        ('What did it cost to stay open in Gudu?', '/gudu-report.html', 'PowerLens Media', 'Reporting pilot', 'Gudu, Abuja, Federal Capital Territory, Nigeria',
+         'Follow the reporting plan for five traders over seven days and see which observations still need to be collected.', ['Gudu Market', 'trader diary', 'field reporting']),
+    ]:
+        yield dict(title=title, url=url, topic=topic, type=kind, geography=geography,
+                   description=description, aliases=aliases, organisation='PowerLens Nigeria', date='2026-12-02')
     for slug, label in [('obasanjo','Olusegun Obasanjo'),('yaradua','Umaru Musa Yar’Adua'),
                         ('jonathan','Goodluck Jonathan'),('buhari','Muhammadu Buhari'),('tinubu','Bola Ahmed Tinubu')]:
         yield dict(title=f'Electricity under {label}',url=f'/history/{slug}.html',topic='PowerLens History',

@@ -141,3 +141,8 @@
 @media print {
   .hy-milestone-panel[hidden] { display: grid; }
 }
+.hy-hydro-link { display:flex; align-items:center; gap:clamp(.85rem,2vw,1.5rem); background:var(--surface); border:1px solid var(--line); border-radius:.4rem; padding:.5rem 1rem .5rem .5rem; margin:1.1rem 0 1.5rem; color:var(--ink); text-decoration:none; }
+.hy-hydro-link:hover { border-color:var(--accent); text-decoration:none; }
+.hy-hydro-link img { width:clamp(6rem,19vw,13rem); height:auto; border-radius:.2rem; background:radial-gradient(ellipse,#193b49,#091724); }
+.hy-hydro-link strong { display:block; color:var(--accent); font:650 clamp(1.32rem,2.5vw,1.8rem)/1.05 var(--display); }
+.hy-hydro-link span span { display:block; font-size:.87rem; margin-top:.32rem; color:var(--muted); }

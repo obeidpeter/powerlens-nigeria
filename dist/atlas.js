@@ -312,6 +312,11 @@ function updateURL(){
   url.hash=location.hash;
   const query=url.searchParams;
   query.set('state',selected);query.set('layer',layer);
+  const measure=$('finding-indicator');
+  if(comparisonPage&&measure&&!measure.disabled){
+    if(measure.value==='member')query.delete('finding');
+    else query.set('finding',measure.value);
+  }
   if(comparisonPage)query.set('peer',peer);
   else query.delete('peer');
   if(comparisonPage&&comparisonPinned) query.set('compare',compared.join(','));
@@ -450,6 +455,9 @@ function renderPair() {
   access.append(sourceLink('mics','NBS / UNICEF survey'));
   survey.append(sourceLink('pilot','NBS residential energy survey'));
   projects.append(el('p','Counts refer to records. One project can appear at several stages.'));
+  $('share-finding')?.dispatchEvent(new CustomEvent('atlas-pair', {
+    detail:{states:[byId.get(selected),byId.get(peer)],layers,sources}
+  }));
 }
 function refreshComparison(){
   if(!comparisonPinned)compared=[selected,peer];
@@ -457,6 +465,7 @@ function refreshComparison(){
   compare();
 }
 function bindComparison(){
+  $('finding-indicator')?.addEventListener('change',updateURL);
   $('pair-state').onchange=()=>{
     peer=$('pair-state').value;
     refreshComparison();preview();drawMap();updateURL();
@@ -642,5 +651,9 @@ function followOldComparison(){
 if(!followOldComparison())start().catch(()=>{
   const container=comparisonPage?$('pair-access'):$('profile');
   container.replaceChildren(el('h2','Data could not load'),link('Open all state profiles in text','/states/'));
+  if($('finding-status')){
+    $('finding-indicator').replaceChildren(el('option','Measures unavailable'));
+    $('finding-status').replaceChildren('The survey data could not load. ',link('Open the state indicators CSV','/data/atlas-state-indicators.csv'));
+  }
   notice('The interactive atlas could not load.');
 });

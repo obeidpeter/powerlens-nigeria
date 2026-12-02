@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nigeria after dark, 2012 and 2016 | PowerLens Atlas</title>
+  <meta name="description" content="Swipe between two NASA satellite views of Nigeria at night. Zoom into the Niger Delta, Lagos or Abuja and explore what the light can tell us.">
+  <link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/night-lights.html">
+  <meta name="theme-color" content="#091321">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/atlas.css">
+  <link rel="stylesheet" href="/night-lights.css">
+  <script defer src="/shell.js"></script>
+  <script type="module" src="/night-lights.mjs"></script>
+</head>
+<body>
+<main class="pl-wrap nl-wrap" id="night-lights">
+  <nav class="atlas-view-nav" aria-label="PowerLens Atlas views"><a href="/atlas.html">Explore map</a><a href="/atlas-compare.html">Compare states</a><span aria-current="page">Night lights</span></nav>
+  <header class="nl-intro">
+    <div><div class="pl-eyebrow">Satellite atlas · 2012 and 2016</div><h1>Nigeria after dark</h1></div>
+    <p>What changed in four years of night skies? Slide between two NASA views, then follow the lights from Lagos to the Niger Delta.</p>
+  </header>
+  <div class="nl-workspace">
+    <figure class="nl-figure">
+      <div class="nl-stage" id="nl-stage">
+        <svg id="nl-map" viewBox="0 0 487 375" tabindex="0" role="img" aria-labelledby="nl-map-title nl-map-description">
+          <title id="nl-map-title">Nigeria at night, 2012 and 2016</title>
+          <desc id="nl-map-description">Night lights appear as bright points on a dark background. The 2012 image is on the left and the 2016 image on the right. Use the slider to compare or focus the map and press the arrow keys to pan after zooming.</desc>
+          <defs><clipPath id="nl-wipe" clipPathUnits="userSpaceOnUse"><rect id="nl-clip" x="0" y="0" width="243.5" height="375"/></clipPath></defs>
+          <image href="/data/atlas-night-2016.png" x="0" y="0" width="487" height="375" preserveAspectRatio="none"/>
+          <image href="/data/atlas-night-2012.png" x="0" y="0" width="487" height="375" preserveAspectRatio="none" clip-path="url(#nl-wipe)"/>
+          <path id="nl-outlines" fill="none" stroke="rgb(138 191 201)" stroke-opacity=".52" stroke-width=".65" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <span class="nl-year nl-before" id="nl-before">2012</span>
+        <span class="nl-year nl-after" id="nl-after">2016</span>
+        <div class="nl-divider" id="nl-divider" aria-hidden="true"><span>‹ ›</span></div>
+      </div>
+      <figcaption>
+        <div class="nl-control-head"><label for="nl-split">Reveal 2012 imagery</label><output id="nl-percent" for="nl-split">50%</output></div>
+        <input type="range" id="nl-split" min="0" max="100" step="1" value="50" aria-describedby="nl-slider-help" aria-valuetext="50% of the view shows 2012">
+        <div class="nl-ends" aria-hidden="true"><span>All 2016</span><span>All 2012</span></div>
+        <p class="nl-help" id="nl-slider-help">Drag the divider or use the slider’s arrow keys. Zoom in to pan by dragging the image or using the map’s arrow keys.</p>
+      </figcaption>
+    </figure>
+    <aside class="nl-panel" aria-label="Explore the satellite images">
+      <div class="pl-eyebrow">Explore the image</div><h2>Where to look</h2>
+      <div class="nl-presets" role="group" aria-label="Map location">
+        <button type="button" data-region="nigeria" aria-pressed="true">All Nigeria</button>
+        <button type="button" data-region="delta" aria-pressed="false">Niger Delta</button>
+        <button type="button" data-region="lagos" aria-pressed="false">Lagos</button>
+        <button type="button" data-region="abuja" aria-pressed="false">Abuja</button>
+      </div>
+      <p class="nl-region-note" id="nl-region-note">Look for clusters of light around cities and along the southern coast. Move the divider back and forth over one cluster at a time.</p>
+      <div class="nl-zoom" role="group" aria-label="Map zoom"><button id="nl-zoom-out" type="button" aria-label="Zoom out" disabled>−</button><output id="nl-zoom-level">1×</output><button id="nl-zoom-in" type="button" aria-label="Zoom in">+</button></div>
+      <div id="nl-pan" class="nl-pan" role="group" aria-label="Pan the map" hidden><button type="button" data-pan="west" aria-label="Pan west">←</button><button type="button" data-pan="north" aria-label="Pan north">↑</button><button type="button" data-pan="south" aria-label="Pan south">↓</button><button type="button" data-pan="east" aria-label="Pan east">→</button></div>
+      <label class="nl-check"><input id="nl-boundaries" type="checkbox" checked> Show state boundaries</label>
+      <p id="nl-map-status" class="nl-status" role="status" aria-live="polite"></p>
+      <div class="nl-legend"><h3>Image brightness</h3><div class="nl-gradient" aria-hidden="true"></div><div class="nl-ends"><span>Darker</span><span>Brighter</span></div><p>Grayscale tones show light recorded by the satellite.</p></div>
+    </aside>
+  </div>
+  <noscript><p>Open either satellite image at its original crop size. <a href="/data/atlas-night-2012.png">2012 image</a> · <a href="/data/atlas-night-2016.png">2016 image</a></p></noscript>
+  <section class="nl-evidence" aria-labelledby="nl-evidence-title">
+    <div><div class="pl-eyebrow">Reading the evidence</div><h2 id="nl-evidence-title">What makes a place glow?</h2></div>
+    <div><h3>Several kinds of light</h3><p>City lighting and gas flaring can both brighten the image. In the Niger Delta, a bright patch alone cannot tell us how many nearby homes have electricity or how long their power stays on. For household access, explore the Atlas’s survey layer. NASA documented both urban lights and flares in a <a href="https://science.nasa.gov/earth/earth-observatory/niger-river-delta-by-night-83306/">2013 photograph of the Niger Delta</a>.</p><a href="/atlas.html">Explore household electricity access →</a></div>
+    <div><h3>Two annual composites</h3><p>NASA combined nighttime observations from the Suomi NPP VIIRS instrument for 2012 and 2016. PowerLens cropped the same area from both 3 km grayscale maps. Atmosphere and image processing can affect brightness, so read differences as visual clues.</p><a href="https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/">NASA Earth Observatory · Black Marble maps ↗</a></div>
+  </section>
+  <p class="nl-credit">Imagery from NASA Earth Observatory using NASA/NOAA Suomi NPP VIIRS. <a href="/data/atlas-night-2012.png" download>2012 crop</a> · <a href="/data/atlas-night-2016.png" download>2016 crop</a>. State boundaries from <a href="https://data.humdata.org/dataset/cod-ab-nga">OSGOF / OCHA / HDX</a> under <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>.</p>
+</main>
+</body>
+</html>

@@ -1,4 +1,4 @@
-import {traders, solar, equipment} from './market-model.mjs';
+import {traders, solar, equipment, priorities} from './market-model.mjs';
 import {crf} from './model-engine.mjs';
 
 export const tariffSource = 'https://nerc.gov.ng/wp-content/uploads/2025/08/AEDC_July_2025_059.pdf#page=4';
@@ -55,7 +55,7 @@ function demandAt(hour,load,iceStart) {
 function allocate(row,supply) {
   let available = supply;
   const status = {};
-  for (const key of ['fish','ice','barber','tailor','stalls']) {
+  for (const key of priorities.fish) {
     const need = row.tasks[key];
     const assigned = Math.min(need,available);
     available -= assigned;
@@ -87,11 +87,28 @@ function periodicSolar(profile,v) {
   return solarDay(profile,v,first[23].charge);
 }
 function total(rows,key) {return rows.reduce((sum,r)=>sum+r[key],0);}
-export function compare(input={}) {
+// A custom schedule has one row of kW loads per clock hour. An omitted task is idle.
+function scheduledProfile(schedule) {
+  if (!Array.isArray(schedule) || schedule.length !== 24) throw new RangeError('Expected 24 hourly loads');
+  return Array.from(schedule, (row, hour) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row) ||
+        Object.keys(row).some(key => !priorities.fish.includes(key))) throw new RangeError('Unknown hourly load');
+    const tasks = {};
+    for (const key of priorities.fish) {
+      const kw = row[key] === undefined ? 0 : row[key];
+      if (!Number.isFinite(kw) || kw < 0) throw new RangeError('Hourly loads must be non-negative kW');
+      tasks[key] = kw;
+    }
+    return {hour, tasks, demand: Object.values(tasks).reduce((sum, kw) => sum + kw, 0)};
+  });
+}
+export function compare(input={}, schedule) {
   const v = {...defaults,ice:'evening',...input};
   for (const f of fields) if (!validNumber(f,v[f.key])) throw new RangeError(f.label);
   if (!periods.includes(v.ice)) throw new RangeError('Ice-making window');
-  const profile = Array.from({length:24},(_,h)=>demandAt(h,v.load,v.ice==='midday'?12:18));
+  const profile = schedule === undefined
+    ? Array.from({length:24},(_,h)=>demandAt(h,v.load,v.ice==='midday'?12:18))
+    : scheduledProfile(schedule);
   const gridHours = profile.map(row=>({...row,supplied:(row.hour-v.start+24)%24<v.duration ? row.demand : 0}));
   const dieselHours = profile.map(row=>({...row,supplied:Math.min(row.demand,v.generator)}));
   const solarHours = periodicSolar(profile,v);
