@@ -42,3 +42,24 @@ def library_entries():
         yield dict(title=f'Electricity under {label}',url=f'/history/{slug}.html',topic='PowerLens History',
                    type='History chapter',description='Trace policy, finance, infrastructure and electricity service.',
                    organisation='PowerLens Nigeria',geography='Nigeria',date='2026-12-01')
+
+
+LEAD_IMAGES = {
+    'history': ('hydro', 'A hydroelectric dam and its spillway.'),
+    'intelligence': ('meter', 'A close view of electricity metering equipment.'),
+    'solutions': ('solar', 'Rows of solar panels in low evening light.'),
+    'tracker': ('substation', 'Transformers and electrical equipment at a substation.'),
+    'media': ('media', 'A microphone in a recording studio.'),
+}
+
+
+def with_lead_image(page, heading):
+    if page not in LEAD_IMAGES:
+        return heading
+    asset, alt = LEAD_IMAGES[page]
+    return (
+        f'<div class="pl-flagship-lead">{heading}'
+        f'<figure class="pl-lead-art"><img src="/assets/grid-dark/{asset}.webp" '
+        f'alt="{escape(alt, quote=True)}" width="960" height="540" decoding="async">'
+        '<figcaption>Illustration</figcaption></figure></div>'
+    )

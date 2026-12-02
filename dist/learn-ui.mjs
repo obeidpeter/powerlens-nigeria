@@ -10,7 +10,7 @@ const foot=el('div',{class:'plm-lesson-foot'}),sources=el('div',{class:'plm-srcs
 const shell=(content,title,w=540,h=260)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'"><title>'+title+'</title>'+content+'</svg>';
 const text=(x,y,content,size=14,fill='#ffffff',align='start',bold=false)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+fill+'" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="'+(bold?'700':'400')+'">'+content+'</text>';
 const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'"/>';
-const colors=['#b9e27f','#f2ac76','#84c1b3','#cee8b6','#e9d4b2','#86c4d2'];
+const colors=['#50e6f5','#f2ac76','#84c1b3','#cee8b6','#e9d4b2','#86c4d2'];
 const board=el('div');fig.append(board);
 const caption=el('figcaption');fig.append(caption);
 function controls(){const node=el('div',{class:'plm-steps'});fig.insertBefore(node,caption);return node;}
@@ -37,8 +37,8 @@ function flow(){
   rotation.hidden=mode!=='scene';detailTitle.textContent=flowSteps[selected][0];desc.textContent=flowSteps[selected][1];buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
   if(mode==='diagram'){
    const p=[[66,75],[260,75],[454,75],[454,190],[260,190],[66,190]],names=['Resource','Plant','Bulk grid','Local wires','Meter and bill','Settlement'];let html='';
-   for(let i=0;i<5;i++){const [a,b]=p[i],[c,d]=p[i+1];html+='<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="#82ac95" fill="none" stroke-width="4"/>';}
-   p.forEach(([x,y],i)=>{html+='<circle cx="'+x+'" cy="'+y+'" r="'+(selected===i?25:18)+'" fill="'+(selected===i?'#d1f1a1':'#356956')+'" stroke="#c5dfcd" stroke-width="2"/>';html+=text(x,y+5,String(i+1),15,selected===i?'#163f34':'#fff','middle',true)+text(x,y+43,names[i],15,'#d9eadc','middle');});
+   for(let i=0;i<5;i++){const [a,b]=p[i],[c,d]=p[i+1];html+='<path d="M'+a+' '+b+' L'+c+' '+d+'" stroke="#7197ae" fill="none" stroke-width="4"/>';}
+   p.forEach(([x,y],i)=>{html+='<circle cx="'+x+'" cy="'+y+'" r="'+(selected===i?25:18)+'" fill="'+(selected===i?'#50e6f5':'#26445c')+'" stroke="#a6c2d4" stroke-width="2"/>';html+=text(x,y+5,String(i+1),15,selected===i?'#071725':'#fff','middle',true)+text(x,y+43,names[i],15,'#dceaf1','middle');});
    if(running){const n=progress*5,i=Math.min(4,Math.floor(n)),f=n-i;html+='<circle r="7" fill="#f6b37a" cx="'+(p[i][0]+f*(p[i+1][0]-p[i][0]))+'" cy="'+(p[i][1]+f*(p[i+1][1]-p[i][1]))+'"/>'}
    board.innerHTML=shell(html,'Six stages in the electricity and payments journey',520,244);
   }else{
@@ -53,19 +53,19 @@ function draw3D(ctx,angle,selected,progress){
  const rad=angle*Math.PI/180, scale=3.05, cos=Math.cos(rad),sin=Math.sin(rad);
  const project=([x,y,z])=>[520+scale*(x*cos-z*sin),326+scale*((x*sin+z*cos)*0.46-y*.85)];
  ctx.clearRect(0,0,1040,530);
- function poly(points,fill){ctx.beginPath();points.forEach((p,i)=>{const [x,y]=project(p);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#426652';ctx.lineWidth=1.5;ctx.stroke();}
+ function poly(points,fill){ctx.beginPath();points.forEach((p,i)=>{const [x,y]=project(p);if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)});ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#28516a';ctx.lineWidth=1.5;ctx.stroke();}
  function line(points,color,width=2){ctx.beginPath();points.forEach((p,i)=>{const [x,y]=project(p);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();}
- poly([[-137,0,-47],[137,0,-47],[137,0,47],[-137,0,47]],'#285844');
- for(let z=-40;z<47;z+=12)line([[-135,.2,z],[135,.2,z]],'#376750',1);
+ poly([[-137,0,-47],[137,0,-47],[137,0,47],[-137,0,47]],'#18354b');
+ for(let z=-40;z<47;z+=12)line([[-135,.2,z],[135,.2,z]],'#365d71',1);
  function box(x,z,w,d,h,col){
  const b=[[x,0,z],[x+w,0,z],[x+w,0,z+d],[x,0,z+d]],t=b.map(([a,,c])=>[a,h,c]), sides=[0,1,2,3].sort((i,j)=>((b[i][0]+b[(i+1)%4][0])-(b[j][0]+b[(j+1)%4][0]))*sin+((b[i][2]+b[(i+1)%4][2])-(b[j][2]+b[(j+1)%4][2]))*cos);
  sides.forEach((i)=>{const j=(i+1)%4;poly([b[i],b[j],t[j],t[i]],col[i%2]);});poly(t,col[2]);
  }
- const neutral=['#699485','#517f70','#a4c7ae'],active=['#b4ce86','#8dba77','#d6efa4'],warm=['#b89973','#ac825d','#e4bd89'];
+ const neutral=['#547d98','#31576d','#99b8c9'],active=['#60d1dc','#419eaf','#8fedf3'],warm=['#b89973','#ac825d','#e4bd89'];
  box(-118,-12,47,26,20,selected<2?active:neutral);box(-115,-24,6,7,34,warm);box(-100,-23,6,7,31,warm);
- const tCol=selected===2? '#d4edaa':'#96b9aa';
+ const tCol=selected===2? '#70e4ee':'#97b8c8';
  for(const x of [-45,2,43]){line([[x-4,0,0],[x,35,0],[x+4,0,0]],tCol,3.5);line([[x-7,25,0],[x+7,25,0]],tCol,3.5);}
- for(const [a,b] of [[-81,-45],[-45,2],[2,43],[43,77]])line([[a,27,0],[(a+b)/2,23,0],[b,27,0]],'#b8cbbb',2);
+ for(const [a,b] of [[-81,-45],[-45,2],[2,43],[43,77]])line([[a,27,0],[(a+b)/2,23,0],[b,27,0]],'#c3d6e2',2);
  for(const [x,z] of [[76,-18],[93,-7],[78,10],[102,15]]){const w=12,d=10,h=10;box(x,z,w,d,h,selected===3||selected===4?active:neutral);poly([[x,h,z],[x+w,h,z],[x+w/2,h+6,z+d/2]],'#dcc398');poly([[x+w,h,z],[x+w,h,z+d],[x+w/2,h+6,z+d/2]],'#c5a778');poly([[x+w,h,z+d],[x,h,z+d],[x+w/2,h+6,z+d/2]],'#d7b18b');}
  if(progress!==null){const [x,y]=project([-80+progress*157,27,0]);ctx.beginPath();ctx.arc(x,y,6,0,Math.PI*2);ctx.fillStyle='#ffb977';ctx.fill();}
 }
@@ -82,8 +82,8 @@ function statInteraction(){
  function draw(){
   const value=config.measure(values);
   const title=value===null?'Check register order':new Intl.NumberFormat('en-NG',{maximumFractionDigits:3}).format(value);
-  let s=text(16,39,config.heading,20,'#d9eadc')+text(16,108,title,value===null?36:64,'#bde98b','start',true)+text(17,142,value===null?'Later reading is smaller':config.unit,21,'#d9eadc');
-  config.inputs.forEach((a,i)=>{const x=16+i*173;const ratio=(values[i]-a[1])/(a[2]-a[1]);s+=rect(x,177,140,9,'#47725d')+rect(x,177,140*ratio,9,colors[i]);s+=text(x,213,a[0],13)});
+  let s=text(16,39,config.heading,20,'#dceaf1')+text(16,108,title,value===null?36:64,'#50e6f5','start',true)+text(17,142,value===null?'Later reading is smaller':config.unit,21,'#dceaf1');
+  config.inputs.forEach((a,i)=>{const x=16+i*173;const ratio=(values[i]-a[1])/(a[2]-a[1]);s+=rect(x,177,140,9,'#365368')+rect(x,177,140*ratio,9,colors[i]);s+=text(x,213,a[0],13)});
   board.innerHTML=shell(s,config.heading+' '+title+' '+config.unit,535,235);caption.textContent=config.note;
  }
  config.inputs.forEach(([label,min,max,val,step],i)=>range(ctrl,label,min,max,val,n=>{values[i]=n;draw()},step));draw();
@@ -107,7 +107,7 @@ function money(){
 }
 function bands(){
  const hrs=[20,16,12,8,4],names=['A','B','C','D','E'],ctrl=controls(),items=[];let chosen=0;
- function draw(){let s=text(15,27,'Minimum daily supply commitment',19);hrs.forEach((h,i)=>{const y=54+i*41;s+=text(15,y+15,'Band '+names[i],15);s+=rect(92,y,290,18,'#3e6855')+rect(92,y,290*h/24,18,i===chosen?'#bde98b':'#7ba790');s+=text(398,y+15,h+' h',16,'#e2eee6','start',true)});board.innerHTML=shell(s,'Service bands and minimum hours of supply',475,263);items.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));caption.textContent='Band '+names[chosen]+' corresponds to a '+hrs[chosen]+'-hour minimum under the NERC service-based tariff guidance published 8 October 2023. Verify the current order for the customer’s jurisdiction.';}
+ function draw(){let s=text(15,27,'Minimum daily supply commitment',19);hrs.forEach((h,i)=>{const y=54+i*41;s+=text(15,y+15,'Band '+names[i],15);s+=rect(92,y,290,18,'#3e6855')+rect(92,y,290*h/24,18,i===chosen?'#50e6f5':'#7ba790');s+=text(398,y+15,h+' h',16,'#e2eee6','start',true)});board.innerHTML=shell(s,'Service bands and minimum hours of supply',475,263);items.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===chosen)));caption.textContent='Band '+names[chosen]+' corresponds to a '+hrs[chosen]+'-hour minimum under the NERC service-based tariff guidance published 8 October 2023. Verify the current order for the customer’s jurisdiction.';}
  names.forEach((n,i)=>{const b=el('button',{type:'button',class:'plm-chip'},'Band '+n);ctrl.append(b);items.push(b);b.addEventListener('click',()=>{chosen=i;draw()})});draw();
 }
 if(id==='flow')flow();else if(id==='money')money();else if(id==='tariffs')bands();else statInteraction();

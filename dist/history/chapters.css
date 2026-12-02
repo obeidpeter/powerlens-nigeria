@@ -1,4 +1,4 @@
-.hy-hub, .hy-page { --history-rule: #b8c8bb; --history-soft: #e9eee5; }
+.hy-hub, .hy-page { --history-rule: #355069; --history-soft: #12243a; }
 .hy-hub { margin: 2rem 0 3rem; }
 .hy-hub h2, .hy-page h2, .hy-timeline-head { font: 500 clamp(1.55rem, 2.5vw, 2.4rem)/1.12 var(--serif); color: var(--forest); letter-spacing: -.035em; margin: 0 0 .85rem; }
 .hy-page h1 { max-width: 17ch; }
@@ -10,10 +10,10 @@
 .hy-chapters span, .hy-stage-date small { display: block; font: 550 .89rem/1.4 var(--sans); margin-bottom: .45rem; }
 .hy-chapters strong { font: 500 clamp(1.12rem,1.8vw,1.5rem)/1.16 var(--serif); }
 .hy-chapters a:hover, .hy-chapters a:focus-visible, .hy-chapters a[aria-current="page"] { background: var(--history-soft); text-decoration: underline; text-underline-offset: .22rem; }
-.hy-project-link { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: center; background: var(--forest); color: #fff; padding: clamp(1.3rem,3vw,2.25rem); margin: 1.75rem 0; }
+.hy-project-link { display: grid; grid-template-columns: 1.15fr 1fr; gap: 2rem; align-items: center; background: linear-gradient(115deg, #143346, #101f33); border-top: 2px solid var(--forest); color: var(--ink); padding: clamp(1.3rem,3vw,2.25rem); margin: 1.75rem 0; }
 .hy-project-link h2 { margin: .35rem 0 0; }
 .hy-project-link h2 a { color: #fff; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
-.hy-project-link p { color: #ecf2ea; margin: 0; font-size: 1.04rem; max-width: 44ch; }
+.hy-project-link p { color: var(--muted); margin: 0; font-size: 1.04rem; max-width: 44ch; }
 .hy-small, .hy-record-date { font-size: .91rem; font-weight: 650; }
 .hy-themes { margin: 2rem 0; }
 .hy-themes details { border-top: 1px solid var(--history-rule); }

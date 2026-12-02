@@ -4,17 +4,17 @@
 .fi-page p{max-width:70ch}
 .fi-page h2{margin:.4em 0;font:400 clamp(1.75rem,2.8vw,2.65rem)/1.12 var(--serif);color:var(--forest)}
 .fi-page .pl-pagehead .fi-dates,.fi-dates,.fi-source{font-size:.94rem;color:var(--muted)}
-.fi-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,4rem);align-items:center;padding:clamp(1.25rem,3.1vw,3rem);border:1px solid var(--line);background:#edf1e9}
+.fi-lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.25rem,4vw,4rem);align-items:center;padding:clamp(1.25rem,3.1vw,3rem);border:1px solid var(--line);background:#112236}
 .fi-lead h2 a{text-decoration:none}.fi-lead h2 a:hover{text-decoration:underline}
 .fi-lead .pl-primary{display:inline-block}
-.fi-water{border-left:3px solid var(--accent);padding:.4rem 1.4rem;margin:1.4rem 0;max-width:44rem;background:rgba(242,240,228,.43)}
+.fi-water{border-left:3px solid var(--accent);padding:.4rem 1.4rem;margin:1.4rem 0;max-width:44rem;background:#0b192a}
 .fi-water figcaption{font:400 1.35rem/1.3 var(--serif);margin-bottom:.85rem}
 .fi-water p{color:var(--muted);font-size:.875rem}
 .fi-bar{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;margin:.75rem 0;font-size:.96rem}
 .fi-bar strong,.fi-table td{font-variant-numeric:tabular-nums}
-.fi-track{background:#d4ddd2;height:.56rem;grid-column:1/-1}
+.fi-track{background:#253e53;height:.56rem;grid-column:1/-1}
 .fi-track i{display:block;height:100%;background:var(--forest)}
-.fi-bar:nth-of-type(2) i{background:#4a7454}.fi-bar:nth-of-type(3) i{background:var(--accent)}
+.fi-bar:nth-of-type(2) i{background:#79a9ff}.fi-bar:nth-of-type(3) i{background:var(--accent)}
 .fi-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:2.5rem 0}
 .fi-paths article{padding-top:1rem;border-top:2px solid var(--forest)}
 .fi-paths h2{font-size:1.65rem}.fi-source{border-top:1px solid var(--line);padding-top:1rem}
@@ -24,12 +24,12 @@
 .fi-table table{width:100%;border-collapse:collapse;font-size:1rem;min-width:39rem}
 .fi-table caption{text-align:left;font-weight:650;padding-bottom:.55rem;color:var(--forest)}
 .fi-table th,.fi-table td{border-bottom:1px solid var(--line);padding:.65rem .72rem}
-.fi-table thead{background:var(--forest);color:#fff}
+.fi-table thead{background:#193448;color:var(--ink)}
 .fi-table th:first-child{text-align:left;width:34%}
 .fi-table td{text-align:right;white-space:nowrap}
 .fi-table td:last-child,.fi-table thead th:last-child{text-align:left;white-space:normal}
 .fi-table small{font-size:.875rem;white-space:nowrap}
-.fi-calcs{background:#edf1e9;border-left:3px solid var(--forest);padding:1rem 1.2rem;max-width:56rem}
+.fi-calcs{background:#112236;border-left:3px solid var(--forest);padding:1rem 1.2rem;max-width:56rem}
 .fi-calcs summary{cursor:pointer;font-weight:650}.fi-calcs dt{font-weight:650}.fi-calcs dd{margin:0 0 .7rem}
 .fi-links{padding-left:1.3rem}.fi-links li{margin:.35rem 0}
 @media(max-width:47rem){.fi-lead,.fi-paths{grid-template-columns:1fr}.fi-paths{gap:1.1rem}.fi-lead .fi-water{margin:0;padding-left:.8rem}.fi-page .pl-pagehead h1{font-size:clamp(2.4rem,9vw,3.6rem)}}

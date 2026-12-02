@@ -10,7 +10,7 @@
   padding: .45rem .65rem;
   text-decoration: none;
 }
-.policy-jumps a:focus-visible, .policy-jumps a:hover { background: #e5ece3; }
+.policy-jumps a:focus-visible, .policy-jumps a:hover { background: var(--surface-raised); }
 .policy-history {
   border-left: 2px solid var(--line);
   list-style: none;

@@ -3,7 +3,7 @@ from html import escape
 from datetime import date
 from urllib.parse import urlencode
 from publish_chart_editions import chart_release
-from flagships import home_navigation
+from flagships import LEAD_IMAGES, home_navigation, with_lead_image
 import argparse, json
 parser=argparse.ArgumentParser(description="Regenerate PowerLens pages")
 parser.add_argument("--only", nargs="+", help="Regenerate only the named pages")
@@ -12,7 +12,8 @@ root=Path(__file__).resolve().parents[1]; d=root/'dist'; origin='https://powerle
 def write_page(name,title,desc,content,dynamic=False):
  if selected_pages and name not in selected_pages:return
  url=origin+('/' if name=='index' else '/'+name+'.html')
- og_image = 'lagos-generator-repairmen.jpg' if name == 'index' else 'pylons-960.webp'
+ og_image = 'grid-dark/hero.webp' if name == 'index' else 'pylons-960.webp'
+ page_title = 'PowerLens Nigeria' if name == 'index' else f'{title} | PowerLens Nigeria'
  scripts='<script defer src="/shell.js"></script>'
  if name=='media':scripts+='<link rel="stylesheet" href="/media/recordings.css"><link rel="alternate" type="application/rss+xml" href="/media/feed.xml" title="PowerLens Nigeria Podcast">'
  if name in ('index','investigation'):
@@ -22,8 +23,11 @@ def write_page(name,title,desc,content,dynamic=False):
  if name=='index':scripts+='<script defer src="/home.js"></script>'
  if name=="library":scripts+='<script type="module" src="/library.mjs"></script>'
  elif dynamic:scripts+='<script defer src="/explore.js"></script>'
+ if name in LEAD_IMAGES:
+  og_image = f'grid-dark/{LEAD_IMAGES[name][0]}.webp'
+  scripts += '<link rel="stylesheet" href="/flagship-leads.css">'
  schema={"@context":"https://schema.org","@type":"WebSite" if name=='index' else "WebPage","name":title,"description":desc,"url":url,"inLanguage":"en-NG"}
- (d/f'{name}.html').write_text(f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#173f34"><title>{escape(title)} | PowerLens Nigeria</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:image" content="{origin}/assets/{og_image}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">{json.dumps(schema)}</script>{scripts}</head><body data-page="{name}"><noscript><nav><a href="/">Overview</a> · <a href="/library.html">Library</a> · <a href="/reports/">Research reports</a></nav></noscript>{content}</body></html>''')
+ (d/f'{name}.html').write_text(f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#173f34"><title>{escape(page_title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:image" content="{origin}/assets/{og_image}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">{json.dumps(schema)}</script>{scripts}</head><body data-page="{name}"><noscript><nav><a href="/">Overview</a> · <a href="/library.html">Library</a> · <a href="/reports/">Research reports</a></nav></noscript>{content}</body></html>''')
 ops='https://nerc.gov.ng/resources/operational-performance-factsheet-october-2026/'
 meter='https://nerc.gov.ng/resources/metering-factsheet-for-september-and-october-2026/'
 access='https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=NG'
@@ -76,18 +80,21 @@ def state_options():
 lead_headline = '<h1 class="lead-headline">Why do the <span class="lead-ending">lights go out?</span></h1>'
 
 home=f'''<main id="content" class="pl-wrap">
-<section class="pl-hero investigation-lead">
- <div><div class="pl-eyebrow">Nigeria’s electricity supply</div>{lead_headline}
- <p>A meter can show credit while the socket has no power. Follow electricity from the power station to the street, and see where supply can break down.</p>
- <div class="pl-actions"><a class="pl-primary" href="/investigation.html">Read the investigation</a><a class="pl-secondary" href="/blueprint.html">Explore proposed reforms</a></div>
- <nav class="home-tasks" aria-label="Electricity tools"><a href="/states/">Find my state</a><a href="/models.html?model=sme">Calculate my power costs</a><a href="/library.html">Check a claim</a></nav></div>
- <figure class="lead-photo"><img src="/assets/lagos-generator-repairmen.jpg" width="1200" height="675" alt="Two mechanics working on portable generators beside a brick wall." fetchpriority="high">
- <figcaption>Generator repairs in Iju, Lagos, June 2017. <a href="https://commons.wikimedia.org/wiki/File:Generator_repairmen.jpg">Meneoma</a> · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+<section class="pl-hero grid-lead">
+ <picture class="grid-lead-visual"><source media="(max-width: 640px)" srcset="/assets/grid-dark/hero-mobile.webp"><img src="/assets/grid-dark/hero.webp" width="1500" height="900" fetchpriority="high" alt="Illustration of transmission pylons and power lines against a blue dusk sky."></picture>
+ <div class="grid-lead-copy"><h1 class="lead-headline">Why do the <span>lights go</span> out?</h1>
+ <p>Trace Nigeria’s electricity from the power station to the socket.</p>
+ <div class="pl-actions"><a class="pl-primary" href="/investigation.html">Read the investigation</a><a class="pl-secondary" href="/blueprint.html">Explore proposed reforms</a></div></div>
 </section>
-{home_navigation()}
+<nav class="grid-shortcuts" aria-label="Electricity tools">
+ <a href="/atlas.html"><strong>State atlas</strong><span class="grid-shortcut-map"><img src="/data/atlas-preview.svg" width="660" height="520" alt=""></span></a>
+ <a href="/market-power-options.html"><strong>Electricity costs</strong><img class="grid-demand" src="/assets/grid-dark/demand.svg" alt="Illustrative market electricity demand peaks at 4.95 kW at 18:00." width="450" height="160" loading="lazy"></a>
+ <a href="/tracker.html"><strong>Reform tracker</strong><img src="/assets/grid-dark/substation.webp" alt="" width="800" height="450" loading="lazy"></a>
+</nav>
 <section class="pl-strip" aria-label="National indicators"><div class="pl-sectionline"><b>National indicators</b><span>Editorial review · 1 December 2026</span></div><div class="pl-statgrid">{metrics}</div></section>
+{home_navigation()}
 <section class="pl-section"><div class="pl-sechead"><h2>Explore the evidence</h2><a class="pl-textlink" href="/library.html">Browse the library</a></div><div class="pl-features">
-<article class="pl-feature"><a class="pl-cover pl-mapcov" id="atlas-map-cover" href="/atlas.html"><img loading="lazy" src="/data/atlas-preview.svg" alt="State electricity access from the 2021 NBS and UNICEF MICS survey. Borno is grey because only seven LGAs were sampled."></a><span class="pl-cap">State atlas</span><h3><a id="atlas-link" href="/states/">Electricity, state by state</a></h3><p>Compare access and see where local evidence is available.</p><div class="pl-atlaschoice" id="atlas-quick"><select id="atlas-picker" aria-label="Preview electricity access by state" hidden>{state_options()}</select><a class="pl-textlink" id="atlas-profile-link" href="/states/" hidden>Open profile</a><a class="pl-textlink" id="atlas-map-link" href="/atlas.html">View on map</a><p aria-live="polite" id="atlas-quick-note" hidden></p></div></article>
+<article class="pl-feature"><a class="pl-cover pl-mapcov" id="atlas-map-cover" href="/atlas.html"><img loading="lazy" src="/data/atlas-preview.svg" alt="State electricity access from the 2021 NBS and UNICEF MICS survey. Borno is grey because only seven LGAs were sampled."></a><span class="pl-cap">State atlas</span><h3><a id="atlas-link" href="/states/">Electricity, state by state</a></h3><p>Compare access and see where local evidence is available.</p><div class="home-tasks"><a href="/states/">Find my state</a></div><div class="pl-atlaschoice" id="atlas-quick"><select id="atlas-picker" aria-label="Preview electricity access by state" hidden>{state_options()}</select><a class="pl-textlink" id="atlas-profile-link" href="/states/" hidden>Open profile</a><a class="pl-textlink" id="atlas-map-link" href="/atlas.html">View on map</a><p aria-live="polite" id="atlas-quick-note" hidden></p></div></article>
 <a class="pl-feature" href="/learn.html?lesson=money"><div class="pl-cover pl-moneycov" aria-label="September 2026 values of energy received, billed and collected"><i style="width:100%"></i><i style="width:79.31%"></i><i style="width:65.35%"></i></div><span class="pl-cap">Follow the money</span><h3>Where does the money go?</h3><p>NERC · September 2026. Trace the value of energy received, billed and collected.</p></a>
 <a class="pl-feature" href="/history.html"><div class="pl-cover pl-timecov" aria-hidden="true"><span>1999</span><i></i><span>2026</span></div><span class="pl-cap">History</span><h3>How we got here</h3><p>Explore the decisions that shaped the sector across five presidencies.</p></a></div></section>
 <section class="market-discovery" aria-labelledby="market-feature-title">
@@ -96,7 +103,7 @@ home=f'''<main id="content" class="pl-wrap">
  <div class="pl-actions"><a class="pl-primary" href="/market.html">Plan a day’s power supply</a><a class="pl-secondary" href="/market-power-options.html">Compare supply costs</a></div></div>
  <nav class="market-reading" aria-label="Related electricity tools"><h3>More electricity tools</h3><a href="/street-mystery.html">Investigate a street outage</a><a href="/reform-effects.html">Compare the effects of a reform</a><a href="/headlines.html">Check competing electricity claims</a><a href="/gudu-week.html">Keep a seven-day electricity diary</a><a href="/stories.html">Explore electricity stories</a></nav>
 </section>
-<section class="pl-section pl-divider"><div class="pl-sechead"><h2>Reform and everyday costs</h2></div><div class="pl-grid"><article class="pl-entry"><span class="pl-cap">Policy review</span><h3><a href="/blueprint.html">What would it take to keep the lights on?</a></h3><p>An independent review of the proposed payment, metering and grid reforms.</p></article><article class="pl-entry"><span class="pl-cap">Household and business</span><h3><a href="/models.html?model=sme">Work out what electricity costs your business</a></h3><p>Change the assumptions and compare grid power, generators, solar and batteries.</p></article><article class="pl-entry"><span class="pl-cap" id="latest-period">Reform tracker · 2026-11-26</span><h3><a id="latest-title" href="/tracker.html?item=national-metering-coverage">National metering coverage</a></h3><p>See the latest evidence behind each project's funding and delivery status.</p></article><article class="pl-entry"><span class="pl-cap">Podcast and film</span><h3><a href="/media/metering-rollout.html">Why did meter coverage rise while installations slowed?</a></h3><p>Watch the captioned film or listen to the 78-second podcast.</p></article></div></section></main>'''
+<section class="pl-section pl-divider"><div class="pl-sechead"><h2>Reform and everyday costs</h2></div><div class="pl-grid"><article class="pl-entry"><img class="grid-editorial-thumb" src="/assets/grid-dark/hydro.webp" alt="" width="800" height="450" loading="lazy"><span class="pl-cap">Policy review</span><h3><a href="/blueprint.html">What would it take to keep the lights on?</a></h3><p>An independent review of the proposed payment, metering and grid reforms.</p></article><article class="pl-entry"><img class="grid-editorial-thumb" src="/assets/grid-dark/solar.webp" alt="" width="800" height="450" loading="lazy"><span class="pl-cap">Household and business</span><h3><a href="/models.html?model=sme">Work out what electricity costs your business</a></h3><p>Change the assumptions and compare grid power, generators, solar and batteries.</p></article><article class="pl-entry"><img class="grid-editorial-thumb" src="/assets/grid-dark/meter.webp" alt="" width="800" height="450" loading="lazy"><span class="pl-cap" id="latest-period">Reform tracker · 2026-11-26</span><h3><a id="latest-title" href="/tracker.html?item=national-metering-coverage">National metering coverage</a></h3><p>See the latest evidence behind each project's funding and delivery status.</p></article><article class="pl-entry"><img class="grid-editorial-thumb" src="/assets/grid-dark/media.webp" alt="" width="800" height="450" loading="lazy"><span class="pl-cap">Podcast and film</span><h3><a href="/media/metering-rollout.html">Why did meter coverage rise while installations slowed?</a></h3><p>Watch the captioned film or listen to the 78-second podcast.</p></article></div></section></main>'''
 write_page('index','PowerLens Nigeria','Independent research, electricity data, policy tools and an interactive state atlas for Nigeria.',home)
 sections={
 'data':('Electricity data centre','National data','Compare indicators, inspect their definitions and download the observations behind the charts.','Distinguish installed, available and generated power. A megawatt measures power at an instant. A megawatt-hour measures energy over time.'),
@@ -111,7 +118,8 @@ sections={
 'about':('About PowerLens Nigeria','Editorial standards','An independent research and media project for anyone who wants to understand the cost, reliability and governance of electricity in Nigeria.',''),
 }
 for page,(title,kicker,deck,lead) in sections.items():
- base=f'<main id="content" class="pl-wrap pl-page"><div class="pl-pagehead"><div class="pl-eyebrow">{kicker}</div><h1>{title}</h1><p class="pl-deck">{deck}</p></div>'
+ header = f'<div class="pl-pagehead"><div class="pl-eyebrow">{kicker}</div><h1>{title}</h1><p class="pl-deck">{deck}</p></div>'
+ base = '<main id="content" class="pl-wrap pl-page">' + with_lead_image(page, header)
  story_entries = {
   'blueprint': [('Allocate a pilot budget', 'plan'), ('Try household support on a shared meter', 'meter')],
   'solutions': [('Compare cold-room backup options in Yenagoa', 'fish'), ('Try a repair budget', 'plan')],

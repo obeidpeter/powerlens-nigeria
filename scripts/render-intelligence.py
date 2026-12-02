@@ -2,6 +2,7 @@
 import csv
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
+from flagships import LEAD_IMAGES, with_lead_image
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -70,14 +71,20 @@ def waterfall():
 def render(page, title, description, content):
     path = DIST / page.lstrip("/")
     path.parent.mkdir(exist_ok=True)
+    lead_styles = ''
+    if page == '/intelligence.html':
+        image = LEAD_IMAGES['intelligence'][0]
+        lead_styles = (f'<meta property="og:image" content="{ORIGIN}/assets/grid-dark/{image}.webp">'
+                       '<link rel="stylesheet" href="/flagship-leads.css">')
     path.write_text(f"""<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173f34"><title>{escape(title)} | PowerLens Nigeria</title><meta name="description" content="{escape(description, quote=True)}"><link rel="canonical" href="{ORIGIN}{page}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/intelligence.css"><script defer src="/shell.js"></script></head>
+<meta name="theme-color" content="#173f34"><title>{escape(title)} | PowerLens Nigeria</title><meta name="description" content="{escape(description, quote=True)}"><link rel="canonical" href="{ORIGIN}{page}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/intelligence.css">{lead_styles}<script defer src="/shell.js"></script></head>
 <body data-page="intelligence"><noscript><nav><a href="/">PowerLens home</a> · <a href="/intelligence.html">Intelligence</a> · <a href="/library.html">Library</a></nav></noscript><main class="pl-wrap pl-page fi-page" id="content">{content}</main></body></html>""", encoding="utf-8")
 
 
 def build_hub():
+    heading = '<header class="pl-pagehead"><div class="pl-eyebrow">Statistics and financial investigations</div><h1>PowerLens Intelligence</h1><p class="pl-deck">Trace what electricity distributors billed, what customers paid and who carries the remaining obligations.</p></header>'
     render("/intelligence.html", "PowerLens Intelligence", "Electricity statistics, quarterly finance briefs and source-linked investigations in Nigeria.", f"""
-<header class="pl-pagehead"><div class="pl-eyebrow">Statistics and financial investigations</div><h1>PowerLens Intelligence</h1><p class="pl-deck">Trace what electricity distributors billed, what customers paid and who carries the remaining obligations.</p></header>
+{with_lead_image("intelligence", heading)}
 <section class="fi-lead" aria-labelledby="fi-feature"><div><p class="pl-eyebrow">Quarterly finance brief · April–June 2026</p>
 <h2 id="fi-feature"><a href="{BRIEF}">Bills fell. Cash collections rose.</a></h2><p>Customers paid ₦{number(amount('collected'))} billion across 11 distributors. Follow the electricity, the money collected and the payments upstream.</p>
 <a class="pl-primary" href="{BRIEF}">Read the finance brief</a></div>{waterfall()}</section>

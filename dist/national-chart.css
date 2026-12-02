@@ -8,8 +8,8 @@
   padding: .23rem 0;
   font-size: .88rem;
 }
-.national-chart-track { display: block; height: .9rem; background: #e6ece7; }
-.national-chart-track i { display: block; height: 100%; background: var(--forest, #174539); }
+.national-chart-track { display: block; height: .9rem; background: #243950; }
+.national-chart-track i { display: block; height: 100%; background: var(--forest, #60e5f1); }
 .national-chart-ticks { display: flex; justify-content: space-between; color: var(--muted); }
 .national-chart-gap { grid-column: 2 / -1; color: var(--muted); font-style: italic; }
 .national-chart-row strong { font-variant-numeric: tabular-nums; }
@@ -18,3 +18,6 @@
   .national-chart-row { grid-template-columns: 4.9rem minmax(1rem, 1fr) 5rem; gap: .4rem; }
   #chart code { overflow-wrap: anywhere; }
 }
+
+.national-chart { background: #0f2032; border: 1px solid var(--line); padding: clamp(.8rem, 2vw, 1.3rem); }
+.national-chart-track { border-radius: 2px; overflow: hidden; }

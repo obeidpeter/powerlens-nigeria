@@ -88,7 +88,7 @@ function chartDraw(result){
   const lo=Math.min(0,...series),hi=Math.max(0,...series),span=hi-lo||1;
   const px=i=>36+500*i/v.life,py=n=>170-133*(n-lo)/span;
   const figure=sEl('svg',{viewBox:'0 0 572 208',class:'solar-line',role:'img','aria-label':'Cumulative cash flow from '+format(series[0],'₦')+' initially to '+format(series.at(-1),'₦')+' in year '+v.life});
-  figure.append(sEl('path',{d:'M36 '+py(0)+' H536',stroke:'#9fb5a8','stroke-dasharray':'5 4',fill:'none'}),sEl('polyline',{points:series.map((n,i)=>px(i)+','+py(n)).join(' '),fill:'none',stroke:'#36714e','stroke-width':'3'}),sEl('text',{x:37,y:194,fill:'#3c5f4c','font-size':13},'Start'),sEl('text',{x:536,y:194,fill:'#3c5f4c','font-size':13,'text-anchor':'end'},'Year '+v.life),sEl('text',{x:14,y:py(0)+4,fill:'#3c5f4c','font-size':13},'₦0'));
+  figure.append(sEl('path',{d:'M36 '+py(0)+' H536',stroke:'#698398','stroke-dasharray':'5 4',fill:'none'}),sEl('polyline',{points:series.map((n,i)=>px(i)+','+py(n)).join(' '),fill:'none',stroke:'#50e6f5','stroke-width':'3'}),sEl('text',{x:37,y:194,fill:'#b8ccda','font-size':13},'Start'),sEl('text',{x:536,y:194,fill:'#b8ccda','font-size':13,'text-anchor':'end'},'Year '+v.life),sEl('text',{x:14,y:py(0)+4,fill:'#b8ccda','font-size':13},'₦0'));
   chartContent.append(el('p',{class:'plot-legend'},'Undiscounted savings after annual operating costs and battery replacements. Starts at '+format(series[0],'₦')+' and ends at '+format(series.at(-1),'₦')+'.'),figure);
   return;
  }

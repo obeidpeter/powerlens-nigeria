@@ -1,4 +1,11 @@
 (() => {
+  let theme = document.querySelector('meta[name="theme-color"]');
+  if (!theme) {
+    theme = document.createElement('meta');
+    theme.name = 'theme-color';
+    document.head.append(theme);
+  }
+  theme.content = '#07111f';
   const storyRoute = ['Electricity stories','/stories.html'];
   const products = [['Atlas','/atlas.html'],['History','/history.html'],['Intelligence','/intelligence.html'],['Solutions Lab','/solutions.html'],['Monitor','/tracker.html'],['Media','/media.html']];
   const routes = [
