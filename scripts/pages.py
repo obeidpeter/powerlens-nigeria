@@ -12,7 +12,7 @@ root=Path(__file__).resolve().parents[1]; d=root/'dist'; origin='https://powerle
 def write_page(name,title,desc,content,dynamic=False):
  if selected_pages and name not in selected_pages:return
  url=origin+('/' if name=='index' else '/'+name+'.html')
- og_image = 'gudu-off.webp' if name == 'index' else 'pylons-960.webp'
+ og_image = 'lagos-generator-repairmen.jpg' if name == 'index' else 'pylons-960.webp'
  scripts='<script defer src="/shell.js"></script>'
  if name=='media':scripts+='<link rel="stylesheet" href="/media/recordings.css"><link rel="alternate" type="application/rss+xml" href="/media/feed.xml" title="PowerLens Nigeria Podcast">'
  if name in ('index','investigation'):
@@ -76,14 +76,14 @@ def state_options():
 lead_headline = '<h1 class="lead-headline">Why do the <span class="lead-ending">lights go out?</span></h1>'
 
 home=f'''<main id="content" class="pl-wrap">
-<section class="pl-hero gudu-hero">
- <div><div class="pl-eyebrow">Gudu Market, Abuja</div>{lead_headline}
- <p>A buyer wants to see a chandelier lit. Press the shop switch, then trace the electricity and payments that shape a working day in Nigeria.</p>
- <div class="pl-actions"><a class="pl-primary" href="/stories/gudu.html">Explore the shop in 3D</a><a class="pl-textlink" href="/investigation.html">Read the investigation</a></div>
+<section class="pl-hero investigation-lead">
+ <div><div class="pl-eyebrow">Nigeria’s electricity supply</div>{lead_headline}
+ <p>A meter can show credit while the socket has no power. Follow electricity from the power station to the street, and see where supply can break down.</p>
+ <div class="pl-actions"><a class="pl-primary" href="/investigation.html">Read the investigation</a><a class="pl-secondary" href="/blueprint.html">Explore proposed reforms</a></div>
  <nav class="home-tasks" aria-label="Electricity tools"><a href="/states/">Find my state</a><a href="/models.html?model=sme">Calculate my power costs</a><a href="/library.html">Check a claim</a></nav></div>
- <figure class="gudu-preview"><img id="gudu-shop" src="/assets/gudu-off.webp" width="875" height="887" alt="An illustrated Gudu lighting shop with its brass chandelier unlit beside a tailor’s workshop." fetchpriority="high">
- <figcaption><div class="gudu-action-row"><span>Illustrative market scene</span><button type="button" id="gudu-switch" aria-controls="gudu-result" hidden>Press the switch</button></div><p id="gudu-result" role="status" aria-live="polite">The shopkeeper reaches for the light switch.</p></figcaption></figure>
- </section>
+ <figure class="lead-photo"><img src="/assets/lagos-generator-repairmen.jpg" width="1200" height="675" alt="Two mechanics working on portable generators beside a brick wall." fetchpriority="high">
+ <figcaption>Generator repairs in Iju, Lagos, June 2017. <a href="https://commons.wikimedia.org/wiki/File:Generator_repairmen.jpg">Meneoma</a> · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></figcaption></figure>
+</section>
 {home_navigation()}
 <section class="pl-strip" aria-label="National indicators"><div class="pl-sectionline"><b>National indicators</b><span>Editorial review · 1 December 2026</span></div><div class="pl-statgrid">{metrics}</div></section>
 <section class="pl-section"><div class="pl-sechead"><h2>Explore the evidence</h2><a class="pl-textlink" href="/library.html">Browse the library</a></div><div class="pl-features">
@@ -91,11 +91,10 @@ home=f'''<main id="content" class="pl-wrap">
 <a class="pl-feature" href="/learn.html?lesson=money"><div class="pl-cover pl-moneycov" aria-label="September 2026 values of energy received, billed and collected"><i style="width:100%"></i><i style="width:79.31%"></i><i style="width:65.35%"></i></div><span class="pl-cap">Follow the money</span><h3>Where does the money go?</h3><p>NERC · September 2026. Trace the value of energy received, billed and collected.</p></a>
 <a class="pl-feature" href="/history.html"><div class="pl-cover pl-timecov" aria-hidden="true"><span>1999</span><i></i><span>2026</span></div><span class="pl-cap">History</span><h3>How we got here</h3><p>Explore the decisions that shaped the sector across five presidencies.</p></a></div></section>
 <section class="market-discovery" aria-labelledby="market-feature-title">
- <a class="market-preview" href="/market.html" aria-label="Open the shared market simulation"><img loading="lazy" src="/assets/market-evening.webp" width="760" height="440" alt="A model market where traders share electricity as evening approaches."></a>
- <div><span class="pl-cap">Shared market supply · 3D simulation</span><h2 id="market-feature-title"><a href="/market.html">Can you power a whole market?</a></h2>
- <p>The fish seller needs ice, the barber has a customer and the evening stalls are opening. Decide who gets the remaining power, then replay the day.</p>
- <a class="pl-primary" href="/market.html">Run the market</a></div>
- <nav class="market-reading" aria-label="More PowerLens experiments"><a href="/street-mystery.html">Why is my street dark?</a><a href="/reform-effects.html">Who gains from this reform?</a><a href="/headlines.html">Can both headlines be true?</a><a href="/gudu-week.html">Seven days in Gudu Market</a><a href="/stories.html">Browse the 3D stories</a></nav>
+ <div><span class="pl-cap">Solutions Lab</span><h2 id="market-feature-title">Can you power a whole market?</h2>
+ <p>Four traders share one battery. Choose which loads run first, then check who has power when the sun goes down.</p>
+ <div class="pl-actions"><a class="pl-primary" href="/market.html">Plan a day’s power supply</a><a class="pl-secondary" href="/market-power-options.html">Compare supply costs</a></div></div>
+ <nav class="market-reading" aria-label="Related electricity tools"><h3>More electricity tools</h3><a href="/street-mystery.html">Investigate a street outage</a><a href="/reform-effects.html">Compare the effects of a reform</a><a href="/headlines.html">Check competing electricity claims</a><a href="/gudu-week.html">Keep a seven-day electricity diary</a><a href="/stories.html">Explore electricity stories</a></nav>
 </section>
 <section class="pl-section pl-divider"><div class="pl-sechead"><h2>Reform and everyday costs</h2></div><div class="pl-grid"><article class="pl-entry"><span class="pl-cap">Policy review</span><h3><a href="/blueprint.html">What would it take to keep the lights on?</a></h3><p>An independent review of the proposed payment, metering and grid reforms.</p></article><article class="pl-entry"><span class="pl-cap">Household and business</span><h3><a href="/models.html?model=sme">Work out what electricity costs your business</a></h3><p>Change the assumptions and compare grid power, generators, solar and batteries.</p></article><article class="pl-entry"><span class="pl-cap" id="latest-period">Reform tracker · 2026-11-26</span><h3><a id="latest-title" href="/tracker.html?item=national-metering-coverage">National metering coverage</a></h3><p>See the latest evidence behind each project's funding and delivery status.</p></article><article class="pl-entry"><span class="pl-cap">Podcast and film</span><h3><a href="/media/metering-rollout.html">Why did meter coverage rise while installations slowed?</a></h3><p>Watch the captioned film or listen to the 78-second podcast.</p></article></div></section></main>'''
 write_page('index','PowerLens Nigeria','Independent research, electricity data, policy tools and an interactive state atlas for Nigeria.',home)
@@ -115,14 +114,14 @@ for page,(title,kicker,deck,lead) in sections.items():
  base=f'<main id="content" class="pl-wrap pl-page"><div class="pl-pagehead"><div class="pl-eyebrow">{kicker}</div><h1>{title}</h1><p class="pl-deck">{deck}</p></div>'
  story_entries = {
   'blueprint': [('Allocate a pilot budget', 'plan'), ('Try household support on a shared meter', 'meter')],
-  'solutions': [('Power a cold room in Yenagoa', 'fish'), ('Try a repair budget', 'plan')],
+  'solutions': [('Compare cold-room backup options in Yenagoa', 'fish'), ('Try a repair budget', 'plan')],
   'future': [('Compare two neighbourhoods in 3D', 'futures')],
   'tracker': [('Examine the Bayelsa mini-grid grant in 3D', 'grant')],
  }
  if page in story_entries:
   links = ''.join(f'<a href="/stories/{slug}.html">{escape(label)}</a>' for label, slug in story_entries[page])
   if page=='solutions':links = '<a href="/market-power-options.html">Compare market power options</a>' + links
-  base += f'<nav class="story-related" aria-label="Related 3D stories"><strong>Explore in 3D</strong>{links}</nav>'
+  base += f'<nav class="story-related" aria-label="Related electricity stories and tools"><strong>Related stories and tools</strong>{links}</nav>'
  if page=='tracker':
   base+=(root/'research/monitor-entry.html').read_text()
  if page=='about':
@@ -137,7 +136,7 @@ for page,(title,kicker,deck,lead) in sections.items():
  if page=='data':base = base.replace('<div id="controls">','<p><a href="/intelligence.html">Read the quarterly finance brief in PowerLens Intelligence</a></p><div id="controls">')
  write_page(page,title,deck,base+'</main>',page!='about')
 story=f'''<main class="pl-wrap pl-page"><div class="pl-story"><div class="pl-eyebrow">The lead investigation</div>{lead_headline}<p class="pl-deck">A shop can have a wire, a meter and money on the meter, yet still lose power. The explanation starts well before the socket.</p><p class="pl-metadata">PowerLens research desk · Reviewed 1 December 2026</p><h2>Start at the socket</h2><p>Think of a cold store that needs its freezer to stay on overnight. A new connection solves one problem. Predictable hours solve a second. Enough power to start the compressor solves a third. The national access figure measures the first of those needs. It cannot tell the owner how much fuel to keep in reserve tonight.</p><p>In 2024, the World Bank recorded electricity access for 62.5% of Nigeria’s population. The atlas uses a separate household survey to explore state differences. Its dates and denominator travel with the map. <a href="{access}">World Bank electricity access series</a>.</p><figure class="pl-documentary-photo"><img src="/assets/lagos-generator-repairmen.jpg" width="1200" height="675" loading="lazy" decoding="async" alt="Two mechanics work on portable generators beside a brick wall."><figcaption>Generator mechanics at work in Iju, Lagos, on 14 June 2017. Photograph by <a href="https://commons.wikimedia.org/wiki/File:Generator_repairmen.jpg">Meneoma</a> · <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</figcaption></figure><h2>Follow the electricity</h2><p>Fuel or moving water makes a generator turn. Transmission carries bulk power over distance. A distributor brings it to local premises. A shortage upstream can reduce supply in many places. A local equipment fault can interrupt one neighbourhood while a neighbouring area stays on.</p><p>In October 2026, NERC reported average available generation capacity of 4,744 MW and average hourly output of 4,047 MW from grid-connected plants. The 697 MW difference tells us how much available capacity went unused on average. The figures alone cannot tell us the reason for each hour’s gap. <a href="{ops}">NERC October operational factsheet</a>.</p><h2>Follow the money back</h2><p>In September 2026, distributors received energy valued at ₦341.05 billion, billed ₦270.49 billion and collected ₦222.86 billion. That leaves two distinct questions. Why did some value fail to become a bill? Why did some billed value fail to become cash that month? Metering, billing errors, affordability and payment timing call for different evidence and different responses. <a href="{commercial}">NERC September commercial factsheet</a>.</p><p>Cash collected in one month may include older bills. These differences cannot establish theft, the value of unpaid government subsidy or the amount remitted to any gas supplier. For those questions the relevant records are settlement accounts, contractual obligations and dated payments.</p><h2>What would change the customer’s night?</h2><p>For the cold store, the useful evidence is hours actually supplied, how long interruptions last, the price paid per usable kWh and the cost of backup. For a policymaker, those customer measures belong alongside grid output, billed revenue and settlement. A payment reform should improve cash certainty. Network maintenance and local capacity must then translate that certainty into service.</p><p>Our revised blueprint starts with reconciling current bills and old debt, protecting low-use customers, and testing service improvements before national expansion. The simulator lets readers change assumptions and see which conclusions survive.</p><div class="pl-actions"><a class="pl-primary" href="/blueprint.html">Read the revised blueprint</a><a class="pl-textlink" href="/models.html?model=sme">Try the SME calculator</a></div></div></main>'''
-story = story.replace('<h2>Start at the socket</h2>', '<nav class="story-related" aria-label="Related 3D stories"><strong>Explore in 3D</strong><a href="/stories/gudu.html">Try the Gudu shop switch</a><a href="/stories/street.html">Lift a street to follow the money</a></nav><h2>Start at the socket</h2>')
+story = story.replace('<h2>Start at the socket</h2>', '<nav class="story-related" aria-label="Related electricity stories and tools"><strong>Related stories and tools</strong><a href="/stories/gudu.html">Compare outage responses in Gudu</a><a href="/stories/street.html">Trace electricity payments</a></nav><h2>Start at the socket</h2>')
 story = story.replace('</div></main>', '<aside class="pl-note"><a href="/gudu-diary.html">Gudu Market electricity diary</a> · Field sheets for the Abuja pilot. <a href="/gudu-week.html">Open the phone diary and seven-day replay</a>.</aside></div></main>')
 write_page('investigation','Why do the lights go out?','Follow the electricity and the cash through the Nigerian power system.',story)
 

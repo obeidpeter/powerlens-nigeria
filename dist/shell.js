@@ -1,14 +1,14 @@
 (() => {
-  const storyRoute = ['3D stories','/stories.html'];
+  const storyRoute = ['Electricity stories','/stories.html'];
   const products = [['Atlas','/atlas.html'],['History','/history.html'],['Intelligence','/intelligence.html'],['Solutions Lab','/solutions.html'],['Monitor','/tracker.html'],['Media','/media.html']];
   const routes = [
-    ['Overview','/'],['State atlas','/atlas.html'],['Data centre','/data.html'],['Reform tracker','/tracker.html'],['Research library','/library.html'],['The lead story','/investigation.html'],['How we got here','/history.html'],['Education centre','/learn.html'],['Where does the money go?','/learn.html?lesson=money'],['Solutions lab','/solutions.html'],['Reform blueprint','/blueprint.html'],['Policy simulators','/models.html'],['Future scenarios','/future.html'],['International cases','/cases.html'],['Podcast and film','/media.html'],['About and methods','/about.html'],['Corrections','/corrections.html'],['Power a market','/market.html'],['Street outage mystery','/street-mystery.html'],['Who gains from reform?','/reform-effects.html'],['Compare two headlines','/headlines.html'],['Gudu market diary','/gudu-week.html']
+    ['Overview','/'],['State atlas','/atlas.html'],['Data centre','/data.html'],['Reform tracker','/tracker.html'],['Research library','/library.html'],['The lead story','/investigation.html'],['How we got here','/history.html'],['Education centre','/learn.html'],['Where does the money go?','/learn.html?lesson=money'],['Solutions lab','/solutions.html'],['Reform blueprint','/blueprint.html'],['Policy simulators','/models.html'],['Future scenarios','/future.html'],['International cases','/cases.html'],['Podcast and film','/media.html'],['About and methods','/about.html'],['Corrections','/corrections.html'],['Market power planner','/market.html'],['Street outage mystery','/street-mystery.html'],['Who gains from reform?','/reform-effects.html'],['Compare two headlines','/headlines.html'],['Gudu market diary','/gudu-week.html']
   ];
   const navlinks = (pairs) => pairs.map(([label,path])=>'<a href="'+path+'"'+(location.pathname===path&&!path.includes('?')?' aria-current="page"':'')+'>'+label+'</a>').join('');
   const logo = '<a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" alt="" src="/assets/mark.svg"><b>PowerLens</b><span>Nigeria</span></a>';
   if(!document.querySelector('.pl-head')){
     const h = document.createElement('header'); h.className='pl-head';
-    h.innerHTML='<div class="pl-head-inner">'+logo+'<nav aria-label="Main" class="pl-nav">'+navlinks(products)+'</nav><div class="pl-utilities"><a href="/library.html" aria-label="Search the research library"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="5.7"/><path d="m13 13 5 5"/></svg><span>Search</span></a><button class="pl-iconbtn" aria-expanded="false" aria-controls="pl-menu">Menu</button></div></div><nav id="pl-menu" class="pl-menu" aria-label="All sections" hidden>'+navlinks([routes[0],...products.map(([label,path])=>['PowerLens '+label,path]),storyRoute,['Evidence register','/evidence-register.html'],...routes.slice(1).filter(([,path])=>!products.some(([,entry])=>entry===path))])+'</nav>';
+    h.innerHTML='<div class="pl-head-inner">'+logo+'<nav aria-label="Main" class="pl-nav">'+navlinks(products)+'</nav><div class="pl-utilities"><a href="/library.html" aria-label="Search the research library"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8.5" cy="8.5" r="5.7"/><path d="m13 13 5 5"/></svg><span>Search</span></a><button type="button" class="pl-iconbtn" aria-expanded="false" aria-controls="pl-menu">Menu</button></div></div><nav id="pl-menu" class="pl-menu" aria-label="All sections" hidden>'+navlinks([routes[0],...products.map(([label,path])=>['PowerLens '+label,path]),storyRoute,['Evidence register','/evidence-register.html'],...routes.slice(1).filter(([,path])=>!products.some(([,entry])=>entry===path))])+'</nav>';
     document.body.prepend(h);
     const main=document.querySelector('main');
     if(main){
@@ -21,7 +21,20 @@
       skip.addEventListener('click',()=>main.focus());
       document.body.prepend(skip);
     }
-    const btn=h.querySelector('button'), menu=h.querySelector('#pl-menu');const set=open=>{menu.hidden=!open;btn.setAttribute('aria-expanded',String(open))};btn.onclick=()=>set(menu.hidden);h.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){set(false);btn.focus()}});
+    const menuButton = h.querySelector('.pl-iconbtn');
+    const menu = h.querySelector('#pl-menu');
+    function setMenuOpen(open) {
+      menu.hidden = !open;
+      menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.textContent = open ? 'Close menu' : 'Menu';
+    }
+    menuButton.addEventListener('click', () => setMenuOpen(menu.hidden));
+    h.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !menu.hidden) {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
   }
   const freshness=document.createElement('script');freshness.src='/freshness.js';document.head.append(freshness);
   if(!document.querySelector('.pl-foot')){

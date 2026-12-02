@@ -6,77 +6,11 @@ function plate(id, key, state, alt, caption, image, focus) {
   return name;
 }
 const external = (id, key, image, alt, caption) => plate(id, key, {}, alt, caption, image);
-external('gudu','shop-off','/assets/gudu-off.webp','An unlit brass chandelier hangs over the market counter.','The buyer waits at the shop counter.');
-external('gudu','shop-battery-on','/assets/gudu-on.webp','The lighting shop’s chandelier shines. The rooftop panel and battery belong to the lighting shop. The tailor next door has an unlit workshop lamp.','The lighting shop’s charged battery powers its chandelier. The tailor’s lamp stays dark.');
 external('street','full-drawer','/assets/street-drawer.webp','The street stands above a network of equipment and a drawer of accounts.','The accounts drawer sits underneath the electricity network.');
-function guduFrameKey(view, variant, incomingSupply) {
-  return view + (view === 'supply' && !incomingSupply ? '-upstream-' : '-') + variant;
-}
-function guduBatteryVariant(lit, bars) {
-  return 'battery-' + (lit ? 'on' : 'off') + (bars === 4 ? '' : '-' + bars);
-}
-for (const [stage, view] of ['shop', 'street', 'supply'].entries()) {
-  const subject = ['lighting shop', 'local street circuit', 'wider supply route'][stage];
-  for (const constraint of (view === 'supply' ? ['local','upstream'] : ['local'])) {
-    const incoming = constraint === 'local';
-    function addFrame(variant, change, press, elapsed, caption) {
-      const key = guduFrameKey(view, variant, incoming);
-      if (plates.has('gudu-' + key)) return;
-      const supply = view === 'supply' ? (incoming ? ' Incoming grid supply is available.' : ' Incoming grid supply is interrupted.') : '';
-      plate('gudu', key, {view, constraint, change, press, elapsed},
-        'A cutaway of the ' + subject + '. ' + caption, caption + supply);
-    }
-    addFrame('off', 'none', 0, 0, 'Both shops are without grid power and both lamps are dark.');
-    addFrame('meter', 'meter', 1, 0, 'The meter is installed. The lighting shop and the tailor are still without power.');
-    if (incoming) {
-      addFrame('grid-on', 'repair', 1, 0, 'The repaired circuit supplies both shops. The chandelier and the tailor’s lamp are lit.');
-      addFrame('grid-off', 'repair', 0, 0, 'The tailor’s lamp is lit on grid power. The chandelier’s own switch is off.');
-    }
-    for (let bars = 4; bars >= 0; bars--) {
-      for (const lit of (bars ? [false, true] : [false])) {
-        const effect = bars === 0 ? 'The lighting shop’s battery is empty. Both lamps are dark.'
-          : lit ? 'The lighting shop’s battery powers its chandelier. The tailor’s lamp stays dark.'
-          : 'The lighting shop has battery power but its switch is off. The tailor’s lamp stays dark.';
-        addFrame(guduBatteryVariant(lit, bars), 'battery', Number(lit), 4 - bars, effect);
-      }
-    }
-  }
-}
-plate('street','front',{lift:0},'Model houses and shops share a local street.','Street level. The customer’s receipt is the starting point.');
+plate('street','front',{lift:0},'Three homes share a local street.','Street level. The customer’s receipt is the starting point.');
 plate('street','network',{lift:1},'The street lifts to expose a turbine, power line, transformer and meter.','Network layer. Delivered electricity is measured in kWh.');
 for(const ledger of ['retail','wholesale','support','legacy']){
   plate('street',ledger,{lift:2,ledger},'The open accounts drawer highlights the '+ledger+' tray.','The '+ledger+' ledger is highlighted below the electricity equipment.');
-}
-const occupations={tailor:'tailoring shops', lighting:'lighting shops', coldroom:'cold rooms'};
-for(const [trade,title] of Object.entries(occupations)) {
-  for(let mask=0;mask<4;mask++){
-    const a=Boolean(mask&2), b=Boolean(mask&1);
-    plate('hours',trade+'-'+mask,{trade,startA:a?12:0,startB:b?12:0,hour:14,backup:'0'},
-      'Two '+title+'. Market A is '+(a?'powered':'idle')+' and market B is '+(b?'powered':'idle')+'.',
-      'Representative 14:00 view of two '+title+'. The clocks in the illustration use sample six-hour windows. Your chosen windows and backup use appear in the results.');
-  }
-}
-const fishPhases=[['noon',0,'at noon'],['evening',8,'after sunset'],['dawn',18,'at sunrise']];
-function coldRoomVariant(insulated, iceDay) {
-  if(insulated && iceDay)return '-improved';
-  if(insulated)return '-insulated';
-  return iceDay ? '-day-ice' : '';
-}
-for(const [phase,elapsed,time] of fishPhases){
-  for(let equipment=0;equipment<4;equipment++){
-    const solar=Boolean(equipment&2),battery=Boolean(equipment&1);
-    const outfit=solar?(battery?'rooftop solar and battery storage':'rooftop solar'):(battery?'a storage cabinet and no array':'neither solar panels nor storage');
-    for(const insulated of [false,true]){
-      for(const iceDay of [false,true]){
-        const insulation=insulated?'added insulation':'standard walls';
-        const iceStart=iceDay?'12:00':'20:00';
-        const caption='Example '+time+' with '+outfit+' and '+insulation+'. Ice-making is scheduled from '+iceStart+'.';
-        plate('fish',phase+'-'+equipment+coldRoomVariant(insulated,iceDay),
-          {elapsed,panel:solar?'6':'0',capacity:battery?'8':'0',insulated,iceDay},
-          'A waterside cold room with '+insulation+' and an ice-making schedule starting at '+iceStart+'.',caption);
-      }
-    }
-  }
 }
 for(const rule of ['shared','household','empty']){
   for(let door=0;door<3;door++){
@@ -120,8 +54,7 @@ for(const [a,b,mask] of [['gas-grid','local',1],['renewables','combined',1],['ga
 }
 
 const staticFrames={
-  gudu:['shop-off','shop-battery-on','supply-grid-on'], street:['front','network','full-drawer'],
-  hours:['tailor-1','coldroom-2','lighting-3'], fish:['noon-3','evening-3-improved','dawn-3-improved'],
+  street:['front','network','full-drawer'],
   meter:['shared-0','shared-1','household-2'], plan:['1-equal','6-equal','24-network'],
   grant:['grant','commission','service'], futures:['gas-grid_local_1','renewables_combined_1','gas-grid_local_3']
 };
@@ -143,19 +76,7 @@ export function illustrationFor(id,state={},result={}) {
   const v=result.visual||{}, phase=Number(v.stage)||0;
   let key;
   switch(id){
-    case 'gudu': {
-      const view=['shop','street','supply'][phase]||'shop';
-      const variant=v.battery?guduBatteryVariant(v.lit, Math.round(v.level*4)):v.network?'grid-'+(v.lit?'on':'off'):v.meter?'meter':'off';
-      key=guduFrameKey(view,variant,v.upstreamAvailable);
-      break;
-    }
     case 'street': key=phase===0?'front':phase===1?'network':v.option; break;
-    case 'hours': key=(v.option||'tailor')+'-'+(Number(!!v.leftLit)*2+Number(!!v.rightLit)); break;
-    case 'fish': {
-      const time=phase===18?'dawn':phase>=6?'evening':'noon';
-      key=time+'-'+(Number(!!v.solar)*2+Number(!!v.battery))+coldRoomVariant(v.insulated,v.iceDay);
-      break;
-    }
     case 'meter': key=(v.level===0?'empty':v.option)+'-'+v.selectedDoor; break;
     case 'plan': key=(state.month||'1')+'-'+dominantBudget(v); break;
     case 'grant': key=['grant','install','commission','service'][phase]; break;

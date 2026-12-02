@@ -1,9 +1,8 @@
-.market .scene-stage{aspect-ratio:1.72}
-.market .scene-frame{overflow:hidden}
 .market [hidden]{display:none!important}
-.market .scene-stage img{object-fit:contain}
-.market #turn-controls{margin-left:auto}
-.market .visit{padding:14px 18px 12px;background:#faf8ef}
+.market .workbench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.market .visit{padding:clamp(16px,2.2vw,28px);border-block:2px solid #315846;background:#faf8ef}
+.market .visit h2{margin:0 0 1.1rem;font-size:clamp(1.5rem,2.1vw,2.05rem)}
+@media(max-width:720px){.market .workbench{grid-template-columns:1fr}}
 .market .visit-head,.market .ruler,.market .plan-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
 .market .visit-head label,.market .visit-head output{font-weight:650;color:#173f34}
 .market .visit-head output{font-variant-numeric:tabular-nums}
@@ -31,4 +30,4 @@
 .market .ledger th,.market .ledger td{border-bottom:1px solid #cdd3c7;text-align:right;padding:9px 12px}
 .market .ledger th:first-child{text-align:left}
 .market .ledger thead{background:#e9ecdf}
-@media(max-width:720px){.market .visit{padding:12px}.market .ledger th,.market .ledger td{padding:7px 5px;font-size:.9rem}.market .plan-actions{flex-direction:column}.market .trade-status{font-size:.85rem;gap:4px 8px}.market #turn-controls{margin-left:0}}
+@media(max-width:720px){.market .visit{padding:12px}.market .ledger th,.market .ledger td{padding:7px 5px;font-size:.9rem}.market .plan-actions{flex-direction:column}.market .trade-status{font-size:.85rem;gap:4px 8px}}

@@ -122,7 +122,7 @@ catalogue.append(dict(title='Gudu Market electricity diary', topic='Field report
                       geography='Abuja, Federal Capital Territory, Nigeria',
                       description='Blank field sheets and seven-day workbook for three consenting businesses. Recruitment and observations pending.',
                       aliases=['Gudu Market', 'business electricity diary', 'outage diary']))
-for title,url,kind,topic,description in [('Can you power a whole market?', '/market.html', '3D story', 'Business electricity', 'Replay a day of shared solar, battery and generator power for four market trades.'), ('Why is my street dark?', '/street-mystery.html', '3D story', 'Education and models', 'Use clues to investigate illustrative outages and decide what the evidence supports.'), ('Who gains from this reform?', '/reform-effects.html', 'Calculator', 'Reform and scenarios', 'Compare bills, hours and public costs for a tenant, shop, distributor and government.'), ('Can both headlines be true?', '/headlines.html', 'Lesson', 'Education and models', 'Check units, reporting periods, denominators and geography to interpret competing electricity claims.'), ('Seven days in Gudu Market', '/gudu-week.html', 'Reporting pilot', 'Field reporting', 'Record and replay a seven-day business diary of supply, work and sales on your device.')]:
+for title,url,kind,topic,description in [('Can you power a whole market?', '/market.html', 'Scenario', 'Business electricity', 'Replay a day of shared solar, battery and generator power for four market trades.'), ('Why is my street dark?', '/street-mystery.html', 'Case study', 'Education and models', 'Read witness accounts and service records to decide what caused an outage.'), ('Who gains from this reform?', '/reform-effects.html', 'Calculator', 'Reform and scenarios', 'Compare bills, hours and public costs for a tenant, shop, distributor and government.'), ('Can both headlines be true?', '/headlines.html', 'Lesson', 'Education and models', 'Check units, reporting periods, denominators and geography to interpret competing electricity claims.'), ('Seven days in Gudu Market', '/gudu-week.html', 'Reporting pilot', 'Field reporting', 'Record and replay a seven-day business diary of supply, work and sales on your device.')]:
  catalogue.append(dict(title=title,url=url,type=kind,topic=topic,description=description,organisation='PowerLens Nigeria',geography='Nigeria',date='2026-12-01'))
 reg=root/'institution/institution-media-sources.csv'
 if reg.exists():
@@ -159,7 +159,7 @@ import { models } from './model-engine.mjs';
 import { scenes } from './stories/registry.mjs';
 const records = [...Object.entries(lessons).map(([id, lesson]) => ({id, kind:'Lesson', title:lesson.title, description:lesson.lede, reference:references[lesson.sources[0]]})),
                  ...Object.entries(models).map(([id, model]) => ({id, kind:'Calculator', title:model.title, description:model.question})),
-                 ...scenes.map(scene => ({id:scene.id, kind:'3D story', title:scene.title, description:scene.excerpt, section:scene.section}))];
+                 ...scenes.map(scene => ({id:scene.id, kind:scene.calculator ? 'Calculator' : '3D story', title:scene.title, description:scene.excerpt, section:scene.section}))];
 console.log(JSON.stringify(records));
 """
 tool_aliases={
@@ -174,10 +174,10 @@ tool_aliases={
 for tool in json.loads(subprocess.check_output(['node','--input-type=module','-e',tool_script],cwd=d,text=True)):
  key=(tool['kind'],tool['id'])
  routes = {'Calculator':'/models.html?model={}', 'Lesson':'/learn.html?lesson={}', '3D story':'/stories/{}.html'}
- route = routes[tool['kind']].format(tool['id'])
+ route = '/stories/'+tool['id']+'.html' if 'section' in tool else routes[tool['kind']].format(tool['id'])
  aliases = tool_aliases.get(key, [])
- if tool['kind']=='3D story':
-  aliases = [tool['section'], tool['title']+' 3D story']
+ if 'section' in tool:
+  aliases = [tool['section'], tool['title']+(' calculator' if tool['kind']=='Calculator' else ' 3D story')]
  catalogue.append(dict(title=tool['title'],topic=topics['models'],type=tool['kind'],url=route,date='2026-12-01',organisation='PowerLens Nigeria',geography='Nigeria',description=tool['description'],aliases=aliases, **({'reference':tool['reference']} if tool.get('reference') else {})))
 if (d/'data/global.json').exists():
  for item in json.loads((d/'data/global.json').read_text()).get('tracker',[]):

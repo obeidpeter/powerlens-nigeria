@@ -29,7 +29,7 @@ const basis={
 const img=(src,alt,cl='')=>`<img class="${cl}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
 function card(scene){
   return `<a class="story-card" href="${route(scene)}">
-    ${img(sceneImage(scene),scene.alt||('Illustrative 3D view for '+scene.title))}
+    ${scene.calculator?'':img(sceneImage(scene),scene.alt||('Illustrative 3D view for '+scene.title))}
     <div><span>${esc(scene.section)}</span><h2>${esc(scene.title)}</h2><p>${esc(scene.excerpt)}</p></div>
   </a>`;
 }
@@ -45,13 +45,13 @@ function shell(title,description,url,body,id=''){
   <script defer src="/shell.js"></script>${id?'<script type="module" src="/stories/player.mjs"></script>':''}
 </head>
 <body data-page="stories">
-  <noscript><nav class="studio-home"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">3D stories</a></nav></noscript>
+  <noscript><nav class="studio-home"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">Electricity stories</a></nav></noscript>
   <main id="content" class="studio"${id?' data-scene="'+id+'"':''}>${body}</main>
-</body></html>`;
+</body></html>`.replace(/^[ \t]+$/gm, '');
 }
 function workbench(scene,story){
-  return `<section class="workbench" aria-label="Interactive electricity story">
-    <div class="scene-frame">
+  return `<section class="workbench${scene.calculator?' calculator-workbench':''}" aria-label="Interactive electricity story">
+    ${scene.calculator?'':`<div class="scene-frame">
       <div class="scene-stage"><img id="poster" src="${sceneImage(scene)}" alt="${esc(scene.alt||('Illustrative model for '+scene.title))}" decoding="async">
         <canvas id="world" aria-label="${esc(scene.title)} interactive model" aria-describedby="scene-summary" role="img" hidden></canvas>
       </div>
@@ -65,11 +65,11 @@ function workbench(scene,story){
         </div>
       </div>
       <p id="scene-summary" class="scene-caption">Illustration · ${esc(scene.section)}</p>
-    </div>
+    </div>`}
     <section class="control-panel" id="control-panel" hidden>
       <h2>${esc(story.question)}</h2><div id="story-controls"></div>
       <span id="story-announcement" class="story-announcement" role="status" aria-atomic="true"></span>
-      <div class="panel-foot"><button type="button" id="reset-scene">Reset this scene</button><a href="#outcome-title">View results</a></div>
+      <div class="panel-foot"><button type="button" id="reset-scene">Reset settings</button><a href="#outcome-title">View results</a></div>
     </section>
   </section>`;
 }
@@ -77,22 +77,22 @@ const relatedExperiments={
   gudu:['/street-mystery.html','Investigate a dark street'],
   street:['/headlines.html','Test two electricity headlines'],
   hours:['/gudu-week.html','Record a trading week'],
-  fish:['/market.html','Try powering the whole market'],
+  fish:['/market.html','Compare market supply priorities'],
   meter:['/reform-effects.html','Compare who gains from reform'],
   plan:['/reform-effects.html','See who pays for a repair'],
   grant:['/headlines.html#bayelsa','Test the Bayelsa headlines'],
-  futures:['/market.html','Test a market supply plan']
+  futures:['/market.html','Compare market supply priorities']
 };
 function storyPage(scene,story,next){
   const [relatedUrl,relatedLabel]=relatedExperiments[scene.id];
   const result=story.evaluate(initialState(story));
   const frames=readingFrames(scene.id);
   const staticSteps=passages[scene.id].map(([title,body],i)=>
-    `<li>${img(frames[i].src,frames[i].alt)}<div><strong>${esc(title)}</strong><p>${esc(body)}</p></div></li>`).join('');
+    `<li>${frames[i]?img(frames[i].src,frames[i].alt):''}<div><strong>${esc(title)}</strong><p>${esc(body)}</p></div></li>`).join('');
   const references=story.evidence.map(e=>`<li><a href="${esc(e.url)}">${esc(e.label)}</a></li>`).join('');
   const metrics=result.metrics.map(m=>`<div><dt>${esc(m.label)}</dt><dd>${esc(m.value)}</dd></div>`).join('');
   return `<header class="story-heading">
-      <a class="studio-crumb" href="/stories.html">All 3D stories</a><span class="studio-place">${esc(scene.section)}</span>
+      <a class="studio-crumb" href="/stories.html">All electricity stories</a><span class="studio-place">${esc(scene.section)}</span>
       <h1>${esc(scene.title)}</h1><p>${esc(story.intro)}</p>
     </header>
     ${workbench(scene,story)}
@@ -113,22 +113,27 @@ function storyPage(scene,story,next){
       <p class="experiment-status" role="status"></p>
     </details>
     <section class="story-notes">
-      <details id="reading"><summary>Read the illustrated story</summary><ol>${staticSteps}</ol></details>
+      <details id="reading"><summary>${scene.calculator?'Read the worked example':'Read the illustrated story'}</summary><ol>${staticSteps}</ol></details>
       <details><summary>Assumptions and sources</summary><p>${esc(story.note)}</p><ul>${references}</ul></details>
     </section>
     <nav class="next-scene" aria-label="Continue exploring">
-      <a href="${esc(relatedUrl)}">${esc(relatedLabel)}</a><a href="/stories.html">Browse the 3D stories</a><a href="${route(next)}">Next story · ${esc(next.title)}</a>
+      <a href="${esc(relatedUrl)}">${esc(relatedLabel)}</a><a href="/stories.html">Browse electricity stories</a><a href="${route(next)}">Next story · ${esc(next.title)}</a>
     </nav>`;
 }
 async function buildStories(){
   await mkdir(output+'/stories',{recursive:true});
   const landing=`<header class="exhibit-index">
     <div class="exhibit-lead"><a class="studio-crumb" href="/">PowerLens Nigeria</a>
-      <h1>Electricity <em>in 3D</em></h1><p>Can you keep a market trading as the sun goes down? Choose how four businesses share power, then see who finishes work.</p>
-      <div class="pl-actions"><a class="pl-primary" href="/market.html">Power the market</a><a class="pl-textlink" href="/street-mystery.html">Investigate a dark street</a></div>
-    </div><a class="index-image" href="/market.html" aria-label="Explore the shared market in 3D">${img('/assets/market-evening.webp','Four neighbouring market businesses share one electricity supply.')}</a>
-  </header><section class="scene-list" aria-label="Explore the eight stories">${scenes.map(card).join('')}</section>`;
-  await writeFile(output+'/stories.html',shell('Electricity in 3D','Run a market, investigate a street outage and explore eight shareable Nigerian electricity stories.','/stories.html',landing));
+      <h1>Electricity stories</h1><p>Compare backup power, trading hours and fuel costs, or explore how household bills, grid payments and reforms work.</p>
+    </div>
+  </header>
+  <section aria-labelledby="business-stories"><h2 class="collection-heading" id="business-stories">Power for a working day</h2>
+    <div class="scene-list business-list">${scenes.filter(scene=>scene.calculator).map(card).join('')}</div>
+  </section>
+  <section aria-labelledby="network-stories"><h2 class="collection-heading" id="network-stories">Explore the electricity system in 3D</h2>
+    <div class="scene-list">${scenes.filter(scene=>!scene.calculator).map(card).join('')}</div>
+  </section>`;
+  await writeFile(output+'/stories.html',shell('Electricity stories','Explore eight electricity stories and compare outage responses, trading hours, costs and reforms.','/stories.html',landing));
   const blueprint=JSON.parse(await readFile(output+'/data/blueprint.json'));
   for(const [index,scene] of scenes.entries()){
     const mod=await scene.load();

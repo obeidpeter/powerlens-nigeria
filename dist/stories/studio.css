@@ -96,3 +96,12 @@
 .experiment-sharing .experiment-status:empty{display:none}
 @media print{.experiment-sharing{display:none}}
 .experiment-sharing[hidden],.experiment-sharing [hidden]{display:none}
+
+.exhibit-index{grid-template-columns:1fr}
+.calculator-workbench{display:block}
+.calculator-workbench #story-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:1.2rem}
+[data-scene] #reading li:has(>div:only-child){display:block}
+@media(max-width:720px){.calculator-workbench #story-controls{grid-template-columns:1fr}}
+
+.collection-heading{margin:2rem 0 1rem;font-size:clamp(1.65rem,3vw,2.4rem)}
+@media(min-width:901px){.business-list{grid-template-columns:repeat(3,minmax(0,1fr))}}

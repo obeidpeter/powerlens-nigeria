@@ -176,19 +176,16 @@ test('future readings retry an unavailable edition, use all 18 source rows and k
   }
 });
 
-test('every teaching experience builds spatial triangles and updates the rendered model after a reader choice', async () => {
+test('every illustrated story builds spatial triangles and updates the rendered model after a reader choice', async () => {
   const { buildWorld } = await import('../dist/story-world.mjs');
   const choices = {
-    gudu: { press: 1, change: 'battery' },
     street: { lift: 2, ledger: 'support' },
-    hours: { startA: 11, startB: 0 },
-    fish: { panel: 0, capacity: 0, insulated: true },
     meter: { rule: 'household', eligible: '3', door: '2' },
     plan: { network: 4, meters: 0, month: '24' },
     grant: { milestone: 3 },
     futures: { pathA: 'renewables', pathB: 'gas-grid' },
   };
-  for (const scene of scenes) {
+  for (const scene of scenes.filter(s => !s.calculator)) {
     const story = (await scene.load())[scene.id];
     const state = initialState(story);
     const original = buildWorld(scene.id, story.evaluate(state).visual);
@@ -224,4 +221,19 @@ test('the software depth renderer changes the frame on rotation and zoom, and re
   assert.notEqual(frames[0], frames[1], 'Rotating changes the model projection');
   assert.notEqual(frames[1], frames[2], 'Zooming changes the image scale');
   assert.equal(frames[3], frames[0], 'Reset restores the original frame');
+});
+
+test('market stories keep their calculations and reading material without a 3D scene', async () => {
+  const {renderRecipes,readingFrames} = await import('../dist/stories/illustrations.mjs');
+  const {makeScenes} = await import('../dist/story-world-scenes.mjs');
+  for (const id of ['gudu', 'hours', 'fish']) {
+    const page = readFileSync(new URL('stories/'+id+'.html',dist),'utf8');
+    assert.match(page, /id="story-controls"/);
+    assert.match(page, /id="metrics"/);
+    assert.match(page, /Read the worked example/);
+    assert.doesNotMatch(page, /<canvas|<img|id="camera-tools"|id="view-mode"/);
+    assert.equal(makeScenes[id], undefined);
+    assert.deepEqual(readingFrames(id), []);
+    assert.ok(!renderRecipes().some(recipe => recipe.id === id));
+  }
 });

@@ -9,31 +9,17 @@
   <script defer src="/shell.js"></script><script type="module" src="/stories/player.mjs"></script>
 </head>
 <body data-page="stories">
-  <noscript><nav class="studio-home"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">3D stories</a></nav></noscript>
+  <noscript><nav class="studio-home"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">Electricity stories</a></nav></noscript>
   <main id="content" class="studio" data-scene="hours"><header class="story-heading">
-      <a class="studio-crumb" href="/stories.html">All 3D stories</a><span class="studio-place">Market trading hours</span>
+      <a class="studio-crumb" href="/stories.html">All electricity stories</a><span class="studio-place">Market trading hours</span>
       <h1>Six hours of power. Which six?</h1><p>Set two six-hour supply windows for the same business. Move the clock to see which market can work, then compare the cost of a full day.</p>
     </header>
-    <section class="workbench" aria-label="Interactive electricity story">
-    <div class="scene-frame">
-      <div class="scene-stage"><img id="poster" src="/assets/scenes/hours.webp" alt="Illustrative model for Six hours of power. Which six?" decoding="async">
-        <canvas id="world" aria-label="Six hours of power. Which six? interactive model" aria-describedby="scene-summary" role="img" hidden></canvas>
-      </div>
-      <div class="view-bar" hidden id="view-bar">
-        <label for="view-mode">View</label><select id="view-mode"><option value="3d">3D model</option><option value="light">Illustrated</option></select>
-        <div id="camera-tools">
-          <button type="button" data-camera="left" aria-label="Rotate model left">Turn left</button>
-          <button type="button" data-camera="right" aria-label="Rotate model right">Turn right</button>
-          <button type="button" data-camera="in" aria-label="Zoom in">+</button>
-          <button type="button" data-camera="out" aria-label="Zoom out">−</button>
-        </div>
-      </div>
-      <p id="scene-summary" class="scene-caption">Illustration · Market trading hours</p>
-    </div>
+    <section class="workbench calculator-workbench" aria-label="Interactive electricity story">
+
     <section class="control-panel" id="control-panel" hidden>
       <h2>When does six hours of electricity actually help a trader?</h2><div id="story-controls"></div>
       <span id="story-announcement" class="story-announcement" role="status" aria-atomic="true"></span>
-      <div class="panel-foot"><button type="button" id="reset-scene">Reset this scene</button><a href="#outcome-title">View results</a></div>
+      <div class="panel-foot"><button type="button" id="reset-scene">Reset settings</button><a href="#outcome-title">View results</a></div>
     </section>
   </section>
     <section class="outcomes" aria-labelledby="outcome-title">
@@ -53,10 +39,10 @@
       <p class="experiment-status" role="status"></p>
     </details>
     <section class="story-notes">
-      <details id="reading"><summary>Read the illustrated story</summary><ol><li><img class="" src="/assets/scenes/hours-tailor-1.webp" alt="Two tailoring shops. Market A is idle and market B is powered." loading="lazy" decoding="async"><div><strong>Two markets</strong><p>Each has six hours of electricity in the example. One receives it overnight and the other over lunchtime and the afternoon.</p></div></li><li><img class="" src="/assets/scenes/hours-coldroom-2.webp" alt="Two cold rooms. Market A is powered and market B is idle." loading="lazy" decoding="async"><div><strong>Open the workshop</strong><p>A tailor with daytime orders can use supply that overlaps opening hours. A cold room may also need power while the market is shut.</p></div></li><li><img class="" src="/assets/scenes/hours-lighting-3.webp" alt="Two lighting shops. Market A is powered and market B is powered." loading="lazy" decoding="async"><div><strong>Move the clock</strong><p>Compare useful hours, additional backup or missed work. The total number of grid hours can stay the same.</p></div></li></ol></details>
+      <details id="reading"><summary>Read the worked example</summary><ol><li><div><strong>Two markets</strong><p>Each has six hours of electricity in the example. One receives it overnight and the other over lunchtime and the afternoon.</p></div></li><li><div><strong>Open the workshop</strong><p>A tailor with daytime orders can use supply that overlaps opening hours. A cold room may also need power while the market is shut.</p></div></li><li><div><strong>Move the clock</strong><p>Compare useful hours, additional backup or missed work. The total number of grid hours can stay the same.</p></div></li></ol></details>
       <details><summary>Assumptions and sources</summary><p>Illustrative trading day. Backup serves the earliest uncovered working hours. Each shop uses the business calculator’s example prices of ₦120/kWh for grid power and ₦510/kWh for backup. The daily costs cover energy only. A cold-room hour means electrical service to its equipment.</p><ul><li><a href="/models.html?model=sme">Business power-cost calculator</a></li><li><a href="/gudu-diary.html">Record a real trading week in Gudu</a></li></ul></details>
     </section>
     <nav class="next-scene" aria-label="Continue exploring">
-      <a href="/gudu-week.html">Record a trading week</a><a href="/stories.html">Browse the 3D stories</a><a href="/stories/fish.html">Next story · Keep the fish cold</a>
+      <a href="/gudu-week.html">Record a trading week</a><a href="/stories.html">Browse electricity stories</a><a href="/stories/fish.html">Next story · Keep the fish cold</a>
     </nav></main>
 </body></html>

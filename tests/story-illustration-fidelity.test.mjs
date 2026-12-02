@@ -2,37 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
-import {fish} from '../dist/stories/trade.mjs';
 import {futures} from '../dist/stories/outlook.mjs';
 import {illustrationFor,readingFrames,renderRecipes} from '../dist/stories/illustrations.mjs';
-import {buildWorld} from '../dist/story-world.mjs';
 
 const recipes=new Map(renderRecipes().map(frame=>[frame.src,frame]));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-
-test('cold-room walls and ice schedule select independent artwork in every equipment and time study',()=>{
-  for(const elapsed of [0,8,18]){
-    for(const panel of ['0','6']){
-      for(const capacity of ['0','8']){
-        const pictures=new Set();
-        for(const insulated of [false,true]){
-          for(const iceDay of [false,true]){
-            const state={elapsed,panel,capacity,insulated,iceDay};
-            const frame=illustrationFor('fish',state,fish.evaluate(state));
-            const recipe=recipes.get(frame.src);
-            assert.deepEqual(recipe.state,state);
-            for(const text of [frame.alt,frame.caption]){
-              assert.match(text,insulated?/added insulation/:/standard walls/);
-              assert.match(text,iceDay?/12:00/:/20:00/);
-            }
-            pictures.add(frame.src);
-          }
-        }
-        assert.equal(pictures.size,4);
-      }
-    }
-  }
-});
 
 test('all 36 future pathway pairs select each street’s light state independently',()=>{
   const paths=futures.controls.find(control=>control.id==='pathA').options.map(option=>option.value);
@@ -62,22 +36,6 @@ test('all 36 future pathway pairs select each street’s light state independent
   }
   assert.equal(portraits.size,12,'each reusable equipment and lighting portrait is reachable');
   assert.ok(readingFrames('futures').every(frame=>!recipes.get(frame.src).focus),'no-script readers see complete pairs');
-});
-
-test('cold-room combinations change the 3D geometry as well as the illustrated files',async()=>{
-  const models=new Set(),images=new Set();
-  for(const insulated of [false,true]){
-    for(const iceDay of [false,true]){
-      const state={elapsed:8,panel:'6',capacity:'8',insulated,iceDay};
-      const result=fish.evaluate(state);
-      const vertices=buildWorld('fish',{...result.visual,equipmentPortrait:true});
-      models.add(hash(new Uint8Array(vertices.buffer)));
-      const frame=illustrationFor('fish',state,result);
-      images.add(hash(await readFile(new URL('../dist'+frame.src,import.meta.url))));
-    }
-  }
-  assert.equal(models.size,4);
-  assert.equal(images.size,4);
 });
 
 test('each future pathway has distinct lit and unlit portrait files',async()=>{

@@ -1,6 +1,5 @@
 import {compare,defaults,fields,fromQuery,toQuery,options,tariffSource} from './market-options-model.mjs';
 import {clock,traders} from './market-model.mjs';
-import {drawMarket} from './market-scene.mjs';
 
 const byId = id => document.getElementById(id);
 const el = (tag,value) => {
@@ -105,23 +104,13 @@ function updateTable(){
 const statusNames={working:'fully supplied',partial:'partly supplied',paused:'without power',closed:'off shift'};
 function visit() {
   const key=view.value,h=Number(hourInput.value);
-  const slot=results[key].hours[h],canvas=byId('opt-canvas');
+  const slot=results[key].hours[h];
   byId('opt-time').textContent=clock(h);
+  hourInput.setAttribute('aria-valuetext',clock(h)+' local time');
   byId('opt-supply-detail').textContent=num.format(slot.supplied)+' of '+num.format(slot.demand)+' kWh delivered from '+clock(h)+' to '+clock(h+1)+'.'+
     (key==='solar'?' Battery at hour end: '+num.format(slot.charge)+' of '+num.format(settings.storage)+' usable kWh.':'');
   const labels=[...traders,{key:'ice',name:'Ice making'}].map(t=>el('li',t.name+' · '+statusNames[slot.status[t.key]]));
   byId('opt-traders').replaceChildren(...labels);
-  canvas.setAttribute('aria-label',options[key]+' at '+clock(h)+'. '+num.format(slot.supplied)+' of '+num.format(slot.demand)+' kWh served.');
-  canvas.hidden=false;
-  let displayed=false;
-  try {
-    displayed=drawMarket(canvas,{hour:h,status:slot.status,charge:(slot.charge||0)*1000,
-      fromGenerator:key==='diesel'?slot.supplied:0},0,false,settings.storage*1000);
-  } catch {
-    // The textual service breakdown and reference image remain available when a graphics context fails.
-  }
-  byId('opt-poster').hidden=displayed;
-  canvas.hidden=!displayed;
 }
 function render() {
   results=compare(settings);
@@ -159,4 +148,3 @@ byId('opt-share').addEventListener('click',async()=>{
 restoreFields();
 byId('opt-app').hidden=false;
 render();
-if('ResizeObserver' in window) new ResizeObserver(visit).observe(byId('opt-canvas').parentElement);

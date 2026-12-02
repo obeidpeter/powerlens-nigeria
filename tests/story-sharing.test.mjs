@@ -24,7 +24,12 @@ test('every story sharing link reproduces the result, controls, and selected dis
       assert.equal(parsed.pathname,'/stories/'+scene.id+'.html');
       assert.equal(parsed.hash,''); assert(!parsed.searchParams.has('private'));
       const restored=restoreExperiment(scene.id,story,parsed.search,mode==='3d'?'light':'3d');
-      assert.deepEqual(restored,{state,camera,mode},scene.id);
+      if (scene.calculator) {
+        assert.deepEqual(restored.state,state,scene.id);
+        for(const key of ['viewMode','side','yaw','zoom']) assert.ok(!parsed.searchParams.has(key));
+      } else {
+        assert.deepEqual(restored,{state,camera,mode},scene.id);
+      }
       assert.deepEqual(story.evaluate(restored.state),story.evaluate(state));
       assert.equal(cardSettings(story,state).length,story.controls.length);
       const qr=scenarioQr(url);
@@ -36,11 +41,13 @@ test('every story sharing link reproduces the result, controls, and selected dis
 test('old light-mode links, missing parameters, invalid choices and camera defaults work',async()=>{
   const {gudu}=await scenes[0].load();
   let restored=restoreExperiment('gudu',gudu,'?viewMode=light&press=1&change=battery','3d');
-  assert.equal(restored.mode,'light');assert.equal(restored.state.press,1);assert.equal(restored.state.change,'battery');
+  assert.equal(restored.mode,'light');assert.equal(restored.state.press,'1');assert.equal(restored.state.change,'battery');
   assert.deepEqual(restored.camera,{yaw:0,zoom:1,focus:'both'});
   restored=restoreExperiment('gudu',gudu,'?elapsed=NaN&zoom=25&side=left&yaw=Infinity&viewMode=x&change=bad','light');
   assert.equal(restored.state.elapsed,0);assert.equal(restored.state.change,'none');
   assert.deepEqual(restored.camera,{yaw:0,zoom:1.65,focus:'both'});assert.equal(restored.mode,'light');
+  assert.equal(restoreExperiment('gudu',gudu,'?press=8','light').state.press,'0');
+  assert.equal(restoreExperiment('gudu',gudu,'?press=23','light').state.press,'1');
   const {fish}=await scenes.find(s=>s.id==='fish').load();
   const fishState=restoreExperiment('fish',fish,'?insulated=1&iceDay=false','3d').state;
   assert.equal(fishState.insulated,true);assert.equal(fishState.iceDay,false);

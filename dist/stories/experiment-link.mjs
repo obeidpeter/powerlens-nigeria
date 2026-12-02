@@ -1,4 +1,4 @@
-import {initialState} from './registry.mjs';
+import {initialState,scenes} from './registry.mjs';
 
 function selectedValue(control, raw) {
   if (control.type === 'checkbox') {
@@ -26,7 +26,14 @@ export function restoreExperiment(sceneId, story, search, defaultMode) {
   const query = new URLSearchParams(search);
   const state = initialState(story);
   for (const control of story.controls) {
-    if (query.has(control.id)) state[control.id] = selectedValue(control, query.get(control.id));
+    if (!query.has(control.id)) continue;
+    const raw = query.get(control.id);
+    // Older Gudu links stored the number of times the switch was pressed.
+    if (sceneId === 'gudu' && control.id === 'press' && /^\d+$/.test(raw)) {
+      state.press = String(Number(raw) % 2);
+    } else {
+      state[control.id] = selectedValue(control, raw);
+    }
   }
   const mode = query.get('viewMode');
   const focus = query.get('side');
@@ -45,6 +52,7 @@ export function restoreExperiment(sceneId, story, search, defaultMode) {
 export function experimentURL(origin, sceneId, story, state, mode, camera) {
   const url = new URL('/stories/' + sceneId + '.html', origin);
   for (const control of story.controls) url.searchParams.set(control.id, String(state[control.id]));
+  if (scenes.find(scene => scene.id === sceneId)?.calculator) return url.href;
   url.searchParams.set('viewMode', mode);
   if (camera.yaw) url.searchParams.set('yaw', String(camera.yaw % (Math.PI * 2)));
   if (camera.zoom !== 1) url.searchParams.set('zoom', String(camera.zoom));

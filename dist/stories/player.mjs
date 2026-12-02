@@ -40,21 +40,21 @@ async function mount(){
     }
     poster.after(streetPortraits);
   }
-  const paired=scene.id==='hours'||scene.id==='futures';
+  const paired=scene.id==='futures';
   let focusControl;
   const fields=new Map();
   let draw, result, frame=0, graphicsFailed=false;
-  mode.value=restored.mode;
+  if(mode)mode.value=restored.mode;
   function noteView(){
+    if(!mode)return;
     const three=mode.value==='3d'&&!graphicsFailed;
     canvas.hidden=!three;poster.hidden=three||!!streetPortraits;
     if(streetPortraits)streetPortraits.hidden=three;
     byId('camera-tools').hidden=!three;
     if(focusControl)focusControl.parentElement.hidden=!three;
     let caption=three?'Drag sideways to turn the model, or use the camera controls.':'Illustrated view · '+scene.section+'. Your choices update the results below.';
-    if(three && scene.id==='hours')caption='Market A is on the left at the starting angle. Market B is on the right. Drag sideways to turn the model.';
     if(three && scene.id==='futures')caption='Path A is on the left at the starting angle. Path B is on the right. Both use the local hours you choose.';
-    if(three && paired && camera.focus!=='both')caption='Inside '+(scene.id==='hours'?'market ':'street ')+(camera.focus==='left'?'A.':'B.')+' Use the camera controls to turn and zoom.';
+    if(three && paired && camera.focus!=='both')caption='Inside '+'street '+(camera.focus==='left'?'A.':'B.')+' Use the camera controls to turn and zoom.';
     if(graphicsFailed)caption='Illustrated view · The model could not load on this device. You can still change every setting.';
     byId('scene-summary').textContent=caption;
     if(!three){
@@ -74,7 +74,7 @@ async function mount(){
   }
   function paint(){
     cancelAnimationFrame(frame);
-    if(mode.value!=='3d'||!draw||!result)return;
+    if(mode?.value!=='3d'||!draw||!result)return;
     frame=requestAnimationFrame(()=>{
       try{if(draw(canvas,scene.id,result.visual,camera)===false)failGraphics()}
       catch{failGraphics()}
@@ -82,7 +82,7 @@ async function mount(){
   }
   async function ensureRenderer(){
     noteView();
-    if(mode.value==='light')return;
+    if(mode?.value!=='3d')return;
     try{
       if(!draw)draw=(await import('../story-world.mjs')).drawWorld;
       noteView();paint();
@@ -143,7 +143,7 @@ async function mount(){
   }
   if(paired){
     const group=el('div',{className:'camera-focus'});
-    const label=scene.id==='hours'?'Market':'Street';
+    const label='Street';
     focusControl=el('select',{id:'focus-side'});
     focusControl.add(new Option('Both '+label.toLowerCase()+'s','both'));
     focusControl.add(new Option('Enter '+label.toLowerCase()+' A','left'));
@@ -155,30 +155,32 @@ async function mount(){
       camera.focus=focusControl.value; camera.yaw=0; camera.zoom=1; noteView(); paint();
     });
   }
-  mode.addEventListener('change',()=>{
+  mode?.addEventListener('change',()=>{
     try{localStorage.setItem('powerlens-story-view',mode.value)}catch{}
     ensureRenderer();
   });
-  byId('camera-tools').addEventListener('click',event=>{
+  byId('camera-tools')?.addEventListener('click',event=>{
     const action=event.target.closest('[data-camera]')?.dataset.camera;
     if(action==='left'||action==='right')camera.yaw+=(action==='left'?-1:1)*Math.PI/10;
     if(action==='in'||action==='out')camera.zoom=Math.max(.65,Math.min(1.65,camera.zoom+(action==='in' ? 0.15 : -0.15)));
     paint();
   });
   let drag;
-  canvas.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,yaw:camera.yaw};canvas.setPointerCapture(e.pointerId)});
-  canvas.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;camera.yaw=drag.yaw+(e.clientX-drag.x)*.009;paint()});
-  for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(ev,()=>{drag=null});
+  canvas?.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;drag={id:e.pointerId,x:e.clientX,yaw:camera.yaw};canvas.setPointerCapture(e.pointerId)});
+  canvas?.addEventListener('pointermove',e=>{if(drag?.id!==e.pointerId)return;camera.yaw=drag.yaw+(e.clientX-drag.x)*.009;paint()});
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])canvas?.addEventListener(ev,()=>{drag=null});
   const reset=byId('reset-scene');
   reset.addEventListener('click',()=>{Object.assign(state,initialState(story));Object.assign(camera,{yaw:0,zoom:1,focus:'both'});if(focusControl)focusControl.value='both';render(reset.parentElement)});
-  byId('control-panel').hidden=false;byId('view-bar').hidden=false;
+  byId('control-panel').hidden=false;
+  if(mode)byId('view-bar').hidden=false;
   render();await ensureRenderer();
   enableExperimentSharing(byId('experiment-sharing'),()=>({
     id:scene.id,title:scene.title,section:scene.section,basis:root.querySelector('.result-basis').textContent,
     headline:result.headline,metrics:result.metrics,settings:cardSettings(story,state),
-    url:experimentURL(location.origin,scene.id,story,state,mode.value,camera),
+    url:experimentURL(location.origin,scene.id,story,state,mode?.value,camera),
   }));
+  if(!canvas)return;
   if(globalThis.ResizeObserver)new ResizeObserver(paint).observe(canvas.parentElement);
   else window.addEventListener('resize',paint);
 }
-if(scene)mount().catch(()=>{byId('reading').open=true;byId('scene-summary').textContent='Illustrated story · Use the reading view below.'});
+if(scene)mount().catch(()=>{byId('reading').open=true;if(byId('scene-summary'))byId('scene-summary').textContent='Use the reading view below.'});

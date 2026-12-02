@@ -139,7 +139,7 @@ export function drawWorld(canvas,sceneId,visual={},camera={}) {
   }
   s.last=[sceneId,visual,camera];
   if(canvas.width!==w)canvas.width=w;if(canvas.height!==h)canvas.height=h;
-  const focus=['hours','futures'].includes(sceneId)&&['left','right'].includes(camera.focus)?camera.focus:'';
+  const focus=sceneId==='futures'&&['left','right'].includes(camera.focus)?camera.focus:'';
   const key=sceneId+focus+JSON.stringify(visual),upload=key!==s.key;
   if(upload){s.vertices=buildWorld(sceneId,visual,focus);s.key=key;}
   const proj=cameraFor(s.vertices,w/h,sceneId,Number(camera.yaw)||0,Math.max(.55,Math.min(2,Number(camera.zoom)||1)));

@@ -56,7 +56,7 @@ function guduResult(state = {}) {
       effect = 'The supplier receives cash toward fuel or maintenance. Restoring service still needs available generation and a working delivery path.';
       break;
     default:
-      effect = 'Try one change and replay the switch. Compare what each intervention can do for this customer.';
+      effect = 'Choose an intervention to compare its effect on both shops.';
   }
 
   const sourceLabel = batteryReady ? 'Charged battery' : networkReady ? 'Grid' : 'Unavailable';
@@ -82,12 +82,12 @@ function guduResult(state = {}) {
 export const gudu = {
   title: 'Will the chandelier come on?',
   question: 'Can I see the chandelier switched on?',
-  intro: 'In a lighting shop inspired by Gudu Market, Abuja, a buyer calls to see a chandelier. Press the shopkeeper’s switch, pull back to the street, then try a different way of getting power to the shop.',
-  primaryLabel: 'Press the switch',
+  intro: 'In a lighting shop inspired by Gudu Market, Abuja, a buyer calls to see a chandelier. Compare the effect of local repairs and backup power on the lighting shop and its neighbour.',
+  primaryLabel: 'Set the lighting-shop switch',
   controls: [
-    {id:'press', label:'Press the switch', type:'button', initial:0},
-    {id:'view', label:'Camera view', type:'select', initial:'shop', options:[
-      option('shop', 'Inside the lighting shop'), option('street', 'Pull back to the street'), option('supply', 'Trace the delivery path')
+    {id:'press', label:'Lighting-shop switch', type:'select', initial:'0', options:[option('0','Off'),option('1','On')]},
+    {id:'view', label:'Supply perspective', type:'select', initial:'shop', options:[
+      option('shop', 'Lighting shop'), option('street', 'Shared street circuit'), option('supply', 'Trace the delivery path')
     ]},
     {id:'constraint', label:'Where supply stops', type:'select', initial:'local', options:[
       option('local', 'Local circuit interrupted'), option('upstream', 'Incoming supply interrupted')

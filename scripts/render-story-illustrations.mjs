@@ -31,14 +31,16 @@ for(const frame of recipes){
   const story=stories[frame.id];
   const state={...initialState(story),...frame.state};
   const visual=story.evaluate(state).visual;
-  if(frame.focus||frame.id==='fish')visual.equipmentPortrait=true;
+  if(frame.focus)visual.equipmentPortrait=true;
   const {sceneCanvas,poster,context}=frame.focus?streetPortrait:fullScene;
   if(!drawWorld(sceneCanvas,frame.id,visual,{yaw:0,zoom:1,focus:frame.focus}))throw new Error('Unable to render '+frame.name);
   context.drawImage(sceneCanvas,0,0,poster.width,poster.height);
   await writeFile(join(directory,frame.name+'.webp'),poster.encodeSync('webp',74));
 }
-// The gallery shares the first interactive examples. Gudu and the street have dedicated artwork.
-for(const id of ['hours','fish','meter','plan','grant','futures']){
+// Use the same residential network in both the reader’s opening picture and the interactive model.
+await copyFile(join(directory,'street-retail.webp'),join(dist,'assets','street-drawer.webp'));
+// The illustrated gallery cards share the first interactive examples.
+for(const id of ['meter','plan','grant','futures']){
   const story=stories[id], state=initialState(story);
   const frame=id==='futures'?readingFrames(id)[0]:illustrationFor(id,state,story.evaluate(state));
   await copyFile(join(dist,frame.src.slice(1)),join(directory,id+'.webp'));
@@ -48,4 +50,4 @@ const activeNames=new Set(recipes.map(frame=>frame.name+'.webp'));
 for(const filename of await readdir(directory)){
   if(/^futures-[a-z-]+_[a-z-]+_[0-3]\.webp$/.test(filename)&&!activeNames.has(filename))await unlink(join(directory,filename));
 }
-console.log('Rendered '+recipes.length+' state plates and refreshed six gallery images.');
+console.log('Rendered '+recipes.length+' state plates and refreshed four gallery images.');

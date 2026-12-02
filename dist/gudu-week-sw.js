@@ -1,7 +1,7 @@
 // Only the diary document and its static reading assets are available offline.
 // Private diary observations live in IndexedDB and never become network requests.
 const prefix='powerlens-gudu-shell-';
-const cacheName=prefix+'v2';
+const cacheName=prefix+'v3';
 const page='/gudu-week.html';
 const shell=new Set([page,'/gudu-week.mjs','/gudu-week-model.mjs','/gudu-week-storage.mjs','/gudu-week.css',
   '/style.css','/reading.css','/shell.js','/freshness.js','/assets/mark.svg','/assets/inter.woff2','/assets/baskervville.woff2','/assets/baskervville-italic.woff2']);

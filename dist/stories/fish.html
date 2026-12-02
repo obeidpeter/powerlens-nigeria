@@ -9,31 +9,17 @@
   <script defer src="/shell.js"></script><script type="module" src="/stories/player.mjs"></script>
 </head>
 <body data-page="stories">
-  <noscript><nav class="studio-home"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">3D stories</a></nav></noscript>
+  <noscript><nav class="studio-home"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">Electricity stories</a></nav></noscript>
   <main id="content" class="studio" data-scene="fish"><header class="story-heading">
-      <a class="studio-crumb" href="/stories.html">All 3D stories</a><span class="studio-place">Yenagoa, Bayelsa</span>
+      <a class="studio-crumb" href="/stories.html">All electricity stories</a><span class="studio-place">Yenagoa, Bayelsa</span>
       <h1>Keep the fish cold</h1><p>Follow a riverside cold room from noon to 06:00. Give the shop a generator allowance, try solar and storage, and choose when to make ice.</p>
     </header>
-    <section class="workbench" aria-label="Interactive electricity story">
-    <div class="scene-frame">
-      <div class="scene-stage"><img id="poster" src="/assets/scenes/fish.webp" alt="Illustrative model for Keep the fish cold" decoding="async">
-        <canvas id="world" aria-label="Keep the fish cold interactive model" aria-describedby="scene-summary" role="img" hidden></canvas>
-      </div>
-      <div class="view-bar" hidden id="view-bar">
-        <label for="view-mode">View</label><select id="view-mode"><option value="3d">3D model</option><option value="light">Illustrated</option></select>
-        <div id="camera-tools">
-          <button type="button" data-camera="left" aria-label="Rotate model left">Turn left</button>
-          <button type="button" data-camera="right" aria-label="Rotate model right">Turn right</button>
-          <button type="button" data-camera="in" aria-label="Zoom in">+</button>
-          <button type="button" data-camera="out" aria-label="Zoom out">−</button>
-        </div>
-      </div>
-      <p id="scene-summary" class="scene-caption">Illustration · Yenagoa, Bayelsa</p>
-    </div>
+    <section class="workbench calculator-workbench" aria-label="Interactive electricity story">
+
     <section class="control-panel" id="control-panel" hidden>
       <h2>How much of a cold room’s overnight demand can a daytime system cover?</h2><div id="story-controls"></div>
       <span id="story-announcement" class="story-announcement" role="status" aria-atomic="true"></span>
-      <div class="panel-foot"><button type="button" id="reset-scene">Reset this scene</button><a href="#outcome-title">View results</a></div>
+      <div class="panel-foot"><button type="button" id="reset-scene">Reset settings</button><a href="#outcome-title">View results</a></div>
     </section>
   </section>
     <section class="outcomes" aria-labelledby="outcome-title">
@@ -53,10 +39,10 @@
       <p class="experiment-status" role="status"></p>
     </details>
     <section class="story-notes">
-      <details id="reading"><summary>Read the illustrated story</summary><ol><li><img class="" src="/assets/scenes/fish-noon-3.webp" alt="A waterside cold room with standard walls and an ice-making schedule starting at 20:00." loading="lazy" decoding="async"><div><strong>At noon</strong><p>A cold room requires energy while the sun is up. Solar generation can serve the load and charge a battery when output exceeds it.</p></div></li><li><img class="" src="/assets/scenes/fish-evening-3-improved.webp" alt="A waterside cold room with added insulation and an ice-making schedule starting at 12:00." loading="lazy" decoding="async"><div><strong>After sunset</strong><p>A battery has finite usable energy. Insulation reduces demand and moving ice-making changes when the load is needed.</p></div></li><li><img class="" src="/assets/scenes/fish-dawn-3-improved.webp" alt="A waterside cold room with added insulation and an ice-making schedule starting at 12:00." loading="lazy" decoding="async"><div><strong>At sunrise</strong><p>Read backup energy, cost and operating hours across the period. These are electricity estimates for an illustrative market.</p></div></li></ol></details>
+      <details id="reading"><summary>Read the worked example</summary><ol><li><div><strong>At noon</strong><p>A cold room requires energy while the sun is up. Solar generation can serve the load and charge a battery when output exceeds it.</p></div></li><li><div><strong>After sunset</strong><p>A battery has finite usable energy. Insulation reduces demand and moving ice-making changes when the load is needed.</p></div></li><li><div><strong>At sunrise</strong><p>Read backup energy, cost and operating hours across the period. These are electricity estimates for an illustrative market.</p></div></li></ol></details>
       <details><summary>Assumptions and sources</summary><p>Illustrative off-grid run with an empty battery at noon. Cooling draws 2 kW, or 1.4 kW with insulation. Ice-making adds 2 kW for three hours. The example afternoon produces 3.12 kWh per installed kWp, then no solar energy through 06:00. Battery depth of discharge is 80%, with 95% charging and 90% discharge efficiency. Diesel use is 0.35 L/kWh at ₦1,000/L. The example upgrade uses ₦450,000/kWp, ₦220,000/kWh of battery and ₦180,000 for insulation. The existing cold room and generator are already paid for. Runtime measures electrical energy served. Temperature and food safety require measurements.</p><ul><li><a href="/models.html?model=solar">Solar and battery investment calculator</a></li><li><a href="/solutions.html">PowerLens assessment of local power options</a></li></ul></details>
     </section>
     <nav class="next-scene" aria-label="Continue exploring">
-      <a href="/market.html">Try powering the whole market</a><a href="/stories.html">Browse the 3D stories</a><a href="/stories/meter.html">Next story · One meter, three front doors</a>
+      <a href="/market.html">Compare market supply priorities</a><a href="/stories.html">Browse electricity stories</a><a href="/stories/meter.html">Next story · One meter, three front doors</a>
     </nav></main>
 </body></html>

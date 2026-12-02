@@ -1,33 +1,9 @@
-import {C,platform,paving,tree,person,store,house,sign,battery,generator,meter,pole,wire,transformer,pylon,powerPlant,panel,boat} from './story-world-objects.mjs';
+import {C,platform,paving,tree,person,house,sign,battery,generator,meter,pole,wire,transformer,pylon,powerPlant,panel} from './story-world-objects.mjs';
 const clamp=(v,lo=0,hi=1)=>Math.max(lo,Math.min(hi,v));
-function gudu(m,v){
-  const stage=v.stage||0;
-  platform(m,0,0,stage===2?12.1:stage===1?10.65:8.70,stage===2?8.9:stage===1?6.1:4.85);
-  if(stage===2){
-    powerPlant(m,-4.12,-2.6,.95);pylon(m,-1.92,-2.64,.78);pylon(m,.43,-2.75,.74);
-    wire(m,[-2.58,2.02,-2.65],[-.25,1.9,-2.75]);transformer(m,3.48,-2.70,0,1.45,v.upstreamAvailable);
-    tree(m,4.96,-2.62,.82);
-  }
-  const z=stage===2?1.66:stage===1?.35:0;
-  m.local(0,0,z,1,()=>{
-    paving(m,0,1.37,7.95,1.15);
-    store(m,-1.58,-.15,'light',v.lit,!!v.solar);
-    store(m,1.86,-.14,'tailor',v.tailorLit);
-    person(m,-2.14,.76,C.blue,'point',.9);person(m,-.96,1.25,C.rust,'point',.91);
-    m.box(-.47,1.08,1.36,.125,.195,.045,C.dark);m.box(-.47,1.10,1.387,.095,.155,.013,C.glass);
-    m.oval(-.96,1.42,1.25,.158,.098,.158,C.gold,9);
-    person(m,2.16,-.45,C.green,'stand',.79);
-    if(v.meter)meter(m,.18,1.28,.67);
-    if(v.battery)battery(m,-2.84,1.65,v.level);
-    for(let i=0;i<3;i++)m.box(-3.45+i*.26,.16,1.15,.23,.23+(i%2)*.13,.27,C.paper);
-  });
-  if(stage>=1){pole(m,-4.32,z-.64,3.56);pole(m,4.39,z+.28,3.54);wire(m,[-4.70,3.47,z-.64],[4.02,3.44,z+.28],.39);
-    transformer(m,4.25,z-1.3,0,.78,v.network);tree(m,-4.28,z+1.32,.6);}
-}
 function blockStreet(m,v,y=0){
   m.local(0,y,0,1,()=>{
     platform(m,0,0,7.88,3.44,0,C.stone);paving(m,0,.89,7.58,.95);
-    house(m,-2.58,-.36,1.75,true,C.wall);store(m,-.27,-.41,'tailor',true,false);
+    house(m,-2.58,-.36,1.75,true,C.wall);house(m,-.27,-.41,1.84,true,C.stone);
     house(m,2.28,-.40,1.92,true,C.plaster);tree(m,3.32,.62,.50);
     person(m,-1.72,1.10,C.rust,'stand',.68);person(m,1.23,1.03,C.blue,'stand',.68);
   });
@@ -61,60 +37,6 @@ function street(m,v){
     for(const x of [-3.52,3.52])m.post(x,.03,-1.31,.083,3.47,C.gold,9);
   });
   blockStreet(m,v,top);
-}
-function clock(m,x,y,z,h,col){
-  m.rod([x,y,z],[x,y,z+.14],.46,C.green,20);m.rod([x,y,z+.145],[x,y,z+.161],.39,C.paper,20);
-  for(let k=0;k<12;k++){const a=k*Math.PI/6;m.box(x+.32*Math.sin(a),y+.31*Math.cos(a)-.019,z+.17,.03,.04,.016,C.wood);}
-  const a=(h%12)*Math.PI/6;m.rod([x,y,z+.184],[x+.24*Math.sin(a),y+.24*Math.cos(a),z+.184],.022,col,5);
-  m.rod([x,y,z+.183],[x,y+.275,z+.183],.014,C.dark,5);
-}
-function hours(m,v,focus){
-  const kind={lighting:'light',tailor:'tailor',coldroom:'ice'}[v.option]||'tailor';
-  for(let i=0;i<2;i++){
-    if((focus==='left'&&i===1)||(focus==='right'&&i===0))continue;
-    const x=(i===0?-1:1)*2.43,lit=i?v.rightLit:v.leftLit,grid=i?v.rightGrid:v.leftGrid,start=i?v.rightStart:v.leftStart;
-    m.local(x,0,0,1,()=>{
-      platform(m,0,0,4.66,4.13,0,i?C.stone:C.soil);store(m,0,-.16,kind,lit,false);paving(m,0,1.39,4.47,.98);
-      pole(m,-1.96,-1.22,3.44);clock(m,-1.76,2.93,1.05,start??(i?12:0),i?C.rust:C.green);
-      m.box(1.74,.15,.91,.20,1.51,.20,C.deep);
-      for(let j=0;j<6;j++)m.box(1.74,.27+j*.22,1.022,.14,.13,.027,grid?C.gold:C.wall);
-      person(m,-.43,.88,i?C.rust:C.blue,'stand',.84);
-      if(lit&&!grid)generator(m,1.26,1.37,true);
-    });
-  }
-}
-function fish(m,v){
-  const equipmentView=!!v.equipmentPortrait;
-  platform(m,0,0,9.17,6.00,0,C.soil);
-  m.box(0,.025,1.86,9.05,.065,2.22,C.water);
-  for(let i=0;i<14;i++){const x=-4+i*.6,z=1.25+(i%4)*.44;m.box(x,.093,z,.27+.10*(i%3),.007,.027,'#a6d4c8');}
-  m.local(-1.68,.08,-.95,1.18,()=>store(m,0,0,'ice',!equipmentView&&v.lit,!!v.solar));
-  if(v.insulated){
-    for(let i=0;i<6;i++)m.box(-3.45,.34,-2.17+i*.34,.24,3.22,.29,C.mint);
-    for(const x of [-3.24,-.12])m.box(x,.38,.02,.19,2.90,.18,C.mint);
-  }
-  if(v.battery)battery(m,.10,-.07,equipmentView?null:v.batteryLevel??1);
-  generator(m,2.68,-1.16,!equipmentView&&(v.generator??v.option==='generator'));
-  if(!equipmentView){
-    if((v.panelKW||0)>=6)panel(m,1.39,.83,-2.03,1.72,.86);
-    if((v.panelKW||0)>=9)panel(m,3.07,.84,-2.05,1.50,.87);
-    if((v.capacityKwh||0)>=8)battery(m,.89,-1.40,v.batteryLevel??1);
-    if((v.capacityKwh||0)>=12)battery(m,1.69,-1.42,v.batteryLevel??1);
-  }
-  m.box(1.53,.12,-1.62,1.54,.31,.93,C.wood);
-  m.box(1.53,.30,-1.149,.18,.09,.024,!equipmentView&&v.iceOn?C.gold:C.metal);
-  for(let j=0;j<4;j++)m.box(1.06+(j%2)*.64,.43,-1.86+Math.floor(j/2)*.44,.51,.30,.36,v.iceDay?C.glass:C.paper);
-  m.post(1.49,.13,-.91,.045,1.28,C.wood,6);
-  sign(m,1.49,1.15,-.91,1.86,v.iceDay?'ICE NOON':'ICE NIGHT');
-  m.box(1.35,.10,.13,1.77,.78,.78,C.timber);
-  for(let i=0;i<5;i++){const xx=.79+(i%3)*.44,zz=-.035+Math.floor(i/3)*.29;
-    m.oval(xx,.92,zz,.21,.073,.095,C.glass,7);
-    m.face([[xx+.14,.94,zz],[xx+.29,.94,zz-.09],[xx+.29,.94,zz+.09]],C.metal,[0,1,0]);}
-  tree(m,3.51,-1.86,.81);person(m,2.54,.34,C.rust,'stand',.88);
-  m.box(-2.38,.26,1.41,1.45,.13,2.40,C.wood);
-  for(let j=0;j<10;j++)m.box(-2.38,.39,.37+j*.23,1.45,.043,.18,C.timber);
-  for(const x of [-3.02,-1.7])for(const z of [.42,2.49])m.post(x,.096,z,.07,.40,C.wood);
-  boat(m,.68,2.07);pole(m,3.73,.16,2.71);clock(m,3.73,2.57,.34,v.hour??12,C.rust);
 }
 function furnishedRoom(m,x,i,v){
   // The front elevation folds away; the hinged door remains attached to its jamb.
@@ -234,4 +156,4 @@ function futures(m,v,focus){
     });
   }
 }
-export const makeScenes={gudu,street,hours,fish,meter:compound,plan,grant,futures};
+export const makeScenes={street,meter:compound,plan,grant,futures};
