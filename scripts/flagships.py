@@ -15,8 +15,15 @@ PRODUCTS = [
 def home_navigation():
     entries = []
     for name, url, question, feature, action, _ in PRODUCTS:
-        entries.append(f'<article><h3><a href="{url}">PowerLens {name}</a></h3><p>{escape(question)}.</p>'
-                       f'<a class="flagship-action" href="{feature}">{escape(action)}</a></article>')
+        page = url.removeprefix('/').removesuffix('.html')
+        image = 'atlas-card.svg' if page == 'atlas' else LEAD_IMAGES[page][0] + '.webp'
+        entries.append(
+            f'<article><h3><a class="flagship-cover-link" href="{url}">'
+            f'<img class="flagship-cover" src="/assets/grid-dark/{image}" alt="" '
+            f'width="720" height="300" loading="lazy" decoding="async"><span>PowerLens {name}</span></a></h3>'
+            f'<p>{escape(question)}.</p>'
+            f'<a class="flagship-action" href="{feature}">{escape(action)}</a></article>'
+        )
     return ('<section class="flagship-section" aria-labelledby="products"><div class="pl-sechead">'
             '<h2 id="products">Explore PowerLens</h2><a class="pl-textlink" href="/evidence-register.html">'
             'Open the evidence register</a></div><div class="flagship-entries">' + ''.join(entries) + '</div></section>')

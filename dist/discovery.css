@@ -128,7 +128,19 @@ body[data-page="index"] .grid-shortcuts {
   background-size: 1.65rem 1.65rem;
 }
 .grid-shortcut-map img { object-fit: contain; padding: .25rem; }
-body[data-page="index"] .flagship-entries article { border-top: 1px solid var(--line); padding-top: 1rem; }
+body[data-page="index"] .flagship-entries article { min-width: 0; border: 0; padding: 0; }
+.flagship-cover-link { display: grid; gap: .75rem; }
+.flagship-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 12 / 5;
+  object-fit: cover;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.flagship-cover-link:is(:hover, :focus-visible) .flagship-cover { border-color: var(--accent); }
+.flagship-cover-link:is(:hover, :focus-visible) span { color: var(--accent); text-decoration: underline; }
 body[data-page="index"] .flagship-entries h3 { font: 650 clamp(1.25rem,2vw,1.65rem)/1.2 var(--sans); letter-spacing: -.035em; }
 body[data-page="index"] .flagship-entries h3 a { color: var(--ink); }
 body[data-page="index"] .flagship-entries p { color: var(--muted); }
