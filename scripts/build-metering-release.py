@@ -6,7 +6,8 @@ import sys
 import tempfile
 import wave
 from functools import lru_cache
-from html import escape
+from array import array
+from recording_page import write_edition
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -186,6 +187,27 @@ def render(work):
     return chapters,duration
 
 
+def render_waveform():
+    """Build the podcast preview from the mean-square amplitude of its recording."""
+    raw = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(MEDIA/(SLUG+".mp3")),
+                                   "-f", "s16le", "-ac", "1", "-ar", "8000", "pipe:1"])
+    samples = array("h")
+    samples.frombytes(raw)
+    if sys.byteorder != "little":
+        samples.byteswap()
+    levels = []
+    for i in range(70):
+        section = samples[i*len(samples)//70:(i+1)*len(samples)//70]
+        levels.append(math.sqrt(sum(sample * sample for sample in section) / len(section)))
+    im = Image.new("RGBA", (560, 82))
+    d = ImageDraw.Draw(im)
+    maximum = max(levels) or 1
+    for i, level in enumerate(levels):
+        half = max(2, round(39 * level / maximum))
+        d.rounded_rectangle((i * 8, 41-half, i * 8+3, 41+half), radius=2, fill="#80cad7")
+    im.save(MEDIA/"metering-wave.webp", lossless=True)
+
+
 def main():
     MEDIA.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as folder: chapters,duration=render(Path(folder))
@@ -196,13 +218,9 @@ def main():
     catalogue={"episodes":[item]}
     (MEDIA/"editions.json").write_text(json.dumps(catalogue,indent=2,ensure_ascii=False)+"\n")
     (MEDIA/(SLUG+".txt")).write_text(TITLE+"\nPowerLens Nigeria · 1 December 2026\n\n"+transcript+"\n\nSource: "+SOURCE+"\n")
-    words="".join(f"<p>{escape(c)}</p>" for _,c in CUES)
-    times="".join(f'<li><button type="button" data-seek="{ch["seconds"]}"><time>{ch["seconds"]//60}:{ch["seconds"]%60:02}</time> {escape(ch["title"])}</button></li>' for ch in chapters)
+    render_waveform()
+    write_edition(ORIGIN, TITLE, SUMMARY)
     stamp=f"{math.floor(duration)//60}:{math.floor(duration)%60:02}"
-    template=(ROOT/"institution/media/metering-page.html").read_text()
-    for key,value in {"TITLE":TITLE,"SUMMARY":SUMMARY,"ORIGIN":ORIGIN,"URL":URL,"DURATION":stamp,"CHAPTERS":times,"TRANSCRIPT":words,"SOURCE":SOURCE}.items():
-        template=template.replace("{{"+key+"}}",value)
-    (MEDIA/(SLUG+".html")).write_text(template)
     sys.path.insert(0,str(ROOT/"editorial"))
     from release import rss
     current=json.loads((DIST/"data/editorial.json").read_text())

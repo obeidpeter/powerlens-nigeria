@@ -2,7 +2,7 @@
 import csv
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
-from flagships import LEAD_IMAGES, with_lead_image
+from flagships import LEAD_IMAGES
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -68,26 +68,50 @@ def waterfall():
     return '<figure class="fi-water"><figcaption>For every ₦100 of electricity valued at the allowed tariff</figcaption>' + "".join(bars) + '<p>Q2 2026 · All 11 reporting distributors · Amounts scaled to the same starting value.</p></figure>'
 
 
+def finance_cover(hub=False):
+    billed = number(amount("billed-value"))
+    collected = number(amount("collected"))
+    rate = percent("collected", "billed-value")
+    if hub:
+        name = "PowerLens Intelligence"
+        art = ("finance-relay-panel", "Electrical relays and wiring inside a control cabinet.", 214, 930)
+        onward = f'<a class="fi-onward" href="{BRIEF}">Read the full investigation</a>'
+    else:
+        name = '<a href="/intelligence.html">PowerLens Intelligence</a>'
+        asset, alt = LEAD_IMAGES["intelligence"]
+        art = (asset, alt, 960, 540)
+        onward = ""
+    image, alt, width, height = art
+    return f"""<div class="fi-cover{' fi-hub-cover' if hub else ' fi-article-cover'}">
+<header class="fi-cover-header"><p class="fi-kicker"><strong>{name}</strong><span>Quarterly finance brief</span></p>
+<h1>Bills fell. <span>Cash collections rose.</span></h1>
+<p class="fi-scope">April–June 2026 <span>11 reporting distributors</span></p></header>
+<dl class="fi-metrics" aria-label="Customer accounts in billions of naira">
+<div><dt>Billed</dt><dd>₦{billed}<small>bn</small></dd></div>
+<div><dt>Collected</dt><dd>₦{collected}<small>bn</small></dd></div></dl>
+<div class="fi-method">
+<details open><summary>How collection efficiency is calculated</summary>
+<div class="fi-method-body"><p class="fi-equation">₦{collected}bn ÷ ₦{billed}bn × 100 = <strong>{rate}%</strong></p>
+<p>Cash collected during the quarter divided by bills issued during the same quarter. Receipts may include payments on older bills.</p>
+<p class="fi-citation">NERC Q2 report · Bills, {source_link(observation("billed-value"))} · Collections, {source_link(observation("collected"))}</p></div></details>
+<div class="fi-tools"><a class="pl-primary" href="{NERC}">Open source report</a>
+<a class="pl-secondary" href="{CSV}" download>Download data (CSV)</a>{onward}</div></div>
+<figure class="fi-art"><img src="/assets/grid-dark/{image}.webp" alt="{escape(alt, quote=True)}" width="{width}" height="{height}" decoding="async"><figcaption>Illustration</figcaption></figure>
+</div>"""
+
+
 def render(page, title, description, content):
     path = DIST / page.lstrip("/")
     path.parent.mkdir(exist_ok=True)
-    lead_styles = ''
-    if page == '/intelligence.html':
-        image = LEAD_IMAGES['intelligence'][0]
-        lead_styles = (f'<meta property="og:image" content="{ORIGIN}/assets/grid-dark/{image}.webp">'
-                       '<link rel="stylesheet" href="/flagship-leads.css">')
+    image = "finance-relay-panel" if page == "/intelligence.html" else LEAD_IMAGES["intelligence"][0]
     path.write_text(f"""<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#173f34"><title>{escape(title)} | PowerLens Nigeria</title><meta name="description" content="{escape(description, quote=True)}"><link rel="canonical" href="{ORIGIN}{page}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/intelligence.css">{lead_styles}<script defer src="/shell.js"></script></head>
+<meta name="theme-color" content="#091321"><title>{escape(title)} | PowerLens Nigeria</title><meta name="description" content="{escape(description, quote=True)}"><link rel="canonical" href="{ORIGIN}{page}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{ORIGIN}/assets/grid-dark/{image}.webp"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/intelligence.css"><script defer src="/shell.js"></script></head>
 <body data-page="intelligence"><noscript><nav><a href="/">PowerLens home</a> · <a href="/intelligence.html">Intelligence</a> · <a href="/library.html">Library</a></nav></noscript><main class="pl-wrap pl-page fi-page" id="content">{content}</main></body></html>""", encoding="utf-8")
 
 
 def build_hub():
-    heading = '<header class="pl-pagehead"><div class="pl-eyebrow">Statistics and financial investigations</div><h1>PowerLens Intelligence</h1><p class="pl-deck">Trace what electricity distributors billed, what customers paid and who carries the remaining obligations.</p></header>'
     render("/intelligence.html", "PowerLens Intelligence", "Electricity statistics, quarterly finance briefs and source-linked investigations in Nigeria.", f"""
-{with_lead_image("intelligence", heading)}
-<section class="fi-lead" aria-labelledby="fi-feature"><div><p class="pl-eyebrow">Quarterly finance brief · April–June 2026</p>
-<h2 id="fi-feature"><a href="{BRIEF}">Bills fell. Cash collections rose.</a></h2><p>Customers paid ₦{number(amount('collected'))} billion across 11 distributors. Follow the electricity, the money collected and the payments upstream.</p>
-<a class="pl-primary" href="{BRIEF}">Read the finance brief</a></div>{waterfall()}</section>
+{finance_cover(hub=True)}
 <section class="fi-paths" aria-label="Explore the evidence"><article><h2>Compare the numbers</h2><p>Check reporting dates, units and definitions for national generation, electricity access and metering.</p><a href="/data.html">Browse the data centre</a> · <a href="/chart.html">Open the charts</a></article>
 <article><h2>Test a headline</h2><p>See how month-end metering coverage can rise while the pace of new installations falls.</p><a href="/headlines.html#meters">Compare the two claims</a></article>
 <article><h2>Trace a grant</h2><p>The World Bank recorded US$115.66 million disbursed on DARES credit IDA‑74660 by September 2026. A site-level payment needs its own record.</p><a href="/bayelsa-grant.html">Follow the Bayelsa award</a> · <a href="{WORLD_BANK}">World Bank, section 7.2</a></article></section>
@@ -99,8 +123,8 @@ def build_brief():
     wholesale_gap = number(amount("supplier-invoice") - amount("supplier-paid"))
     context = urlencode({"page": BRIEF, "period":"2026 Q2","source":NERC,"claim":"Quarterly electricity finance brief"})
     render(BRIEF, "Bills fell. Cash collections rose.", "Reproduce the April–June 2026 electricity billing, collection, remittance and subsidy figures in NERC’s national report.", f"""
-<a class="fi-back" href="/intelligence.html">PowerLens Intelligence</a>
-<header class="pl-pagehead"><div class="pl-eyebrow">Quarterly finance brief · April–June 2026</div><h1>Bills fell. Cash collections rose.</h1><p class="pl-deck">Nigeria’s 11 reporting distributors billed ₦{number(amount('billed-value'))} billion and collected ₦{number(amount('collected'))} billion. A smaller customer bill and higher cash receipts lifted the collection rate.</p><p class="fi-dates">NERC report published <time datetime="2026-09-29">29 September 2026</time> · PowerLens review <time datetime="2026-12-01">1 December 2026</time></p></header>
+{finance_cover()}
+<p class="fi-dates">NERC report published <time datetime="2026-09-29">29 September 2026</time> · PowerLens review <time datetime="2026-12-01">1 December 2026</time></p>
 <nav class="fi-jump" aria-label="In this investigation"><a href="#falling-bills">Electricity and bills</a><a href="#supplier-payments">Supplier payments</a><a href="#subsidy">Federal obligation</a><a href="#downloads">Downloads</a></nav>
 <section id="falling-bills"><h2>What changed between quarters?</h2><p>Distributors received less energy and billed fewer gigawatt-hours. Their customer bills fell by ₦{number(amount('billed-value',1)-amount('billed-value'))} billion. Cash collected rose by ₦{number(amount('collected')-amount('collected',1))} billion. The accounts cover the full distributor territories. An Abuja DisCo result, for example, covers customers beyond the FCT.</p>
 {waterfall()}

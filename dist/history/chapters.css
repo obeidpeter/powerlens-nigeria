@@ -87,3 +87,57 @@
   .hy-chapter-layout, .hy-project-link { display: block; }
   .hy-card, .hy-figure, .hy-trail li { break-inside: avoid; }
 }
+
+.hy-visual { --rail-color: #708397; }
+.hy-feature-heading { padding-bottom: clamp(.9rem, 2.2vw, 1.6rem); }
+.hy-feature-heading .pl-eyebrow { margin: 0 0 .45rem; }
+.hy-feature-heading .pl-eyebrow span { color: var(--muted); }
+.hy-visual .hy-feature-heading h1 { max-width: none; margin: 0; color: var(--ink); font: 700 clamp(2.65rem,6vw,5.5rem)/.98 var(--display); letter-spacing: -.025em; }
+.hy-rail { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.hy-milestone { display: flex; flex-direction: column; min-width: 0; align-items: center; text-align: center; color: var(--ink); text-decoration: none; }
+.hy-milestone img { display: block; width: 100%; height: auto; aspect-ratio: 1.67; object-fit: cover; }
+.hy-milestone + .hy-milestone img { border-left: 1px solid var(--paper); }
+.hy-milestone strong { padding: 0 .25rem; font: 700 clamp(1.16rem,2vw,1.65rem)/1.1 var(--display); }
+.hy-when { margin: .33rem .1rem 0; font-size: .875rem; color: var(--muted); }
+.hy-marker { position: relative; display: block; width: 100%; height: 2.65rem; }
+.hy-marker::before { content: ""; position: absolute; inset: 50% 0 auto; border-top: 2px solid var(--rail-color); }
+.hy-milestone:first-child .hy-marker::before { left: 50%; }
+.hy-milestone:last-child .hy-marker::before { right: 50%; }
+.hy-marker::after { content: ""; position: absolute; top: 50%; left: 50%; height: .8rem; width: .8rem; border: 2px solid var(--rail-color); background: var(--surface-raised); border-radius: 50%; transform: translate(-50%,-50%); }
+.hy-milestone:hover, .hy-milestone[aria-selected="true"] { text-decoration: none; color: var(--accent); }
+.hy-milestone:hover strong { text-decoration: underline; text-underline-offset: .18em; }
+.hy-milestone[aria-selected="true"] .hy-marker::after { border-color: var(--ink); background: var(--accent); }
+.hy-milestone[aria-selected="true"] .hy-marker::before { border-color: var(--accent); }
+.hy-milestone:focus-visible { outline-offset: -3px; }
+.hy-art-credit { text-align: right; margin: .75rem 0 .4rem; color: var(--muted); font-size: .8rem; }
+.hy-milestone-panel { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(0,1fr); gap: clamp(1rem, 4vw, 4rem); padding: clamp(1rem,2.3vw,1.85rem) 0; border-top: 1px solid var(--line); }
+.hy-milestone-panel[hidden] { display: none; }
+.hy-milestone-panel:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.hy-milestone-panel .hy-small { margin: 0 0 .3rem; color: var(--muted); }
+.hy-milestone-panel h2, .hy-further-title, .hy-hub h2, .hy-timeline-head { margin: 0 0 .4rem; font: 700 clamp(1.85rem,3.6vw,3.25rem)/1.05 var(--display); letter-spacing: -.014em; color: var(--ink); }
+.hy-milestone-evidence > p:last-child { margin: .5rem 0 0; max-width: 68ch; }
+.hy-milestone-source { border-left: 1px solid var(--line); padding-left: clamp(1.1rem,2vw,2rem); align-self: center; }
+.hy-milestone-source p { margin: 0; font-size: .9rem; line-height: 1.45; color: var(--muted); }
+.hy-milestone-source .hy-doc-org { color: var(--ink); font-weight: 650; }
+.hy-source-action { display: inline-block; padding: .62rem 1rem; margin-top: .65rem; background: var(--accent); color: var(--on-accent); font-weight: 700; text-decoration: none; }
+.hy-source-action:hover { background: var(--ink); }
+.hy-full-project { margin: 0; text-align: left; }
+.hy-full-project a { display: inline-block; padding: .4rem 0; }
+.hy-hub { padding-top: 1.5rem; border-top: 1px solid var(--line); }
+.hy-further-title { margin-top: 2rem; }
+.hy-trail h3 { margin: .3rem 0 .5rem; font: 700 clamp(1.35rem,2vw,1.8rem)/1.1 var(--display); }
+.hy-trail { margin-top: .85rem; }
+@media (max-width: 47rem) {
+  .hy-visual .hy-feature-heading h1 { font-size: clamp(2.4rem,8vw,4rem); }
+  .hy-milestone img { aspect-ratio: 1.15; }
+  .hy-marker { height: 2rem; }
+  .hy-milestone-panel { grid-template-columns: 1fr; }
+  .hy-milestone-source { border-left: 2px solid var(--line); padding-left: .8rem; }
+}
+@media (max-width: 30rem) {
+  .hy-milestone strong { font-size: 1.12rem; }
+  .hy-when { font-size: .8125rem; }
+}
+@media print {
+  .hy-milestone-panel[hidden] { display: grid; }
+}

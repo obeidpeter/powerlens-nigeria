@@ -1,5 +1,6 @@
 import {compare,defaults,fields,fromQuery,toQuery,options,tariffSource} from './market-options-model.mjs';
 import {clock,traders} from './market-model.mjs';
+import {initialHour,mountWorkbench} from './solutions-workbench.mjs';
 
 const byId = id => document.getElementById(id);
 const el = (tag,value) => {
@@ -50,9 +51,23 @@ for (const [group,name] of Object.entries({all:'Market and finance',...options})
   grouper.append(section);
 }
 
-const view=byId('opt-supply'),hourInput=byId('opt-hour');
+const view=byId('opt-supply');
+let hour=initialHour(q);
+const workbench=mountWorkbench(document.querySelector('.lab-workbench'), {
+  onSettingsChange(next) {
+    settings=next;
+    restoreFields();
+    render();
+    byId('opt-feedback').textContent='All three options now use your assumptions.';
+  },
+  onHourChange(next) {
+    hour=next;
+    workbench.showHour(hour);
+    visit();
+    syncLink();
+  },
+});
 if (Object.hasOwn(options,q.get('view'))) view.value=q.get('view');
-if (/^([0-9]|1[0-9]|2[0-3])$/.test(q.get('hour')||'')) hourInput.value=q.get('hour');
 function restoreFields() {
   for(const f of fields) inputs[f.key].value=settings[f.key];
   byId('opt-ice').value=settings.ice;
@@ -60,7 +75,7 @@ function restoreFields() {
 function syncLink() {
   const params=toQuery(settings);
   if (view.value!=='grid') params.set('view',view.value);
-  if (hourInput.value!=='18') params.set('hour',hourInput.value);
+  if (hour!==18) params.set('hour',String(hour));
   const url=new URL(location.href);url.search=params.toString();
   history.replaceState(null,'',url);
   byId('opt-url').value=url.href;
@@ -92,21 +107,11 @@ function updateCards(){
   byId('opt-results').replaceChildren(...cards);
   byId('opt-target').textContent='Daily demand is '+num.format(results.grid.demand)+' kWh. The target is full supply in every scheduled hour, including overnight cold storage.';
 }
-function updateTable(){
-  const rows=results.grid.hours.map((grid,h)=>{
-    const row=el('tr'),header=el('th',clock(h));header.scope='row';row.append(header);
-    for(const value of [grid.demand,grid.supplied,results.diesel.hours[h].supplied,results.solar.hours[h].supplied,results.solar.hours[h].charge])
-      row.append(el('td',num.format(value)));
-    return row;
-  });
-  byId('opt-hours').replaceChildren(...rows);
-}
 const statusNames={working:'fully supplied',partial:'partly supplied',paused:'without power',closed:'off shift'};
 function visit() {
-  const key=view.value,h=Number(hourInput.value);
+  const key=view.value,h=hour;
   const slot=results[key].hours[h];
   byId('opt-time').textContent=clock(h);
-  hourInput.setAttribute('aria-valuetext',clock(h)+' local time');
   byId('opt-supply-detail').textContent=num.format(slot.supplied)+' of '+num.format(slot.demand)+' kWh delivered from '+clock(h)+' to '+clock(h+1)+'.'+
     (key==='solar'?' Battery at hour end: '+num.format(slot.charge)+' of '+num.format(settings.storage)+' usable kWh.':'');
   const labels=[...traders,{key:'ice',name:'Ice making'}].map(t=>el('li',t.name+' · '+statusNames[slot.status[t.key]]));
@@ -114,7 +119,8 @@ function visit() {
 }
 function render() {
   results=compare(settings);
-  updateCards();updateTable();visit();syncLink();
+  workbench.showScenario(settings,results,hour);
+  updateCards();visit();syncLink();
 }
 function apply() {
   if (!form.reportValidity()) return false;
@@ -129,11 +135,10 @@ form.addEventListener('submit',event=>{
 });
 form.addEventListener('input',()=>{byId('opt-feedback').textContent='Apply the edited assumptions to update the comparison.';});
 byId('opt-reset').addEventListener('click',()=>{
-  settings={...defaults,ice:'evening'};restoreFields();view.value='grid';hourInput.value='18';render();
+  settings={...defaults,ice:'evening'};restoreFields();view.value='grid';hour=18;render();
   byId('opt-feedback').textContent='Starting values restored.';
 });
-for (const [control,event] of [[view,'change'],[hourInput,'input']])
-  control.addEventListener(event,()=>{visit();syncLink();});
+view.addEventListener('change',()=>{visit();syncLink();});
 byId('opt-share').addEventListener('click',async()=>{
   if (!apply()) {byId('opt-assumptions').open=true;form.reportValidity();return;}
   const input=byId('opt-url');

@@ -1,13 +1,79 @@
 <!doctype html>
 <html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#173f34"><title>Three ways to power a market | PowerLens Solutions Lab</title>
+<meta name="theme-color" content="#091321"><title>Three ways to power a market | PowerLens Solutions Lab</title>
 <meta name="description" content="Compare grid improvement, diesel generation and solar storage for the same hourly market demand, including service gaps, equipment finance and who pays.">
 <link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/market-power-options.html">
-<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/market-options.css">
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/market-options.css"><link rel="stylesheet" href="/solutions-workbench.css">
 <script defer src="/shell.js"></script><script type="module" src="/market-options-ui.mjs"></script></head>
 <body><main id="content" class="pl-wrap pl-page opt">
-<header class="pl-pagehead"><a class="pl-eyebrow" href="/solutions.html">PowerLens Solutions Lab</a><h1>Three ways to power a market</h1>
-<p class="pl-deck">Give the cold room, barber, tailor and evening stalls the same working day. Which hours can grid improvement, diesel and solar with a battery actually cover?</p></header>
+<section class="lab-workbench" aria-labelledby="lab-title">
+  <header class="lab-intro">
+    <div class="lab-kicker"><a href="/solutions.html">Solutions Lab</a><span>Power supply comparison</span></div>
+    <h1 id="lab-title">Three ways to power a market</h1>
+    <p>Compare the cost and hours of supply for one illustrative working day in Yenagoa.</p>
+  </header>
+  <div class="lab-layout">
+    <form id="lab-assumptions" class="lab-panel lab-inputs" hidden>
+      <h2>Change assumptions</h2>
+      <label for="lab-load">Daily electricity demand</label>
+      <select id="lab-load"></select>
+      <label for="lab-fuel">Diesel price</label>
+      <select id="lab-fuel"></select>
+      <label for="lab-duration">Grid supply window</label>
+      <select id="lab-duration"></select>
+      <button type="submit">Update comparison</button>
+      <p class="lab-feedback" role="status" id="lab-feedback"></p>
+    </form>
+    <div class="lab-comparison">
+      <div class="lab-panel lab-time" hidden>
+        <div class="lab-time-head"><h2><label for="lab-hour">Hourly supply</label></h2><a href="#lab-table" id="lab-view-all">View all 24 hours</a></div>
+        <div class="lab-range">
+          <input type="range" id="lab-hour" min="0" max="23" step="1" value="18" aria-describedby="lab-time-note">
+          <output id="lab-clock" for="lab-hour">18:00</output>
+        </div>
+        <div class="lab-scale" aria-hidden="true"><span>00:00</span><span>12:00</span><span>23:00</span></div>
+        <p id="lab-time-note" class="lab-sr">Select the start of a one-hour interval in Nigeria.</p>
+      </div>
+      <div class="lab-cards">
+        <article class="lab-card" data-option="grid">
+          <img src="/assets/grid-dark/lab-switchgear.webp" width="345" height="219" alt="" decoding="async">
+          <div class="lab-card-body"><h3>Grid</h3><dl>
+            <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Full</dd></div>
+            <div><dt>Energy supplied</dt><dd data-result="energy">4.95 kWh</dd></div>
+            <div><dt>Market cost / day</dt><dd data-result="cost">₦8,243</dd></div>
+          </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 16 of 24 hours</p></div>
+        </article>
+        <article class="lab-card" data-option="diesel">
+          <img src="/assets/grid-dark/lab-generator.webp" width="357" height="219" alt="" decoding="async">
+          <div class="lab-card-body"><h3>Diesel</h3><dl>
+            <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Partial</dd></div>
+            <div><dt>Energy supplied</dt><dd data-result="energy">4 kWh</dd></div>
+            <div><dt>Market cost / day</dt><dd data-result="cost">₦19,779</dd></div>
+          </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 22 of 24 hours</p></div>
+        </article>
+        <article class="lab-card" data-option="solar">
+          <img src="/assets/grid-dark/lab-storage.webp" width="363" height="219" alt="" decoding="async">
+          <div class="lab-card-body"><h3>Solar + storage</h3><dl>
+            <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Partial</dd></div>
+            <div><dt>Energy supplied</dt><dd data-result="energy">3.4 kWh</dd></div>
+            <div><dt>Market cost / day</dt><dd data-result="cost">₦2,420</dd></div>
+          </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 11 of 24 hours</p></div>
+        </article>
+      </div>
+      <div class="lab-caption"><p id="lab-demand" aria-live="polite">From 18:00 to 19:00, these loads need 4.95 kWh.</p><ul class="lab-key" aria-label="Timeline legend"><li><i data-state="full"></i>Full</li><li><i data-state="partial"></i>Partial</li><li><i data-state="off"></i>Off</li></ul></div>
+    </div>
+  </div>
+  <div class="lab-notes">
+    <p>Each strip shows 24 one-hour intervals. The daily cost is the market’s annualised equipment and running costs divided by 365. Equipment images are illustrations.</p>
+    <a id="lab-details-link" href="/market-power-options.html">Full model and cost breakdown</a>
+  </div>
+  <noscript><p>The cards show the starting scenario at 18:00. Enable JavaScript to change the inputs and explore all 24 hours.</p></noscript>
+  <details class="lab-table" id="lab-table" hidden><summary>Hourly energy table</summary>
+    <div class="lab-scroll" role="region" aria-label="Hourly energy comparison" tabindex="0"><table><caption>Demand, energy supplied and battery balance for each one-hour interval (kWh)</caption>
+      <thead><tr><th scope="col">Hour</th><th scope="col">Demand</th><th scope="col">Grid</th><th scope="col">Diesel</th><th scope="col">Solar + storage</th><th scope="col">Battery at hour end</th></tr></thead><tbody id="lab-hours"></tbody></table></div>
+  </details>
+</section>
+
 <noscript><section><h2>The starting comparison</h2><p>For the same 44.55 kWh market day, improved grid supply meets the full load in 16 hours, diesel in 22 and solar with storage in 11. Approximate annual market costs are ₦3.01 million, ₦7.22 million and ₦0.88 million respectively. Enable JavaScript to change the assumptions or inspect each hour.</p></section></noscript>
 <div id="opt-app" hidden>
 <form id="opt-form"><details id="opt-assumptions"><summary>Change the load, supply and prices</summary>
@@ -16,13 +82,13 @@
 <p id="opt-target"></p></div><button type="button" id="opt-share">Copy scenario link</button></div>
 <p id="opt-feedback" role="status"></p><input type="text" readonly id="opt-url" aria-label="Scenario link to copy" hidden>
 <div class="opt-results" id="opt-results"></div></section>
-<section aria-labelledby="opt-visit"><h2 id="opt-visit">Power supply by hour</h2>
+<section aria-labelledby="opt-visit"><h2 id="opt-visit">Which activities have power?</h2>
 <div class="opt-visit">
 <div class="opt-hour"><label for="opt-supply">Supply arrangement</label><select id="opt-supply"><option value="grid">Improved grid</option><option value="diesel">Diesel generator</option><option value="solar">Solar and storage</option></select>
-<label for="opt-hour">Hour in Nigeria <output id="opt-time" for="opt-hour">18:00</output></label><input type="range" id="opt-hour" min="0" max="23" value="18" step="1">
+<p>Selected interval starts at <strong id="opt-time">18:00</strong>. <a href="#lab-hour">Change the hour</a>.</p>
 </div><div class="opt-hour opt-breakdown"><p id="opt-supply-detail"></p><ul id="opt-traders"></ul></div></div>
 <p><a href="/market.html">Set a daily power plan for the market</a></p></section>
-<details><summary>Inspect all 24 hours</summary><div class="opt-scroll" role="region" aria-label="Scrollable hourly energy table" tabindex="0"><table><caption>Energy needed and supplied in each one-hour interval</caption><thead><tr><th scope="col">Hour</th><th scope="col">Load (kWh)</th><th scope="col">Grid (kWh)</th><th scope="col">Diesel (kWh)</th><th scope="col">Solar + battery (kWh)</th><th scope="col">Battery at hour end (kWh)</th></tr></thead><tbody id="opt-hours"></tbody></table></div></details></div>
+</div>
 <section class="opt-method"><h2>Where the figures come from</h2>
 <p>The comparison uses a fictional waterside market in Yenagoa. Cold storage uses 0.75 kW around the clock. The barber uses 0.55 kW from 10:00–21:00, the tailor 0.8 kW from 08:00–19:00 and the stalls 1.2 kW from 16:00–23:00. Each of two ice-making hours adds 1.65 kW. The same load and schedule apply to all three options. <a href="/market.html">Explore the daily power plan</a>.</p>
 <p id="tariff-evidence">The starting grid tariff of ₦209.50/kWh is a historical reference for Abuja Electricity Distribution Plc’s Band A non-maximum-demand class, effective 1 July 2025. Enter the tariff on the relevant local bill. The supply window is an independent scenario assumption. <a href="https://nerc.gov.ng/wp-content/uploads/2025/08/AEDC_July_2025_059.pdf#page=4">NERC July 2025 AEDC order, Table 2</a>.</p>

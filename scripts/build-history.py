@@ -11,6 +11,12 @@ DIST = ROOT / "dist"
 ORIGIN = "https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site"
 TRACKS = ("Policy", "Finance", "Infrastructure", "Service")
 CHAPTER_DIR = DIST / "history"
+ZUNGERU_MILESTONES = {
+    "zungeru-contract": ("Construction agreement", "zungeru-construction.webp"),
+    "zungeru-concession": ("Operating concession", "zungeru-concession.webp"),
+    "zungeru-grid": ("First grid export", "zungeru-export.webp"),
+}
+RAIL_SCRIPT = '<script defer src="/history/milestones.js"></script>'
 
 
 def anchor(url, label, extra=""):
@@ -47,7 +53,7 @@ def wrapper(url, title, desc, body):
 <html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{htitle} | PowerLens History</title><meta name="description" content="{descr}"><link rel="canonical" href="{ORIGIN}{url}">
 <meta name="theme-color" content="#173f34"><meta property="og:title" content="{htitle}"><meta property="og:description" content="{descr}">
-<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/history/chapters.css"><script defer src="/shell.js"></script></head>
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/history/chapters.css"><script defer src="/shell.js"></script>{RAIL_SCRIPT if 'data-milestone-rail' in body else ''}</head>
 <body data-page="history-chapter"><noscript><nav><a href="/">Overview</a> · <a href="/history.html">PowerLens History</a> · <a href="/library.html">Library</a></nav></noscript>
 <main class="pl-wrap pl-page hy-page" id="content">{body}</main></body></html>'''
 
@@ -113,16 +119,51 @@ def chapter_body(ch, data, access, project):
 <p class="hy-links">{chapter_sources} · {anchor(correction,"Suggest a correction")}</p>'''
 
 
-def project_body(project, data):
-    chapters = {ch["id"]:ch for ch in data["chapters"]}
-    stages = []
+def project_records(project, data):
+    chapters = {ch["id"]: ch for ch in data["chapters"]}
     for row in project["stages"]:
         ch = chapters[row["chapter"]]
         rec = next(r for r in ch["records"] if r["id"] == row["record"])
+        yield ch, rec, data["sources"][rec["source"]]
+
+
+def milestone_rail(project, data):
+    tabs = []
+    panels = []
+    for chapter, record, source in project_records(project, data):
+        key = record["id"]
+        if key not in ZUNGERU_MILESTONES:
+            continue
+        label, art = ZUNGERU_MILESTONES[key]
+        date = escape(record["date"])
+        panel_id = f"milestone-{key}"
+        tabs.append(f'''<a class="hy-milestone" id="select-{key}" href="#{panel_id}">
+<img src="/history/{art}" alt="" width="510" height="377" decoding="async">
+<span class="hy-marker" aria-hidden="true"></span><strong>{label}</strong><span class="hy-when">{date}</span></a>''')
+        panels.append(f'''<article class="hy-milestone-panel" id="{panel_id}">
+<div class="hy-milestone-evidence"><p class="hy-small">{date} · {anchor(record["url"], chapter["name"])}</p>
+<h2>{label}</h2><p>{escape(record["body"])}</p></div>
+<div class="hy-milestone-source"><p class="hy-doc-org">{escape(source["publisher"])}</p>
+<p>{escape(source["title"])} · {escape(source["date"])}</p>
+{anchor(source["url"], "Read the source", ' class="hy-source-action" aria-label="Read the source for ' + label.lower() + '"')}</div></article>''')
+    return f'''<section class="hy-visual" aria-labelledby="hy-project-title" data-milestone-rail>
+<header class="hy-feature-heading"><p class="pl-eyebrow">PowerLens History <span>· Niger State</span></p>
+<h1 id="hy-project-title">{escape(project["title"])}</h1></header>
+<div class="hy-rail" aria-label="Zungeru project milestones">{"".join(tabs)}</div>
+<p class="hy-art-credit">AI-generated hydroelectric illustrations for PowerLens</p>
+<div class="hy-milestone-panels">{"".join(panels)}</div></section>'''
+
+
+def project_body(project, data):
+    stages = []
+    for ch, rec, source in project_records(project, data):
+        if rec["id"] in ZUNGERU_MILESTONES:
+            continue
         stages.append(f'''<li><span class="hy-stage-date">{escape(rec["date"])}<small>{anchor(rec["url"],ch["name"])}</small></span>
-        <div><p class="hy-small">{escape(rec["kind"])}</p><h2>{escape(rec["title"])}</h2><p>{escape(rec["body"])}</p>{source_line(data["sources"][rec["source"]])}</div></li>''')
+        <div><p class="hy-small">{escape(rec["kind"])}</p><h3>{escape(rec["title"])}</h3><p>{escape(rec["body"])}</p>{source_line(source)}</div></li>''')
     return f'''<p class="hy-crumb">{anchor("/history.html","PowerLens History")} / Project history</p>
-<header><p class="pl-eyebrow">Hydroelectricity · Niger State</p><h1>{escape(project["title"])}</h1><p class="pl-deck">{escape(project["intro"])}</p></header>
+{milestone_rail(project, data)}
+<h2 class="hy-further-title">Financing and generation</h2>
 <ol class="hy-trail">{"".join(stages)}</ol>
 <aside class="hy-gap"><h2>Where did the power go?</h2><p>The national grid connects customers in many states. Zungeru’s generation figures establish output at the plant. Local supply hours would need dated observations from a named feeder or customer. Final project expenditure would need reconciled payment records.</p><p>{anchor("/states/niger.html","Explore Niger State in the Atlas")}</p></aside>
 {chapter_nav(data["chapters"])}<p class="hy-links">{anchor("/data/history-records.json","Download the project and chapter records (JSON)", " download")} · {anchor("/corrections.html?" + urlencode({"page":project["url"],"claim":project["title"]}),"Suggest a correction")}</p>'''
@@ -138,21 +179,24 @@ def update_hub(data):
             links = "".join(f'<li><span>{escape(rec["date"])}</span> {anchor(rec["url"],rec["title"])}</li>' for rec in records)
             entries.append(f'<li><strong>{escape(ch["name"])}</strong><ul>{links}</ul></li>')
         tracks.append(f'<details name="hy-theme"><summary>{track}</summary><ol>{"".join(entries)}</ol></details>')
-    panel = f'''<!--history-chapters:start--><section class="hy-hub" aria-labelledby="hy-chapter-title"><h2 id="hy-chapter-title">Read by administration</h2>
-{chapter_nav(data["chapters"])}{project_link(project)}
+    panel = f'''<!--history-chapters:start-->{milestone_rail(project, data)}
+<p class="hy-full-project">{anchor(project["url"], "Explore Zungeru’s financing and generation records")}</p>
+<section class="hy-hub" aria-labelledby="hy-chapter-title"><h2 id="hy-chapter-title">Read by administration</h2>
+{chapter_nav(data["chapters"])}
 <section class="hy-themes"><h2>Follow a theme across administrations</h2>{"".join(tracks)}</section></section>
 <h2 class="hy-timeline-head">Timeline of sector reforms</h2><!--history-chapters:end-->'''
     target = DIST / "history.html"
     html = target.read_text()
-    html = re.sub(r"<!--history-chapters:start-->.*?<!--history-chapters:end-->", "", html, flags=re.S)
-    before = '<div id="controls">'
-    if before not in html:
+    # The shared page generator provides the shell and the sector reform explorer.
+    # The History edition owns the featured story and archive above that explorer.
+    html, count = re.subn(r'(<main\b[^>]*>).*?(?=<div id="controls">)', lambda m: m[1] + panel, html, count=1, flags=re.S)
+    if count != 1:
         raise ValueError("History exploration controls missing")
-    html = html.replace(before, panel + before, 1)
     css = '<link rel="stylesheet" href="/history/chapters.css">'
     if css not in html:
         html = html.replace("</head>", css + "</head>", 1)
-    html = html.replace('<div class="pl-eyebrow">History of reform</div>', '<div class="pl-eyebrow">PowerLens History</div>', 1)
+    if RAIL_SCRIPT not in html:
+        html = html.replace("</head>", RAIL_SCRIPT + "</head>", 1)
     target.write_text(html)
 
 

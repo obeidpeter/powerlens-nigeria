@@ -58,6 +58,14 @@ def main():
         url = path + "#" + stage["record"]
         assert url in trail.links and project["url"] in pages[path].links
         assert stage["record"] in pages[path].ids
+    for key in ("zungeru-contract", "zungeru-concession", "zungeru-grid"):
+        record = next(r for ch in chapters for r in ch["records"] if r["id"] == key)
+        for page in (trail, hub):
+            assert "select-" + key in page.ids
+            anchor = "milestone-" + key
+            assert anchor in page.ids and "#" + anchor in page.links
+            assert data["sources"][record["source"]]["url"] in page.links
+            assert record["body"] in page.text
     for page in (hub, trail, *pages.values()):
         for link in page.links:
             parsed = urlsplit(link)

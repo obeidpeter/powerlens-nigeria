@@ -1,0 +1,53 @@
+<section class="media-edition" aria-labelledby="released-heading" id="featured-recording">
+  <header class="edition-intro">
+    <div class="edition-kicker"><a href="/media.html">PowerLens Media</a><span>Film &amp; podcast</span></div>
+    <h1 id="released-heading">{{TITLE}}</h1>
+    <p class="edition-meta">1 December 2026 <span>·</span> {{DURATION}} <span>·</span> English with captions</p>
+  </header>
+  <div class="recording-layout">
+    <figure class="recording-screen">
+      <video class="recording-film" controls playsinline preload="none" width="960" height="540" poster="/media/metering-illustration.webp" aria-label="Watch the captioned metering film">
+        <source src="{{URL}}.mp4" type="video/mp4">
+        <track kind="captions" srclang="en" label="English" src="{{URL}}.vtt">
+        <a href="{{URL}}.mp4">Download the captioned film</a>
+      </video>
+      <figcaption>Cover illustration <span>·</span> Original PowerLens data film</figcaption>
+    </figure>
+    <aside class="recording-audio" id="listen" aria-labelledby="listen-heading">
+      <h2 id="listen-heading">Listen to the podcast</h2>
+      <p>The film’s narration in audio.</p>
+      <audio controls preload="none" aria-label="Play the companion podcast"><source src="{{URL}}.mp3" type="audio/mpeg"><a href="{{URL}}.mp3">Download the podcast</a></audio>
+      <div class="audio-controls" hidden>
+        <div class="audio-wave">
+          <img aria-hidden="true" alt="" src="/media/metering-wave.webp" width="560" height="82">
+          <input id="audio-position" type="range" min="0" max="{{SECONDS}}" step=".1" value="0" aria-label="Podcast position" aria-valuetext="0:00 of {{DURATION}}">
+        </div>
+        <div class="audio-clock"><span id="audio-elapsed">0:00</span><span>{{DURATION}}</span></div>
+        <button class="audio-toggle" id="audio-toggle" type="button"><span aria-hidden="true" class="audio-icon"></span><span>Play audio</span></button>
+      </div>
+      <p class="recording-links"><a href="{{URL}}.mp3" download>Download MP3</a><a href="/media/feed.xml">Podcast feed</a></p>
+    </aside>
+    <div class="recording-reader">
+      <nav class="recording-tabs" aria-label="Explore this recording"><a id="chapters-tab" href="#chapters">Chapters</a><a id="transcript-tab" href="#transcript">Transcript</a><a id="sources-tab" href="#sources">Sources</a></nav>
+      <section class="recording-panel" id="chapters" aria-labelledby="chapters-tab">
+        <h2>Chapters</h2><p class="recording-summary">{{SUMMARY}}</p>
+        <ol class="recording-chapters">{{CHAPTERS}}</ol>
+      </section>
+      <section class="recording-panel" id="transcript" aria-labelledby="transcript-tab">
+        <h2>Transcript</h2>
+        <div class="transcript-controls" hidden><label for="transcript-query">Find a passage</label><input id="transcript-query" type="search" placeholder="Search the transcript"><span id="transcript-count" role="status"></span></div>
+        <ol class="recording-passages">{{TRANSCRIPT}}</ol>
+        <p class="recording-links"><a href="{{URL}}.txt" download>Download transcript</a><a href="{{URL}}.vtt" download>Download timed captions</a></p>
+      </section>
+      <section class="recording-panel" id="sources" aria-labelledby="sources-tab">
+        <h2>Where the numbers come from</h2>
+        <p><a class="source-title" href="{{SOURCE}}">NERC metering factsheet for September and October 2026</a><br><span class="edition-meta">Nigerian Electricity Regulatory Commission · Published 26 November 2026</span></p>
+        <table class="recording-source-table"><caption>Active customers of reporting electricity distributors in Nigeria</caption><thead><tr><th scope="col">Measure</th><th scope="col">Sept. 2026</th><th scope="col">Oct. 2026</th></tr></thead><tbody><tr><th scope="row">Metered share at month-end</th><td>63.99%</td><td>64.69%</td></tr><tr><th scope="row">Additional customers metered during the month</th><td>162,455</td><td>144,694</td></tr></tbody></table>
+        <p>In October, 8,352,714 of 12,912,114 active customers had meters. Coverage rose by 0.70 percentage points while distributors metered 17,761 fewer additional customers than in September.</p>
+        <p class="edition-meta">Original script, charts and illustrations by PowerLens Nigeria. The narration uses a synthetic voice.</p>
+      </section>
+      <p class="edition-meta" role="status" id="chapter-status"></p>
+      <noscript><p>Use the timestamps to seek in the film or podcast.</p></noscript>
+    </div>
+  </div>
+</section>

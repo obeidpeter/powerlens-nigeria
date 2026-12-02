@@ -1,8 +1,8 @@
 const $ = id => document.getElementById(id);
 const svgNS='http://www.w3.org/2000/svg';
 const url = new URL(location.href);
-const palette = ['#cfe4d3','#9fcbb2','#72b091','#488b75','#24644f'];
-const binary = ['#e5e6dc','#326d59'];
+const palette = ['#15273a','#183749','#155062','#166c79','#208894'];
+const binary = ['#192e40','#247987'];
 const missing = 'url(#missing-hatch)';
 const percent = [0,20,40,60,80];
 const layers = {
@@ -36,7 +36,7 @@ const layerGroups = [
   ['Who distributes and regulates power?', ['disco','market']],
   ['What does the geography show?', ['pv','density','built','hamlet','terrain','night']]
 ];
-let dataset, states, sources, shapes, byId, selected, layer, compared, disco;
+let dataset, states, sources, shapes, byId, selected, peer, layer, compared, disco;
 let comparisonPinned = false;
 let terrain=null, terrainRequest=null;
 let view3d=false, angle=0, zoom=1, pan=[0,0], selectionSeq=0;
@@ -60,7 +60,7 @@ function value(s,l=layer){
 }
 function bin(v,limits){for(let i=limits.length-1;i>=0;i--)if(v>=limits[i])return i;return 0;}
 function fill(s){const v=value(s);if(layer==='night'||layer==='terrain')return 'transparent';if(v===null||v===undefined)return missing;
-  if(layer==='market') return v==='Transition confirmed'?'#32735d':'#e2a769';
+  if(layer==='market') return v==='Transition confirmed'?'#208894':'#bc8853';
   return layers[layer].limits?palette[bin(v,layers[layer].limits)]:binary[Number(v)];}
 function height(s){if(!view3d)return 0;const v=value(s);if(v===null||v===undefined)return 2;
   const d=layers[layer];if(d.key){const max=Math.max(...states.map(x=>value(x)||0));return max?55*v/max:0;}
@@ -103,22 +103,95 @@ function loadTerrain(){
 function sides(g,h){return rings(g).map(r=>{const segments=[];for(let i=1;i<r.length;i++){const a=projected(r[i-1]),b=projected(r[i]);segments.push('M'+coord(a)+'L'+coord(b)+'l0,'+-h+'L'+coord([a[0],a[1]-h])+'Z');}return segments.join('');}).join('');}
 function applyView(){const w=675/zoom,h=520/zoom;$('map').setAttribute('viewBox',[337.5+pan[0]-w/2,260+pan[1]-h/2,w,h].join(' '));}
 function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+function drawCoordinates(vp) {
+  const grid=tag('g', {class:'atlas-coordinate-grid', 'aria-hidden':'true','pointer-events':'none'});
+  for (let lon=4; lon<=14; lon+=2) {
+    const [x]=mapPoint([lon,14]);
+    grid.append(tag('line',{x1:x,y1:26,x2:x,y2:497}));
+    const label=tag('text',{x,y:18,'text-anchor':'middle'});
+    label.textContent=lon+'°E';
+    grid.append(label);
+  }
+  for (let lat=4; lat<=14; lat+=2) {
+    const [,y]=mapPoint([4,lat]);
+    grid.append(tag('line',{x1:38,y1:y,x2:637,y2:y}));
+    const label=tag('text',{x:6,y:y+3});
+    label.textContent=lat+'°N';
+    grid.append(label);
+  }
+  vp.append(grid);
+}
+
+// Place each label inside its largest polygon, using a horizontal interior segment.
+const anchors=new Map();
+function stateAnchor(feature) {
+  const id=feature.properties.id;
+  if(anchors.has(id))return anchors.get(id);
+  const area=ring=>Math.abs(ring.slice(1).reduce((sum,p,i)=>sum+ring[i][0]*p[1]-p[0]*ring[i][1],0));
+  const polygons=feature.geometry.type==='Polygon'?[feature.geometry.coordinates]:feature.geometry.coordinates;
+  const ring=polygons.map(poly=>poly[0]).sort((a,b)=>area(b)-area(a))[0];
+  const latitudes=ring.map(p=>p[1]);
+  const lat=(Math.min(...latitudes)+Math.max(...latitudes))/2;
+  const crossings=[];
+  for(let i=1;i<ring.length;i++) {
+    const [x1,y1]=ring[i-1], [x2,y2]=ring[i];
+    if((y1>lat)!==(y2>lat))crossings.push(x1+(lat-y1)*(x2-x1)/(y2-y1));
+  }
+  crossings.sort((a,b)=>a-b);
+  let width=-1, lon=ring[0][0];
+  for(let i=1;i<crossings.length;i+=2) {
+    const span=crossings[i]-crossings[i-1];
+    if(span>width){width=span;lon=(crossings[i]+crossings[i-1])/2;}
+  }
+  anchors.set(id,[lon,lat]);
+  return [lon,lat];
+}
+
+function drawPairMarkers(vp) {
+  const markers=tag('g', {class:'atlas-state-markers','aria-hidden':'true','pointer-events':'none'});
+  const boxes=[];
+  for(const id of [selected,peer]) {
+    const state=byId.get(id),feature=shapes.features.find(f=>f.properties.id===id);
+    const [x,y]=mapPoint(stateAnchor(feature));
+    const label=name(state),w=Math.max(52,label.length*7+20),h=24;
+    const slots=[[x+15,y-32],[x+15,y+10],[x-w-15,y-32],[x-w-15,y+10]];
+    const [left,top]=slots.find(([left,top])=>left>0&&left+w<675&&top>0&&top+h<520&&
+      boxes.every(b=>left>b.x+b.w+2||left+w+2<b.x||top>b.y+b.h+2||top+h+2<b.y))||slots[0];
+    boxes.push({x:left,y:top,w,h});
+    const group=tag('g', {class:id===selected?'primary-marker':'peer-marker'});
+    group.append(tag('line',{x1:x,y1:y,x2:left>x?left:left+w,y2:top+h/2}),
+      tag('circle',{cx:x,cy:y,r:3.7}),tag('rect',{x:left,y:top,width:w,height:h,rx:3}));
+    const text=tag('text',{x:left+w/2,y:top+16,'text-anchor':'middle'});
+    text.textContent=label;
+    group.append(text);
+    markers.append(group);
+  }
+  vp.append(markers);
+}
 function drawMap(){
   const vp=$('viewport');vp.replaceChildren();
+  if(!view3d)drawCoordinates(vp);
   if(layer==='terrain'){if(terrain)drawTerrain(vp);else loadTerrain();}
   if(layer==='night'){const b=dataset.night_extent;const [x,y]=mapPoint([b[0],b[3]]),[ex,ey]=mapPoint([b[2],b[1]]);const image=tag('image',{href:'/data/atlas-night-'+$('night-year').value+'.png',x,y,width:ex-x,height:ey-y,preserveAspectRatio:'none'});vp.append(image);}
   const ordered=shapes.features.map(f=>{const s=byId.get(f.properties.id);const r=rings(f.geometry)[0];const center=r[Math.floor(r.length/2)];return {f,s,sort:projected(center)[1]};});
   if(view3d)ordered.sort((a,b)=>a.sort-b.sort);
   for(const {f,s} of ordered){const z=height(s),g=tag('g');g.dataset.state=s.id;
-    if(view3d&&layer!=='terrain')g.append(tag('path',{d:sides(f.geometry,z),fill:'#72897e',stroke:'none','pointer-events':'none'}));
-    const shape=tag('path',{d:layer==='terrain'?terrainOutline(f.geometry):outline(f.geometry,z),fill:fill(s),class:'map-state'+(s.id===selected?' selected':''),'fill-rule':'evenodd',tabindex:'0',role:'button','aria-label':'Open '+name(s)+' profile','aria-pressed':s.id===selected});
-    if(layer==='terrain')shape.style.stroke=s.id===selected?'#aa4517':'#617c69';
-    if(layer==='night')shape.style.stroke=s.id===selected?'#ffa24f':'#a7c4b5';
+    if(view3d&&layer!=='terrain')g.append(tag('path',{d:sides(f.geometry,z),fill:'#253f50',stroke:'none','pointer-events':'none'}));
+    const shape=tag('path',{d:layer==='terrain'?terrainOutline(f.geometry):outline(f.geometry,z),fill:fill(s),class:'map-state'+(s.id===selected?' selected':s.id===peer?' peer':''),'fill-rule':'evenodd',tabindex:'0',role:'button','aria-label':'Open '+name(s)+' profile','aria-pressed':s.id===selected});
+    if(layer==='terrain'&&s.id!==selected&&s.id!==peer)shape.style.stroke='#617c69';
+    if(layer==='night'&&s.id!==selected&&s.id!==peer)shape.style.stroke='#a7c4b5';
     const title=tag('title');title.textContent=name(s);shape.append(title);g.append(shape);
     shape.addEventListener('click',()=>{if(performance.now()>=suppressClickUntil)choose(s.id);});
     shape.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(s.id);const node=$('viewport').querySelector('[data-state="'+s.id+'"] [role="button"]');node?.focus();}});
     vp.append(g);}
-  if(!view3d&&$('lga').checked)for(const f of localShapes){const p=tag('path',{d:outline(f.geometry),fill:'none',stroke:layer==='night'?'#e3c8a1':'#314e46','stroke-width':.72,'vector-effect':'non-scaling-stroke','pointer-events':'none'});vp.append(p);}
+  if(!view3d&&layer==='member'){
+    // The image spans 2–15°E and 4–14°N in the map's geographic projection.
+    const [x,y]=mapPoint([2,14]);
+    vp.append(tag('image',{href:'/data/atlas-relief-wash.webp',x,y,width:624,height:460,
+      preserveAspectRatio:'none','pointer-events':'none','aria-hidden':'true'}));
+  }
+  if(!view3d&&$('lga').checked)for(const f of localShapes){const p=tag('path',{d:outline(f.geometry),fill:'none',stroke:layer==='night'?'#e3c8a1':'#9db7c8','stroke-width':.72,'vector-effect':'non-scaling-stroke','pointer-events':'none'});vp.append(p);}
+  if(!view3d)drawPairMarkers(vp);
   applyView();
 }
 function legend(){
@@ -126,15 +199,16 @@ function legend(){
   const l=$('legend');l.replaceChildren();let items=[];
   if(d.limits)items=d.limits.map((v,i)=>[palette[i],i===0&&layer==='pv'?'Below '+num(d.limits[1]):d.limits[i+1]!==undefined?num(v)+'–<'+num(d.limits[i+1]):num(v)+'+']);
   else if(layer==='terrain')items=[['#dbe9d0','Below 200 m'],['#b8d3a5','200–<400 m'],['#87b18f','400–<800 m'],['#5e927d','800–<1,200 m'],['#376e67','1,200+ m']];
-  else if(layer==='market')items=[['#32735d','Transition confirmed'],['#e2a769','Order published'],['#cecec2','Status unverified']];
+  else if(layer==='market')items=[['#208894','Transition confirmed'],['#bc8853','Order published'],[missing,'Status unverified']];
   else if(layer!=='night')items=[[binary[1],layer==='disco'?'State overlap':'Documented here'],[binary[0],'No entry in reviewed source']];
-  if(d.key&&states.some(s=>value(s)==null))items.push(['#cecec2','Limited / unavailable']);
-  items.forEach(([color,t])=>{const span=el('span'),i=el('i');i.style.background=color;span.append(i,t);l.append(span);});
+  if(d.key&&states.some(s=>value(s)==null))items.push([missing,'Limited / unavailable']);
+  items.forEach(([color,t])=>{const span=el('span'),i=el('i');if(color===missing)i.className='atlas-hatch';else i.style.background=color;span.append(i,t+(d.unit==='%'&&color!==missing?'%':''));l.append(span);});
   const projectSources=[...new Set(states.flatMap(s=>s.projects.filter(p=>p.layer===layer).map(p=>p.source)))];
   const note=$('layer-note');note.replaceChildren(document.createTextNode(d.note+' '));
   if(projectSources.length>1){
     for(const [i,id] of projectSources.entries()){if(i)note.append(' · ');note.append(sourceLink(id,sources.get(id).title));}
   }else{note.append(sourceLink(projectSources[0]||d.source,'Source'));}
+  if(!view3d&&layer==='member')note.append(' Background relief: ',sourceLink('terrain','NOAA ETOPO1'),'.');
   if(view3d&&layer!=='terrain')$('layer-note').append(' Height represents the selected indicator within this layer. It does not represent elevation.');
 }
 function selectedEvidence(s){
@@ -215,7 +289,7 @@ function preview(s){
 }
 function updateURL(){
   const query=url.searchParams;
-  query.set('state',selected);query.set('layer',layer);
+  query.set('state',selected);query.set('layer',layer);query.set('peer',peer);
   if(comparisonPinned) query.set('compare',compared.join(','));
   else query.delete('compare');
   for(const [key,v] of [
@@ -239,8 +313,10 @@ async function localBounds(){
 function notice(msg){$('atlas-status').textContent=msg;}
 function choose(id){
   if(!byId.has(id))return;
+  if (id===peer) peer=selected;
   selected=id;
   $('state').value=id;
+  renderPair();
   if(!comparisonPinned) compared=[id];
   compare();
   preview(byId.get(id));
@@ -293,7 +369,50 @@ function compare(){
       row.append(td);}
     body.append(row);}table.append(body);$('comparison-table').replaceChildren(table);updateURL();
 }
+function pairRow(parent, state, headline, description, href, linkText) {
+  const row=el('div',undefined,'atlas-pair-row');
+  row.append(el('strong',name(state)),el('b',headline));
+  if(description)row.append(el('span',description));
+  if(href)row.append(link(linkText,href));
+  parent.append(row);
+}
+function renderPair() {
+  const menu=$('pair-state');
+  options(menu,states.filter(s=>s.id!==selected).map(s=>[s.id,name(s)]));
+  menu.value=peer;
+  const access=$('pair-access'),survey=$('pair-survey'),projects=$('pair-projects'),profiles=$('pair-profiles');
+  for(const section of [access,survey,projects,profiles])section.replaceChildren();
+  access.append(el('p','Share of people whose household reported having electricity.'));
+  for(const id of [selected,peer]) {
+    const state=byId.get(id),base='/states/'+id+'.html';
+    const scope=state.partial?'Seven LGAs only. A statewide percentage is unavailable.':null;
+    pairRow(access,state,state.partial?'Partial sample':num(state.member_access_pct,1)+'%',scope);
+    const pilot=state.pilot_grid_pct==null?'Outside the 2024 NBS sample':'Included in the 2024 NBS sample';
+    pairRow(survey,state,state.partial?'2021 MICS · seven LGAs':'2021 MICS · state covered',pilot,
+      base+'#coverage','See indicator coverage');
+    const count=state.projects.length+state.selected_plants.length;
+    pairRow(projects,state,count+' reviewed '+(count===1?'record':'records'),count
+      ?'Dated milestones and plant listings.':'No entry in the reviewed inventory.',
+      base+'#projects','See project evidence');
+    const profile=link(name(state)+' profile',base);
+    profile.className='atlas-profile-link';
+    profiles.append(profile);
+  }
+  access.append(sourceLink('mics','NBS / UNICEF survey'));
+  survey.append(sourceLink('pilot','NBS residential energy survey'));
+  projects.append(el('p','Counts refer to records. One project can appear at several stages.'));
+}
 function bind(){
+  $('pair-state').onchange=()=>{
+    peer=$('pair-state').value;
+    renderPair();drawMap();updateURL();
+    notice('Comparing '+name(byId.get(selected))+' and '+name(byId.get(peer))+'.');
+  };
+  $('pair-table').onclick=()=>{
+    compared=[selected,peer];
+    comparisonPinned=true;
+    compare();
+  };
   $('state').onchange=()=>choose($('state').value);
   $('state-search').onsubmit=e=>{e.preventDefault();const q=$('state-query').value.trim().toLowerCase();
     const found=states.find(s=>s.name.toLowerCase()===q||s.id===q||(s.id==='fct'&&['abuja','fct · abuja','fct abuja'].includes(q)));
@@ -353,10 +472,25 @@ function bindCompactTools(){
     return {control,anchor};
   });
   const sharing=$('share-view').closest('.atlas-share');
+  const compactPair=$('compact-pair');
+  const pickerParts=[$('pair-heading'),$('pair-pickers')].map(part=>{
+    const origin=document.createComment('Desktop state picker position');
+    part.before(origin);
+    return {part,origin};
+  });
   function arrange(){
     const focused=document.activeElement;
     if(query.matches&&tools.some(({control})=>control.contains(focused)))disclosure.open=true;
     if(!query.matches&&(focused===disclosure.querySelector('summary')||focused===$('selection-summary')))$('state').focus({preventScroll:true});
+    compactPair.hidden=!query.matches;
+    for(const {part,origin} of pickerParts){
+      if(query.matches)compactPair.append(part);
+      else origin.after(part);
+    }
+    if(pickerParts.some(({part})=>part.contains(focused)))focused.focus({preventScroll:true});
+    const desktop=$('desktop-map-tools');
+    if(!query.matches&&tools.some(({control,anchor})=>control.contains(focused)&&desktop.contains(anchor)))desktop.open=true;
+    desktop.hidden=query.matches;
     disclosure.hidden=!query.matches;
     $('selection-summary').hidden=!query.matches;
     for(const {control,anchor} of tools){
@@ -388,7 +522,8 @@ async function start(){
     if(valid(choice))return choice;
     ignored.push(key);return fallback;
   }
-  selected=read('state',id=>byId.has(id),'fct');
+  selected=read('state',id=>byId.has(id),'lagos');
+  peer=read('peer',id=>byId.has(id)&&id!==selected,selected==='bayelsa'?'lagos':'bayelsa');
   layer=read('layer',id=>Object.hasOwn(layers,id),'member');
   const desired=query.has('compare')?query.get('compare').split(','):[];
   compared=[...new Set(desired.filter(id=>byId.has(id)))].slice(0,4);
@@ -418,6 +553,6 @@ async function start(){
   }
   const srcList=el('ul');for(const src of dataset.sources){const li=el('li');li.append(link(src.title,src.url),document.createTextNode(' · '+src.period+'. '+src.limitations));srcList.append(li);}$('source-notes').append(srcList);
   $('state-directory').replaceChildren(...states.map(s=>link(name(s),'/states/'+s.id+'.html')));
-  bind();controls();compare();
+  bind();renderPair();controls();compare();
 }
-start().catch(()=>{$('profile').replaceChildren(el('h2','Data could not load'),link('Open all state profiles in text','/states/'));notice('The interactive atlas could not load.');});
+start().catch(()=>{$('pair-access').replaceChildren(link('Browse state profiles in text','/states/'));$('profile').replaceChildren(el('h2','Data could not load'),link('Open all state profiles in text','/states/'));notice('The interactive atlas could not load.');});

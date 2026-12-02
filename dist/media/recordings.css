@@ -1,7 +1,74 @@
-.media-feature,.recording-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start;gap:clamp(1.2rem,3vw,3rem);margin:2rem 0}
-.media-feature{align-items:center;padding:clamp(1.1rem,3vw,2.2rem);background:var(--surface);border-block:1px solid var(--line)}
-.media-cover{display:block;background:var(--paper)}.media-cover img,.recording-film{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.media-feature h2{margin:.4rem 0}.media-feature h2>a{color:inherit}.recording-audio{padding:1.2rem 1.35rem;background:var(--surface);color:var(--ink)}.recording-audio h2{margin-top:0}.recording-audio audio{display:block;width:100%;max-width:32rem}.recording-audio h3{margin-bottom:.4rem}
-.recording-chapters{padding:0;margin:0;list-style:none}.recording-chapters li{border-top:1px solid var(--line)}.recording-chapters button{background:transparent;border:0;color:var(--ink);cursor:pointer;text-align:left;padding:.48rem .15rem;font:inherit;font-size:1rem;width:100%}.recording-chapters time{display:inline-block;margin-right:.55rem;font-variant-numeric:tabular-nums}
-.recording-chapters button:hover{background:var(--surface-raised)}.recording-chapters button:focus-visible{outline:2px solid currentColor}.recording-evidence,.recording-transcript{margin:2.6rem 0;max-width:48rem}.recording-evidence table{width:100%;border-collapse:collapse}.recording-evidence :is(th,td){padding:.6rem;text-align:left;border-bottom:1px solid var(--line)}.recording-evidence caption{text-align:left;margin-bottom:.6rem}
-@media(max-width:760px){.media-feature,.recording-layout{grid-template-columns:1fr}.media-feature .media-cover{max-width:36rem}.recording-evidence :is(th,td){padding:.4rem;font-size:.9rem}}
+.media-edition { --media-rule: #385066; --media-cyan: #50e6f2; margin-bottom: clamp(2rem,5vw,4rem); }
+.media-edition [hidden] { display:none !important; }
+.edition-intro { margin: 0 0 clamp(.9rem,2vw,1.65rem); }
+.edition-kicker, .edition-meta { display:flex; flex-wrap:wrap; align-items:baseline; gap:.5rem; color:var(--muted); }
+.edition-kicker { align-items:center; gap:.8rem; font-size:.9rem; }
+.edition-kicker a { color:var(--media-cyan); text-decoration:none; font:700 .95rem/1.2 var(--display); text-transform:uppercase; letter-spacing:.12em; }
+.edition-kicker span { padding-left:.8rem; border-left:1px solid var(--media-rule); }
+.edition-kicker a:hover { text-decoration:underline; }
+.edition-intro h1 { margin:.4rem 0 .45rem; font:700 clamp(2.25rem,5.6vw,5.25rem)/1.02 var(--display); letter-spacing:-.015em; text-wrap:balance; }
+.edition-meta { font-size:.88rem; margin:0; }
+.recording-layout { display:grid; grid-template-columns:minmax(0,2.45fr) minmax(14.8rem,1fr); grid-template-areas:"screen audio" "reader audio"; align-items:start; column-gap:clamp(1rem,2.4vw,2.4rem); }
+.recording-screen { grid-area:screen; margin:0; min-width:0; }
+.recording-film { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; background:#050b13; border:1px solid var(--media-rule); accent-color:var(--media-cyan); }
+.recording-screen figcaption { margin:.3rem 0; color:var(--muted); font-size:.79rem; }
+.recording-screen figcaption span { margin:0 .3rem; }
+.recording-audio { grid-area:audio; align-self:stretch; padding:clamp(.85rem,2vw,1.7rem) 0 0 clamp(1rem,2.4vw,2rem); border-left:1px solid var(--media-rule); min-width:0; scroll-margin-top:1.5rem; }
+.media-edition h2 { margin:0 0 .5rem; font:700 clamp(1.6rem,2.3vw,2.3rem)/1.08 var(--display); }
+.recording-audio>p { color:var(--muted); margin:.65rem 0; }
+.recording-audio audio { width:100%; margin:.5rem 0; }
+.audio-controls { margin:1.15rem 0; }
+.audio-wave { position:relative; width:100%; height:3.1rem; }
+.audio-wave img { width:100%; height:100%; object-fit:fill; }
+.audio-wave input { appearance:none; -webkit-appearance:none; position:absolute; inset:0; width:100%; height:100%; margin:0; background:transparent; border:0; cursor:pointer; }
+.audio-wave input::-webkit-slider-runnable-track { height:100%; background:transparent; }
+.audio-wave input::-webkit-slider-thumb { appearance:none; width:.22rem; height:100%; background:var(--media-cyan); border:0; }
+.audio-wave input::-moz-range-track { height:100%; background:transparent; border:0; }
+.audio-wave input::-moz-range-thumb { width:.22rem; height:100%; border:0; border-radius:0; background:var(--media-cyan); }
+.audio-clock { display:flex; justify-content:space-between; color:var(--muted); font-variant-numeric:tabular-nums; font-size:.85rem; }
+.audio-toggle { display:inline-flex; gap:.75rem; justify-content:center; align-items:center; min-height:44px; margin:.9rem 0 .2rem; padding:.55rem 1.1rem; background:var(--media-cyan); color:#071825; border:1px solid var(--media-cyan); border-radius:.2rem; font-weight:700; }
+.audio-toggle:hover { background:#aeffff; }
+.audio-icon { width:0; height:0; border-style:solid; border-width:.36rem 0 .36rem .57rem; border-color:transparent transparent transparent currentColor; }
+.audio-toggle[data-playing] .audio-icon { width:.56rem; height:.8rem; border-style:solid; border-width:0 .19rem; border-color:currentColor; }
+.recording-links { display:flex; flex-wrap:wrap; gap:.25rem 1rem; font-size:.9rem; }
+.recording-links a { padding:.3rem 0; }
+.recording-reader { grid-area:reader; min-width:0; }
+.recording-tabs { display:flex; border-bottom:1px solid var(--media-rule); gap:.65rem; }
+.recording-tabs a { color:var(--muted); border-bottom:.2rem solid transparent; text-decoration:none; padding:.6rem .4rem; margin-bottom:-1px; font-weight:550; }
+.recording-tabs a:hover, .recording-tabs a[aria-selected="true"] { color:var(--ink); border-bottom-color:var(--media-cyan); }
+.recording-panel { padding:1rem 0 0; scroll-margin-top:1.4rem; }
+.recording-panel p { max-width:68ch; }
+.recording-panel[role="tabpanel"]:not(#sources)>h2 { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.recording-summary { margin:0 0 .85rem; }
+.recording-chapters, .recording-passages { list-style:none; padding:0; margin:0; }
+.recording-chapters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:1.4rem; }
+.recording-chapters li, .recording-passages li { border-top:1px solid var(--media-rule); }
+.recording-chapters button, .recording-passages button { text-align:left; background:transparent; color:var(--ink); font:inherit; border:0; min-height:44px; }
+.recording-chapters button { display:flex; gap:.8rem; align-items:baseline; width:100%; padding:.65rem .15rem; }
+.recording-passages li { display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:1rem; }
+.recording-passages p { margin:.6rem 0; }
+.recording-passages button { padding:.5rem .1rem; }
+.recording-chapters time,.recording-passages time { font-size:.91rem; color:var(--media-cyan); font-variant-numeric:tabular-nums; }
+.recording-chapters [aria-current="time"], .recording-passages [aria-current="time"], .recording-chapters button:hover, .recording-passages button:hover { background:var(--surface-raised); }
+.transcript-controls { margin:0 0 1rem; display:flex; gap:.5rem .8rem; align-items:center; flex-wrap:wrap; }
+.transcript-controls input { min-width:0; max-width:100%; min-height:44px; background:var(--surface); color:var(--ink); border:1px solid var(--media-rule); padding:.4rem .65rem; }
+.transcript-controls span { font-size:.87rem; color:var(--muted); }
+.media-edition #chapter-status { margin-top:.4rem; }
+.recording-source-table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+.recording-source-table caption { text-align:left; font-size:.9rem; padding:.6rem 0; color:var(--muted); }
+.recording-source-table :is(th,td) { text-align:left; padding:.55rem .35rem; border-bottom:1px solid var(--media-rule); }
+.recording-source-table th { font-weight:600; }
+.recording-source-table thead { color:var(--media-cyan); }
+@media(max-width:46rem) {
+  .recording-layout { grid-template-columns:minmax(0,1fr); grid-template-areas:"screen" "audio" "reader"; }
+  .recording-audio { margin:.75rem 0; padding:1.1rem 0 .8rem; border-left:0; border-block:1px solid var(--media-rule); }
+  .audio-controls { max-width:28rem; margin:.65rem 0; }
+  .audio-wave { height:2.1rem; }
+  .recording-audio .recording-links { margin:0; }
+  .recording-chapters { grid-template-columns:1fr; }
+  .recording-tabs { gap:.2rem; }
+  .recording-tabs a { padding-inline:clamp(.35rem,2vw,.85rem); }
+  .recording-source-table { font-size:.89rem; }
+  .transcript-controls label { width:100%; }
+}
+@media print { .media-edition .recording-panel[hidden] { display:block !important; } }

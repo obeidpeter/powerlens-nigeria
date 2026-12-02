@@ -1,1 +1,68 @@
-<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#173f34"><title>The solutions lab | PowerLens Nigeria</title><meta name="description" content="Which investments fit a market, a hospital, an industrial cluster or an entire grid? Compare the options and the conditions each needs."><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/solutions.html"><meta property="og:title" content="The solutions lab"><meta property="og:description" content="Which investments fit a market, a hospital, an industrial cluster or an entire grid? Compare the options and the conditions each needs."><meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/grid-dark/solutions-lead.webp"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The solutions lab", "description": "Which investments fit a market, a hospital, an industrial cluster or an entire grid? Compare the options and the conditions each needs.", "url": "https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/solutions.html", "inLanguage": "en-NG"}</script><script defer src="/shell.js"></script><script defer src="/explore.js"></script><link rel="stylesheet" href="/flagship-leads.css"></head><body data-page="solutions"><noscript><nav><a href="/">Overview</a> · <a href="/library.html">Library</a> · <a href="/reports/">Research reports</a></nav></noscript><main id="content" class="pl-wrap pl-page"><div class="pl-flagship-lead"><div class="pl-pagehead"><div class="pl-eyebrow">Technology and policy</div><h1>The solutions lab</h1><p class="pl-deck">Which investments fit a market, a hospital, an industrial cluster or an entire grid? Compare the options and the conditions each needs.</p></div><figure class="pl-lead-art"><img src="/assets/grid-dark/solutions-lead.webp" alt="A modular battery installation for storing electricity." width="960" height="540" decoding="async"><figcaption>Illustration</figcaption></figure></div><nav class="story-related" aria-label="Related electricity stories and tools"><strong>Related stories and tools</strong><a href="/market-power-options.html">Compare market power options</a><a href="/stories/fish.html">Compare cold-room backup options in Yenagoa</a><a href="/stories/plan.html">Try a repair budget</a></nav><p class="pl-note">Start with the service people need, the hours of demand and who can pay. Then test the technology and financing against those conditions.</p><div id="controls"></div><div id="results" aria-busy="true"><p>Loading the reviewed edition…</p></div><noscript><p><a href="/reports/">Read the reports in lightweight HTML</a>.</p></noscript><div data-editorial-kind="article"></div><script defer src="/editorial-public.js"></script></main></body></html>
+<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#173f34"><title>The solutions lab | PowerLens Nigeria</title><meta name="description" content="Which investments fit a market, a hospital, an industrial cluster or an entire grid? Compare the options and the conditions each needs."><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/solutions.html"><meta property="og:title" content="The solutions lab"><meta property="og:description" content="Which investments fit a market, a hospital, an industrial cluster or an entire grid? Compare the options and the conditions each needs."><meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/grid-dark/solutions-lead.webp"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "The solutions lab", "description": "Which investments fit a market, a hospital, an industrial cluster or an entire grid? Compare the options and the conditions each needs.", "url": "https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/solutions.html", "inLanguage": "en-NG"}</script><script defer src="/shell.js"></script><link rel="stylesheet" href="/solutions-workbench.css"><script type="module" src="/solutions-workbench.mjs"></script><script defer src="/explore.js"></script><link rel="stylesheet" href="/flagship-leads.css"></head><body data-page="solutions"><noscript><nav><a href="/">Overview</a> · <a href="/library.html">Library</a> · <a href="/reports/">Research reports</a></nav></noscript><main id="content" class="pl-wrap pl-page"><section class="lab-workbench" aria-labelledby="lab-title">
+  <header class="lab-intro">
+    <div class="lab-kicker"><a href="/solutions.html">Solutions Lab</a><span>Power supply comparison</span></div>
+    <h1 id="lab-title">Three ways to power a market</h1>
+    <p>Compare the cost and hours of supply for one illustrative working day in Yenagoa.</p>
+  </header>
+  <div class="lab-layout">
+    <form id="lab-assumptions" class="lab-panel lab-inputs" hidden>
+      <h2>Change assumptions</h2>
+      <label for="lab-load">Daily electricity demand</label>
+      <select id="lab-load"></select>
+      <label for="lab-fuel">Diesel price</label>
+      <select id="lab-fuel"></select>
+      <label for="lab-duration">Grid supply window</label>
+      <select id="lab-duration"></select>
+      <button type="submit">Update comparison</button>
+      <p class="lab-feedback" role="status" id="lab-feedback"></p>
+    </form>
+    <div class="lab-comparison">
+      <div class="lab-panel lab-time" hidden>
+        <div class="lab-time-head"><h2><label for="lab-hour">Hourly supply</label></h2><a href="#lab-table" id="lab-view-all">View all 24 hours</a></div>
+        <div class="lab-range">
+          <input type="range" id="lab-hour" min="0" max="23" step="1" value="18" aria-describedby="lab-time-note">
+          <output id="lab-clock" for="lab-hour">18:00</output>
+        </div>
+        <div class="lab-scale" aria-hidden="true"><span>00:00</span><span>12:00</span><span>23:00</span></div>
+        <p id="lab-time-note" class="lab-sr">Select the start of a one-hour interval in Nigeria.</p>
+      </div>
+      <div class="lab-cards">
+        <article class="lab-card" data-option="grid">
+          <img src="/assets/grid-dark/lab-switchgear.webp" width="345" height="219" alt="" decoding="async">
+          <div class="lab-card-body"><h3>Grid</h3><dl>
+            <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Full</dd></div>
+            <div><dt>Energy supplied</dt><dd data-result="energy">4.95 kWh</dd></div>
+            <div><dt>Market cost / day</dt><dd data-result="cost">₦8,243</dd></div>
+          </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 16 of 24 hours</p></div>
+        </article>
+        <article class="lab-card" data-option="diesel">
+          <img src="/assets/grid-dark/lab-generator.webp" width="357" height="219" alt="" decoding="async">
+          <div class="lab-card-body"><h3>Diesel</h3><dl>
+            <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Partial</dd></div>
+            <div><dt>Energy supplied</dt><dd data-result="energy">4 kWh</dd></div>
+            <div><dt>Market cost / day</dt><dd data-result="cost">₦19,779</dd></div>
+          </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 22 of 24 hours</p></div>
+        </article>
+        <article class="lab-card" data-option="solar">
+          <img src="/assets/grid-dark/lab-storage.webp" width="363" height="219" alt="" decoding="async">
+          <div class="lab-card-body"><h3>Solar + storage</h3><dl>
+            <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Partial</dd></div>
+            <div><dt>Energy supplied</dt><dd data-result="energy">3.4 kWh</dd></div>
+            <div><dt>Market cost / day</dt><dd data-result="cost">₦2,420</dd></div>
+          </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 11 of 24 hours</p></div>
+        </article>
+      </div>
+      <div class="lab-caption"><p id="lab-demand" aria-live="polite">From 18:00 to 19:00, these loads need 4.95 kWh.</p><ul class="lab-key" aria-label="Timeline legend"><li><i data-state="full"></i>Full</li><li><i data-state="partial"></i>Partial</li><li><i data-state="off"></i>Off</li></ul></div>
+    </div>
+  </div>
+  <div class="lab-notes">
+    <p>Each strip shows 24 one-hour intervals. The daily cost is the market’s annualised equipment and running costs divided by 365. Equipment images are illustrations.</p>
+    <a id="lab-details-link" href="/market-power-options.html">Full model and cost breakdown</a>
+  </div>
+  <noscript><p>The cards show the starting scenario at 18:00. Enable JavaScript to change the inputs and explore all 24 hours.</p></noscript>
+  <details class="lab-table" id="lab-table" hidden><summary>Hourly energy table</summary>
+    <div class="lab-scroll" role="region" aria-label="Hourly energy comparison" tabindex="0"><table><caption>Demand, energy supplied and battery balance for each one-hour interval (kWh)</caption>
+      <thead><tr><th scope="col">Hour</th><th scope="col">Demand</th><th scope="col">Grid</th><th scope="col">Diesel</th><th scope="col">Solar + storage</th><th scope="col">Battery at hour end</th></tr></thead><tbody id="lab-hours"></tbody></table></div>
+  </details>
+</section>
+<nav class="story-related" aria-label="Related electricity stories and tools"><strong>Related stories and tools</strong><a href="/market-power-options.html">Compare market power options</a><a href="/stories/fish.html">Compare cold-room backup options in Yenagoa</a><a href="/stories/plan.html">Try a repair budget</a></nav><p class="pl-note">Start with the service people need, the hours of demand and who can pay. Then test the technology and financing against those conditions.</p><div id="controls"></div><div id="results" aria-busy="true"><p>Loading the reviewed edition…</p></div><noscript><p><a href="/reports/">Read the reports in lightweight HTML</a>.</p></noscript><div data-editorial-kind="article"></div><script defer src="/editorial-public.js"></script></main></body></html>

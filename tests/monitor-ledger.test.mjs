@@ -56,3 +56,19 @@ test('funding stages distinguish an award from the lender disbursement', () => {
   assert.deepEqual(stages('bayelsa-dares-allocation'), []);
   assert.ok(ledgerPage.includes('name="money"') && ledgerPage.includes('data-money="Grant award"'));
 });
+
+test('the tracker and investigation expose the same three evidence scopes with working source links', () => {
+  for (const html of [read('tracker.html'), casePage]) {
+    for (const stage of ['award', 'programme', 'site']) {
+      assert.ok(html.includes('href="#evidence-' + stage + '"'));
+      assert.ok(html.includes('id="evidence-' + stage + '"'));
+    }
+    assert.ok(html.includes('src="/monitor-trail.js"'));
+    const programme = html.match(/id="evidence-programme"[^>]*>([\s\S]*?)<\/section>/)[1];
+    const site = html.match(/id="evidence-site"[^>]*>([\s\S]*?)<\/section>/)[1];
+    assert.ok(programme.includes('US$115.66 million') && programme.includes(sources.get('dares').url));
+    assert.ok(site.includes('identify no payment to a named Bayelsa site'));
+    assert.ok(site.includes(sources.get('dares-awards').url) && site.includes(sources.get('dares-pim').url));
+    assert.ok(!site.includes('US$'));
+  }
+});

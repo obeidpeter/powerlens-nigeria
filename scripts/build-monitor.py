@@ -1,6 +1,8 @@
 """Publish the accountability ledger and the Bayelsa case from the reviewed observations."""
 import csv
 import json
+import subprocess
+import sys
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
@@ -241,18 +243,76 @@ def evidence_block(tag, title, text, named_links):
     return f'<section class="mon-evidence"><p class="mon-caption">{h(tag)}</p><h2>{h(title)}</h2><p>{h(text)}</p><div class="mon-links">{named_links}</div></section>'
 
 
+def evidence_trail(landing):
+    award = by_id[AWARD]
+    targets = {m["stage"]: m["value"] for m in award["milestones"] if "value" in m}
+    payment = next(m for m in by_id[NATIONAL]["milestones"] if m.get("financialStage") == "Lender disbursement")
+    total_millions = f'{payment["value"] / 1000000:,.2f}'
+    award_source = sources["dares-awards"]
+    stages = [
+        dict(key="award", label="Six-state award", subtitle="REA award notice", scope="Darway Coast · Six states",
+             heading=f'{targets["Planned installations"]} mini-grids in the award',
+             finding=f'REA’s 27 June 2025 notice sets a combined target of {targets["Connection target"]:,} connections and {targets["Capacity target"]} MW. Bayelsa is one of six named states. The notice gives the targets for the whole portfolio.',
+             primary=("Open the REA award notice", award_source["url"]),
+             secondary=("See the award milestones", award["url"])),
+        dict(key="programme", label="Programme disbursement", subtitle="World Bank programme record", scope="Nigeria · National DARES programme",
+             heading=f'US${total_millions} million disbursed',
+             finding=f'The World Bank’s {payment["date"]} records a lender transfer across the national DARES credits. To trace money to Darway Coast, a separate award-level payment record is needed.',
+             primary=("Open the World Bank report", sources[payment["sourceId"]]["url"]),
+             secondary=("See the national ledger", by_id[NATIONAL]["url"])),
+        dict(key="site", label="Bayelsa site payment", subtitle="Evidence needed", scope="Bayelsa · Individual site",
+             heading="Where the evidence stops",
+             finding="The reviewed records identify no payment to a named Bayelsa site under this award. A dated transfer and a signed site schedule with the same project reference would establish the amount and recipient.",
+             primary=("View the award document", award_source["url"]),
+             secondary=("Read the grant payment rules", sources["dares-pim"]["url"])),
+    ]
+    choices = []
+    panels = []
+    for stage in stages:
+        key = stage['key']
+        choices.append(f'<a class="trail-choice" id="choose-{key}" href="#evidence-{key}" data-stage="{key}">'
+                       f'<span class="trail-marker" aria-hidden="true"></span><span class="trail-stage-title">{h(stage["label"])}</span>'
+                       f'<span class="trail-subtitle">{h(stage["subtitle"])}</span></a>')
+        panels.append(f'<section class="trail-panel" id="evidence-{key}" data-stage="{key}" aria-labelledby="heading-{key}">'
+                      f'<p class="trail-scope">{h(stage["scope"])}</p><h2 id="heading-{key}">{h(stage["heading"])}</h2>'
+                      f'<p>{h(stage["finding"])}</p><div class="trail-actions"><a class="pl-primary" href="{h(stage["primary"][1])}">{h(stage["primary"][0])}</a>'
+                      f'{link(*stage["secondary"])}</div></section>')
+    if landing:
+        art, width, height = "bayelsa-creek", 1200, 504
+        alt = "Illustration of a waterway bordered by palms, a house and distribution poles in the Niger Delta."
+    else:
+        art, width, height = "monitor-lead", 960, 540
+        alt = "Illustration of a field engineer checking an electricity connection."
+    if landing:
+        actions = (link("Read the full investigation", "/bayelsa-grant.html")
+                   + link("Browse the evidence ledger", "/monitor-ledger.html")
+                   + '<a download href="/data/monitor-ledger.csv">Download all milestones (CSV)</a>'
+                   + link("All electricity commitments", "#tracker-commitments"))
+    else:
+        actions = link("State evidence profile", "/states/bayelsa.html") + link("Explore the 3D grant story", "/stories/grant.html") + link("Browse the evidence ledger", "/monitor-ledger.html")
+    return (f'<section class="mon-workbench" aria-labelledby="monitor-case-heading"><header class="trail-head"><p class="trail-kicker"><a href="/tracker.html">PowerLens Monitor</a><span>Bayelsa investigation</span></p>'
+            f'<h1 id="monitor-case-heading">Which mini-grid grant reached Bayelsa?</h1></header>'
+            f'<div class="trail-layout" data-evidence-trail><nav class="trail-choices" aria-label="Inspect evidence by scope">{"".join(choices)}</nav>'
+            f'<div class="trail-card"><figure class="trail-image"><img src="/assets/grid-dark/{art}.webp" alt="{h(alt)}" width="{width}" height="{height}" decoding="async"><figcaption>Illustration</figcaption></figure>'
+            + "".join(panels) + '</div></div>'
+            + f'<footer class="trail-footer"><p class="trail-reviewed">Evidence reviewed <time datetime="{REVIEWED}">1 December 2026</time></p><div class="mon-links">{actions}</div></footer></section>')
+
+
+(ROOT / "research" / "monitor-entry.html").write_text(evidence_trail(landing=True) + "\n")
 same = by_id[AWARD]
-case = f'''<header class="mon-hero"><div><div class="pl-eyebrow">PowerLens Monitor · Bayelsa</div><h1>Which mini-grid grant reached Bayelsa?</h1><p class="pl-deck">Darway Coast appears in two funding announcements. One covers six states. The other names Akeddei. The answer changes with the award you follow.</p><p class="mon-date">Evidence reviewed 1 December 2026</p><div class="mon-links">{link("State evidence profile", "/states/bayelsa.html")}{link("Explore the 3D grant story", "/stories/grant.html")}</div></div><figure><img src="/assets/grid-dark/bayelsa-award-map.webp" alt="Darway’s REA award names Abia, Bayelsa, Cross River, Delta, Imo and Rivers." width="960" height="592"><figcaption>Award footprint from REA’s June 2025 announcement. Boundaries by OCHA and OSGOF, <a href="https://creativecommons.org/licenses/by/3.0/igo/" rel="license">CC BY 3.0 IGO</a>.</figcaption></figure></header>
+case = evidence_trail(landing=False) + f'''
 <section class="mon-intro"><h2>What the June award covers</h2><dl class="mon-metrics">{metric("11", "Mini-grids planned", "Combined across six states.")}{metric("12,299", "Connections targeted", "Combined across the same award.")}{metric("2.3 MW", "Capacity planned", "Portfolio target stated by REA.")}</dl>
+<figure class="mon-award-map"><img src="/assets/grid-dark/bayelsa-award-map.webp" alt="Darway’s REA award names Abia, Bayelsa, Cross River, Delta, Imo and Rivers." width="960" height="592" loading="lazy"><figcaption>Six-state award footprint from REA’s June 2025 announcement. Boundaries by OCHA and OSGOF, <a href="https://creativecommons.org/licenses/by/3.0/igo/" rel="license">CC BY 3.0 IGO</a>.</figcaption></figure>
 <p>REA’s 24 June 2025 notice names four developers. Its 27 June breakdown names Bayelsa, Delta, Imo, Rivers, Abia and Cross River for Darway. Both notices describe the same group of agreements. The publications leave the number, cost and operating status of individual Bayelsa sites unresolved.</p><div class="mon-links">{citation("dares-june24", "REA · 24 June notice")}{citation("dares-awards", "REA · 27 June award breakdown")}{link("Inspect the six-state award", same["url"])}</div></section>'''
 case += evidence_block("National programme", "US$115.66 million disbursed",
     "The World Bank’s 21 September 2026 loan table records this amount across the DARES credits. The same report counts 8,217,192 people with new or improved electricity services across Nigeria, mainly from standalone solar systems. An award-specific transfer would establish what Darway received.",
     citation("dares", "World Bank · results and loan tables") + link("National programme ledger", by_id[NATIONAL]["url"]) + link("PowerLens Intelligence", "/intelligence.html"))
-case += evidence_block("Bayelsa share", "Where the evidence stops",
+case += evidence_block("Bayelsa share", "How a local payment could be matched",
     "The DARES award names the state. The published scope contains no local allocation for Darway’s Bayelsa sites. The programme manual describes payment milestones tied to installation, commissioning, connections and consumption. A site schedule and a payment record carrying the same identifier would link a local sum to this award.",
     citation("dares-pim", "REA · grant disbursement milestones") + link("Bayelsa award evidence", by_id[BAYELSA]["url"]))
 case += '<section id="local-records" class="mon-intro"><p class="mon-caption">Named local records</p><h2>Akeddei follows a different funding trail</h2>'
 case += f'''<p>On 11 December 2025, All On announced a <strong>US$532,828 grant</strong> for a Darway solar hybrid mini-grid at Akeddei under its Niger Delta Electrification Project. The funder expected completion by the end of March 2026. On 7 April, The Guardian reported that installation was under way and commissioning was scheduled for Q2. These documents establish the award and reported installation progress. A receipt, dated commissioning certificate and customer records would answer the payment and service questions.</p><div class="mon-links">{citation("all-on-akeddei", "All On · named Akeddei grant")}{citation("guardian-akeddei", "The Guardian · April site report")}{link("Follow the Akeddei site", by_id["akeddei"]["url"])}</div>
 <h3>Other Darway names in Bayelsa</h3><p>NERC recorded isolated mini-grid registrations for Ekowe in Southern Ijaw and Okumbiri in Sagbama on 31 March 2022. Darway’s own undated portfolio also lists a solar mini-grid at Toruebeni. Matching a company and state alone cannot connect these records to the June 2025 DARES award.</p><div class="mon-links">{citation("nerc-mini-register", "NERC · register rows 31 and 34")}{citation("darway-footprint", "Darway · Bayelsa portfolio")}</div></section>
 <section class="mon-next"><h2>What would settle the local question?</h2><ol><li>A signed schedule or project reference that names a Bayelsa community under the Darway DARES award.</li><li>A payment record carrying that reference, its amount, currency, date and recipient.</li><li>A dated commissioning document and observed operating or customer supply records for the period claimed.</li></ol><div class="mon-links">{link("Submit documentary evidence", "/corrections.html?" + urlencode(dict(page="/bayelsa-grant.html",claim="Bayelsa site allocation and service under the Darway DARES award",source=sources["dares-awards"]["url"])))}{link("Browse all monitor records", "/monitor-ledger.html")}</div></section>'''
-page("bayelsa-grant.html", "Which mini-grid grant reached Bayelsa?", "Trace Darway’s six-state award, the separately funded Akeddei site and the records needed to establish local service.", case)
+page("bayelsa-grant.html", "Which mini-grid grant reached Bayelsa?", "Trace Darway’s six-state award, the separately funded Akeddei site and the records needed to establish local service.", case, '<script defer src="/monitor-trail.js"></script>')
+subprocess.run([sys.executable, str(ROOT / "scripts" / "pages.py"), "--only", "tracker"], check=True)

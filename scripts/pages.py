@@ -15,17 +15,20 @@ def write_page(name,title,desc,content,dynamic=False):
  og_image = 'grid-dark/hero.webp' if name == 'index' else 'pylons-960.webp'
  page_title = 'PowerLens Nigeria' if name == 'index' else f'{title} | PowerLens Nigeria'
  scripts='<script defer src="/shell.js"></script>'
+ if name=='solutions':scripts+='<link rel="stylesheet" href="/solutions-workbench.css"><script type="module" src="/solutions-workbench.mjs"></script>'
  if name=='media':scripts+='<link rel="stylesheet" href="/media/recordings.css"><link rel="alternate" type="application/rss+xml" href="/media/feed.xml" title="PowerLens Nigeria Podcast">'
  if name in ('index','investigation'):
   scripts='<link rel="preload" href="/assets/barlow-condensed-bold.woff2" as="font" type="font/woff2" crossorigin>'+scripts
  if name in ('tracker','blueprint','future'):scripts+='<link rel="stylesheet" href="/policy.css">'
+ if name=='tracker':scripts+='<link rel="stylesheet" href="/monitor.css"><script defer src="/monitor-trail.js"></script>'
  if name in ("index","library"):scripts+='<link rel="stylesheet" href="/discovery.css">'
  if name=='index':scripts+='<script defer src="/home.js"></script>'
  if name=="library":scripts+='<script type="module" src="/library.mjs"></script>'
  elif dynamic:scripts+='<script defer src="/explore.js"></script>'
  if name in LEAD_IMAGES:
   og_image = f'grid-dark/{LEAD_IMAGES[name][0]}.webp'
-  scripts += '<link rel="stylesheet" href="/flagship-leads.css">'
+  if name=='tracker':og_image = 'grid-dark/bayelsa-creek.webp'
+  else:scripts += '<link rel="stylesheet" href="/flagship-leads.css">'
  schema={"@context":"https://schema.org","@type":"WebSite" if name=='index' else "WebPage","name":title,"description":desc,"url":url,"inLanguage":"en-NG"}
  (d/f'{name}.html').write_text(f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#173f34"><title>{escape(page_title)}</title><meta name="description" content="{escape(desc,quote=True)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title,quote=True)}"><meta property="og:description" content="{escape(desc,quote=True)}"><meta property="og:image" content="{origin}/assets/{og_image}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><script type="application/ld+json">{json.dumps(schema)}</script>{scripts}</head><body data-page="{name}"><noscript><nav><a href="/">Overview</a> · <a href="/library.html">Library</a> · <a href="/reports/">Research reports</a></nav></noscript>{content}</body></html>''')
 ops='https://nerc.gov.ng/resources/operational-performance-factsheet-october-2026/'
@@ -120,6 +123,13 @@ sections={
 for page,(title,kicker,deck,lead) in sections.items():
  header = f'<div class="pl-pagehead"><div class="pl-eyebrow">{kicker}</div><h1>{title}</h1><p class="pl-deck">{deck}</p></div>'
  base = '<main id="content" class="pl-wrap pl-page">' + with_lead_image(page, header)
+ if page=='tracker':
+  base = '<main id="content" class="pl-wrap pl-page">' + (root/'research/monitor-entry.html').read_text()
+ if page == 'solutions' and (not selected_pages or page in selected_pages):
+  workbench = (root/'scripts/solutions-workbench.html').read_text()
+  base = '<main id="content" class="pl-wrap pl-page">' + workbench
+  option_template = (root/'scripts/market-power-options.template.html').read_text()
+  (d/'market-power-options.html').write_text(option_template.replace('{{workbench}}', workbench))
  story_entries = {
   'blueprint': [('Allocate a pilot budget', 'plan'), ('Try household support on a shared meter', 'meter')],
   'solutions': [('Compare cold-room backup options in Yenagoa', 'fish'), ('Try a repair budget', 'plan')],
@@ -131,11 +141,13 @@ for page,(title,kicker,deck,lead) in sections.items():
   if page=='solutions':links = '<a href="/market-power-options.html">Compare market power options</a>' + links
   base += f'<nav class="story-related" aria-label="Related electricity stories and tools"><strong>Related stories and tools</strong>{links}</nav>'
  if page=='tracker':
-  base+=(root/'research/monitor-entry.html').read_text()
+  base+='<section id="tracker-commitments" aria-labelledby="tracker-commitments-title"><div class="pl-eyebrow">Reform tracker</div><h2 id="tracker-commitments-title">All electricity commitments</h2><p class="pl-deck">'+escape(deck)+'</p></section>'
  if page=='about':
   base+='''<div class="pl-story"><h2>What a number means here</h2><p>Each observation carries its unit, period, reporting geography and original source. A state survey can describe residents. A distribution company may serve several states. A generator’s host state and its customers can be far apart. Combining those measures without their definitions would mislead readers.</p><h2>How evidence is reviewed</h2><p>Editors preserve the source and the original reporting date. Researchers record how a measure was calculated and any known limitations. A separate reviewer approves a change before publication. Receipt of information, budget approval, disbursement and verified delivery have separate entries.</p><h2>Funding and independence</h2><p>The proposed model keeps core research freely accessible. Any future sponsorship will be labelled, recorded in a public funding register and managed separately from commissioning and editing. Sponsors receive no approval rights over findings. The founding team must appoint an editorial lead and independent oversight before a public launch.</p><h2>Corrections</h2><p>Identify the page, disputed sentence or number, reporting period and supporting source. The correction form lets you copy a note or download a file for the editor. In the private edition, the AI assistant provides interim evidence triage. Online submission gives you a private receipt link. The site owner decides whether to publish a correction after independent review. Approved material corrections should carry a dated notice and retain the prior release in the archive.</p><div class="pl-actions"><a class="pl-primary" href="/corrections.html">Suggest a correction</a><a href="/reports/">Read the research and policies</a></div></div>'''
  elif page=='media':
-  base+=(root/'institution/media/hub.html').read_text()
+  from recording_page import player_html
+  hub=(root/'institution/media/hub.html').read_text().replace('{{PLAYER}}', player_html())
+  base='<main id="content" class="pl-wrap pl-page">' + hub + '<script defer src="/media/chapters.js"></script>'
  else:
   if lead:base+=f'<p class="pl-note">{lead}</p>'
   base+='<div id="controls"></div><div id="results" aria-busy="true"><p>Loading the reviewed edition…</p></div><noscript><p><a href="/reports/">Read the reports in lightweight HTML</a>.</p></noscript>'

@@ -1,4 +1,6 @@
 import json
+import re
+from html import unescape
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -36,6 +38,25 @@ class MeteringRelease(unittest.TestCase):
         self.assertIn("synthetic voice",self.page)
         for item in self.edition["chapters"]:
             self.assertIn(f'data-seek="{item["seconds"]}"',self.page)
+
+    def test_transcript_seeks_match_captions_in_both_players(self):
+        captions = (DIST / "media/metering-rollout.vtt").read_text().strip().split("\n\n")[1:]
+        expected = []
+        for cue in captions:
+            timings, text = cue.split("\n", 1)
+            hours, minutes, seconds = timings.split(" --> ", 1)[0].split(":")
+            expected.append((int(hours)*3600 + int(minutes)*60 + float(seconds), text))
+        for page in [self.page, (DIST / "media.html").read_text()]:
+            transcript = re.search(r'<ol class="recording-passages">(.*?)</ol>', page, re.S).group(1)
+            cues = re.findall(r'data-seek="([\d.]+)"[^>]*>.*?</button><p>(.*?)</p>', transcript, re.S)
+            self.assertEqual([(float(start), unescape(text)) for start, text in cues], expected)
+            for dest in ["chapters", "transcript", "sources"]:
+                self.assertIn(f'href="#{dest}"', page)
+                self.assertEqual(page.count(f'id="{dest}"'), 1)
+            self.assertIn(self.edition["sourceUrl"], page)
+            self.assertIn('src="/media/chapters.js"', page)
+            for local in re.findall(r'(?:src|poster)="(/media/[^"]+)"', page):
+                self.assertTrue((DIST / local.lstrip("/")).is_file(), local)
 
     def test_release_is_in_feed_after_editorial_export(self):
         origin = "https://powerlens-test.example"

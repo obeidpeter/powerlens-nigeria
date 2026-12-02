@@ -69,6 +69,26 @@ async function checkHomeProfileLinks() {
 
 async function run() {
   await checkHomeProfileLinks();
+  const pair=await open(origin);
+  assert.equal(pair.get('state').value,'lagos');
+  assert.equal(pair.get('pair-state').value,'bayelsa');
+  assert.match(pair.get('pair-access').textContent,/Lagos99.5%.*Bayelsa72.0%/);
+  assert.equal(pair.get('pair-state').options.length,36);
+  pair.change('state','bayelsa');
+  assert.equal(pair.get('pair-state').value,'lagos','Choosing the comparison state on the map swaps the pair.');
+  pair.change('pair-state','borno');
+  assert.match(pair.get('pair-access').textContent,/BornoPartial sample/);
+  assert.match(pair.get('pair-survey').textContent,/seven LGAs/);
+  assert.match(pair.get('pair-projects').textContent,/Bayelsa5 reviewed records/);
+  assert.equal(pair.window.document.querySelector('.atlas-state-markers .peer-marker text').textContent,'Borno');
+  const sharePair=await pair.reopen();
+  assert.equal(sharePair.get('state').value,'bayelsa');
+  assert.equal(sharePair.get('pair-state').value,'borno');
+  pair.get('pair-table').click();
+  assert.deepEqual([...pair.get('comparison-table').querySelectorAll('th[scope="col"]')].map(th=>th.textContent),['Bayelsa','Borno']);
+  const profilePaths=[...pair.get('pair-profiles').querySelectorAll('a')].map(a=>a.pathname);
+  assert.deepEqual(profilePaths,['/states/bayelsa.html','/states/borno.html']);
+  sharePair.close();pair.close();
   const unpinned=await open(origin+'?state=bayelsa#compare');
   const columns=v=>[...v.get('comparison-table').querySelectorAll('th[scope="col"]')].map(th=>th.textContent);
   assert.deepEqual(columns(unpinned),['Bayelsa']);

@@ -202,17 +202,20 @@ button:disabled { cursor: default; }
 .pl-nav a {
   position: relative;
   white-space: nowrap;
+  font: 700 1.125rem/1.15 var(--display);
 }
-.pl-nav a[aria-current="page"] {
+.pl-head .pl-logo { text-transform: uppercase; }
+.pl-head .pl-logo span { text-transform: inherit; }
+.pl-nav a[aria-current] {
   color: var(--forest);
   border: 0;
 }
-.pl-nav a[aria-current="page"]::after {
+.pl-nav a[aria-current]::after {
   content: "";
   position: absolute;
   bottom: 2px;
   inset-inline: 0;
-  height: 2px;
+  height: 3px;
   background: var(--forest);
 }
 .pl-nav a:hover, .pl-utilities a:hover, .pl-foot nav a:hover {
@@ -228,7 +231,7 @@ button:disabled { cursor: default; }
   color: var(--ink);
   text-decoration: none;
 }
-.pl-menu a:is(:hover, [aria-current="page"]) {
+.pl-menu a:is(:hover, [aria-current]) {
   color: var(--forest);
   text-decoration: underline;
 }

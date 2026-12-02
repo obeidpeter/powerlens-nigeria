@@ -5,7 +5,10 @@ export async function renderTracker(d, ui) {
   const {controls, out, esc, p, dl, grid, sourceLinks, drawControls, field, search, vals, unique, match} = ui;
   const records = d.tracker || [];
   const url = new URL(location.href);
-  const id = url.searchParams.get('item') || url.hash.slice(1);
+  const fragment = url.hash.slice(1);
+  const pageAnchor = document.getElementById(fragment);
+  const isDossierAnchor = pageAnchor && (pageAnchor.closest('.mon-workbench') || pageAnchor.id === 'tracker-commitments');
+  const id = url.searchParams.get('item') || (isDossierAnchor ? '' : fragment);
   const record = records.find(i => (i.id || slug(i.title)) === id);
   const itemHref = i => '/tracker.html?item=' + encodeURIComponent(i.id || slug(i.title));
   if (!id) {
@@ -20,6 +23,14 @@ export async function renderTracker(d, ui) {
     return;
   }
   controls.innerHTML = '<p><a href="/tracker.html">Browse all commitments</a></p>';
+  document.querySelector('.mon-workbench').hidden = true;
+  document.querySelector('main > .story-related').hidden = true;
+  const detailHead = document.getElementById('tracker-commitments');
+  const title = document.createElement('h1');
+  title.id = 'tracker-commitments-title';
+  title.textContent = record?.title || 'Electricity reform tracker';
+  detailHead.querySelector('h2').replaceWith(title);
+  if (record) detailHead.querySelector('.pl-deck').textContent = record.summary;
   if (!record) {
     out.innerHTML = '<p class="pl-note" role="status">This commitment could not be found. Browse the tracker to select a published record.</p>';
     return;
@@ -37,8 +48,6 @@ export async function renderTracker(d, ui) {
     }));
   }
   document.title = record.title + ' | PowerLens Nigeria';
-  document.querySelector('.pl-pagehead h1').textContent = record.title;
-  document.querySelector('.pl-pagehead .pl-deck').textContent = record.summary;
   const chronological = milestones.map(item =>
     '<li><strong>' + esc(item.date) + ' · ' + esc(item.stage) + '</strong>' + p(item.detail) + sources([item.source]) + '</li>'
   ).join('');
