@@ -14,9 +14,9 @@
   const sectionRoutes = {
     '/atlas.html': ['/atlas-compare.html', '/atlas-coverage.html', '/night-lights.html', '/states/'],
     '/history.html': ['/history/', '/hydropower.html'],
-    '/intelligence.html': ['/intelligence/'],
-    '/solutions.html': ['/market-power-options.html', '/service-window.html', '/market.html', '/models.html'],
-    '/tracker.html': ['/bayelsa-grant.html', '/monitor-ledger.html'],
+    '/intelligence.html': ['/intelligence/', '/figure-revisions.html'],
+    '/solutions.html': ['/market-power-options.html', '/service-window.html', '/receipt-check.html', '/before-you-rent.html', '/cost-per-sale.html', '/solar-quotes.html', '/market.html', '/models.html'],
+    '/tracker.html': ['/bayelsa-grant.html', '/monitor-ledger.html', '/after-the-ribbon.html'],
     '/media.html': ['/media/', '/gudu-report.html']
   };
   function navlinks(pairs) {

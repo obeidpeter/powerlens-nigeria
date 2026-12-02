@@ -96,6 +96,11 @@ home=f'''<main id="content" class="pl-wrap">
 </nav>
 <section class="pl-strip" aria-label="National indicators"><div class="pl-sectionline"><b>National indicators</b><span>Editorial review · 1 December 2026</span></div><div class="pl-statgrid">{metrics}</div></section>
 {home_navigation()}
+<section class="reader-feature" aria-labelledby="reader-feature-title">
+ <figure><img src="/assets/grid-dark/receipt-at-dusk.webp" width="900" height="600" alt="A prepaid electricity receipt beside a keypad at dusk." loading="lazy" decoding="async"><figcaption>Illustration</figcaption></figure>
+ <div><span class="pl-cap">Household electricity</span><h2 id="reader-feature-title">How many units did your money buy?</h2><p>Check an Abuja prepaid receipt line by line. See how much went to energy and what to ask about any difference.</p><a class="pl-primary" href="/receipt-check.html">Check my receipt</a></div>
+ <nav aria-label="More tools for a home or business"><a href="/before-you-rent.html">Compare two places before you rent</a><a href="/solar-quotes.html">Read two solar quotes side by side</a><a href="/cost-per-sale.html">Find the power cost of a sale</a></nav>
+</section>
 <section class="pl-section"><div class="pl-sechead"><h2>Explore the evidence</h2><a class="pl-textlink" href="/library.html">Browse the library</a></div><div class="pl-features">
 <article class="pl-feature"><a class="pl-cover pl-mapcov" id="atlas-map-cover" href="/atlas.html"><img loading="lazy" src="/data/atlas-preview.svg" alt="State electricity access from the 2021 NBS and UNICEF MICS survey. Borno is grey because only seven LGAs were sampled."></a><span class="pl-cap">State atlas</span><h3><a id="atlas-link" href="/states/">Electricity, state by state</a></h3><p>Compare access and see where local evidence is available.</p><div class="home-tasks"><a href="/states/">Find my state</a></div><div class="pl-atlaschoice" id="atlas-quick"><select id="atlas-picker" aria-label="Preview electricity access by state" hidden>{state_options()}</select><a class="pl-textlink" id="atlas-profile-link" href="/states/" hidden>Open profile</a><a class="pl-textlink" id="atlas-map-link" href="/atlas.html">View on map</a><p aria-live="polite" id="atlas-quick-note" hidden></p></div></article>
 <a class="pl-feature" href="/learn.html?lesson=money"><div class="pl-cover pl-moneycov" aria-label="September 2026 values of energy received, billed and collected"><i style="width:100%"></i><i style="width:79.31%"></i><i style="width:65.35%"></i></div><span class="pl-cap">Follow the money</span><h3>Where does the money go?</h3><p>NERC · September 2026. Trace the value of energy received, billed and collected.</p></a>
@@ -136,6 +141,10 @@ for page,(title,kicker,deck,lead) in sections.items():
   'future': [('Compare two neighbourhoods in 3D', 'futures')],
   'tracker': [('Examine the Bayelsa mini-grid grant in 3D', 'grant')],
  }
+ if page=='solutions':
+  base += '<nav class="story-related" aria-label="Electricity tools for home and business"><strong>For your home or business</strong><a href="/receipt-check.html">Check an Abuja receipt</a><a href="/before-you-rent.html">Compare properties before renting</a><a href="/cost-per-sale.html">Work out electricity cost per sale</a><a href="/solar-quotes.html">Compare solar quotes</a></nav>'
+ if page=='tracker':
+  base += '<section class="pl-section"><div class="pl-eyebrow">Six Months After the Ribbon</div><h2><a href="/after-the-ribbon.html">Did the lights stay on in Oloibiri?</a></h2><p>Follow the Bayelsa mini-grid from its commissioning announcement to what has since been reported about electricity at the clinic.</p></section>'
  if page in story_entries:
   links = ''.join(f'<a href="/stories/{slug}.html">{escape(label)}</a>' for label, slug in story_entries[page])
   if page=='solutions':links = '<a href="/market-power-options.html">Compare market power options</a>' + links

@@ -40,3 +40,5 @@
 .window-method { max-width:75ch; }
 @media (max-width:780px) { #window-options { grid-template-columns:1fr; } }
 @media (max-width:640px) { .window-inputs,#window-settings { grid-template-columns:1fr; } }
+
+.window-card > a { display:inline-block; padding:.65rem 0 .25rem; color:var(--window-accent); font-weight:600; }

@@ -57,6 +57,18 @@ def library_entries():
         yield dict(title=label,url=url,type='Dataset',topic=topic,description=description,
                    organisation='PowerLens Nigeria',geography='Nigeria',date='2026-12-01')
     for title, url, topic, kind, geography, description, aliases in [
+        ('Check an Abuja electricity receipt', '/receipt-check.html', 'PowerLens Solutions Lab', 'Calculator', 'Abuja, Federal Capital Territory, Nigeria',
+         'Reconcile payment, deductions, rate and electricity units on a prepaid receipt and prepare a question for the provider.', ['token', 'AEDC', 'prepaid', 'tariff']),
+        ('Before you rent', '/before-you-rent.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',
+         'Compare electricity arrangements for two flats or shops and take private questions to the next viewing.', ['landlord', 'tenant', 'property viewing', 'shared meter']),
+        ('What does power add to the price of one sale?', '/cost-per-sale.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
+         'Divide power spending by sellable haircuts, bags of ice or other units and account separately for spoilage and missed turnover.', ['barber', 'ice seller', 'cost per unit']),
+        ('Compare two solar quotes', '/solar-quotes.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
+         'Test both installers’ stated power and storage against one evening load, then take unanswered questions back to them.', ['inverter', 'battery capacity', 'solar quotations', 'warranty']),
+        ('What changed in the official figures?', '/figure-revisions.html', 'PowerLens Intelligence', 'Dataset', 'Nigeria',
+         'Inspect the original and later values for the same reporting period and open the NERC tables that printed each one.', ['revisions', 'restatement', 'meter deployment', 'NERC']),
+        ('Six Months After the Ribbon', '/after-the-ribbon.html', 'PowerLens Monitor', 'Investigation', 'Oloibiri, Bayelsa, Nigeria',
+         'Revisit the Oloibiri solar mini-grid’s commissioning promise, documented follow-up and questions for operators and users.', ['clinic', 'Ogbia', 'six-month follow-up', 'mini-grid']),
         ('Share a state comparison', '/atlas-compare.html#share-finding', 'PowerLens Atlas', 'Interactive comparison', 'Nigeria',
          'Save a picture or copy a finding with survey values, their denominators and the coverage of each state.', ['Share this finding', 'WhatsApp', 'MICS']),
         ('Nigeria after dark', '/night-lights.html', 'PowerLens Atlas', 'Interactive map', 'Nigeria',

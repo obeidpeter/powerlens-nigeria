@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en-NG"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111f">
+<title>Electricity cost per sale | PowerLens Nigeria</title>
+<meta name="description" content="Work out the electricity cost of one haircut, bag of ice or other sellable unit. Keep spoiled stock, unsold output and missed turnover separate.">
+<link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/cost-per-sale.html"><link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/cost-per-sale.css">
+<script defer src="/shell.js"></script><script type="module" src="/cost-per-sale.mjs"></script>
+</head><body><main id="content" class="pl-wrap pl-page reader-tool unit-tool">
+<header class="tool-head"><a href="/solutions.html">Solutions Lab</a><h1>What does power add to the price of one sale?</h1>
+<p>Work out how much of a haircut, a bag of ice or another product goes towards electricity. Use the spending and output from the same shift or batch.</p></header>
+<noscript><section><h2>A worked example</h2><p>An illustrative ice seller spends ₦6,000 on power and produces 100 bags. If 20 melt before sale, 80 remain sellable. The power cost is ₦6,000 ÷ 80 = ₦75 per sellable bag. Enable JavaScript to enter your own figures.</p></section></noscript>
+<div id="unit-app" hidden><form id="unit-form"><fieldset><legend>Your business and power cost</legend><div class="unit-grid">
+<label>Business<select id="unit-trade"><option value="barber">Barber</option><option value="ice">Ice seller</option><option value="custom">Other product</option></select></label>
+<label>Basis for power cost<select id="unit-basis"><option value="recorded">Recorded spending</option><option value="estimated">My estimate</option><option value="example" hidden>Illustrative example</option><option value="planner" hidden>Working-hours planner model</option></select></label>
+<label>Total power cost for the shift (₦)<input type="number" id="unit-cost" min="0" step="any" inputmode="decimal" required></label>
+</div><p id="unit-cost-note"></p><button class="unit-secondary" id="unit-example" type="button">Load illustrative example</button></fieldset>
+<fieldset><legend>Output from the same shift</legend><div class="unit-grid">
+<label><span id="unit-output-label">Paid haircuts completed</span><input type="number" id="unit-output" min="0" step="1" inputmode="numeric" required></label>
+<label id="unit-lost-label" hidden><span id="unit-lost-title">Units lost before sale</span><input type="number" id="unit-lost" min="0" step="1" inputmode="numeric"></label>
+<label id="unit-sold-label" hidden><span id="unit-sold-title">Units from this batch sold (optional)</span><input type="number" id="unit-sold" min="0" step="1" inputmode="numeric"></label>
+</div><p id="unit-output-note"></p></fieldset>
+<details id="unit-extra"><summary>Record missed sales (optional)</summary><p>Count additional orders you could not fulfil during this shift. Record each missed sale once. These are separate from output and power spending.</p>
+<div class="unit-grid"><label>Additional units or services missed<input type="number" id="unit-missed" min="0" step="1" inputmode="numeric"></label><label>Price per missed sale (₦)<input type="number" id="unit-price" min="0" step="any" inputmode="decimal"></label></div></details>
+<div class="unit-buttons"><button type="submit" class="unit-main">Calculate cost per unit</button><button type="button" class="unit-secondary" id="unit-clear">Clear the figures</button></div><p role="status" id="unit-status"></p>
+</form><section id="unit-result" hidden aria-labelledby="unit-title"><h2 id="unit-title">Cost for this shift</h2><p id="unit-equation"></p><dl id="unit-lines"></dl>
+<p id="unit-sales-note"></p><div class="unit-buttons"><button id="unit-copy" type="button">Copy summary</button><button id="unit-download" type="button">Download summary</button></div>
+<label id="unit-copy-label" hidden>Select and copy the summary<textarea rows="8" readonly id="unit-copy-text"></textarea></label><p id="unit-export-status" role="status"></p></section></div>
+<section class="unit-method"><h2>How to read the result</h2><p>Divide the shift’s power cost by paid haircuts completed or by the units produced that survived to sale. If some stock is still unsold, the whole shift’s cost divided by sales so far describes a different figure. Neither number includes wages, rent or materials.</p>
+<p>Missed turnover is the number of orders missed multiplied by the selling price. It estimates potential revenue before expenses. It is shown separately from electricity costs.</p>
+<p><a href="/service-window.html">Estimate a shift’s power cost in the working-hours planner</a>. Choose grid, diesel or solar with storage, then bring that option here.</p></section>
+</main></body></html>

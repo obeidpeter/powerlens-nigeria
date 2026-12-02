@@ -1,3 +1,4 @@
+import {plannerLink} from './cost-per-sale-model.mjs';
 import {clock} from './market-model.mjs';
 import {fields, options} from './market-options-model.mjs';
 import {appliances, initialTarget, planWindow} from './service-window-model.mjs';
@@ -55,7 +56,7 @@ function configSummary(id, assumptions) {
   if (id === 'diesel') return num(assumptions.generator) + ' kW generator with diesel at ₦' + num(assumptions.fuel) + '/litre.';
   return num(assumptions.panels) + ' kW array and ' + num(assumptions.storage) + ' usable kWh of storage with a ' + num(assumptions.power) + ' kW battery limit.';
 }
-function resultCard(id, result, hours, assumptions) {
+function resultCard(id, result, hours, assumptions, target) {
   const card = node('article', undefined, 'window-card');
   card.append(node('h3', options[id]), node('p', configSummary(id, assumptions), 'window-config'));
   card.append(node('p', result.full + ' of ' + hours.length + ' hours fully supplied', 'window-coverage'));
@@ -73,10 +74,14 @@ function resultCard(id, result, hours, assumptions) {
     pair.append(node('dt', label), node('dd', value));
     list.append(pair);
   }
-  card.append(list);
+  const unitLink = node('a', 'Use this shift cost per sale');
+  unitLink.href = plannerLink(id, result, target);
+  unitLink.setAttribute('aria-label', 'Calculate cost per sale with the ' + options[id].toLowerCase() + ' shift cost');
+  card.append(list, unitLink);
   return card;
 }
 function render() {
+  byId('window-results').hidden = true;
   const target = {
     from: Number(form.elements.namedItem('from').value), until: Number(form.elements.namedItem('until').value),
     equipment: equipmentInputs.filter(input => input.checked).map(input => input.value)
@@ -85,7 +90,7 @@ function render() {
   const {hours, load, energy, results} = planWindow(target, settings);
   const span = clock(target.from) + ' to ' + clock(target.until) + (target.until <= target.from ? ' next day' : '');
   byId('window-target').textContent = span + ' · ' + hours.length + ' hours · ' + num(load) + ' kW running together · ' + num(energy) + ' kWh required.';
-  byId('window-options').replaceChildren(...Object.entries(results).map(([id, result]) => resultCard(id, result, hours, settings)));
+  byId('window-options').replaceChildren(...Object.entries(results).map(([id, result]) => resultCard(id, result, hours, settings, target)));
   const fullOptions = Object.keys(results).filter(id => results[id].full === hours.length);
   if (fullOptions.length) {
     const minimum = Math.min(...fullOptions.map(id => results[id].dailyCost));
@@ -105,12 +110,17 @@ function render() {
     }
     return tr;
   }));
+  byId('window-results').hidden = false;
 }
-form.addEventListener('input', () => {
+function invalidateComparison() {
+  byId('window-results').hidden = true;
   equipmentInputs[0].setCustomValidity(equipmentInputs.some(input => input.checked) ? '' : 'Select at least one equipment load.');
   byId('window-status').textContent = 'Inputs changed. Select Compare my shift to update the results.';
-});
+}
+form.addEventListener('input', invalidateComparison);
+form.addEventListener('change', invalidateComparison);
 form.addEventListener('invalid', event => {
+  invalidateComparison();
   const panel = event.target.closest('details');
   if (panel) panel.open = true;
 }, true);

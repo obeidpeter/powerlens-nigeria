@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare two solar quotes | PowerLens Solutions Lab</title>
+<meta name="description" content="Compare two solar and battery quotations against your evening load, check which figures are missing and prepare three questions for each installer.">
+<meta name="theme-color" content="#07111f">
+<link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/solar-quotes.html">
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/solar-quotes.css">
+<script defer src="/shell.js"></script><script type="module" src="/solar-quotes.mjs"></script>
+</head><body><main id="content" class="pl-wrap pl-page reader-tool quote-tool">
+<header class="quote-head"><a href="/solutions.html">Solutions Lab</a><h1>Compare two solar quotes</h1><p>Can either system run your appliances through the evening? Enter the figures as each installer wrote them. Leave anything missing blank.</p></header>
+<noscript><section><h2>Compare on paper</h2><p>Multiply the combined running load in kW by the hours you need power. That gives the energy required in kWh. Ask each installer for its continuous AC output in kW and usable energy delivered to your appliances in kWh. Enable JavaScript for the interactive comparison.</p></section></noscript>
+<div id="quote-app" hidden>
+<form id="quote-form">
+<section aria-labelledby="goal-heading" class="quote-goal"><div><h2 id="goal-heading">Your evening</h2><p>Use the total load of appliances running together. This comparison assumes they run throughout the window, with a full usable battery at the start and no charging during the shift.</p></div>
+<div class="quote-goal-fields"><label>From<input type="time" id="target-from" step="60" value="18:00" required></label><label>Until<input type="time" id="target-until" step="60" value="22:00" required></label><label>Running load (kW)<input type="number" id="target-load" step="any" min="0.000001" max="1000000" value="1.5" required></label></div></section>
+<div class="quote-input-head"><h2>Your quotations</h2><button type="button" id="quote-example">Try an illustrative pair</button></div>
+<div class="quote-cols" id="quote-inputs"></div>
+<div class="quote-actions"><button type="submit" class="quote-primary">Compare these quotes</button><button type="button" id="quote-clear">Clear quote entries</button></div>
+<p id="quote-status" role="status" aria-live="polite"></p>
+</form>
+<section id="quote-output" hidden aria-labelledby="quote-results-title"><h2 id="quote-results-title" tabindex="-1">Your comparison</h2><p id="quote-target"></p><div id="quote-results" class="quote-cols"></div>
+<div class="quote-actions"><button type="button" id="quote-copy">Copy installer questions</button><button type="button" id="quote-download">Download questions</button><button type="button" id="quote-print">Print comparison</button></div>
+<p id="quote-copy-status" role="status"></p>
+</section></div>
+<section class="quote-notes"><h2>What the figures tell you</h2>
+<p>Panel capacity in kWp describes the size of the array. This evening calculation gives the panels no credit for generation. Ask about daytime recharging separately. Continuous inverter output in kW is the real power available at one moment. Real output in kW cannot exceed the continuous backup rating in kVA. A lower kVA figure rules out the load. For an equal or higher kVA figure, ask for the continuous kW rating.</p>
+<p>Usable AC energy is the amount delivered to the loads. For usable DC battery energy, enter the documented one-way efficiency to convert it to AC. For nominal DC storage, enter both the usable fraction above the reserve and that one-way efficiency. Starting surges, the battery’s discharge-power limit, degradation and actual state of charge can also affect service.</p>
+<p>See <a href="https://www.eaton.com/us/en-us/products/backup-power-ups-surge-it-power-distribution/backup-power-ups/va-versus-watts--eaton.html">Eaton’s guide to watts and VA</a> and an <a href="https://enphase.com/en-gb/media/27601">Enphase datasheet showing separate energy and power ratings</a>.</p>
+<p><a href="/service-window.html">Plan power for your working hours</a></p>
+</section></main></body></html>

@@ -77,3 +77,48 @@ test('both Solutions entry points expose the planner and its script exists', () 
   assert.ok(fallback.includes(energy + ' kWh'));
   for (const result of Object.values(results)) assert.ok(fallback.includes(money.format(result.dailyCost)));
 });
+
+test('any edit hides handoff actions and a valid recomparison creates updated links', async () => {
+  class TestNode extends EventTarget {
+    hidden = true;
+    children = [];
+    value = '';
+    append(...children) { this.children.push(...children); }
+    replaceChildren(...children) { this.children = children; }
+    add(option) { this.append(option); }
+    setAttribute() {}
+    setCustomValidity() {}
+    get valueAsNumber() { return Number(this.value); }
+  }
+  const nodes = new Map();
+  const get = id => {
+    if (!nodes.has(id)) nodes.set(id,new TestNode());
+    return nodes.get(id);
+  };
+  const form = get('window-form');
+  form.elements = {namedItem:get};
+  const previousDocument = globalThis.document, previousOption = globalThis.Option;
+  globalThis.document = {querySelector:() => form, getElementById:get, createElement:() => new TestNode()};
+  globalThis.Option = class {};
+  try {
+    await import('../dist/service-window-ui.mjs');
+    const results = get('window-results'), gridLink = () => get('window-options').children[0].children.at(-1).href;
+    assert.equal(results.hidden,false);
+    assert.match(gridLink(),/from=18&until=22/);
+    get('from').value = 20;
+    form.dispatchEvent(new Event('input'));
+    assert.equal(results.hidden,true);
+    form.dispatchEvent(new Event('submit',{cancelable:true}));
+    assert.equal(results.hidden,false);
+    assert.match(gridLink(),/from=20&until=22/);
+    get('until').value = 23;
+    form.dispatchEvent(new Event('change'));
+    assert.equal(results.hidden,true);
+    form.dispatchEvent(new Event('submit',{cancelable:true}));
+    assert.equal(results.hidden,false);
+    assert.match(gridLink(),/from=20&until=23/);
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document; else globalThis.document = previousDocument;
+    if (previousOption === undefined) delete globalThis.Option; else globalThis.Option = previousOption;
+  }
+});

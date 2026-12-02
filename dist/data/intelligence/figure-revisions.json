@@ -1,0 +1,30 @@
+{
+  "reviewed": "2026-12-02",
+  "editions": {
+    "2025-q4": {"label": "Q4 2025 report", "published": "2026-04-08", "url": "https://nerc.gov.ng/wp-content/uploads/2026/04/2025_Q4-Report.pdf"},
+    "2026-q1": {"label": "Q1 2026 report", "published": "2026-07-02", "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf"},
+    "2026-q2": {"label": "Q2 2026 report", "published": "2026-09-29", "url": "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf"},
+    "2026-q2-highlights": {"label": "Q2 2026 highlights", "published": "2026-10-21", "url": "https://nerc.gov.ng/wp-content/uploads/2026/11/1.pdf"}
+  },
+  "periods": {"2025-Q4": "October–December 2025", "2026-Q1": "January–March 2026", "2026-Q2": "April–June 2026"},
+  "locators": {
+    "q1-meters": {"edition": "2026-q1", "page": 65, "locator": "Table 19, printed p. 59"},
+    "q2-meters": {"edition": "2026-q2", "page": 64, "locator": "Table 16, printed p. 57"},
+    "q2-meter-note": {"edition": "2026-q2", "page": 63, "locator": "Footnote 29, printed p. 56"},
+    "q4-energy": {"edition": "2025-q4", "page": 38, "locator": "Table 5, printed p. 32"},
+    "q1-energy": {"edition": "2026-q1", "page": 38, "locator": "Table 5, printed p. 32"},
+    "q1-energy-note": {"edition": "2026-q1", "page": 39, "locator": "Table 5 note, printed p. 33"},
+    "q1-collections": {"edition": "2026-q1", "page": 42, "locator": "Table 8, printed p. 36"},
+    "q2-collections": {"edition": "2026-q2", "page": 43, "locator": "Table 7, printed p. 36"},
+    "highlights-collections": {"edition": "2026-q2-highlights", "page": 3, "locator": "Collection Efficiency, slide 3"}
+  },
+  "records": [
+    {"id": "national-metering-2026-q1", "title": "Customers metered", "geography": "All 11 distributors", "period": "2026-Q1", "unit": "customers", "basis": "Count of end-use customers metered during the quarter across the 11 reporting distributors. No denominator applies.", "status": "revised", "earlier": {"source": "q1-meters", "value": "357495"}, "later": {"source": "q2-meters", "value": "426985"}, "note": "NERC reconciled updated submissions from Ibadan and Kano. Their two increases account for all 69,490 additional customers in the restated count.", "evidence": "q2-meter-note"},
+    {"id": "ibadan-metering-2026-q1", "title": "Customers metered", "geography": "Ibadan DisCo", "period": "2026-Q1", "unit": "customers", "basis": "Count of end-use customers metered during the quarter in Ibadan DisCo’s reporting territory. No denominator applies.", "status": "revised", "earlier": {"source": "q1-meters", "value": "48619"}, "later": {"source": "q2-meters", "value": "91992"}, "note": "NERC marked the Ibadan row as updated after a revised submission from the distributor."},
+    {"id": "kano-metering-2026-q1", "title": "Customers metered", "geography": "Kano DisCo", "period": "2026-Q1", "unit": "customers", "basis": "Count of end-use customers metered during the quarter in Kano DisCo’s reporting territory. No denominator applies.", "status": "revised", "earlier": {"source": "q1-meters", "value": "437"}, "later": {"source": "q2-meters", "value": "26554"}, "note": "NERC marked the Kano row as updated after a revised submission from the distributor."},
+    {"id": "ibadan-billed-energy-2025-q4", "title": "Electricity billed to customers", "geography": "Ibadan DisCo", "period": "2025-Q4", "unit": "GWh", "basis": "Volume of electricity billed to end-use customers in Ibadan DisCo’s territory during the quarter, in gigawatt-hours. This is a volume, with no denominator.", "status": "revised", "earlier": {"source": "q4-energy", "value": "836.05"}, "later": {"source": "q1-energy", "value": "849.05"}, "note": "NERC attributes the change in billed energy to an updated performance submission from Ibadan DisCo. The electricity received for the same quarter remains 956.58 GWh in both tables.", "evidence": "q1-energy-note"},
+    {"id": "abuja-metering-2026-q1", "title": "Customers metered", "geography": "Abuja DisCo", "period": "2026-Q1", "unit": "customers", "basis": "Count in Abuja DisCo’s reporting territory during the quarter, covering customers beyond the FCT. No denominator applies.", "status": "unchanged", "earlier": {"source": "q1-meters", "value": "50330"}, "later": {"source": "q2-meters", "value": "50330"}, "note": "Both editions report the same first-quarter figure for Abuja, even as figures changed for two other distributors."},
+    {"id": "national-collections-2026-q1", "title": "Customer cash collected", "geography": "All 11 distributors", "period": "2026-Q1", "unit": "₦bn", "basis": "Naira collected from customers during the quarter across all 11 distributors, in billions. Receipts may settle earlier bills. No denominator applies.", "status": "unchanged", "earlier": {"source": "q1-collections", "value": "597.56"}, "later": {"source": "q2-collections", "value": "597.56"}, "note": "The later report repeats the first-quarter total. Its ₦603.64 billion figure belongs to April–June 2026."},
+    {"id": "national-efficiency-2026-q2", "title": "Collection efficiency", "geography": "All 11 distributors", "period": "2026-Q2", "unit": "%", "basis": "₦603.64 billion collected during the quarter divided by ₦744.67 billion billed during that quarter, multiplied by 100. Both editions show the same numerator and denominator.", "status": "rounded", "earlier": {"source": "q2-collections", "value": "81.06"}, "later": {"source": "highlights-collections", "value": "81"}, "note": "The headline in NERC’s highlights shows the full report’s rate rounded to the nearest whole percent. Use Table 7 when citing the two-decimal figure."}
+  ]
+}

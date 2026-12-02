@@ -1,0 +1,146 @@
+import {compareQuote, eveningTarget, formatNumber as fmt, illustrativeQuotes} from './solar-quotes-model.mjs';
+
+const get = id => document.getElementById(id);
+const letters = ['A', 'B'];
+const inputs = get('quote-inputs');
+const form = get('quote-form');
+const output = get('quote-output');
+let current, isExample = false, sampleEdited = false;
+
+const definitions = [
+  ['pv', 'Total panel capacity (kWp)'], ['price', 'Installed price (₦)'],
+  ['inverter', 'Continuous inverter output (kW)'], ['kva', 'Continuous backup apparent output (kVA)'],
+  ['capacity', 'Quoted battery energy (kWh)']
+];
+
+function numberField(letter, id, caption, max = 1e12) {
+  return '<label data-field="' + id + '">' + caption + '<input id="q' + letter + '-' + id + '" type="number" min="0" max="' + max + '" step="any"></label>';
+}
+for (const letter of letters) {
+  const group = document.createElement('fieldset');
+  group.className = 'quote-input';
+  group.innerHTML = '<legend>Quote ' + letter + '</legend><div class="quote-numbers">' +
+    definitions.map(([id, caption]) => numberField(letter, id, caption)).join('') +
+    '<label>Battery figure describes<select id="q' + letter + '-basis"><option value="unknown">Unspecified</option><option value="ac">Usable AC energy at loads</option><option value="dc">Usable DC battery energy</option><option value="nominal">Nominal DC battery energy</option></select></label>' +
+    numberField(letter, 'usable', 'Usable share of nominal energy (%)', 100) +
+    numberField(letter, 'efficiency', 'One-way DC-to-AC efficiency (%)', 100) + '</div>' +
+    '<p class="hint">Enter continuous backup ratings only. Omit any surge ratings. Leave kW blank when the installer gives only kVA.</p>' +
+    '<label>Warranty terms and exclusions<textarea maxlength="550" id="q' + letter + '-warranty" placeholder="Panels, battery, inverter, workmanship and claims"></textarea></label>';
+  inputs.append(group);
+}
+function control(letter, key) { return get('q' + letter + '-' + key); }
+function revealBasis(letter) {
+  const mode = control(letter, 'basis').value;
+  for (const [key, show] of [['usable', mode === 'nominal'], ['efficiency', ['nominal','dc'].includes(mode)]]) {
+    control(letter,key).closest('label').hidden = !show;
+    control(letter,key).disabled = !show;
+  }
+}
+for (const letter of letters) revealBasis(letter);
+
+const keys = [...definitions.map(d => d[0]), 'basis', 'usable', 'efficiency', 'warranty'];
+function values(letter) { return Object.fromEntries(keys.map(key => [key, control(letter,key).value])); }
+function hasQuotedValues() {
+  return letters.some(l => keys.some(k => k !== 'basis' ? control(l,k).value.trim() !== '' : control(l,k).value !== 'unknown'));
+}
+function put(letter, raw) {
+  for (const k of keys) control(letter,k).value = raw[k] ?? (k === 'basis' ? 'unknown' : '');
+  revealBasis(letter);
+}
+function stale() {
+  if (current) get('quote-status').textContent = 'Entries changed. Compare again to refresh the figures and questions.';
+  else get('quote-status').textContent = '';
+  get('quote-copy-status').textContent = '';
+  current = null;
+  output.hidden = true;
+}
+form.addEventListener('input', e => {
+  for (const l of letters) if (e.target === control(l, 'basis')) revealBasis(l);
+  if (isExample && inputs.contains(e.target)) sampleEdited = true;
+  stale();
+});
+function element(tag, value) {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  return node;
+}
+function quoteResult(letter, result, target) {
+  const card = element('article');
+  card.className = 'quote-result';
+  card.append(element('h3', 'Quote ' + letter));
+  const details = element('dl');
+  function row(label, value) { details.append(element('dt',label), element('dd',value)); }
+  const mark = (actual, pass, unit) => actual === null ? 'Insufficient information' :
+    fmt(actual) + ' ' + unit + (pass ? ' · meets this target' : ' · below this target');
+  const powerResult = result.excludedByKva
+    ? fmt(result.kva) + ' kVA continuous limits real output to at most ' + fmt(result.kva) + ' kW · below this target'
+    : mark(result.inverter,result.powerPass,'kW');
+  row('Continuous power needed · ' + fmt(target.kw) + ' kW', powerResult);
+  row('Stored energy needed · ' + fmt(target.energy) + ' kWh AC', mark(result.delivered,result.energyPass,'kWh AC'));
+  if (result.delivered !== null) {
+    row('Energy-only duration at this load', fmt(result.delivered / target.kw) + ' h · assumes the system can deliver the load');
+  }
+  if (result.capacity !== null) {
+    const basis = {unknown:'basis unspecified',ac:'usable AC',dc:'usable DC',nominal:'nominal DC'}[result.basis];
+    const parts = [fmt(result.capacity) + ' kWh ' + basis];
+    if (result.usable !== null) parts.push(fmt(result.usable) + '% usable');
+    if (result.efficiency !== null) parts.push(fmt(result.efficiency) + '% one-way efficiency');
+    row('Battery figures entered', parts.join(' · '));
+  }
+  row('Panel capacity', result.pv === null ? 'Unspecified' : fmt(result.pv) + ' kWp');
+  if (result.kva !== null) row('Continuous backup apparent output', fmt(result.kva) + ' kVA');
+  row('Installed price', result.price === null ? 'Unspecified' : '₦' + fmt(result.price));
+  row('Warranty wording entered', result.warranty || 'Unspecified');
+  const questions = element('ol');
+  for (const question of result.questions) questions.append(element('li', question));
+  card.append(details, element('h4','Three questions for installer ' + letter), questions);
+  return card;
+}
+function compare(focus = true) {
+  current = null; output.hidden = true;
+  if (!hasQuotedValues()) { get('quote-status').textContent = 'Enter figures from a quote or try the illustrative pair.'; return; }
+  try {
+    const target = eveningTarget({from:get('target-from').value,until:get('target-until').value,load:get('target-load').value});
+    const results = letters.map(l => {
+      try { return compareQuote(values(l), target); }
+      catch (e) { throw Error('Quote ' + l + '. ' + e.message); }
+    });
+    const summary = target.label + ' · ' + fmt(target.duration) + ' hours at ' + fmt(target.kw) + ' kW · ' + fmt(target.energy) + ' kWh needed.';
+    const exampleLabel = isExample ? (sampleEdited ? 'Adapted from illustrative figures. ' : 'Illustrative pair. ') : '';
+    current = {summary, results, exampleLabel};
+    get('quote-target').textContent = exampleLabel + summary;
+    get('quote-results').replaceChildren(...letters.map((l,i) => quoteResult(l,results[i],target)));
+    get('quote-status').textContent = isExample ? 'Illustrative equipment figures and prices. Replace them with the written terms of your quotes.' : 'Comparison ready.';
+    output.hidden = false;
+    if (focus) get('quote-results-title').focus();
+  } catch (e) { get('quote-status').textContent = e.message; }
+}
+form.addEventListener('submit', e => { e.preventDefault(); compare(); });
+get('quote-example').addEventListener('click', () => {
+  if (hasQuotedValues() && (!isExample || sampleEdited) && !window.confirm('Replace the two quote entries with illustrative figures?')) return;
+  letters.forEach((l,i) => put(l, illustrativeQuotes[i]));
+  isExample = true; sampleEdited = false;
+  compare();
+});
+get('quote-clear').addEventListener('click', () => {
+  if (!hasQuotedValues() || !window.confirm('Clear both quote entries? Your evening is kept.')) return;
+  letters.forEach(l => put(l, {}));
+  stale(); isExample = false; sampleEdited = false; get('quote-status').textContent = 'Both quote entries cleared.';
+});
+function questionText() {
+  if (!current) return '';
+  return ['PowerLens Nigeria · Solar quote questions', current.exampleLabel + current.summary,
+    ...current.results.map((result,i) => ['Installer ' + letters[i], ...result.questions.map((q,j) => (j+1) + '. ' + q)].join('\n'))].join('\n\n');
+}
+get('quote-copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(questionText()); get('quote-copy-status').textContent = 'Installer questions copied.'; }
+  catch { get('quote-copy-status').textContent = 'Copy is unavailable here. Download the questions or select the text in the comparison.'; }
+});
+get('quote-download').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([questionText()+'\n'],{type:'text/plain;charset=utf-8'}));
+  const a = document.createElement('a'); a.href=url; a.download='powerlens-solar-quote-questions.txt';
+  document.body.append(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(url),30000);
+  get('quote-copy-status').textContent='Installer questions prepared for download.';
+});
+get('quote-print').addEventListener('click', () => window.print());
+get('quote-app').hidden = false;

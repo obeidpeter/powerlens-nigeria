@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-NG"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f">
+<title>Before you rent | PowerLens Nigeria</title>
+<meta name="description" content="Compare electricity arrangements for two flats or shops. Check meter access, shared bills, backup charges and hours of grid supply, then take your remaining questions to the landlord.">
+<link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/before-you-rent.html">
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/before-you-rent.css">
+<script defer src="/shell.js"></script><script type="module" src="/before-you-rent.mjs"></script>
+</head><body>
+<main class="pl-wrap pl-page reader-tool rent-tool" id="content">
+<header class="rent-head"><a href="/solutions.html">Solutions Lab</a><h1>Before you rent</h1>
+<p>Taking a look at a flat or shop? Find out who controls the meter, how electricity costs are shared and how long grid power actually lasted. Keep notes for two viewings without entering an address.</p></header>
+<noscript><section class="rent-guide"><h2>Take these questions to your viewing</h2><ol>
+<li>Does this unit have its own meter, and can I check the balance or reading?</li><li>Who buys the units or pays the bill? If the supply is shared, how is my share calculated?</li>
+<li>Can I see a recent electricity bill or receipt with personal details covered?</li><li>What backup is available? How much does my unit pay and how often?</li>
+<li>Over what period were grid hours observed, and who recorded them?</li></ol>
+<p>Enable JavaScript for the side-by-side checklist and downloadable questions.</p></section></noscript>
+<div id="rent-app" hidden>
+<section class="rent-entry" aria-labelledby="rent-viewing"><div class="rent-entry-head"><h2 id="rent-viewing">Viewing notes</h2>
+<div class="rent-switch" role="group" aria-label="Property to edit"><button type="button" id="rent-switch-a" aria-pressed="true">Property A</button><button type="button" id="rent-switch-b" aria-pressed="false">Property B</button></div></div>
+<p>Enter what you learn and leave the rest blank. You can switch properties at any point.</p>
+<div class="rent-links"><a href="#rent-compare">See the comparison</a><a href="#rent-ask">Get viewing questions</a></div>
+<form id="rent-form" autocomplete="off" novalidate>
+<details open><summary>Meter and grid bill</summary><div class="rent-fields" id="rent-meter-fields"></div></details>
+<details><summary>Backup supply and charges</summary><p>Record the amount charged to this unit. A weekly fuel contribution and a monthly fixed fee cover different periods.</p><div class="rent-fields" id="rent-backup-fields"></div></details>
+<details><summary>Hours of grid supply</summary><p>Use the same observation period for both numbers. Count grid power only. A short viewing describes that visit.</p><div class="rent-fields" id="rent-hours-fields"></div></details>
+</form>
+<div class="rent-device"><strong>Keep these notes</strong><p>Edits stay in this tab until you choose Save. Saving keeps a copy on this device between visits. A shared browser can reopen that copy.</p>
+<div class="rent-actions"><button type="button" id="rent-save">Save both properties on this device</button><button type="button" id="rent-remove" hidden>Remove saved copy</button></div>
+<p id="rent-storage-status" role="status"></p></div></section>
+<section class="rent-section" id="rent-compare" aria-labelledby="rent-compare-title"><h2 id="rent-compare-title">Compare the two viewings</h2>
+<p>Read each charge with its billing period, and each supply figure with the time checked and its source.</p>
+<table class="rent-table"><caption>Electricity arrangements recorded at each property</caption><thead><tr><th scope="col">What to check</th><th scope="col">Property A</th><th scope="col">Property B</th></tr></thead><tbody id="rent-rows"></tbody></table>
+<div class="rent-actions"><button type="button" id="rent-download">Download both checklists and questions</button></div>
+<p id="rent-export-status" role="status"></p></section>
+<section class="rent-section" id="rent-ask" aria-labelledby="rent-question-title"><h2 id="rent-question-title">Questions for the landlord</h2>
+<p>These prompts change as you fill in the checklist. Choose the property you want to ask about.</p>
+<label class="rent-pick">Questions for <select id="rent-question-property"><option value="0">Property A</option><option value="1">Property B</option></select></label>
+<ol id="rent-questions"></ol><p id="rent-complete" hidden>The checklist has no outstanding questions. Check the written terms before agreeing.</p>
+<div class="rent-actions"><button type="button" id="rent-copy">Copy viewing questions</button></div>
+<label id="rent-fallback-label" hidden>Text to copy<textarea id="rent-fallback" readonly rows="6"></textarea></label><p id="rent-copy-status" role="status"></p></section>
+</div>
+<nav class="rent-related" aria-label="Related electricity tools"><a href="/stories/meter.html">Explore a shared meter</a><a href="/service-window.html">Plan power for a working shift</a></nav>
+</main></body></html>

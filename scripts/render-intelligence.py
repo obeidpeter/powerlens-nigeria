@@ -113,6 +113,7 @@ def build_hub():
     render("/intelligence.html", "PowerLens Intelligence", "Electricity statistics, quarterly finance briefs and source-linked investigations in Nigeria.", f"""
 {finance_cover(hub=True)}
 <section class="fi-paths" aria-label="Explore the evidence"><article><h2>Compare the numbers</h2><p>Check reporting dates, units and definitions for national generation, electricity access and metering.</p><a href="/data.html">Browse the data centre</a> · <a href="/chart.html">Open the charts</a></article>
+<article><h2>Check a revision</h2><p>Read earlier and later official values for the same period alongside the regulator’s notes.</p><a href="/figure-revisions.html">See which figures changed</a></article>
 <article><h2>Test a headline</h2><p>See how month-end metering coverage can rise while the pace of new installations falls.</p><a href="/headlines.html#meters">Compare the two claims</a></article>
 <article><h2>Trace a grant</h2><p>The World Bank recorded US$115.66 million disbursed on DARES credit IDA‑74660 by September 2026. A site-level payment needs its own record.</p><a href="/bayelsa-grant.html">Follow the Bayelsa award</a> · <a href="{WORLD_BANK}">World Bank, section 7.2</a></article></section>
 <p class="fi-source"><a href="/evidence-register.html">Shared evidence register</a> · <a href="/reports/research-financial-flows.html">Longer investigation into financial flows</a></p>""")
