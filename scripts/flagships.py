@@ -12,11 +12,21 @@ PRODUCTS = [
 ]
 
 
+CARD_IMAGES = {
+    'atlas': 'atlas-card.svg',
+    'history': 'hydro.webp',
+    'intelligence': 'meter.webp',
+    'solutions': 'solar.webp',
+    'tracker': 'substation.webp',
+    'media': 'media.webp',
+}
+
+
 def home_navigation():
     entries = []
     for name, url, question, feature, action, _ in PRODUCTS:
         page = url.removeprefix('/').removesuffix('.html')
-        image = 'atlas-card.svg' if page == 'atlas' else LEAD_IMAGES[page][0] + '.webp'
+        image = CARD_IMAGES[page]
         entries.append(
             f'<article><h3><a class="flagship-cover-link" href="{url}">'
             f'<img class="flagship-cover" src="/assets/grid-dark/{image}" alt="" '
@@ -52,11 +62,11 @@ def library_entries():
 
 
 LEAD_IMAGES = {
-    'history': ('hydro', 'A hydroelectric dam and its spillway.'),
-    'intelligence': ('meter', 'A close view of electricity metering equipment.'),
-    'solutions': ('solar', 'Rows of solar panels in low evening light.'),
-    'tracker': ('substation', 'Transformers and electrical equipment at a substation.'),
-    'media': ('media', 'A microphone in a recording studio.'),
+    'history': ('history-lead', 'An older powerhouse hall lined with industrial machinery.'),
+    'intelligence': ('intelligence-lead', 'A grid analyst at a control-room console.'),
+    'solutions': ('solutions-lead', 'A modular battery installation for storing electricity.'),
+    'tracker': ('monitor-lead', 'An engineer inspecting electricity infrastructure.'),
+    'media': ('media-lead', 'A documentary camera on a tripod at dusk.'),
 }
 
 

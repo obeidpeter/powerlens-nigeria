@@ -127,7 +127,7 @@ body[data-page="index"] .grid-shortcuts {
   background-image: linear-gradient(#203447 1px,transparent 1px),linear-gradient(90deg,#203447 1px,transparent 1px);
   background-size: 1.65rem 1.65rem;
 }
-.grid-shortcut-map img { object-fit: contain; padding: .25rem; }
+.grid-shortcut-map img { object-fit: cover; object-position: center; }
 body[data-page="index"] .flagship-entries article { min-width: 0; border: 0; padding: 0; }
 .flagship-cover-link { display: grid; gap: .75rem; }
 .flagship-cover {
@@ -186,4 +186,3 @@ body[data-page="index"] .market-reading, body[data-page="index"] .market-reading
   .pl-hero.grid-lead h1.lead-headline, .pl-hero.grid-lead p, .grid-shortcuts > a { color: black; }
   .grid-lead-visual { display: none; }
 }
-.grid-shortcut-map img { filter: grayscale(1) brightness(1.15); }
