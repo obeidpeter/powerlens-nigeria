@@ -25,7 +25,7 @@ for s in data['states']:
  all_projects.extend(projects)
  registers[s['id']] = projects
  n=s['name']; title='FCT (Abuja)' if s['id']=='fct' else n
- content=f'<div class="atlas-intro"><div><div class="pl-eyebrow">{tag(s["zone"])}</div><h1>{tag(title)}</h1></div></div><p><a href="/atlas.html?state={tag(s["id"])}">Open {tag(title)} on the interactive map</a> · <a href="/atlas.html?state={tag(s["id"])}#compare">Compare with another state</a></p>'
+ content=f'<div class="atlas-intro"><div><div class="pl-eyebrow">{tag(s["zone"])}</div><h1>{tag(title)}</h1></div></div><p><a href="/atlas.html?state={tag(s["id"])}">Open {tag(title)} on the interactive map</a> · <a href="/atlas-compare.html?state={tag(s["id"])}">Compare with another state</a></p>'
  content+='<nav class="atlas-profile-nav" aria-label="Profile sections"><a href="#coverage">Check indicator coverage</a><a href="#projects">Read project evidence</a><a href="/atlas-coverage.html">Compare survey coverage</a></nav>'
  content+=evidence_table(records,sources)+'<script defer src="/atlas-coverage.js"></script>'
  content+='<h2>Electricity at home</h2>'
@@ -73,7 +73,7 @@ for s in data['states']:
 write_rows(DIST/'data'/'atlas-coverage.csv', all_coverage)
 write_rows(DIST/'data'/'atlas-project-register.csv', all_projects)
 (DIST/'atlas-coverage.html').write_text(layout('Atlas coverage directory', 'Compare survey coverage and project evidence across all 36 states and the FCT.', coverage_directory(data['states'], registers)))
-directory='<div class="atlas-intro"><div><div class="pl-eyebrow">State atlas</div><h1>State directory</h1></div></div><p>Select a state to read its electricity profile or <a href="/atlas.html">open the interactive map</a>. <a href="/atlas-coverage.html">Check evidence coverage across all jurisdictions</a>.</p>'
+directory='<div class="atlas-intro"><div><div class="pl-eyebrow">State atlas</div><h1>State directory</h1></div></div><p>Select a state to read its electricity profile, <a href="/atlas.html">explore the map</a> or <a href="/atlas-compare.html">compare states side by side</a>. <a href="/atlas-coverage.html">Check evidence coverage across all jurisdictions</a>.</p>'
 for zone in sorted({s['zone'] for s in data['states']}):
  directory+='<h2>'+tag(zone)+'</h2><div class="atlas-downloads">'+''.join(f'<a href="/states/{tag(s["id"])}.html">{tag("Federal Capital Territory (Abuja)" if s["id"]=="fct" else s["name"])}</a>' for s in data['states'] if s['zone']==zone)+'</div>'
 (out/'index.html').write_text(layout('State electricity directory','Browse electricity profiles for every Nigerian state and the FCT.',directory))

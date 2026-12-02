@@ -17,6 +17,11 @@ export function servePowerLensAsset(request, files) {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
   }
+  // Older Atlas releases saved state comparisons under the map's address.
+  if (pathname === '/atlas.html' && (url.searchParams.has('peer') || url.searchParams.has('compare'))) {
+    url.pathname = '/atlas-compare.html';
+    return Response.redirect(url.toString(), 308);
+  }
 
   const file = files[pathname];
   const headers = new Headers({

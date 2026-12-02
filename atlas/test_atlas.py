@@ -73,7 +73,7 @@ class AtlasTests(unittest.TestCase):
         self.assertEqual(len(self.states['ogun']['distributors']),3)
     def test_fallback_pages_and_downloads(self):
         tree=SITE/'dist'
-        for f in list((tree/'states').glob('*.html'))+[tree/'atlas.html']:
+        for f in list((tree/'states').glob('*.html'))+[tree/'atlas.html',tree/'atlas-compare.html']:
             doc=f.read_text();parser=Links();parser.feed(doc)
             for href in parser.values:
                 if href.startswith('/'):

@@ -1,8 +1,12 @@
 const $ = id => document.getElementById(id);
 const svgNS='http://www.w3.org/2000/svg';
 const url = new URL(location.href);
-const palette = ['#15273a','#183749','#155062','#166c79','#208894'];
-const binary = ['#192e40','#247987'];
+const comparisonPage = $('atlas').dataset.atlasView === 'compare';
+const palette = comparisonPage
+  ? ['#15273a','#183749','#155062','#166c79','#208894']
+  : ['#cfe4d3','#9fcbb2','#72b091','#488b75','#24644f'];
+const binary = comparisonPage ? ['#192e40','#247987'] : ['#e5e6dc','#326d59'];
+const marketColors = comparisonPage ? ['#208894','#bc8853'] : ['#32735d','#e2a769'];
 const missing = 'url(#missing-hatch)';
 const percent = [0,20,40,60,80];
 const layers = {
@@ -60,7 +64,7 @@ function value(s,l=layer){
 }
 function bin(v,limits){for(let i=limits.length-1;i>=0;i--)if(v>=limits[i])return i;return 0;}
 function fill(s){const v=value(s);if(layer==='night'||layer==='terrain')return 'transparent';if(v===null||v===undefined)return missing;
-  if(layer==='market') return v==='Transition confirmed'?'#208894':'#bc8853';
+  if(layer==='market') return marketColors[v==='Transition confirmed'?0:1];
   return layers[layer].limits?palette[bin(v,layers[layer].limits)]:binary[Number(v)];}
 function height(s){if(!view3d)return 0;const v=value(s);if(v===null||v===undefined)return 2;
   const d=layers[layer];if(d.key){const max=Math.max(...states.map(x=>value(x)||0));return max?55*v/max:0;}
@@ -170,28 +174,29 @@ function drawPairMarkers(vp) {
 }
 function drawMap(){
   const vp=$('viewport');vp.replaceChildren();
-  if(!view3d)drawCoordinates(vp);
+  if(comparisonPage&&!view3d)drawCoordinates(vp);
   if(layer==='terrain'){if(terrain)drawTerrain(vp);else loadTerrain();}
   if(layer==='night'){const b=dataset.night_extent;const [x,y]=mapPoint([b[0],b[3]]),[ex,ey]=mapPoint([b[2],b[1]]);const image=tag('image',{href:'/data/atlas-night-'+$('night-year').value+'.png',x,y,width:ex-x,height:ey-y,preserveAspectRatio:'none'});vp.append(image);}
   const ordered=shapes.features.map(f=>{const s=byId.get(f.properties.id);const r=rings(f.geometry)[0];const center=r[Math.floor(r.length/2)];return {f,s,sort:projected(center)[1]};});
   if(view3d)ordered.sort((a,b)=>a.sort-b.sort);
   for(const {f,s} of ordered){const z=height(s),g=tag('g');g.dataset.state=s.id;
-    if(view3d&&layer!=='terrain')g.append(tag('path',{d:sides(f.geometry,z),fill:'#253f50',stroke:'none','pointer-events':'none'}));
-    const shape=tag('path',{d:layer==='terrain'?terrainOutline(f.geometry):outline(f.geometry,z),fill:fill(s),class:'map-state'+(s.id===selected?' selected':s.id===peer?' peer':''),'fill-rule':'evenodd',tabindex:'0',role:'button','aria-label':'Open '+name(s)+' profile','aria-pressed':s.id===selected});
+    if(view3d&&layer!=='terrain')g.append(tag('path',{d:sides(f.geometry,z),fill:comparisonPage?'#253f50':'#72897e',stroke:'none','pointer-events':'none'}));
+    const label=comparisonPage?'Select '+name(s)+' for comparison':'Open '+name(s)+' profile';
+    const shape=tag('path',{d:layer==='terrain'?terrainOutline(f.geometry):outline(f.geometry,z),fill:fill(s),class:'map-state'+(s.id===selected?' selected':s.id===peer?' peer':''),'fill-rule':'evenodd',tabindex:'0',role:'button','aria-label':label,'aria-pressed':s.id===selected});
     if(layer==='terrain'&&s.id!==selected&&s.id!==peer)shape.style.stroke='#617c69';
     if(layer==='night'&&s.id!==selected&&s.id!==peer)shape.style.stroke='#a7c4b5';
     const title=tag('title');title.textContent=name(s);shape.append(title);g.append(shape);
     shape.addEventListener('click',()=>{if(performance.now()>=suppressClickUntil)choose(s.id);});
     shape.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(s.id);const node=$('viewport').querySelector('[data-state="'+s.id+'"] [role="button"]');node?.focus();}});
     vp.append(g);}
-  if(!view3d&&layer==='member'){
+  if(comparisonPage&&!view3d&&layer==='member'){
     // The image spans 2–15°E and 4–14°N in the map's geographic projection.
     const [x,y]=mapPoint([2,14]);
     vp.append(tag('image',{href:'/data/atlas-relief-wash.webp',x,y,width:624,height:460,
       preserveAspectRatio:'none','pointer-events':'none','aria-hidden':'true'}));
   }
-  if(!view3d&&$('lga').checked)for(const f of localShapes){const p=tag('path',{d:outline(f.geometry),fill:'none',stroke:layer==='night'?'#e3c8a1':'#9db7c8','stroke-width':.72,'vector-effect':'non-scaling-stroke','pointer-events':'none'});vp.append(p);}
-  if(!view3d)drawPairMarkers(vp);
+  if(!view3d&&$('lga').checked)for(const f of localShapes){const p=tag('path',{d:outline(f.geometry),fill:'none',stroke:layer==='night'?'#e3c8a1':comparisonPage?'#9db7c8':'#314e46','stroke-width':.72,'vector-effect':'non-scaling-stroke','pointer-events':'none'});vp.append(p);}
+  if(comparisonPage&&!view3d)drawPairMarkers(vp);
   applyView();
 }
 function legend(){
@@ -199,7 +204,7 @@ function legend(){
   const l=$('legend');l.replaceChildren();let items=[];
   if(d.limits)items=d.limits.map((v,i)=>[palette[i],i===0&&layer==='pv'?'Below '+num(d.limits[1]):d.limits[i+1]!==undefined?num(v)+'–<'+num(d.limits[i+1]):num(v)+'+']);
   else if(layer==='terrain')items=[['#dbe9d0','Below 200 m'],['#b8d3a5','200–<400 m'],['#87b18f','400–<800 m'],['#5e927d','800–<1,200 m'],['#376e67','1,200+ m']];
-  else if(layer==='market')items=[['#208894','Transition confirmed'],['#bc8853','Order published'],[missing,'Status unverified']];
+  else if(layer==='market')items=[[marketColors[0],'Transition confirmed'],[marketColors[1],'Order published'],[missing,'Status unverified']];
   else if(layer!=='night')items=[[binary[1],layer==='disco'?'State overlap':'Documented here'],[binary[0],'No entry in reviewed source']];
   if(d.key&&states.some(s=>value(s)==null))items.push([missing,'Limited / unavailable']);
   items.forEach(([color,t])=>{const span=el('span'),i=el('i');if(color===missing)i.className='atlas-hatch';else i.style.background=color;span.append(i,t+(d.unit==='%'&&color!==missing?'%':''));l.append(span);});
@@ -208,7 +213,7 @@ function legend(){
   if(projectSources.length>1){
     for(const [i,id] of projectSources.entries()){if(i)note.append(' · ');note.append(sourceLink(id,sources.get(id).title));}
   }else{note.append(sourceLink(projectSources[0]||d.source,'Source'));}
-  if(!view3d&&layer==='member')note.append(' Background relief: ',sourceLink('terrain','NOAA ETOPO1'),'.');
+  if(comparisonPage&&!view3d&&layer==='member')note.append(' Background relief: ',sourceLink('terrain','NOAA ETOPO1'),'.');
   if(view3d&&layer!=='terrain')$('layer-note').append(' Height represents the selected indicator within this layer. It does not represent elevation.');
 }
 function selectedEvidence(s){
@@ -267,7 +272,21 @@ function selectedEvidence(s){
   }
   return {block,summary};
 }
-function preview(s){
+function preview(){
+  const s=byId.get(selected);
+  if(comparisonPage){
+    const columns=[s,byId.get(peer)].map(state=>{
+      const article=el('article');
+      const mapLink=link('Explore '+name(state)+' on the map','/atlas.html');
+      mapLink.dataset.atlasLink='explore';
+      mapLink.dataset.atlasState=state.id;
+      article.append(el('h2',name(state)),selectedEvidence(state).block,mapLink);
+      return article;
+    });
+    $('layer-pair-evidence').replaceChildren(...columns);
+    $('selection-summary').textContent='Read '+layers[layer].label.toLowerCase()+' for both states';
+    return;
+  }
   const box=$('profile');box.replaceChildren();box.append(el('div',s.zone+' · '+s.lga_count+' '+(s.id==='fct'?'area councils':'LGAs'),'atlas-meta'),el('h2',name(s)));
   const {block,summary}=selectedEvidence(s);
   box.append(block);
@@ -285,12 +304,17 @@ function preview(s){
   if(s.selected_plants.length)line(details,'Selected grid-connected plants in December 2024 include '+s.selected_plants.map(p=>p.name+' ('+num(p.mw)+' MW)').join(', ')+'. These are historical nameplate ratings.','generation');
   for(const p of s.projects)line(details,p.title+' · '+p.status+' · '+p.period+'.'+(p.award_scope?' '+p.award_scope:''),p.source);
   box.append(details);
-  const more=el('p');more.append(link('Read full state profile','/states/'+s.id+'.html'), ' · ', link('Check indicator coverage','/states/'+s.id+'.html#coverage'));box.append(more);
+  const compareLink=link('Compare '+name(s)+' with another state','/atlas-compare.html');
+  compareLink.dataset.atlasLink='compare';
+  const more=el('p');more.append(link('Read full state profile','/states/'+s.id+'.html'), ' · ', link('Check indicator coverage','/states/'+s.id+'.html#coverage'));box.append(more,compareLink);
 }
 function updateURL(){
+  url.hash=location.hash;
   const query=url.searchParams;
-  query.set('state',selected);query.set('layer',layer);query.set('peer',peer);
-  if(comparisonPinned) query.set('compare',compared.join(','));
+  query.set('state',selected);query.set('layer',layer);
+  if(comparisonPage)query.set('peer',peer);
+  else query.delete('peer');
+  if(comparisonPage&&comparisonPinned) query.set('compare',compared.join(','));
   else query.delete('compare');
   for(const [key,v] of [
     ['disco',layer==='disco'||disco!=='Abuja DisCo'?disco:null],
@@ -298,9 +322,30 @@ function updateURL(){
     ['view',view3d?'3d':null],['rotation',angle||null],['lga',$('lga').checked?'1':null],
     ['zoom',zoom!==1?zoom.toFixed(4):null],['pan',pan.some(n=>n!==0)?pan.map(n=>n.toFixed(3)).join(','):null]
   ]){if(v==null)query.delete(key);else query.set(key,v);}
-  if($('share-view').href!==url.href)$('copy-feedback').textContent='';
-  $('share-view').href=url.href;
+  // A map shared on its own only needs its geography and display settings.
+  const shareURL=new URL(url);
+  shareURL.searchParams.delete('against');
+  shareURL.searchParams.delete('table');
+  if($('share-view').href!==shareURL.href)$('copy-feedback').textContent='';
+  $('share-view').href=shareURL.href;
   if(location.href!==url.href)history.replaceState(null,'',url);
+  for(const anchor of document.querySelectorAll('[data-atlas-link]')){
+    const state=anchor.dataset.atlasState||selected;
+    const target=new URL(anchor.dataset.atlasLink==='compare'?'/atlas-compare.html':'/atlas.html',url);
+    target.searchParams.set('state',state);
+    for(const key of ['layer','disco','year','view','rotation','lga','zoom','pan']){
+      if(query.has(key)&&(state===selected||(key!=='zoom'&&key!=='pan')))target.searchParams.set(key,query.get(key));
+    }
+    // Keep the other state and an explicitly chosen table when visiting the map and returning.
+    if(comparisonPage){
+      target.searchParams.set('against',state===selected?peer:selected);
+      if(comparisonPinned)target.searchParams.set('table',compared.join(','));
+    }else{
+      if(query.has('against'))target.searchParams.set('peer',query.get('against'));
+      if(query.has('table'))target.searchParams.set('compare',query.get('table'));
+    }
+    anchor.href=target.href;
+  }
 }
 async function localBounds(){
   const seq=++selectionSeq,id=selected;localShapes=[];
@@ -313,22 +358,22 @@ async function localBounds(){
 function notice(msg){$('atlas-status').textContent=msg;}
 function choose(id){
   if(!byId.has(id))return;
-  if (id===peer) peer=selected;
+  if(comparisonPage&&id===peer)peer=selected;
+  if(!comparisonPage&&id===url.searchParams.get('against'))url.searchParams.set('against',selected);
   selected=id;
   $('state').value=id;
-  renderPair();
-  if(!comparisonPinned) compared=[id];
-  compare();
-  preview(byId.get(id));
+  if(comparisonPage)refreshComparison();
+  preview();
   localBounds();
-  notice(name(byId.get(id))+' profile selected.');
+  updateURL();
+  notice(comparisonPage?'Comparing '+name(byId.get(selected))+' and '+name(byId.get(peer))+'.':name(byId.get(id))+' profile selected.');
 }
 function controls(){
   const d=layers[layer];$('disco-control').hidden=layer!=='disco';$('year-control').hidden=layer!=='night';
   if(layer==='night')view3d=false;
   $('flat').setAttribute('aria-pressed',!view3d);$('raised').setAttribute('aria-pressed',view3d);$('raised').disabled=layer==='night';
   $('rotation-control').hidden=!view3d;$('lga').disabled=view3d;if(view3d)$('lga').checked=false;
-  legend();preview(byId.get(selected));localBounds();updateURL();
+  legend();preview();localBounds();updateURL();
 }
 const measures=[
  ['People with household electricity · MICS 2021','member_access_pct','%',true],['Grid-connected households · MICS 2021','hh_grid_pct','%',true],['Off-grid households · MICS 2021','hh_offgrid_pct','%',true],['Census residents · 2006','census_people','',false],['Population density · 2006','census_density',' people/km²',false],['Annual modelled PV yield · 1994–2018','pvout_year',' kWh/kWp',false],['Connected dwellings · 2024 nine-state survey','pilot_grid_pct','%',false],['Any supply in previous 30 days among connected homes · 2024','pilot_supply_pct','%',false],['Built-up share of mapped settlement land · GRID3 2026','land_built_pct','%',false],['Operating-area overlaps · NERC 2024–26','distributors','',false],['Latest reviewed state-market milestone','transfer','',false]];
@@ -343,8 +388,9 @@ function compare(){
     button.disabled=compared.length===1;
     button.onclick=()=>{
       compared=compared.filter(state=>state!==id);
-      comparisonPinned=compared.length>1||compared[0]!==selected;
+      comparisonPinned=compared.length!==2||compared[0]!==selected||compared[1]!==peer;
       compare();
+      updateURL();
       $('comparison-state').focus();
     };
     list.append(button);
@@ -355,8 +401,11 @@ function compare(){
   $('add-state').disabled=true;
   const restart=$('restart-comparison');
   restart.hidden=!comparisonPinned;
-  restart.textContent='Start with '+name(byId.get(selected));
-  const table=el('table'),thead=el('thead'),tr=el('tr');tr.append(el('th','Indicator'));
+  restart.textContent='Use '+name(byId.get(selected))+' and '+name(byId.get(peer));
+  const table=el('table'),thead=el('thead'),tr=el('tr');
+  const indicatorHeading=el('th','Indicator');
+  indicatorHeading.scope='col';
+  tr.append(indicatorHeading);
   for(const id of compared){const th=el('th',name(byId.get(id)));th.scope='col';tr.append(th);}thead.append(tr);table.append(thead);const body=el('tbody');
   for(const [title,key,unit,mics] of measures){const row=el('tr'),h=el('th',title);h.scope='row';row.append(h);
     for(const id of compared){const s=byId.get(id),v=s[key];const td=el('td');
@@ -367,7 +416,7 @@ function compare(){
       else {td.textContent=num(v,unit==='%'||key==='census_density'?1:0)+unit;
         if(unit==='%'){const bar=el('span',undefined,'atlas-bar');bar.setAttribute('aria-hidden','true');bar.style.width=v+'%';td.append(bar);}}
       row.append(td);}
-    body.append(row);}table.append(body);$('comparison-table').replaceChildren(table);updateURL();
+    body.append(row);}table.append(body);$('comparison-table').replaceChildren(table);
 }
 function pairRow(parent, state, headline, description, href, linkText) {
   const row=el('div',undefined,'atlas-pair-row');
@@ -402,17 +451,42 @@ function renderPair() {
   survey.append(sourceLink('pilot','NBS residential energy survey'));
   projects.append(el('p','Counts refer to records. One project can appear at several stages.'));
 }
-function bind(){
+function refreshComparison(){
+  if(!comparisonPinned)compared=[selected,peer];
+  renderPair();
+  compare();
+}
+function bindComparison(){
   $('pair-state').onchange=()=>{
     peer=$('pair-state').value;
-    renderPair();drawMap();updateURL();
+    refreshComparison();preview();drawMap();updateURL();
     notice('Comparing '+name(byId.get(selected))+' and '+name(byId.get(peer))+'.');
   };
-  $('pair-table').onclick=()=>{
-    compared=[selected,peer];
-    comparisonPinned=true;
-    compare();
+  $('comparison-state').onchange=()=>{
+    $('add-state').disabled=!$('comparison-state').value||compared.length>=4;
   };
+  $('add-state').onclick=()=>{
+    const id=$('comparison-state').value;
+    if(compared.length>=4||!byId.has(id)||compared.includes(id))return;
+    comparisonPinned=true;
+    compared.push(id);
+    compare();
+    updateURL();
+    notice(name(byId.get(id))+' added to the comparison.');
+    if($('comparison-state').disabled)$('restart-comparison').focus();
+    else $('comparison-state').focus();
+  };
+  $('restart-comparison').onclick=()=>{
+    comparisonPinned=false;
+    compared=[selected,peer];
+    compare();
+    updateURL();
+    $('comparison-state').focus();
+    notice('Showing the two selected states.');
+  };
+}
+function bind(){
+  if(comparisonPage)bindComparison();
   $('state').onchange=()=>choose($('state').value);
   $('state-search').onsubmit=e=>{e.preventDefault();const q=$('state-query').value.trim().toLowerCase();
     const found=states.find(s=>s.name.toLowerCase()===q||s.id===q||(s.id==='fct'&&['abuja','fct · abuja','fct abuja'].includes(q)));
@@ -431,27 +505,7 @@ function bind(){
   $('reset-map').onclick=()=>{zoom=1;pan=[0,0];angle=0;$('rotation').value=0;drawMap();updateURL();};
   $('copy-view').onclick=async()=>{
     try{await navigator.clipboard.writeText($('share-view').href);$('copy-feedback').textContent='Link copied.';}
-    catch{$('copy-feedback').textContent='Use Map link to open or copy this view.';$('share-view').focus();}
-  };
-  $('comparison-state').onchange=()=>{
-    $('add-state').disabled=!$('comparison-state').value||compared.length>=4;
-  };
-  $('add-state').onclick=()=>{
-    const id=$('comparison-state').value;
-    if(compared.length>=4||!byId.has(id)||compared.includes(id))return;
-    comparisonPinned=true;
-    compared.push(id);
-    compare();
-    notice(name(byId.get(id))+' added to the comparison.');
-    if($('comparison-state').disabled)$('restart-comparison').focus();
-    else $('comparison-state').focus();
-  };
-  $('restart-comparison').onclick=()=>{
-    comparisonPinned=false;
-    compared=[selected];
-    compare();
-    $('comparison-state').focus();
-    notice('Comparison starts with '+name(byId.get(selected))+'.');
+    catch{$('copy-feedback').textContent='Use the link beside this button to open or copy the view.';$('share-view').focus();}
   };
   $('map').onkeydown=e=>{if(e.key==='+'||e.key==='='){e.preventDefault();zoomBy(1.4);}else if(e.key==='-'){e.preventDefault();zoomBy(1/1.4);}else if(e.key.startsWith('Arrow')){e.preventDefault();const step=30/zoom;pan[0]=clamp(pan[0]+({ArrowLeft:-step,ArrowRight:step}[e.key]||0),-270,270);pan[1]=clamp(pan[1]+({ArrowUp:-step,ArrowDown:step}[e.key]||0),-210,210);applyView();updateURL();}};
   $('map').onpointerdown=e=>{if(e.button===0)drag={x:e.clientX,y:e.clientY,pan:[...pan],moved:false,pointer:e.pointerId};};
@@ -473,24 +527,26 @@ function bindCompactTools(){
   });
   const sharing=$('share-view').closest('.atlas-share');
   const compactPair=$('compact-pair');
-  const pickerParts=[$('pair-heading'),$('pair-pickers')].map(part=>{
+  const pickerParts=comparisonPage?[$('pair-heading'),$('pair-pickers')].map(part=>{
     const origin=document.createComment('Desktop state picker position');
     part.before(origin);
     return {part,origin};
-  });
+  }):[];
   function arrange(){
     const focused=document.activeElement;
     if(query.matches&&tools.some(({control})=>control.contains(focused)))disclosure.open=true;
     if(!query.matches&&(focused===disclosure.querySelector('summary')||focused===$('selection-summary')))$('state').focus({preventScroll:true});
-    compactPair.hidden=!query.matches;
+    if(compactPair)compactPair.hidden=!query.matches;
     for(const {part,origin} of pickerParts){
       if(query.matches)compactPair.append(part);
       else origin.after(part);
     }
     if(pickerParts.some(({part})=>part.contains(focused)))focused.focus({preventScroll:true});
     const desktop=$('desktop-map-tools');
-    if(!query.matches&&tools.some(({control,anchor})=>control.contains(focused)&&desktop.contains(anchor)))desktop.open=true;
-    desktop.hidden=query.matches;
+    if(desktop){
+      if(!query.matches&&tools.some(({control,anchor})=>control.contains(focused)&&desktop.contains(anchor)))desktop.open=true;
+      desktop.hidden=query.matches;
+    }
     disclosure.hidden=!query.matches;
     $('selection-summary').hidden=!query.matches;
     for(const {control,anchor} of tools){
@@ -522,14 +578,25 @@ async function start(){
     if(valid(choice))return choice;
     ignored.push(key);return fallback;
   }
-  selected=read('state',id=>byId.has(id),'lagos');
-  peer=read('peer',id=>byId.has(id)&&id!==selected,selected==='bayelsa'?'lagos':'bayelsa');
+  function readList(key){
+    const requested=query.has(key)?query.get(key).split(','):[];
+    if(requested.some(id=>!byId.has(id))||new Set(requested).size>4)ignored.push('comparison states');
+    return [...new Set(requested.filter(id=>byId.has(id)))].slice(0,4);
+  }
+  if(comparisonPage){
+    compared=readList('compare');
+    comparisonPinned=compared.length>0;
+    selected=read('state',id=>byId.has(id),compared[0]||'lagos');
+    const second=compared.find(id=>id!==selected)||(selected==='bayelsa'?'lagos':'bayelsa');
+    peer=read('peer',id=>byId.has(id)&&id!==selected,second);
+  }else{
+    selected=read('state',id=>byId.has(id),'fct');
+    if(!read('against',id=>byId.has(id)&&id!==selected,null))query.delete('against');
+    const returnList=readList('table');
+    if(returnList.length)query.set('table',returnList.join(','));
+    else query.delete('table');
+  }
   layer=read('layer',id=>Object.hasOwn(layers,id),'member');
-  const desired=query.has('compare')?query.get('compare').split(','):[];
-  compared=[...new Set(desired.filter(id=>byId.has(id)))].slice(0,4);
-  comparisonPinned=compared.length>0;
-  if(!comparisonPinned)compared=[selected];
-  if(desired.some(id=>!byId.has(id))||new Set(desired).size>4)ignored.push('comparison states');
   options($('atlas-names'),states.map(s=>[name(s),s.id==='fct'?'Abuja':s.name]));
   options($('state'),states.map(s=>[s.id,name(s)]));$('state').value=selected;
   $('layer').replaceChildren(...layerGroups.map(([label,ids])=>{
@@ -553,6 +620,27 @@ async function start(){
   }
   const srcList=el('ul');for(const src of dataset.sources){const li=el('li');li.append(link(src.title,src.url),document.createTextNode(' · '+src.period+'. '+src.limitations));srcList.append(li);}$('source-notes').append(srcList);
   $('state-directory').replaceChildren(...states.map(s=>link(name(s),'/states/'+s.id+'.html')));
-  bind();renderPair();controls();compare();
+  bind();
+  if(comparisonPage)refreshComparison();
+  controls();
+  if(comparisonPage&&location.hash==='#profile')$('profile').open=true;
+  window.addEventListener('hashchange',()=>{
+    if(followOldComparison())return;
+    if(comparisonPage&&location.hash==='#profile')$('profile').open=true;
+    updateURL();
+  });
 }
-start().catch(()=>{$('pair-access').replaceChildren(link('Browse state profiles in text','/states/'));$('profile').replaceChildren(el('h2','Data could not load'),link('Open all state profiles in text','/states/'));notice('The interactive atlas could not load.');});
+function followOldComparison(){
+  if(comparisonPage)return false;
+  const old=new URL(location.href);
+  if(!old.searchParams.has('peer')&&!old.searchParams.has('compare')&&
+    !['#compare','#comparison-table','#pair-heading','#pair-access','#pair-survey','#pair-projects','#pair-table'].includes(old.hash))return false;
+  old.pathname='/atlas-compare.html';
+  location.replace(old.href);
+  return true;
+}
+if(!followOldComparison())start().catch(()=>{
+  const container=comparisonPage?$('pair-access'):$('profile');
+  container.replaceChildren(el('h2','Data could not load'),link('Open all state profiles in text','/states/'));
+  notice('The interactive atlas could not load.');
+});

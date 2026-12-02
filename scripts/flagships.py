@@ -3,7 +3,7 @@ from html import escape
 
 
 PRODUCTS = [
-    ('Atlas', '/atlas.html', 'Explore the evidence for your state', '/atlas-coverage.html', 'Compare coverage across all 37 jurisdictions', 'Nigeria'),
+    ('Atlas', '/atlas.html', 'Explore the electricity map for your state', '/atlas-compare.html', 'Compare states side by side', 'Nigeria'),
     ('History', '/history.html', 'Follow a reform across presidencies', '/history/zungeru.html', 'Trace Zungeru from construction to grid supply', 'Niger State'),
     ('Intelligence', '/intelligence.html', 'Check an electricity statistic', '/intelligence/2026-q2.html', 'Reproduce the quarterly billing and collections figures', 'Nigeria'),
     ('Solutions Lab', '/solutions.html', 'Compare ways to power a working day', '/market-power-options.html', 'Compare grid, diesel and solar with storage', 'Nigeria'),
@@ -45,10 +45,12 @@ def library_entries():
         yield dict(title=title, url=url, type='Product', topic=title, description=question + '.',
                    organisation='PowerLens Nigeria', geography='Nigeria', date='2026-12-01')
         yield dict(title=action, url=feature, type='Investigation' if name in ('Monitor','History','Intelligence') else
-                   {'Atlas':'Dataset','Solutions Lab':'Calculator','Media':'Podcast and film'}[name],
-                   topic=title, description=question + '.', aliases=[title], organisation='PowerLens Nigeria',
+                   {'Atlas':'Interactive comparison','Solutions Lab':'Calculator','Media':'Podcast and film'}[name],
+                   topic=title, description=('Compare electricity access, survey coverage and project evidence for Nigerian states and the FCT.'
+                                             if name=='Atlas' else question + '.'), aliases=[title], organisation='PowerLens Nigeria',
                    geography=geography, date='2026-12-01')
     for label, url, topic, description in [
+        ('Compare coverage across all 37 jurisdictions', '/atlas-coverage.html', 'PowerLens Atlas', 'See which states each survey covered and where the project inventory has records.'),
         ('Evidence register', '/evidence-register.html', 'Evidence and methods', 'Look up a dated observation, compare its scope with a claim, or download the edition.'),
         ('Programme, award and site ledger', '/monitor-ledger.html', 'PowerLens Monitor', 'Follow dated milestones, project records and evidence gaps.'),
     ]:

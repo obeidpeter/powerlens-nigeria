@@ -7,9 +7,10 @@ const {JSDOM} = require('jsdom');
 
 const dist = path.join(__dirname, '../dist');
 const origin = 'https://edition.test/atlas.html';
+const compareURL = 'https://edition.test/atlas-compare.html';
 
 async function open(href, compact = false) {
-  const html = await fs.readFile(path.join(dist,'atlas.html'),'utf8');
+  const html = await fs.readFile(path.join(dist,new URL(href).pathname),'utf8');
   const dom = new JSDOM(html,{url:href,runScripts:'outside-only'});
   const {window} = dom;
   const media = new window.EventTarget();
@@ -58,7 +59,7 @@ async function checkHomeProfileLinks() {
     assert.equal(new URL(get('atlas-map-link').href).searchParams.get('state'),id);
     assert.equal(get('atlas-map-cover').href,get('atlas-map-link').href);
     const profile=readFileSync(path.join(dist,get('atlas-profile-link').pathname),'utf8');
-    assert.ok(profile.includes('/atlas.html?state='+id+'#compare"'),id+' comparison link must start at the chosen state');
+    assert.ok(profile.includes('/atlas-compare.html?state='+id+'"'),id+' comparison link must start at the chosen state');
   }
   picker.value='';picker.dispatchEvent(new window.Event('change'));
   assert.equal(get('atlas-profile-link').hidden,true);
@@ -69,7 +70,23 @@ async function checkHomeProfileLinks() {
 
 async function run() {
   await checkHomeProfileLinks();
-  const pair=await open(origin);
+  const explorer=await open(origin);
+  assert.equal(explorer.get('state').value,'fct');
+  assert.equal(explorer.get('pair-state'),null);
+  assert.equal(explorer.get('comparison-table'),null);
+  explorer.change('state','niger');explorer.change('layer','hydro');explorer.get('raised').click();
+  assert.equal(explorer.get('layer').options.length,23);
+  const compareLink=explorer.window.document.querySelector('.atlas-view-nav a');
+  const linked=await open(compareLink.href);
+  assert.equal(linked.get('state').value,'niger');
+  assert.equal(linked.get('layer').value,'hydro');
+  assert.equal(linked.get('raised').getAttribute('aria-pressed'),'true');
+  const returnLink=linked.window.document.querySelector('.atlas-view-nav a');
+  assert.equal(returnLink.pathname,'/atlas.html');
+  assert.equal(new URL(returnLink.href).searchParams.has('peer'),false);
+  assert.equal(new URL(returnLink.href).searchParams.has('compare'),false);
+  linked.close();explorer.close();
+  const pair=await open(compareURL);
   assert.equal(pair.get('state').value,'lagos');
   assert.equal(pair.get('pair-state').value,'bayelsa');
   assert.match(pair.get('pair-access').textContent,/Lagos99.5%.*Bayelsa72.0%/);
@@ -85,32 +102,39 @@ async function run() {
   assert.equal(sharePair.get('state').value,'bayelsa');
   assert.equal(sharePair.get('pair-state').value,'borno');
   pair.get('pair-table').click();
-  assert.deepEqual([...pair.get('comparison-table').querySelectorAll('th[scope="col"]')].map(th=>th.textContent),['Bayelsa','Borno']);
+  const columns=v=>[...v.get('comparison-table').querySelectorAll('th[scope="col"]')].slice(1).map(th=>th.textContent);
+  assert.deepEqual(columns(pair),['Bayelsa','Borno']);
   const profilePaths=[...pair.get('pair-profiles').querySelectorAll('a')].map(a=>a.pathname);
   assert.deepEqual(profilePaths,['/states/bayelsa.html','/states/borno.html']);
   sharePair.close();pair.close();
-  const unpinned=await open(origin+'?state=bayelsa#compare');
-  const columns=v=>[...v.get('comparison-table').querySelectorAll('th[scope="col"]')].map(th=>th.textContent);
-  assert.deepEqual(columns(unpinned),['Bayelsa']);
+  const unpinned=await open(compareURL+'?state=bayelsa#compare');
+  assert.deepEqual(columns(unpinned),['Bayelsa','Lagos']);
   assert.equal(unpinned.get('comparison-state').value,'');
   assert.ok(unpinned.get('add-state').disabled);
   assert.equal(new URL(unpinned.get('share-view').href).searchParams.has('compare'),false);
   unpinned.change('state','ondo');
-  assert.deepEqual(columns(unpinned),['Ondo']);
+  assert.deepEqual(columns(unpinned),['Ondo','Lagos']);
   unpinned.change('comparison-state','bayelsa');
   assert.ok(!unpinned.get('add-state').disabled);
   unpinned.get('add-state').click();
   unpinned.change('state','kano');
-  assert.deepEqual(columns(unpinned),['Ondo','Bayelsa']);
+  assert.deepEqual(columns(unpinned),['Ondo','Lagos','Bayelsa']);
   const reopened=await unpinned.reopen();
-  assert.deepEqual(columns(reopened),['Ondo','Bayelsa']);
+  assert.deepEqual(columns(reopened),['Ondo','Lagos','Bayelsa']);
+  const mapVisit=await open(reopened.window.document.querySelector('.atlas-view-nav a').href);
+  assert.equal(mapVisit.get('state').value,'kano');
+  for(const key of ['peer','compare','against','table'])assert.ok(!new URL(mapVisit.get('share-view').href).searchParams.has(key));
+  const returning=await open(mapVisit.window.document.querySelector('.atlas-view-nav a').href);
+  assert.equal(returning.get('pair-state').value,'lagos');
+  assert.deepEqual(columns(returning),['Ondo','Lagos','Bayelsa']);
+  returning.close();mapVisit.close();
   reopened.change('state','rivers');
-  assert.deepEqual(columns(reopened),['Ondo','Bayelsa']);
+  assert.deepEqual(columns(reopened),['Ondo','Lagos','Bayelsa']);
   reopened.get('restart-comparison').click();
-  assert.deepEqual(columns(reopened),['Rivers']);
+  assert.deepEqual(columns(reopened),['Rivers','Lagos']);
   assert.ok(!new URL(reopened.get('share-view').href).searchParams.has('compare'));
   reopened.close();unpinned.close();
-  const view=await open(origin+'?state=bayelsa&layer=disco&compare=kano,taraba');
+  const view=await open(compareURL+'?state=bayelsa&layer=disco&compare=kano,taraba');
   assert.equal(view.get('disco').value,'Port Harcourt DisCo','Old state links should use a documented local provider.');
   view.change('disco','Abuja DisCo');
   assert.match(view.evidence().textContent,/does not include Bayelsa/);
@@ -165,7 +189,7 @@ async function run() {
   assert.match(view.evidence().textContent,/seven LGAs/);
   view.close();
 
-  const invalid=await open(origin+'?state=bayelsa&layer=disco&disco=Missing&year=2025&compare=xxxxx');
+  const invalid=await open(compareURL+'?state=bayelsa&layer=disco&disco=Missing&year=2025&compare=xxxxx');
   assert.equal(invalid.get('link-notice').hidden,false);
   for(const setting of ['disco','year','comparison states'])assert.ok(invalid.get('link-notice').textContent.includes(setting));
   assert.equal(invalid.get('disco').value,'Port Harcourt DisCo');

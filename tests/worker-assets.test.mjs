@@ -35,6 +35,20 @@ test('the Worker delivers exact public edition bytes and content types',async()=
   ])assert.ok((await request(pathname)).headers.get('Content-Type').startsWith(type),pathname);
 });
 
+test('saved comparisons open their own Atlas page while single-state map links keep their address',async()=>{
+  for(const query of ['?state=bayelsa&peer=borno&layer=mini','?state=fct&compare=kano,taraba&view=3d']){
+    const old=await request('/atlas.html'+query);
+    assert.equal(old.status,308);
+    assert.equal(old.headers.get('location'),origin+'/atlas-compare.html'+query);
+    const comparison=await request('/atlas-compare.html'+query);
+    assert.equal(comparison.status,200);
+    assert.match(await comparison.text(),/data-atlas-view="compare"/);
+  }
+  const map=await request('/atlas.html?state=niger&layer=hydro&view=3d');
+  assert.equal(map.status,200);
+  assert.match(await map.text(),/data-atlas-view="explore"/);
+});
+
 test('directory links, byte ranges, validators, and reserved deployment paths',async()=>{
   const redirect=await request('/states?q=fct');
   assert.equal(redirect.status,308);assert.equal(redirect.headers.get('location'),origin+'/states/?q=fct');
