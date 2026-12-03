@@ -38,7 +38,8 @@ def licence_statement():
         return ('<p>A general open licence for PowerLens text, graphics and downloads has yet to be published. '
                 'Keep the original source and edition with any citation.' + third + '</p>')
     return ('<p>PowerLens’s own text, tables and data compilations are published under the <a rel="license" href="' + escape(chosen['url'], quote=True)
-            + '">' + escape(chosen['name']) + '</a> licence (' + escape(chosen['short']) + '). ' + escape(chosen['summary']) + third + '</p>')
+            + '">' + escape(chosen['name']) + '</a> licence (' + escape(chosen['short']) + '). ' + escape(chosen['summary'])
+            + ' The licence does not extend to images, audio or video.' + third + '</p>')
 
 
 def datasets():

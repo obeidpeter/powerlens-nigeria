@@ -50,7 +50,7 @@ def element(parent, name, text=None, **attrs):
     return node
 
 
-def feed(origin, key, updated):
+def feed(origin, key, updated, licence=None):
     path, title, subtitle, page = FEEDS[key]
     root = ET.Element('{' + ATOM + '}feed', {'{' + XML + '}lang': 'en-NG'})
     element(root, 'id', origin + path)
@@ -60,6 +60,9 @@ def feed(origin, key, updated):
     element(element(root, 'author'), 'name', 'PowerLens Nigeria')
     element(root, 'link', rel='self', type='application/atom+xml', href=origin + path)
     element(root, 'link', rel='alternate', type='text/html', href=origin + page)
+    if licence:
+        element(root, 'rights', 'PowerLens Nigeria text, published under the ' + licence['name'] + ' licence (' + licence['short'] + ').')
+        element(root, 'link', rel='license', href=licence['url'])
     return root
 
 
@@ -74,9 +77,9 @@ def entry(root, identifier, title, updated, link, summary, content=None):
         element(node, 'content', content, type='html')
 
 
-def changes(origin):
+def changes(origin, licence=None):
     editions = json.loads((ROOT / 'release/edition-history.json').read_text())['editions']
-    root = feed(origin, 'changes', editions[0]['sourceRevisionAt'])
+    root = feed(origin, 'changes', editions[0]['sourceRevisionAt'], licence)
     for row in editions:
         link = origin + '/changes.html#edition-' + str(row['edition'])
         items = ''
@@ -98,7 +101,7 @@ def evidence_date(published):
     return f'{found[1]}-{found[2]}-{found[3] or "01"}T00:00:00Z'
 
 
-def promises(origin):
+def promises(origin, licence=None):
     ledger = json.loads((DIST / 'data/monitor-ledger.json').read_text())
     sources = {row['id']: row for row in ledger['sources']}
     rows = []
@@ -108,7 +111,7 @@ def promises(origin):
             rows.append((evidence_date(source['published']), record, step, source))
     # Newest evidence first. The ledger order settles ties so the file is stable.
     rows = [row for _, row in sorted(enumerate(rows), key=lambda item: (item[1][0], -item[0]), reverse=True)]
-    root = feed(origin, 'promises', ledger['reviewed'] + 'T00:00:00Z')
+    root = feed(origin, 'promises', ledger['reviewed'] + 'T00:00:00Z', licence)
     for updated, record, step, source in rows:
         link = origin + record['url']
         basis = step['basis'] + ' · ' + step['date'] + ' · ' + record['geography']
@@ -127,9 +130,10 @@ def write(path, root):
 
 
 def build():
-    origin = site_origin()
-    write(DIST / 'feeds/changes.xml', changes(origin))
-    write(DIST / 'feeds/promises.xml', promises(origin))
+    from reuse_pages import licence     # reuse_pages imports this module, so the import waits until the build runs
+    origin, chosen = site_origin(), licence()
+    write(DIST / 'feeds/changes.xml', changes(origin, chosen))
+    write(DIST / 'feeds/promises.xml', promises(origin, chosen))
 
 
 if __name__ == '__main__':

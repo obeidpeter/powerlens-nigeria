@@ -4,7 +4,7 @@
     {
       "edition": 26,
       "sourceRevisionDate": "2026-12-03",
-      "sourceRevisionAt": "2026-12-03T18:34:02Z",
+      "sourceRevisionAt": "2026-12-03T18:37:09Z",
       "summary": "Log your supply hours, check an estimated bill against NERC’s cap, and see every distributor’s approved prices and quarterly results. Follow new work by feed and keep the tools on your phone.",
       "evidenceFiles": [
         "dist/supply-diary-model.mjs",
@@ -14,7 +14,8 @@
         "research/disco-quarterly.json",
         "atlas/scorecards.py",
         "scripts/reader_feeds.py",
-        "dist/app.webmanifest"
+        "dist/app.webmanifest",
+        "release/licence.json"
       ],
       "readerChanges": [
         [
@@ -46,6 +47,11 @@
           "Keep the tools on your phone",
           "/tools.html",
           "Save every tool for use without a connection and add PowerLens to your home screen."
+        ],
+        [
+          "Reuse PowerLens text and data",
+          "/licence.html",
+          "PowerLens’s own text, tables and data compilations are published under CC BY 4.0. Material from other publishers keeps its own terms."
         ]
       ]
     },

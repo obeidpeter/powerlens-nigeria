@@ -151,6 +151,22 @@ class Feeds(unittest.TestCase):
         for entry in entries:
             self.assertIn('id="' + entry.findtext(ATOM + "id").split("#", 1)[1] + '"', page)
 
+    def test_feeds_state_the_licence_on_file(self):
+        chosen = reuse_pages.licence()
+        for key in ("changes", "promises"):
+            _, root = self.read(key)
+            links = [link.get("href") for link in root.findall(ATOM + "link") if link.get("rel") == "license"]
+            if chosen:
+                self.assertEqual(links, [chosen["url"]], key)
+                self.assertIn(chosen["short"], root.findtext(ATOM + "rights"), key)
+            else:
+                self.assertEqual((links, root.findtext(ATOM + "rights")), ([], None), key)
+        origin = reader_feeds.site_origin()
+        bare = reader_feeds.changes(origin)
+        self.assertIsNone(bare.find(ATOM + "rights"))
+        named = reader_feeds.changes(origin, dict(name="Example Licence", short="EX 1.0", url="https://example.org/licence", summary="Reuse with credit."))
+        self.assertEqual(named.findtext(ATOM + "rights"), "PowerLens Nigeria text, published under the Example Licence licence (EX 1.0).")
+
     def test_pages_announce_their_feeds(self):
         for route, keys in (("index.html", ("changes", "promises")), ("changes.html", ("changes",)), ("monitor-ledger.html", ("promises",)),
                             ("follow.html", ("changes", "promises", "corrections"))):

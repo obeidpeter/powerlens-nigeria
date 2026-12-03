@@ -1,7 +1,7 @@
 {
   "note": "Set by the site owner. Leave name empty until a licence is chosen. Once name, short, url and summary are filled in, the build states the licence on /licence.html, /follow.html and /data-dictionary.html, in the dataset labels search engines read and in the feeds.",
-  "name": "",
-  "short": "",
-  "url": "",
-  "summary": ""
+  "name": "Creative Commons Attribution 4.0 International",
+  "short": "CC BY 4.0",
+  "url": "https://creativecommons.org/licenses/by/4.0/",
+  "summary": "You may copy, adapt and republish them, including commercially, as long as you credit PowerLens Nigeria, link to the licence and say if you changed anything."
 }
