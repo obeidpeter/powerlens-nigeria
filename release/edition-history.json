@@ -2,6 +2,59 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 22,
+      "sourceRevisionDate": "2026-12-03",
+      "sourceRevisionAt": "2026-12-03T05:19:37Z",
+      "commit": "1822413e5adceb4f51ea509c4a65f199d394ae8f",
+      "summary": "Updated receipt checks and solar quote handoffs, improved the mobile homepage and opened direct routes to the lead article, business calculators and register search. Ogun’s complaint guidance cites both official statements, and shared feature links have individual preview images.",
+      "evidenceFiles": [
+        "dist/receipt-check.html",
+        "dist/service-window.html",
+        "dist/index.html",
+        "dist/states/ogun.html",
+        "dist/tools.html",
+        "dist/evidence-register.html",
+        "scripts/feature-share-cards.py"
+      ],
+      "readerChanges": [
+        [
+          "Check a receipt for the right place",
+          "/receipt-check.html",
+          "Select the meter location and supplier. The checker looks up supported AEDC rates for the FCT and Nasarawa and carries the selected details into a complaint record."
+        ],
+        [
+          "Take a shop shift into solar quotes",
+          "/service-window.html",
+          "One quote link carries the active appliance schedule, operating hours and peak load from each supply option."
+        ],
+        [
+          "Open the lead explainer",
+          "/",
+          "The headline and first action open the electricity investigation. On phones, the intro, menu and actions fit the available width."
+        ],
+        [
+          "Follow the Ogun complaint route",
+          "/states/ogun.html",
+          "The guide links the state operating order and NERC’s December statement beside the supplier-first escalation instructions."
+        ],
+        [
+          "Find business calculators",
+          "/tools.html",
+          "The tools directory includes the cost per sale calculator and market power comparison."
+        ],
+        [
+          "Search the source register",
+          "/evidence-register.html",
+          "Search before the featured comparison. The register shows the number of records in the selected edition."
+        ],
+        [
+          "Share a PowerLens feature",
+          "/media/metering-rollout.html",
+          "Each of the six Grid After Dark features now has a distinct preview image and description for shared links."
+        ]
+      ]
+    },
+    {
       "edition": 21,
       "sourceRevisionDate": "2026-12-03",
       "sourceRevisionAt": "2026-12-03T04:54:11Z",

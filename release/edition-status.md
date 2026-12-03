@@ -1,7 +1,9 @@
 # PowerLens Nigeria December 2026 edition
-**Public edition 21, 3 December 2026. National indicators reviewed 1 December 2026. Independent reader and device validation remains open.**
+**Public edition 22, 3 December 2026. National indicators reviewed 1 December 2026. Independent reader and device validation remains open.**
 
 The website connects three questions. How much electricity is generated and paid for? Who receives service, and how do we know? Which improvements could change the bill and the hours of supply for users? A secondary school reader can begin with the lead explainer. A policymaker or investor can follow its evidence into the data, source registers and audit.
+
+Edition 22 asks for the meter location and supplier on a prepaid receipt, and carries each shop’s shift into solar quotes. The homepage opens the lead explainer directly and fits phone-width screens. The Tools directory includes cost per sale and market power comparisons. Readers can search the Source Register before its featured comparison. Ogun’s complaint guidance links both official statements. The six Grid After Dark features now have individual share previews.
 
 Edition 21 redesigns six Grid After Dark pages. On the [Abuja receipt](/receipt-check.html), select a line to see how ₦10,000 becomes 40.00 kWh. In the [shop planner](/service-window.html), edit a tailoring shift and compare the power it needs. Choose a place in the [Atlas](/atlas.html) to find its electricity supplier, regulator and complaint route.
 
