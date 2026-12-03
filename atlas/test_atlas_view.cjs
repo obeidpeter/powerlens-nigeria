@@ -24,6 +24,7 @@ async function open(href, compact = false) {
     ok:true,
     json:async () => JSON.parse(readFileSync(path.join(dist, new URL(url,href).pathname), 'utf8'))
   });
+  window.eval(await fs.readFile(path.join(dist,'atlas-navigation.js'),'utf8'));
   window.eval(await fs.readFile(path.join(dist,'atlas.js'),'utf8'));
   const get = id => window.document.getElementById(id);
   const evidence = () => window.document.querySelector('.atlas-evidence');
@@ -43,7 +44,7 @@ async function checkHomeProfileLinks() {
   const doc=window.document;
   const get=id=>doc.getElementById(id);
   const states=JSON.parse(readFileSync(path.join(dist,'data/atlas-states.json'),'utf8')).states;
-  const directory=doc.querySelector('.home-tasks a');
+  const directory=get('atlas-link');
   assert.equal(directory.pathname,'/states/','State lookup works without JavaScript.');
   window.fetch=async()=>({ok:false});
   window.eval(await fs.readFile(path.join(dist,'home.js'),'utf8'));
@@ -56,6 +57,7 @@ async function checkHomeProfileLinks() {
     assert.equal(get('atlas-profile-link').pathname,'/states/'+id+'.html');
     assert.equal(get('atlas-link').href,get('atlas-profile-link').href);
     assert.equal(get('atlas-map-link').pathname,'/atlas.html');
+    assert.equal(get('atlas-map-link').hash,'#national-map');
     assert.equal(new URL(get('atlas-map-link').href).searchParams.get('state'),id);
     assert.equal(get('atlas-map-cover').href,get('atlas-map-link').href);
     const profile=readFileSync(path.join(dist,get('atlas-profile-link').pathname),'utf8');
@@ -73,16 +75,18 @@ async function run() {
   const explorer=await open(origin);
   assert.equal(explorer.get('state').value,'fct');
   assert.equal(explorer.get('pair-state'),null);
+  assert.equal(explorer.get('share-view').hash,'#national-map');
   assert.equal(explorer.get('comparison-table'),null);
   explorer.change('state','niger');explorer.change('layer','hydro');explorer.get('raised').click();
   assert.equal(explorer.get('layer').options.length,23);
-  const compareLink=explorer.window.document.querySelector('.atlas-view-nav a');
+  const compareLink=explorer.window.document.querySelector('.atlas-view-nav [data-atlas-section="compare"]');
   const linked=await open(compareLink.href);
   assert.equal(linked.get('state').value,'niger');
   assert.equal(linked.get('layer').value,'hydro');
   assert.equal(linked.get('raised').getAttribute('aria-pressed'),'true');
-  const returnLink=linked.window.document.querySelector('.atlas-view-nav a');
+  const returnLink=linked.window.document.querySelector('.atlas-view-nav [data-atlas-section="map"]');
   assert.equal(returnLink.pathname,'/atlas.html');
+  assert.equal(returnLink.hash,'#national-map');
   assert.equal(new URL(returnLink.href).searchParams.has('peer'),false);
   assert.equal(new URL(returnLink.href).searchParams.has('compare'),false);
   linked.close();explorer.close();
@@ -121,10 +125,10 @@ async function run() {
   assert.deepEqual(columns(unpinned),['Ondo','Lagos','Bayelsa']);
   const reopened=await unpinned.reopen();
   assert.deepEqual(columns(reopened),['Ondo','Lagos','Bayelsa']);
-  const mapVisit=await open(reopened.window.document.querySelector('.atlas-view-nav a').href);
+  const mapVisit=await open(reopened.window.document.querySelector('.atlas-view-nav [data-atlas-section="map"]').href);
   assert.equal(mapVisit.get('state').value,'kano');
   for(const key of ['peer','compare','against','table'])assert.ok(!new URL(mapVisit.get('share-view').href).searchParams.has(key));
-  const returning=await open(mapVisit.window.document.querySelector('.atlas-view-nav a').href);
+  const returning=await open(mapVisit.window.document.querySelector('.atlas-view-nav [data-atlas-section="compare"]').href);
   assert.equal(returning.get('pair-state').value,'lagos');
   assert.deepEqual(columns(returning),['Ondo','Lagos','Bayelsa']);
   returning.close();mapVisit.close();

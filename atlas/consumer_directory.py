@@ -206,7 +206,7 @@ def render_directories(states, layout, sources):
 <p>{link("NERC state regulator directory", SOURCES["state_directory"])} · {link("December update", SOURCES["december"])} · {link("Akwa Ibom transfer order", REGULATORS["akwa-ibom"]["order"])}</p>
 <p>State oversight covers intrastate supply. NERC retains its remit for interstate and national-system operations. Next monthly review of transfer orders due {pretty_date(NEXT_REVIEW)}.</p>
 <div class="atlas-downloads">{link("Download regulator register (CSV)", "/data/state-regulators.csv")}{link("Find a distributor", "/distributors/")}</div><script defer src="/regulators.js"></script>'''
-    (DIST / "regulators.html").write_text(layout("Who regulates my electricity?", "State and federal electricity complaint routes for Nigeria’s 36 states and the FCT.", lookup))
+    (DIST / "regulators.html").write_text(layout("Who regulates my electricity?", "State and federal electricity complaint routes for Nigeria’s 36 states and the FCT.", lookup, "regulators"))
     with (DIST / "data/state-regulators.csv").open("w", encoding="utf-8-sig", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(export[0]))
         writer.writeheader()
@@ -231,5 +231,5 @@ def render_directories(states, layout, sources):
 <h2>Tools for customers</h2><p>{tools_for_state("fct" if key == "Abuja" else "")}</p><h2>What the company reported</h2>
 <p>April–June 2026 · Whole distributor reporting territory. Cash collected includes payments against older bills. Collection efficiency uses total customer bills as its denominator.</p><dl>{stats}</dl>
 <p>{link("NERC Table 7, printed page 36", Q2)} · {link("Compare all 11 distributors", "/intelligence/2026-q2.html#distributors")} · {link("Download the CSV", "/data/disco-performance-2026-q2.csv")}</p><p class="atlas-meta">Checked {pretty_date(REVIEWED)}.</p><p>{link("Distributor directory", "/distributors/")}</p>'''
-        (DIST / distro_path(key).lstrip("/")).write_text(layout(title + " customer guide", "Customer care, supply areas, tools and quarterly billings for " + title + ".", body))
-    (out / "index.html").write_text(layout("Electricity distributors", "Find your electricity supplier and verified customer routes.", directory + '</div>'))
+        (DIST / distro_path(key).lstrip("/")).write_text(layout(title + " customer guide", "Customer care, supply areas, tools and quarterly billings for " + title + ".", body, "distributors", subpage=True))
+    (out / "index.html").write_text(layout("Electricity distributors", "Find your electricity supplier and verified customer routes.", directory + '</div>', "distributors"))

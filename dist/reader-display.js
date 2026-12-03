@@ -46,9 +46,13 @@
           if (poster) poster.hidden = true;
           const satellite = document.getElementById('night-image-preview');
           if (satellite) satellite.hidden = true;
-          target.tabIndex = -1;
-          target.focus({preventScroll: true});
-          target.scrollIntoView({block: 'start'});
+          const linked = document.getElementById(location.hash.slice(1));
+          const inComparison = target.id === 'workspace' && document.querySelector('.atlas-compare-page');
+          const requested = inComparison && linked && (target.contains(linked) || linked.closest('[data-reader-companion="workspace"]'));
+          const destination = requested ? linked : target;
+          if (destination.tabIndex < 0) destination.tabIndex = -1;
+          destination.focus({preventScroll: true});
+          destination.scrollIntoView({block: 'start'});
         }
         button.hidden = true;
         status.textContent = '';

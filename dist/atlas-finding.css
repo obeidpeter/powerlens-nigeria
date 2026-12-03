@@ -1,9 +1,9 @@
 .atlas-pair-actions { display:flex; flex-wrap:wrap; gap:.45rem 1rem; }
-.atlas-finding {
+section.atlas-finding {
   display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.86fr);
   align-items:center; gap:clamp(1.25rem,5vw,4.5rem);
   padding:clamp(1.25rem,3.5vw,3.5rem); margin:2rem 0;
-  background:linear-gradient(120deg,#102334,#091523 80%); border:1px solid var(--line);
+  background:linear-gradient(120deg,var(--surface-raised),var(--paper) 80%); border:1px solid var(--line);
   border-radius:.6rem;
 }
 .atlas-finding h2 { margin:0; font:700 clamp(2.2rem,4.5vw,4rem)/1 var(--display); letter-spacing:-.025em; }
@@ -27,5 +27,5 @@
 .atlas-finding .finding-status { min-height:1.5em; margin:.5rem 0 0; font-size:.9rem; }
 .finding-image { width:100%; max-width:31rem; justify-self:center; border:1px solid #466277; }
 .finding-image canvas { display:block; width:100%; height:auto; }
-@media(max-width:760px) { .atlas-finding { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:760px) { section.atlas-finding { grid-template-columns:minmax(0,1fr); } }
 @media print { .atlas-finding label,.atlas-finding select,.finding-actions,.finding-status { display:none; } }

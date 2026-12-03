@@ -11,7 +11,7 @@
     profile.href = slug ? '/states/' + slug + '.html' : '/states/';
     profile.hidden = !slug;
     document.getElementById('atlas-link').href = profile.href;
-    map.href = slug ? '/atlas.html?state=' + slug : '/atlas.html';
+    map.href = (slug ? '/atlas.html?state=' + slug : '/atlas.html') + '#national-map';
     document.getElementById('atlas-map-cover').href = map.href;
     note.hidden = !slug;
     if (!slug) note.textContent = '';

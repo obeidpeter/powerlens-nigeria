@@ -223,6 +223,14 @@ class Checks:
             for name in ['Main','Main menu']:
                 found = [(a['text'].strip(),a['attrs'].get('href')) for a in page.navlinks.get(name,[])]
                 self.check(found==primary,rel+' incorrect '+name+' navigation','reader navigation')
+            if rel in ('atlas.html','atlas-compare.html','atlas-coverage.html','night-lights.html','regulators.html') or rel.startswith(('states/','distributors/')):
+                routes = page.navlinks.get('PowerLens Atlas', [])
+                expected = ['Local guide','National map','Compare states','State profiles']
+                self.check([a['text'].strip() for a in routes[:4]] == expected,
+                           rel+' missing or reordered Atlas destinations','Atlas navigation')
+                if len(routes) >= 4:
+                    self.check(urlsplit(routes[1]['attrs']['href']).fragment == 'national-map',
+                               rel+' national map link opens the wrong section','Atlas navigation')
             foot_urls = {a['attrs'].get('href') for a in page.navlinks.get('Publication information',[])}
             self.check(footer_links<=foot_urls,rel+' footer lacks '+', '.join(sorted(footer_links-foot_urls)), 'reader footer')
             self.check(len(page.footers)==1 and len(page.edition_dates)==1 and baseline and page.edition_dates==baseline.edition_dates and latest
@@ -271,6 +279,17 @@ class Checks:
         common=re.search(r':root\s*\{([^}]+)\}',display)
         light=re.search(r':root\[data-theme=light\]\s*\{([^}]+)\}',display)
         if common: dark.update(colours(common[1]))
+        # Read the colour pairs used by the rendered comparison links so future
+        # palette edits cannot make either state name disappear again.
+        atlas_css=(self.root/'atlas.css').read_text()
+        profile_pairs=[]
+        for selector in ('.atlas-profile-link', '.atlas-profile-link:nth-child(2)'):
+            rule=re.search(re.escape('.atlas-compare-page .atlas-pair-links '+selector)+r'\s*\{([^}]+)\}', atlas_css)
+            if rule:
+                props=dict(re.findall(r'(?:^|;)\s*(color|background):\s*var\((--[a-z-]+)\)',rule[1]))
+                if 'color' in props and 'background' in props:
+                    profile_pairs.append((props['color'], props['background'], 4.5))
+        self.check(len(profile_pairs)==2,'Both Atlas profile links need a defined foreground and background','palette contrast')
         def luminance(hex_value):
             rgb=hex_value.lstrip('#')
             if len(rgb)==3: rgb=''.join(c+c for c in rgb)
@@ -278,13 +297,15 @@ class Checks:
             linear=[c/12.92 if c<=0.04045 else ((c+0.055)/1.055)**2.4 for c in values]
             return sum(c*w for c,w in zip(linear,(0.2126,0.7152,0.0722)))
         for name,palette in [('dark',dark),('light',colours(light[1]) if light else {})]:
-            for foreground,threshold in [('--ink',4.5),('--muted',4.5),('--forest',4.5),('--reader-edge',3)]:
-                for background in ('--paper','--surface'):
-                    ratio=0
-                    if foreground in palette and background in palette:
-                        low,high=sorted([luminance(palette[foreground]),luminance(palette[background])])
-                        ratio=(high+0.05)/(low+0.05)
-                    self.check(ratio>=threshold, f'{name} {foreground} on {background} contrast {ratio:.2f}, expected {threshold}','palette contrast')
+            surface_pairs=[(ink,surface,threshold)
+                           for ink,threshold in [('--ink',4.5),('--muted',4.5),('--forest',4.5),('--reader-edge',3)]
+                           for surface in ('--paper','--surface')]
+            for foreground,background,threshold in surface_pairs+profile_pairs:
+                ratio=0
+                if foreground in palette and background in palette:
+                    low,high=sorted([luminance(palette[foreground]),luminance(palette[background])])
+                    ratio=(high+0.05)/(low+0.05)
+                self.check(ratio>=threshold, f'{name} {foreground} on {background} contrast {ratio:.2f}, expected {threshold}','palette contrast')
 
     def registry(self, dataset, collection):
         ids=[]

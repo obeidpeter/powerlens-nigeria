@@ -43,15 +43,8 @@
       caption.textContent = label + ' · Administrative locator';
     }
     const current = new URL(location.href);
-    const comparison = new URL('/atlas-compare.html', current);
-    comparison.searchParams.set('state',id);
-    for (const key of ['layer','disco','year','view','rotation','lga','zoom','pan']) {
-      if (current.searchParams.has(key)) comparison.searchParams.set(key,current.searchParams.get(key));
-    }
     const peer = current.searchParams.get('against');
-    if (known.has(peer) && peer !== id) comparison.searchParams.set('peer',peer);
-    if (current.searchParams.has('table')) comparison.searchParams.set('compare',current.searchParams.get('table'));
-    el('atlas-feature-compare').href = comparison.href;
+    document.dispatchEvent(new CustomEvent('powerlens-atlas-links', {detail:{state:id, peer:known.has(peer) ? peer : null}}));
   }
   picker.addEventListener('change',()=>{
     const id = picker.value;

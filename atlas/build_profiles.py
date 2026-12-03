@@ -3,6 +3,7 @@ from html import escape
 from pathlib import Path
 import json
 from consumer_directory import render_directories, service_block
+from navigation import atlas_nav
 from profile_evidence import coverage_rows, project_rows, inventory_section, evidence_table, directory as coverage_directory, write_rows
 ROOT=Path(__file__).resolve().parents[1]
 DIST=ROOT/'dist'
@@ -14,8 +15,8 @@ def tag(s): return escape(str(s),quote=True)
 def ref(id):
  s=sources[id];return f'<a href="{tag(s["url"])}">{tag(s["organisation"])}</a>'
 def p(text,source=None):return f'<p>{tag(text)}'+(' '+ref(source) if source else '')+'</p>'
-def layout(title,desc,body):
- return f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{tag(title)} | PowerLens Nigeria</title><meta name="description" content="{tag(desc)}"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atlas.css"><script defer src="/shell.js"></script></head><body><main id="content" class="pl-wrap atlas-wrap atlas-state-text"><nav aria-label="State directory"><a href="/atlas.html">Electricity atlas</a> · <a href="/states/">State directory</a></nav>{body}</main></body></html>'''
+def layout(title,desc,body,section,*,state=None,subpage=False):
+ return f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{tag(title)} | PowerLens Nigeria</title><meta name="description" content="{tag(desc)}"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atlas.css"><script defer src="/shell.js"></script></head><body><main id="content" class="pl-wrap atlas-wrap atlas-state-text">{atlas_nav(section, state, subpage)}{body}</main></body></html>'''
 all_coverage = []
 all_projects = []
 registers = {}
@@ -26,12 +27,12 @@ for s in data['states']:
  all_projects.extend(projects)
  registers[s['id']] = projects
  n=s['name']; title='FCT (Abuja)' if s['id']=='fct' else n
- content=f'<div class="atlas-intro"><div><div class="pl-eyebrow">{tag(s["zone"])}</div><h1>{tag(title)}</h1></div></div><p><a href="/atlas.html?state={tag(s["id"])}">Open {tag(title)} on the interactive map</a> · <a href="/atlas-compare.html?state={tag(s["id"])}">Compare with another state</a></p>'
+ content=f'<div class="atlas-intro"><div><div class="pl-eyebrow">{tag(s["zone"])}</div><h1>{tag(title)}</h1></div></div>'
+ content+='<nav class="atlas-profile-nav" aria-label="In this state profile"><strong>On this page</strong><a href="#your-electricity">Local supply</a><a href="#electricity-at-home">Household electricity</a><a href="#projects">Project evidence</a><a href="#coverage">Indicator coverage</a></nav>'
  content+=service_block(s, sources)
  content+='<h2>What we know about this place</h2>'
- content+='<nav class="atlas-profile-nav" aria-label="Profile sections"><a href="#coverage">Check indicator coverage</a><a href="#projects">Read project evidence</a><a href="/atlas-coverage.html">Compare survey coverage</a></nav>'
  content+=evidence_table(records,sources)+'<script defer src="/atlas-coverage.js"></script>'
- content+='<h2>Electricity at home</h2>'
+ content+='<h2 id="electricity-at-home">Electricity at home</h2>'
  if s['partial']: content+='<p class="atlas-warning">Borno’s MICS interview coverage was limited to seven LGAs. The 2021 estimates below refer to those areas. A whole-state estimate is unavailable from this table.</p>'
  values=[('Household members with access, 2021',f'{s["member_access_pct"]:.1f}%'),('Households reporting a grid connection, 2021',f'{s["hh_grid_pct"]:.1f}%'),('Households reporting off-grid electricity, 2021',f'{s["hh_offgrid_pct"]:.1f}%'),('Households reporting no electricity, 2021',f'{s["hh_none_pct"]:.1f}%'),('Households with an unknown or missing response, 2021',f'{s["hh_missing_pct"]:.1f}%')]
  content+='<dl>'+''.join(f'<dt>{tag(a)}</dt><dd>{tag(v)}</dd>' for a,v in values)+'</dl>'+p('The first row counts people. The remaining four categories count households and round independently. Access says little about how many hours power was available.','mics')
@@ -72,12 +73,19 @@ for s in data['states']:
  content+='<h2>What is missing</h2>'
  content+='<details><summary>Indicators awaiting verification</summary><ul>'+''.join(f'<li><b>{tag(k)}</b>. {tag(v)}</li>' for k,v in data['gaps'].items())+'</ul></details>'
  content+=f'<div class="atlas-downloads"><a href="/data/atlas-state-indicators.csv">Download state comparisons</a><a href="/data/atlas-lga/{s["id"]}.geojson">Download local boundaries</a><a href="/corrections.html">Suggest a correction</a></div><p class="atlas-meta">Evidence reviewed 1 December 2026. Each indicator retains its own reporting period.</p>'
- (out/(s['id']+'.html')).write_text(layout(title+' electricity profile','Electricity access, distribution, modelled solar potential and documented project milestones in '+n+'.',content))
+ (out/(s['id']+'.html')).write_text(layout(title+' electricity profile','Electricity access, distribution, modelled solar potential and documented project milestones in '+n+'.',content,'profiles',state=s['id'],subpage=True))
 write_rows(DIST/'data'/'atlas-coverage.csv', all_coverage)
 write_rows(DIST/'data'/'atlas-project-register.csv', all_projects)
-(DIST/'atlas-coverage.html').write_text(layout('Atlas coverage directory', 'Compare survey coverage and project evidence across all 36 states and the FCT.', coverage_directory(data['states'], registers)))
+(DIST/'atlas-coverage.html').write_text(layout('Atlas coverage directory', 'Compare survey coverage and project evidence across all 36 states and the FCT.', coverage_directory(data['states'], registers), 'coverage'))
 render_directories(data['states'], layout, sources)
-directory='<div class="atlas-intro"><div><div class="pl-eyebrow">State atlas</div><h1>State directory</h1></div></div><p><a href="/regulators.html">Find your regulator and complaint route</a> · <a href="/distributors/">Find a distributor</a>.</p><p>Select a state to read its electricity profile, <a href="/atlas.html">explore the map</a> or <a href="/atlas-compare.html">compare states side by side</a>. <a href="/atlas-coverage.html">Check evidence coverage across all jurisdictions</a>.</p>'
+directory='''<header class="atlas-intro atlas-directory-intro"><h1>State profiles</h1><p>Browse all 36 states and the FCT by geopolitical zone. Each profile covers local supply, survey figures and documented projects.</p></header>
+<div class="atlas-coverage-controls" id="profile-search" hidden><label for="state-filter">Find a state or the FCT<input type="search" id="state-filter" placeholder="State name, FCT or Abuja" autocomplete="off"></label><span id="state-count" role="status"></span></div>
+<p id="state-empty" hidden>No matching place. Try another name or clear the search.</p><div class="atlas-zone-grid">'''
 for zone in sorted({s['zone'] for s in data['states']}):
- directory+='<h2>'+tag(zone)+'</h2><div class="atlas-downloads">'+''.join(f'<a href="/states/{tag(s["id"])}.html">{tag("Federal Capital Territory (Abuja)" if s["id"]=="fct" else s["name"])}</a>' for s in data['states'] if s['zone']==zone)+'</div>'
-(out/'index.html').write_text(layout('State electricity directory','Browse electricity profiles for every Nigerian state and the FCT.',directory))
+ directory+='<section class="atlas-zone" data-place-group><h2>'+tag(zone)+'</h2><ul>'
+ for s in sorted((s for s in data['states'] if s['zone']==zone), key=lambda s:s['name']):
+  label='Federal Capital Territory (Abuja)' if s['id']=='fct' else s['name']
+  directory+=f'<li data-place="{tag(label+" "+s["id"])}"><a href="/states/{tag(s["id"])}.html">{tag(label)}</a></li>'
+ directory+='</ul></section>'
+directory+='</div><script defer src="/regulators.js"></script>'
+(out/'index.html').write_text(layout('State electricity profiles','Browse electricity profiles for every Nigerian state and the FCT.',directory,'profiles'))

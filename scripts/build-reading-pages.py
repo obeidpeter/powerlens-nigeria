@@ -11,7 +11,7 @@ import re
 import subprocess
 from urllib.parse import urlsplit
 
-from atlas_reader_feature import apply_atlas_feature
+from atlas_reader_feature import apply_atlas_feature, apply_comparison_picker, atlas_nav
 
 DIST = Path(__file__).resolve().parents[1] / 'dist'
 
@@ -99,7 +99,7 @@ def reading_library():
         caption=' · '.join(str(x) for x in (v.get('geography'),v.get('period') or v.get('date'),v.get('organisation')) if x)
         grouped[v['type']].append(link(v['title'],v.get('url'))+para(v.get('description'))+para(caption))
     shortcuts = [
-        ('Check an AEDC receipt in the FCT or Nasarawa','/receipt-check.html'), ('Plan a shop shift','/service-window.html'),
+        ('Check your prepaid electricity receipt','/receipt-check.html'), ('Plan a shop shift','/service-window.html'),
         ('Find my distributor and complaint route','/regulators.html'), ('Check a published number','/check.html')
     ]
     simple_routes = '<nav aria-label="Browse by task">'+listing([link(label,href) for label,href in shortcuts])+'</nav>'
@@ -272,6 +272,13 @@ def rebuild():
     for path in sorted(DIST.rglob('*.html')):
         if 'server' in path.parts or '.openai' in path.parts: continue
         src=path.read_text();name=path.relative_to(DIST).as_posix().removesuffix('.html')
+        if name in ('atlas-compare', 'night-lights'):
+            atlas_section = 'compare' if name == 'atlas-compare' else 'night'
+            src = re.sub(r'<nav class="atlas-view-nav"[^>]*>.*?</nav>', lambda _: atlas_nav(atlas_section),
+                         src, count=1, flags=re.S)
+        if name in ('atlas', 'atlas-compare', 'night-lights', 'atlas-coverage', 'regulators') or name.startswith(('states/', 'distributors/')):
+            if 'src="/atlas-navigation.js"' not in src:
+                src = src.replace('</head>', '<script defer src="/atlas-navigation.js"></script></head>', 1)
         if name in ('index','check'): src=indicator_check_links(src,reviews)
         if name in fallback: src=edit_element(src,'results',fallback[name])
         if name=='data':
@@ -281,13 +288,21 @@ def rebuild():
             if name == 'atlas':
                 src = apply_atlas_feature(src)
             if name=='atlas-compare':
+                src=apply_comparison_picker(src)
                 src=re.sub(r'<script\b[^>]*src="/atlas-finding.mjs"[^>]*></script>','',src)
             if 'id="atlas-reading"' not in src:
-                anchor=re.search(r'<section\b[^>]*id="workspace"',src)
-                if anchor:
-                    box='<section id="atlas-reading"><img class="reader-map-poster" src="/data/atlas-preview.svg" width="675" height="520" alt="Map of Nigeria’s states and the Federal Capital Territory">'+details('Read all 37 state profiles and survey figures',directory)+'</section>'
-                    src=src[:anchor.start()]+box+src[anchor.start():]
-            src=insert_gate(src,module,'Open the interactive '+('state comparison' if name=='atlas-compare' else 'map'),'<section id="atlas-reading"','workspace')
+                reading_table=details('Survey table for all states and the FCT',directory)
+                if name=='atlas-compare':
+                    src=src.replace('<section class="atlas-methods"', '<section id="atlas-reading">'+reading_table+'</section><section class="atlas-methods"',1)
+                else:
+                    anchor=re.search(r'<section\b[^>]*id="workspace"',src)
+                    if anchor:
+                        box='<section id="atlas-reading"><img class="reader-map-poster" src="/data/atlas-preview.svg" width="675" height="520" alt="Map of Nigeria’s states and the Federal Capital Territory">'+reading_table+'</section>'
+                        src=src[:anchor.start()]+box+src[anchor.start():]
+            if name=='atlas-compare':
+                src=insert_gate(src,module,'Show comparison','<section id="workspace"','workspace')
+            else:
+                src=insert_gate(src,module,'Open the interactive map','<section id="atlas-reading"','workspace')
             src=re.sub(r'(<section\b[^>]*id="workspace")(?![^>]*data-reader-deferred)',r'\1 hidden data-reader-deferred',src)
             if name=='atlas-compare':
                 src=re.sub(r'(<section\b[^>]*\bid="(?:share-finding|compare)")(?=[^>]*>)(?![^>]*data-reader-companion)',r'\1 hidden data-reader-companion="workspace"',src)

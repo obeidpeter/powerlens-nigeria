@@ -20,7 +20,7 @@ FEATURE_SECTION = {
     '/atlas.html':'/atlas.html', '/evidence-register.html':'/check.html',
     '/history/zungeru.html':None, '/media/metering-rollout.html':None,
 }
-TOOLS = [('Check my prepaid receipt','/receipt-check.html','Look up a supported AEDC tariff by band and purchase date for the FCT or Nasarawa. Compare that rate with the units on your receipt.'),
+TOOLS = [('Check your prepaid electricity receipt','/receipt-check.html','Trace your payment, deductions and electricity units. The built-in tariff lookup covers supported AEDC purchases in the FCT and Nasarawa.'),
          ('Plan power for my shop','/service-window.html','Compare supply options for your equipment and working hours.'),
          ('Split a shared-meter bill','/shared-meter.html','Show each household its share and explain any unassigned amount.'),
          ('Before you rent','/before-you-rent.html','Compare meter access and backup charges at two properties.'),
@@ -45,7 +45,7 @@ def home():
     headline = '<h1 class="lead-headline"><a href="/investigation.html">Why do the <span>lights go</span> out?</a></h1>'
     text = re.sub(r'(<div class="grid-lead-copy">)\s*<h1 class="lead-headline">.*?</h1>', lambda m: m[1] + headline, text, count=1, flags=re.S)
     actions = [('Read the explainer', '/investigation.html'),
-               ('Check an FCT or Nasarawa receipt', '/receipt-check.html'),
+               ('Check your prepaid electricity receipt', '/receipt-check.html'),
                ('Plan power for my shop', '/service-window.html'),
                ('Check a number or a promise', '/check.html')]
     hero = '<div class="pl-actions reader-actions">' + links(actions) + '</div>'
@@ -105,6 +105,8 @@ def chrome(path):
     if not found:text=text.replace(main,main[:-1]+' id="content">',1)
     route='/'+path.relative_to(DIST).as_posix();route=route.replace('/index.html','/') if route.endswith('/index.html') else route
     nav=links(MAIN,route)
+    if route.startswith(('/states/', '/distributors/')) or route in ('/atlas-compare.html', '/night-lights.html', '/atlas-coverage.html', '/regulators.html'):
+        nav=nav.replace('href="/atlas.html"', 'href="/atlas.html" aria-current="location"', 1)
     if route in FEATURE_SECTION:
         tag=re.search(r'<body\b[^>]*>',text,flags=re.I)
         if tag and 'grid-after-dark-feature' not in tag[0]:

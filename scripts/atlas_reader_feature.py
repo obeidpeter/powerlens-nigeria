@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "atlas"))
 from consumer_directory import (FEDERAL, REVIEWED, SOURCES, complaint_route, date_label, link,
                                 operator_links, pretty_date, route)
+from navigation import atlas_nav
 DIST = ROOT / "dist"
 START = '<!--atlas-reader-feature-->'
 END = '<!--/atlas-reader-feature-->'
@@ -47,7 +48,7 @@ def reader_panel(state):
     disclosures = ''.join('<details><summary>' + question + '</summary><div>' + body + '</div></details>'
                           for question, body in [('Who supplies me?', supplier), ('Who regulates my supply?', regulator), ('How do I complain?', complaint)])
     return (f'<h2>{escape(title)}</h2><div class="atlas-service-questions">{disclosures}</div>'
-            f'<a class="atlas-profile-action" href="/states/{key}.html" aria-label="Open {escape(state["name"])} electricity profile">Open state profile <span aria-hidden="true">→</span></a>')
+            f'<a class="atlas-profile-action" href="/states/{key}.html">Read the {escape("FCT" if key == "fct" else state["name"])} profile</a>')
 
 
 def markup(states):
@@ -55,9 +56,9 @@ def markup(states):
     options = ''.join(f'<option value="{s["id"]}"' + (' selected' if s["id"] == "fct" else '') + '>' +
                       escape('FCT (Abuja)' if s["id"] == "fct" else s["name"]) + '</option>' for s in states)
     templates = ''.join(f'<template id="atlas-service-{s["id"]}">{reader_panel(s)}</template>' for s in states if s["id"] != 'fct')
-    return START + f'''<header class="atlas-place-bar"><h1>PowerLens Atlas</h1><nav aria-label="Atlas views">
-<label hidden id="atlas-place-control"><span>Place</span><select id="atlas-place-picker">{options}</select></label>
-<a href="#national-map">Explore map</a><a id="atlas-feature-compare" data-atlas-link="compare" href="/atlas-compare.html?state=fct">Compare states</a></nav></header>
+    return START + atlas_nav('guide', 'fct') + f'''<header class="atlas-place-bar" id="local-guide"><div><h1>PowerLens Atlas</h1>
+<p>Find your electricity supplier, regulator and complaint route.</p></div>
+<label hidden id="atlas-place-control" for="atlas-place-picker">Choose a state or the FCT<select id="atlas-place-picker">{options}</select></label></header>
 <section class="atlas-place-feature" id="atlas-place-feature" aria-label="Local electricity guide">
 <figure class="atlas-place-landscape"><div id="atlas-place-visual"><noscript><img src="/data/atlas-locator.svg#fct" width="660" height="520" alt="Federal Capital Territory highlighted within Nigeria"></noscript></div>
 <figcaption id="atlas-place-caption">Starting profile · Federal Capital Territory</figcaption></figure>
@@ -66,7 +67,7 @@ def markup(states):
 <template id="atlas-skyline-picture"><figure><img src="/assets/feature-edition/abuja-skyline.webp" width="659" height="345" alt="Illustrated Abuja skyline at dusk with a transmission tower"><figcaption>AI illustration · Abuja skyline</figcaption></figure></template>
 {templates}
 <section id="national-map" aria-labelledby="national-map-title" class="atlas-national-intro"><h2 id="national-map-title">Explore the national map</h2>
-<p>Explore electricity access, infrastructure and markets across 36 states and the FCT. <a href="/states/">Browse the text profiles</a>, <a href="/atlas-coverage.html">check survey coverage</a> or <a href="/night-lights.html">compare night lights</a>.</p>
+<p>Choose a map layer, then select a state to see the evidence for that place.</p>
 <p class="atlas-data-credit">Consumer routes reviewed {pretty_date(REVIEWED)}. {link("Source for administrative boundaries", "https://data.humdata.org/dataset/cod-ab-nga")} · {link("CC BY 3.0 IGO", "https://creativecommons.org/licenses/by/3.0/igo/")}</p></section>''' + END
 
 
@@ -89,3 +90,26 @@ def apply_atlas_feature(src):
     if 'src="/atlas-place.js"' not in src:
         src = src.replace('</head>', '<script defer src="/atlas-place.js"></script></head>', 1)
     return src
+
+
+def comparison_picker(states):
+    def options(selected):
+        return ''.join(f'<option value="{s["id"]}"' + (' selected' if s['id'] == selected else '') + '>'
+                       + escape('FCT (Abuja)' if s['id'] == 'fct' else s['name']) + '</option>' for s in states)
+
+    return f'''<section id="comparison-start" class="atlas-pair-start" aria-labelledby="pair-heading" hidden>
+<h2 id="pair-heading" class="atlas-sr">Choose two places</h2>
+<div class="atlas-pickers" id="pair-pickers">
+<label for="state">First state or FCT</label><select id="state">{options('lagos')}</select>
+<label for="pair-state">Compare with</label><select id="pair-state">{options('bayelsa')}</select></div>
+<nav class="atlas-pair-links" id="pair-profiles" aria-label="Open state profiles">
+<a class="atlas-profile-link" href="/states/lagos.html">Lagos profile</a>
+<a class="atlas-profile-link" href="/states/bayelsa.html">Bayelsa profile</a></nav></section>'''
+
+
+def apply_comparison_picker(src):
+    states = json.loads((DIST / 'data/atlas-states.json').read_text())['states']
+    return re.sub(
+        r'<!--atlas-pair-start-->.*?<!--/atlas-pair-start-->',
+        lambda _: '<!--atlas-pair-start-->' + comparison_picker(states) + '<!--/atlas-pair-start-->',
+        src, count=1, flags=re.S)

@@ -48,11 +48,22 @@ function start(search,saveData=false) {
   const picker = ids.get('atlas-place-picker');
   picker.options = data.states.map(s=>({value:s.id,textContent:s.name}));
   Object.defineProperty(picker,'selectedOptions',{get(){return picker.options.filter(s=>s.value===picker.value);}});
+  const nav = node('atlas-nav'), compare = ids.get('atlas-feature-compare');
+  compare.href = new URL('/atlas-compare.html?state=fct',url).href;
+  const parts = new Map();
+  nav.querySelector = selector => {
+    if (!parts.has(selector)) parts.set(selector,{...node(selector),setAttribute(){},removeAttribute(){}});
+    return parts.get(selector);
+  };
   const doc = {getElementById:id=>ids.get(id),createDocumentFragment:()=>node('copy'),createElement:tag=>node(tag),handlers:new Map(),
+    querySelector:selector=>selector==='.atlas-view-nav'?nav:null,querySelectorAll:()=>[compare],
+    dispatchEvent(event){this.handlers.get(event.type)?.(event);},
     addEventListener(type,handler){this.handlers.set(type,handler);}};
-  const location = {get href(){return url.href;},replace(value){url=new URL(value);}};
+  const location = {get href(){return url.href;},get hash(){return url.hash;},replace(value){url=new URL(value);}};
   const history = {replaceState(st,title,value){url=new URL(value);}};
-  runInNewContext(feature,{document:doc,window:{matchMedia:()=>({matches:false})},location,history,URL,Event,navigator:{connection:{saveData}}});
+  const context = {document:doc,window:{matchMedia:()=>({matches:false}),addEventListener(){}},location,history,URL,Event,CustomEvent,navigator:{connection:{saveData}}};
+  runInNewContext(file('atlas-navigation.js'),context);
+  runInNewContext(feature,context);
   return {picker,ids,doc,location,select(id){picker.value=id;picker.dispatchEvent(new Event('change'));}};
 }
 

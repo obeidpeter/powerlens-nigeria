@@ -277,7 +277,7 @@ function preview(){
   if(comparisonPage){
     const columns=[s,byId.get(peer)].map(state=>{
       const article=el('article');
-      const mapLink=link('Explore '+name(state)+' on the map','/atlas.html');
+      const mapLink=link('Explore '+name(state)+' on the map','/atlas.html#national-map');
       mapLink.dataset.atlasLink='explore';
       mapLink.dataset.atlasState=state.id;
       article.append(el('h2',name(state)),selectedEvidence(state).block,mapLink);
@@ -329,28 +329,15 @@ function updateURL(){
   ]){if(v==null)query.delete(key);else query.set(key,v);}
   // A map shared on its own only needs its geography and display settings.
   const shareURL=new URL(url);
+  if (!comparisonPage) shareURL.hash='#national-map';
   shareURL.searchParams.delete('against');
   shareURL.searchParams.delete('table');
   if($('share-view').href!==shareURL.href)$('copy-feedback').textContent='';
   $('share-view').href=shareURL.href;
   if(location.href!==url.href)history.replaceState(null,'',url);
-  for(const anchor of document.querySelectorAll('[data-atlas-link]')){
-    const state=anchor.dataset.atlasState||selected;
-    const target=new URL(anchor.dataset.atlasLink==='compare'?'/atlas-compare.html':'/atlas.html',url);
-    target.searchParams.set('state',state);
-    for(const key of ['layer','disco','year','view','rotation','lga','zoom','pan']){
-      if(query.has(key)&&(state===selected||(key!=='zoom'&&key!=='pan')))target.searchParams.set(key,query.get(key));
-    }
-    // Keep the other state and an explicitly chosen table when visiting the map and returning.
-    if(comparisonPage){
-      target.searchParams.set('against',state===selected?peer:selected);
-      if(comparisonPinned)target.searchParams.set('table',compared.join(','));
-    }else{
-      if(query.has('against'))target.searchParams.set('peer',query.get('against'));
-      if(query.has('table'))target.searchParams.set('compare',query.get('table'));
-    }
-    anchor.href=target.href;
-  }
+  document.dispatchEvent(new CustomEvent('powerlens-atlas-links', {
+    detail:{state:selected, peer:comparisonPage ? peer : query.get('against')}
+  }));
 }
 async function localBounds(){
   const seq=++selectionSeq,id=selected;localShapes=[];
@@ -435,8 +422,8 @@ function renderPair() {
   const menu=$('pair-state');
   options(menu,states.filter(s=>s.id!==selected).map(s=>[s.id,name(s)]));
   menu.value=peer;
-  const access=$('pair-access'),survey=$('pair-survey'),projects=$('pair-projects'),profiles=$('pair-profiles');
-  for(const section of [access,survey,projects,profiles])section.replaceChildren();
+  const access=$('pair-access'),survey=$('pair-survey'),projects=$('pair-projects');
+  for(const section of [access,survey,projects])section.replaceChildren();
   access.append(el('p','Share of people whose household reported having electricity.'));
   for(const id of [selected,peer]) {
     const state=byId.get(id),base='/states/'+id+'.html';
@@ -449,9 +436,6 @@ function renderPair() {
     pairRow(projects,state,count+' reviewed '+(count===1?'record':'records'),count
       ?'Dated milestones and plant listings.':'No entry in the reviewed inventory.',
       base+'#projects','See project evidence');
-    const profile=link(name(state)+' profile',base);
-    profile.className='atlas-profile-link';
-    profiles.append(profile);
   }
   access.append(sourceLink('mics','NBS / UNICEF survey'));
   survey.append(sourceLink('pilot','NBS residential energy survey'));
@@ -536,22 +520,10 @@ function bindCompactTools(){
     return {control,anchor};
   });
   const sharing=$('share-view').closest('.atlas-share');
-  const compactPair=$('compact-pair');
-  const pickerParts=comparisonPage?[$('pair-heading'),$('pair-pickers')].map(part=>{
-    const origin=document.createComment('Desktop state picker position');
-    part.before(origin);
-    return {part,origin};
-  }):[];
   function arrange(){
     const focused=document.activeElement;
     if(query.matches&&tools.some(({control})=>control.contains(focused)))disclosure.open=true;
     if(!query.matches&&(focused===disclosure.querySelector('summary')||focused===$('selection-summary')))$('state').focus({preventScroll:true});
-    if(compactPair)compactPair.hidden=!query.matches;
-    for(const {part,origin} of pickerParts){
-      if(query.matches)compactPair.append(part);
-      else origin.after(part);
-    }
-    if(pickerParts.some(({part})=>part.contains(focused)))focused.focus({preventScroll:true});
     const desktop=$('desktop-map-tools');
     if(desktop){
       if(!query.matches&&tools.some(({control,anchor})=>control.contains(focused)&&desktop.contains(anchor)))desktop.open=true;
@@ -581,7 +553,7 @@ async function start(){
     s.land_hamlet_pct=total?100*classes.Hamlet.area_km2/total:null;
   }
   states=dataset.states;byId=new Map(states.map(s=>[s.id,s]));sources=new Map(dataset.sources.map(s=>[s.id,s]));
-  if(!comparisonPage)url.search=location.search;
+  url.search=location.search;
   const query=url.searchParams,ignored=[];
   function read(key,valid,fallback){
     if(!query.has(key))return fallback;
@@ -629,8 +601,7 @@ async function start(){
     $('link-notice').hidden=false;
     $('link-notice').textContent='Some saved map settings were unavailable ('+ignored.join(', ')+'). The controls show the current selection. Choose a supported value to share a new link.';
   }
-  const srcList=el('ul');for(const src of dataset.sources){const li=el('li');li.append(link(src.title,src.url),document.createTextNode(' · '+src.period+'. '+src.limitations));srcList.append(li);}$('source-notes').append(srcList);
-  $('state-directory').replaceChildren(...states.map(s=>link(name(s),'/states/'+s.id+'.html')));
+  const srcList=el('ul');for(const src of dataset.sources){const li=el('li');li.append(link(src.title,src.url),document.createTextNode(' · '+src.period+'. '+src.limitations));srcList.append(li);}$('source-notes').replaceChildren(srcList);
   bind();
   if(!comparisonPage)document.dispatchEvent(new CustomEvent('powerlens-atlas-place',{detail:selected}));
   if(comparisonPage)refreshComparison();
