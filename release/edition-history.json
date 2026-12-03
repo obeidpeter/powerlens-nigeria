@@ -2,6 +2,43 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 23,
+      "sourceRevisionDate": "2026-12-03",
+      "sourceRevisionAt": "2026-12-03T11:10:33Z",
+      "commit": "7849ec8111d4e151e807139bf1ec43be91ff6ddb",
+      "summary": "The Atlas now gives the local guide, national map, state comparison and profile directory distinct places in its navigation. Both comparison profile buttons are readable in light and dark themes. The prepaid receipt link names the task directly.",
+      "evidenceFiles": [
+        "dist/index.html",
+        "dist/atlas.html",
+        "dist/atlas-compare.html",
+        "dist/atlas.css",
+        "dist/atlas-navigation.js",
+        "dist/states/index.html"
+      ],
+      "readerChanges": [
+        [
+          "Check your prepaid electricity receipt",
+          "/receipt-check.html",
+          "The home page and tools directory use the same name for the checker. The checker explains where it can look up a tariff and when to enter a price yourself."
+        ],
+        [
+          "Choose an Atlas destination",
+          "/atlas.html#local-guide",
+          "Use Local guide for supply and complaint information or National map to explore the map layers. More Atlas tools brings together night lights, survey coverage and the regulator and distributor directories."
+        ],
+        [
+          "Compare two states and open their profiles",
+          "/atlas-compare.html",
+          "Choose both places before loading the map. Each profile button shows the selected place in both themes. Return from either profile to continue comparing the same pair."
+        ],
+        [
+          "Find a state profile",
+          "/states/",
+          "Browse Nigeria’s 36 states and the FCT by geopolitical zone, or search by name. A search for Abuja returns the FCT profile."
+        ]
+      ]
+    },
+    {
       "edition": 22,
       "sourceRevisionDate": "2026-12-03",
       "sourceRevisionAt": "2026-12-03T05:19:37Z",
