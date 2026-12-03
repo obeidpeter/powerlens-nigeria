@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-NG"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>Split a shared electricity bill | PowerLens Nigeria</title>
+<meta name="description" content="Divide one electricity payment using household submeter readings or an agreed split. Account for common lighting and pumping and see any unassigned balance.">
+<link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/shared-meter.html">
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/shared-meter.css">
+<script defer src="/shell.js"></script><script type="module" src="/shared-meter.mjs"></script>
+</head><body><main id="content" class="pl-wrap pl-page reader-tool split-tool">
+<header class="reader-head"><a href="/solutions.html">Solutions Lab</a><h1>Split a shared electricity bill</h1><p>Work out each household’s share of one payment and see what still needs an explanation. Use readings from the same dates or the split everyone agreed to.</p></header>
+<noscript><section class="reader-panel"><h2>Work it out on paper</h2><p>Use the electricity amount for the period and divide it by the kWh consumed on the main meter. Multiply that average cost by each household’s closing reading minus its opening reading. Share measured common use by agreement. Subtract the amounts assigned from the total paid to find what remains. Enable JavaScript for the calculator and shareable breakdown.</p></section></noscript>
+<div id="split-app" hidden>
+<form id="split-form" autocomplete="off">
+<section class="reader-panel" aria-labelledby="period-heading">
+<div class="split-section-head"><h2 id="period-heading">The payment</h2><button type="button" id="split-example">Try a worked example</button></div>
+<div class="reader-grid">
+<label>Period starts<input type="date" name="from" required></label><label>Period ends<input type="date" name="until" required></label>
+<label>Total paid (₦)<input type="number" name="paid" min="0" step="0.01" inputmode="decimal" required></label>
+<label>Electricity amount for this period (₦)<input type="number" name="energy" min="0" step="0.01" inputmode="decimal" aria-describedby="split-energy-note"></label>
+</div>
+<label class="split-check"><input type="checkbox" name="allEnergy"> The full payment was for electricity used in this period.</label>
+<p id="split-energy-note" class="reader-note">Use the electricity portion after any separate arrears or other charges. Leave it blank if unknown. A prepaid purchase can cover units used on later dates.</p>
+</section>
+<section class="reader-panel" aria-labelledby="method-heading">
+<h2 id="method-heading">How will you divide it?</h2>
+<div class="reader-grid">
+<label>Calculation method<select name="mode"><option value="readings">Use the main meter and household readings</option><option value="agreement">Use a household agreement</option></select></label>
+<label>Households sharing the meter<select name="count" id="split-count"></select></label>
+</div>
+<div class="reader-grid split-field-row" id="split-meter-fields">
+<label>Main-meter consumption (kWh)<input type="number" name="mainKwh" min="0" step="0.001" inputmode="decimal" required aria-describedby="split-meter-note"></label>
+<label>Shared lighting or pump consumption (kWh)<input type="number" name="sharedKwh" min="0" step="0.001" inputmode="decimal" aria-describedby="split-meter-note"></label>
+</div>
+<p id="split-meter-note" class="reader-note">Use the difference between the opening and closing main-meter readings. Enter shared kWh only if recorded separately from the household readings. Leave unknown use blank.</p>
+<label class="split-rule"><span id="split-rule-label">How should shared lighting or pumping be divided?</span><select name="rule"><option value="none">No agreement recorded</option><option value="equal">Equal shares</option><option value="percent">Agreed percentages</option></select></label>
+</section>
+<section aria-labelledby="homes-heading" id="split-home-section">
+<h2 id="homes-heading">Households</h2><p id="split-home-note" class="reader-note"></p>
+<div id="split-households" class="reader-grid"></div></section>
+<div class="reader-actions"><button class="reader-primary" type="submit">Calculate household shares</button></div>
+<p id="split-status" role="status"></p>
+</form>
+<section id="split-output" hidden aria-labelledby="split-heading">
+<h2 id="split-heading" tabindex="-1">Your bill breakdown</h2>
+<p id="split-period"></p><div class="split-totals" id="split-totals"></div><p id="split-basis"></p>
+<div id="split-balances"></div><h3>Household shares</h3><div class="split-rows" id="split-rows"></div>
+<div class="reader-actions"><button type="button" id="split-copy">Copy for WhatsApp</button><button type="button" id="split-print">Print breakdown</button></div>
+<details id="split-message"><summary>View the message to share</summary><label>Summary text<textarea readonly id="split-text" rows="10"></textarea></label></details>
+<p id="split-copy-status" role="status"></p>
+</section>
+</div>
+<section class="split-notes"><h2>How the split works</h2><p>In reading mode, each recorded kWh uses the same average cost from your payment. Shared lights or pumping are divided only under the agreement you choose. Any unmatched use and payment outside the electricity portion stay visible. The agreement method divides the electricity amount by the proportions you select. The calculator rounds to the nearest kobo across the split so the amounts add back to the payment.</p>
+<p>Entries stay in this tab. The shareable summary uses household numbers and the figures you choose to copy.</p>
+<nav aria-label="Related household tools"><a href="/stories/meter.html">Explore one meter, three front doors</a><a href="/before-you-rent.html">Compare properties before you rent</a><a href="/receipt-check.html">Check an Abuja prepaid receipt</a></nav>
+</section></main></body></html>

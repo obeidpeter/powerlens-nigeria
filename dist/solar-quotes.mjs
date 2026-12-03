@@ -1,4 +1,6 @@
 import {compareQuote, eveningTarget, formatNumber as fmt, illustrativeQuotes} from './solar-quotes-model.mjs';
+import {readSolarShift} from './service-window-model.mjs';
+import {clock} from './market-model.mjs';
 
 const get = id => document.getElementById(id);
 const letters = ['A', 'B'];
@@ -6,6 +8,36 @@ const inputs = get('quote-inputs');
 const form = get('quote-form');
 const output = get('quote-output');
 let current, isExample = false, sampleEdited = false;
+const start = get('target-from'), end = get('target-until'), load = get('target-load'), fullDay = get('target-full-day');
+const plannerShift = readSolarShift(location.hash);
+let previousEnd = end.value;
+if (plannerShift) {
+  start.value = clock(plannerShift.from);
+  end.value = clock(plannerShift.until);
+  load.value = String(plannerShift.load);
+  fullDay.checked = plannerShift.fullDay;
+  previousEnd = plannerShift.fullDay ? clock((plannerShift.from + 4) % 24) : end.value;
+} else if (new URLSearchParams(location.hash.slice(1)).has('shift')) {
+  get('quote-import').textContent = 'This planner link is incomplete. Enter your hours and running load below.';
+  get('quote-import').hidden = false;
+}
+function plannerSummary() {
+  if (!plannerShift) return '';
+  const equipment = plannerShift.equipment.map(item => item.label + ' (' + fmt(item.kw) + ' kW)').join(', ');
+  const changed = start.value !== clock(plannerShift.from) || end.value !== clock(plannerShift.until) ||
+    Number(load.value) !== plannerShift.load || fullDay.checked !== plannerShift.fullDay;
+  return 'From the working-hours planner · ' + equipment + '. ' +
+    (changed ? 'Using your edited hours or load for this comparison.' : 'Hours and running load are filled in below.');
+}
+function updateShift() {
+  end.disabled = fullDay.checked;
+  if (fullDay.checked) end.value = start.value;
+  if (plannerShift) {
+    get('quote-import').textContent = plannerSummary();
+    get('quote-import').hidden = false;
+  }
+}
+updateShift();
 
 const definitions = [
   ['pv', 'Total panel capacity (kWp)'], ['price', 'Installed price (₦)'],
@@ -55,6 +87,11 @@ function stale() {
   output.hidden = true;
 }
 form.addEventListener('input', e => {
+  if (e.target === fullDay) {
+    if (fullDay.checked) previousEnd = end.value;
+    else end.value = previousEnd;
+  }
+  if ([start,end,load,fullDay].includes(e.target)) updateShift();
   for (const l of letters) if (e.target === control(l, 'basis')) revealBasis(l);
   if (isExample && inputs.contains(e.target)) sampleEdited = true;
   stale();
@@ -64,10 +101,27 @@ function element(tag, value) {
   if (value !== undefined) node.textContent = value;
   return node;
 }
+function coverageText(result, target) {
+  if (result.coveredHours === null) return 'Coverage unknown. Ask for ' + result.missing.join(', ') + '.';
+  const reason = result.powerPass === false ? 'Continuous output is below the combined running load.' :
+    result.delivered === 0 ? 'There is no usable battery energy at the appliances.' :
+    result.coveredHours < target.duration ? 'The usable battery energy runs out before the shift ends.' : 'The model covers the whole shift.';
+  return fmt(result.coveredHours) + ' of ' + fmt(target.duration) + ' hours · ' + reason;
+}
 function quoteResult(letter, result, target) {
   const card = element('article');
   card.className = 'quote-result';
   card.append(element('h3', 'Quote ' + letter));
+  const coverage = element('p', coverageText(result, target));
+  coverage.className = 'quote-coverage';
+  card.append(coverage);
+  if (result.coveredHours !== null) {
+    const bar = element('progress');
+    bar.max = target.duration; bar.value = result.coveredHours;
+    bar.setAttribute('aria-label', 'Estimated shift hours covered by quote ' + letter);
+    bar.setAttribute('aria-valuetext', fmt(result.coveredHours) + ' of ' + fmt(target.duration) + ' hours');
+    card.append(bar);
+  }
   const details = element('dl');
   function row(label, value) { details.append(element('dt',label), element('dd',value)); }
   const mark = (actual, pass, unit) => actual === null ? 'Insufficient information' :
@@ -100,14 +154,14 @@ function compare(focus = true) {
   current = null; output.hidden = true;
   if (!hasQuotedValues()) { get('quote-status').textContent = 'Enter figures from a quote or try the illustrative pair.'; return; }
   try {
-    const target = eveningTarget({from:get('target-from').value,until:get('target-until').value,load:get('target-load').value});
+    const target = eveningTarget({from:start.value,until:end.value,load:load.value,fullDay:fullDay.checked});
     const results = letters.map(l => {
       try { return compareQuote(values(l), target); }
       catch (e) { throw Error('Quote ' + l + '. ' + e.message); }
     });
     const summary = target.label + ' · ' + fmt(target.duration) + ' hours at ' + fmt(target.kw) + ' kW · ' + fmt(target.energy) + ' kWh needed.';
     const exampleLabel = isExample ? (sampleEdited ? 'Adapted from illustrative figures. ' : 'Illustrative pair. ') : '';
-    current = {summary, results, exampleLabel};
+    current = {summary, target, results, exampleLabel, planner:plannerSummary()};
     get('quote-target').textContent = exampleLabel + summary;
     get('quote-results').replaceChildren(...letters.map((l,i) => quoteResult(l,results[i],target)));
     get('quote-status').textContent = isExample ? 'Illustrative equipment figures and prices. Replace them with the written terms of your quotes.' : 'Comparison ready.';
@@ -123,14 +177,15 @@ get('quote-example').addEventListener('click', () => {
   compare();
 });
 get('quote-clear').addEventListener('click', () => {
-  if (!hasQuotedValues() || !window.confirm('Clear both quote entries? Your evening is kept.')) return;
+  if (!hasQuotedValues() || !window.confirm('Clear both quote entries and keep your working hours?')) return;
   letters.forEach(l => put(l, {}));
   stale(); isExample = false; sampleEdited = false; get('quote-status').textContent = 'Both quote entries cleared.';
 });
 function questionText() {
   if (!current) return '';
-  return ['PowerLens Nigeria · Solar quote questions', current.exampleLabel + current.summary,
-    ...current.results.map((result,i) => ['Installer ' + letters[i], ...result.questions.map((q,j) => (j+1) + '. ' + q)].join('\n'))].join('\n\n');
+  return ['PowerLens Nigeria · Solar quote questions', current.exampleLabel + current.summary, current.planner,
+    'Battery starts full. Assumes a constant load, adequate discharge power and no recharging during the shift.',
+    ...current.results.map((result,i) => ['Installer ' + letters[i], coverageText(result,current.target), ...result.questions.map((q,j) => (j+1) + '. ' + q)].join('\n'))].filter(Boolean).join('\n\n');
 }
 get('quote-copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(questionText()); get('quote-copy-status').textContent = 'Installer questions copied.'; }

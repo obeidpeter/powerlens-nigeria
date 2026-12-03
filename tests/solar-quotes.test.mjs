@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {eveningTarget, compareQuote, illustrativeQuotes} from '../dist/solar-quotes-model.mjs';
+import {readSolarShift, solarShiftLink, planWindow} from '../dist/service-window-model.mjs';
 
 const target = eveningTarget({from:'18:00',until:'22:00',load:1.5});
 
@@ -52,4 +53,29 @@ test('illustrative quotes and installer questions remain independent and specifi
 });
 test('contradictory or physically invalid entries are rejected',()=>{
   for(const q of [{inverter:5,kva:4},{capacity:-3},{basis:'nominal',usable:120},{basis:'dc',efficiency:150},{pv:'abc'},{price:Infinity},{basis:'bad'}]) assert.throws(()=>compareQuote(q,target));
+});
+
+test('the shift handoff preserves appliances, overnight shifts and an explicit full day', () => {
+  for (const from of [0,11,23]) {
+    for (const until of [0,6,11,23]) {
+      const shift={from,until,equipment:['barber','tailor']};
+      const loaded=readSolarShift(new URL(solarShiftLink(shift),'https://example.test').hash);
+      const time=n=>String(n).padStart(2,'0') + ':00';
+      const quote=eveningTarget({from:time(loaded.from),until:time(loaded.until),load:loaded.load,fullDay:loaded.fullDay});
+      assert.equal(quote.energy,planWindow(shift).energy);
+      assert.deepEqual(loaded.equipment.map(e=>e.key),shift.equipment);
+    }
+  }
+  for(const bad of ['#content','#shift=1&from=&until=3&equipment=barber','#shift=1&from=23&until=24&equipment=barber',
+    '#shift=1&from=4&from=5&until=7&equipment=barber','#shift=1&from=1&until=2&equipment=barber,barber',
+    '#shift=1&from=0&until=2&equipment=unrecognised']) assert.equal(readSolarShift(bad),null,bad);
+});
+test('combined coverage caps to the shift and names missing inputs without treating kVA as kW', () => {
+  assert.equal(compareQuote({inverter:1.5,capacity:200,basis:'ac'},target).coveredHours,4);
+  assert.equal(compareQuote({inverter:1.5,capacity:4.5,basis:'ac'},target).coveredHours,3);
+  assert.equal(compareQuote({kva:1.1,capacity:200,basis:'ac'},target).coveredHours,0);
+  assert.equal(compareQuote({capacity:0,basis:'ac'},target).coveredHours,0);
+  const missing=compareQuote({kva:2,basis:'nominal',capacity:8},target);
+  assert.equal(missing.coveredHours,null);
+  assert.deepEqual(missing.missing,['continuous backup output in kW','usable battery percentage above the reserve','one-way DC-to-AC efficiency']);
 });

@@ -11,11 +11,12 @@ const questions = {
     'Why is my electricity bill so high?', 'Why is my light bill too high?', 'Why did my bill go up?',
     'How do I check my estimated bill?', 'Why did I get fewer units?', 'How do I check my prepaid meter?'
   ],
-  '/learn.html?lesson=tariffs': ['What is Band A?', 'What is my service band?', 'How does my electricity tariff work?'],
-  '/learn.html?lesson=grid': ['Why did my light go off?', 'Why is there no light?', 'Why does NEPA take light?', 'Why are there power cuts?'],
+  '/learn.html?lesson=tariffs': ['What is Band A?', 'What is my service band?', 'Which band am I on?', 'How do I know my band?', 'How does my electricity tariff work?'],
+  '/learn.html?lesson=grid': ['Why did my light go off?', 'Why is there no light?', 'Why does NEPA take light?', 'NEPA took light', 'They took light', 'Why are there power cuts?'],
   '/learn.html?lesson=units': ['How much power does my appliance use?', 'What is a kilowatt hour?'],
   '/models.html?model=solar': ['How long until solar pays for itself?', 'solar payback'],
-  '/models.html?model=sme': ['What do power cuts cost my business?', 'How much do I spend on backup power?']
+  '/models.html?model=sme': ['What do power cuts cost my business?', 'How much do I spend on backup power?', 'How much does it cost to run my gen?'],
+  '/solar-quotes.html': ['How long will my inverter last?', 'Compare my inverter quotes']
 };
 const normalise = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
   .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/%/g,' percent ').replace(/\bper cent\b/g,'percent').replace(/₦/g,' naira ')
@@ -25,6 +26,25 @@ const normalise = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/
   })
   .replace(/[^\p{L}\p{N}.]+/gu,' ').replace(/(?<!\d)\.|\.(?!\d)/g,' ').replace(/\s+/g,' ').trim();
 const unique = (items) => [...new Set(items.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en'));
+
+const prepaidRoute = {url:'/receipt-check.html', label:'I bought prepaid units', detail:'Check an Abuja (AEDC) vending receipt.'};
+const billedRoute = {url:'/learn.html?lesson=meter', label:'I received a bill', detail:'Check meter readings, charges and estimated bills.'};
+
+export function billingChoices(value) {
+  const q = normalise(value);
+  // Institutional and numerical searches keep the ordinary evidence ranking.
+  if (/\b(history|reform|revenue|efficiency|collection[s]?|installation[s]?|rollout|statistics|report[s]?|contract[s]?|act|privatisation)\b/.test(q)) return [];
+  if (/\b(shared|split|compound|neighbour[s]?|tenant[s]?|landlord)\b/.test(q)) return [];
+  const units = /\b(fewer|less|low|small|only|missing|finish(?:ed)?|eat(?:ing)?|bought|buy|recharge|prepaid|token[s]?)\b/.test(q) && /\bunits?\b/.test(q);
+  const prepaid = units || /\b(?:pre\s?paid|meter|nepa|phcn|aedc|electricity|light)\s+(?:token[s]?|recharge|top\s?up|credit)\b/.test(q) ||
+    /\b(?:recharge|load|buy|bought|top up)\b.*\b(?:meter|token[s]?|light|units?)\b/.test(q) ||
+    /\b(?:light|nepa|meter)\s+money\b/.test(q) || /^(?:pre\s?paid|pre\s?paid meter|token[s]?|vending receipt)$/.test(q);
+  const billed = /^(?:bill[s]?|(?:my )?(?:estimated bill(?:ing)?|post\s?paid))$/.test(q) ||
+    /\b(?:nepa|phcn|aedc|light|electricity|power|estimated|post\s?paid)\s+bill(?:s|ing)?\b/.test(q) ||
+    /\b(?:my|our|this|the)\s+bill\b/.test(q);
+  if (prepaid) return [prepaidRoute, billedRoute];
+  return billed ? [billedRoute, prepaidRoute] : [];
+}
 
 // A distributor's territory can cross state lines. Keep that filter distinct from host-state records.
 export function geographicAreas(scope, stateNames, title='') {
@@ -82,6 +102,7 @@ export function findRecords(records, filters = {}) {
   const meaningful = words.filter(term => !filler.has(term));
   const terms = meaningful.length ? meaningful : words;
   const collection = filters.collection ?? readerCollection;
+  const choices = billingChoices(query);
   return records.filter(row =>
     (!collection || row.collection === collection) &&
     (!filters.topic || row.topic === filters.topic) &&
@@ -89,7 +110,10 @@ export function findRecords(records, filters = {}) {
     (!filters.year || row.year === filters.year) &&
     (!filters.area || row.areas.includes(filters.area)) &&
     (!filters.type || row.type === filters.type)
-  ).map(item => ({item, score:relevance(item, query, terms)}))
+  ).map(item => {
+    const route = choices.findIndex(choice => choice.url === item.url);
+    return {item, score:route < 0 ? relevance(item, query, terms) : 600 - route};
+  })
    .filter(hit => hit.score > 0)
    .sort((a,b) => b.score-a.score)
    .map(hit => hit.item);
@@ -200,9 +224,11 @@ async function mount() {
     controls.replaceChildren(form);
     const status = element('p','','pl-count');
     status.setAttribute('role','status');status.tabIndex=-1;
+    const routes = element('nav', '', 'library-bill-routes');
+    routes.setAttribute('aria-label','Choose the electricity document you have');
     const grid = element('div','','pl-grid');
     const pages = element('nav','','library-pages'); pages.setAttribute('aria-label','Catalogue pages');
-    results.replaceChildren(status,grid,pages);
+    results.replaceChildren(routes,status,grid,pages);
     let page = Math.max(1,Number.parseInt(address.searchParams.get('page'),10)||1);
 
     function refresh(moveFocus=false) {
@@ -212,6 +238,14 @@ async function mount() {
       const pageCount = Math.max(1,Math.ceil(matches.length/pageSize));
       page = Math.min(page,pageCount);
       const start = (page-1)*pageSize;
+      const available = billingChoices(filters.q).filter(choice => matches.some(item => item.url === choice.url));
+      routes.hidden = !available.length || page !== 1;
+      routes.replaceChildren(...available.map(choice => {
+        const link = element('a');
+        link.href = choice.url;
+        link.append(element('strong', choice.label), element('span', choice.detail));
+        return link;
+      }));
       status.textContent = matches.length
         ? (start+1)+'–'+Math.min(start+pageSize,matches.length)+' of '+matches.length+' records · '+fields.collection.value
         : 'No matching records. Try another term or reset the filters.';

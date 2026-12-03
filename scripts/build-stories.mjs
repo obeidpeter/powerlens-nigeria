@@ -93,7 +93,7 @@ function storyPage(scene,story,next){
   const metrics=result.metrics.map(m=>`<div><dt>${esc(m.label)}</dt><dd>${esc(m.value)}</dd></div>`).join('');
   return `<header class="story-heading">
       <a class="studio-crumb" href="/stories.html">All electricity stories</a><span class="studio-place">${esc(scene.section)}</span>
-      <h1>${esc(scene.title)}</h1><p>${esc(story.intro)}</p>
+      <h1>${esc(scene.title)}</h1><p>${esc(story.intro)}</p>${scene.id === 'meter' ? '<p><a href="/shared-meter.html">Split a real electricity payment between households</a></p>' : ''}
     </header>
     ${workbench(scene,story)}
     <section class="outcomes" aria-labelledby="outcome-title">

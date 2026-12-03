@@ -61,10 +61,12 @@ def library_entries():
          'Reconcile payment, deductions, rate and electricity units on a prepaid receipt and prepare a question for the provider.', ['token', 'AEDC', 'prepaid', 'tariff']),
         ('Before you rent', '/before-you-rent.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',
          'Compare electricity arrangements for two flats or shops and take private questions to the next viewing.', ['landlord', 'tenant', 'property viewing', 'shared meter']),
+        ('Split a shared electricity bill', '/shared-meter.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
+         'Divide one payment between households using submeter readings or agreed shares. Track common lighting, pumping and unassigned amounts.', ['shared meter bill', 'split NEPA bill', 'compound light bill', 'share a light bill', 'split prepaid units', 'submeter', 'tenants', 'pump']),
         ('What does power add to the price of one sale?', '/cost-per-sale.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
          'Divide power spending by sellable haircuts, bags of ice or other units and account separately for spoilage and missed turnover.', ['barber', 'ice seller', 'cost per unit']),
         ('Compare two solar quotes', '/solar-quotes.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
-         'Test both installers’ stated power and storage against one evening load, then take unanswered questions back to them.', ['inverter', 'battery capacity', 'solar quotations', 'warranty']),
+         'Carry your equipment and shift into a battery comparison. See how many working hours each quote could cover and which ratings are missing.', ['inverter', 'battery capacity', 'solar quotations', 'warranty']),
         ('What changed in the official figures?', '/figure-revisions.html', 'PowerLens Intelligence', 'Dataset', 'Nigeria',
          'Inspect the original and later values for the same reporting period and open the NERC tables that printed each one.', ['revisions', 'restatement', 'meter deployment', 'NERC']),
         ('Six Months After the Ribbon', '/after-the-ribbon.html', 'PowerLens Monitor', 'Investigation', 'Oloibiri, Bayelsa, Nigeria',
@@ -81,7 +83,8 @@ def library_entries():
          'Follow the reporting plan for five traders over seven days and see which observations still need to be collected.', ['Gudu Market', 'trader diary', 'field reporting']),
     ]:
         yield dict(title=title, url=url, topic=topic, type=kind, geography=geography,
-                   description=description, aliases=aliases, organisation='PowerLens Nigeria', date='2026-12-02')
+                   description=description, aliases=aliases, organisation='PowerLens Nigeria',
+                   date='2026-12-03' if url in ('/shared-meter.html','/solar-quotes.html','/service-window.html') else '2026-12-02')
     for slug, label in [('obasanjo','Olusegun Obasanjo'),('yaradua','Umaru Musa Yar’Adua'),
                         ('jonathan','Goodluck Jonathan'),('buhari','Muhammadu Buhari'),('tinubu','Bola Ahmed Tinubu')]:
         yield dict(title=f'Electricity under {label}',url=f'/history/{slug}.html',topic='PowerLens History',

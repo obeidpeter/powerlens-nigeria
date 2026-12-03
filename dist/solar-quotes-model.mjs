@@ -14,13 +14,14 @@ function minutesOfDay(value) {
   const [h, m] = value.split(':').map(Number);
   return 60 * h + m;
 }
-export function eveningTarget({from, until, load}) {
+export function eveningTarget({from, until, load, fullDay = false}) {
   const start = minutesOfDay(from), end = minutesOfDay(until);
   const kw = optional(load, 'the equipment load', 1e6);
   if (kw === null || kw <= 0) throw Error('Enter the combined running load in kW, above zero.');
-  if (start === end) throw Error('Use different start and end times for the comparison.');
-  const duration = ((end - start + 1440) % 1440) / 60;
-  return {kw, duration, energy: kw * duration, label: hours(start) + ' to ' + hours(end) + (end < start ? ' next day' : '')};
+  if (fullDay && start !== end) throw Error('For a full day, use the same start and end time.');
+  if (!fullDay && start === end) throw Error('Select 24 hours or enter a different end time.');
+  const duration = fullDay ? 24 : ((end - start + 1440) % 1440) / 60;
+  return {kw, duration, energy: kw * duration, label: hours(start) + ' to ' + hours(end) + (fullDay || end < start ? ' next day' : '')};
 }
 export const illustrativeQuotes = [
   {pv: 2.4, capacity: 5, basis: 'dc', efficiency: 90, inverter: 2, price: 1800000, warranty: 'Battery: 5 years; inverter: 2 years. Labour coverage unstated.'},
@@ -50,6 +51,16 @@ export function compareQuote(raw, target) {
   if (inverter !== null) powerPass = inverter + 1e-9 >= target.kw;
   else if (excludedByKva) powerPass = false;
   const energyPass = delivered === null ? null : delivered + 1e-9 >= target.energy;
+  const missing = [];
+  if (powerPass === null) missing.push('continuous backup output in kW');
+  if (capacity === null) missing.push('battery energy in kWh');
+  if (basis === 'unknown') missing.push('whether the battery figure is nominal DC, usable DC or usable AC');
+  if (basis === 'nominal' && usable === null) missing.push('usable battery percentage above the reserve');
+  if (['nominal', 'dc'].includes(basis) && efficiency === null) missing.push('one-way DC-to-AC efficiency');
+  // Hours refer to all selected loads running together on the battery.
+  let coveredHours = null;
+  if (powerPass === false || delivered === 0) coveredHours = 0;
+  else if (powerPass === true && delivered !== null) coveredHours = Math.min(target.duration, delivered / target.kw);
   const questions = [];
   if (excludedByKva) questions.push('The ' + formatNumber(kva) + ' kVA continuous backup rating cannot supply my ' + formatNumber(target.kw) + ' kW load even at unity power factor. What continuous kW and kVA ratings would cover my appliances?');
   else if (inverter === null) questions.push('What continuous AC output in kW can the installed system supply in battery-backup mode' + (kva !== null ? ', alongside the ' + formatNumber(kva) + ' kVA rating' : '') + '?');
@@ -66,5 +77,5 @@ export function compareQuote(raw, target) {
   if (warranty) questions.push('Which exclusions, battery cycle limits and labour charges apply to the written warranty?');
   questions.push('Can the battery and inverter deliver my simultaneous loads and any motor starting surges in backup mode?');
   if (price !== null) questions.push('Which items, commissioning work and ongoing charges are included in the ₦' + formatNumber(price) + ' installed price?');
-  return {pv, capacity, basis, usable, efficiency, inverter, kva, price, warranty, delivered, excludedByKva, powerPass, energyPass, questions: questions.slice(0, 3)};
+  return {pv, capacity, basis, usable, efficiency, inverter, kva, price, warranty, delivered, excludedByKva, powerPass, energyPass, coveredHours, missing, questions: questions.slice(0, 3)};
 }

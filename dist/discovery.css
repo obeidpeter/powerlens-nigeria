@@ -10,6 +10,12 @@
 .library-filters .pl-controls {border:0}
 .library-pages {display:flex;gap:1rem;align-items:center;justify-content:center;flex-wrap:wrap;margin:1.25rem 0}
 .library-pages button:disabled {opacity:.5;cursor:default}
+.library-bill-routes {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.7rem;margin:1rem 0}
+.library-bill-routes[hidden] {display:none}
+.library-bill-routes a {display:grid;align-content:center;gap:.2rem;padding:.85rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;text-decoration:none}
+.library-bill-routes a:is(:hover,:focus-visible) {border-color:var(--accent)}
+.library-bill-routes strong {color:var(--accent);text-decoration:underline;text-underline-offset:.18em}
+.library-bill-routes span {color:var(--muted);font-size:.95rem}
 @media(max-width:640px){.home-tasks {gap:0 .9rem;margin-top:.85rem}.home-tasks a {font-size:.88rem}.library-searchrow {align-items:stretch}.library-searchrow button {align-self:end}}
 
 /* National indicators keep the primary figure, publisher and review on separate lines. */

@@ -15,14 +15,37 @@ export function requiredHours(from, until) {
   return Array.from({length}, (_, offset) => (from + offset) % 24);
 }
 
-export function planWindow({from, until, equipment}, assumptions = {}) {
-  const hours = requiredHours(from, until);
+function selectedAppliances(equipment) {
   if (!Array.isArray(equipment) || !equipment.length || new Set(equipment).size !== equipment.length ||
       equipment.some(key => !appliances.some(item => item.key === key))) {
     throw new RangeError('Select at least one of the listed equipment loads.');
   }
-  const tasks = Object.fromEntries(appliances.filter(item => equipment.includes(item.key)).map(item => [item.key, item.kw]));
-  const load = Object.values(tasks).reduce((sum, kw) => sum + kw, 0);
+  return appliances.filter(item => equipment.includes(item.key));
+}
+const runningLoad = items => items.reduce((watts, item) => watts + Math.round(item.kw * 1000), 0) / 1000;
+
+export function solarShiftLink(target) {
+  const params = new URLSearchParams({shift:'1', from:String(target.from), until:String(target.until), equipment:target.equipment.join(',')});
+  return '/solar-quotes.html#' + params;
+}
+
+export function readSolarShift(hash) {
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  if (params.get('shift') !== '1' || ['shift','from','until','equipment'].some(key => params.getAll(key).length !== 1)) return null;
+  if (!['from','until'].every(key => /^(?:[0-9]|1[0-9]|2[0-3])$/.test(params.get(key)))) return null;
+  const from = Number(params.get('from')), until = Number(params.get('until'));
+  const keys = params.get('equipment').split(',');
+  try {
+    const items = selectedAppliances(keys);
+    return {from, until, fullDay:from === until, equipment:items, load:runningLoad(items)};
+  } catch { return null; }
+}
+
+export function planWindow({from, until, equipment}, assumptions = {}) {
+  const hours = requiredHours(from, until);
+  const items = selectedAppliances(equipment);
+  const tasks = Object.fromEntries(items.map(item => [item.key, item.kw]));
+  const load = runningLoad(items);
   const schedule = Array.from({length: 24}, (_, hour) => hours.includes(hour) ? tasks : {});
   const results = {};
   for (const [option, day] of Object.entries(compare(assumptions, schedule))) {

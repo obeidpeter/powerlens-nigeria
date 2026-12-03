@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { citationText } from '../dist/figure-search.mjs';
-import { findRecords, prepareRecords } from '../dist/library.mjs';
+import { billingChoices, findRecords, prepareRecords } from '../dist/library.mjs';
 
 const catalogue = JSON.parse(readFileSync(new URL('../dist/data/catalogue.json',import.meta.url),'utf8'));
 const records = prepareRecords(catalogue.records,catalogue.figures);
@@ -63,4 +63,21 @@ test('same distributed CSV is listed once while distinct lesson and report with 
   assert.equal(findRecords(records,{q:'Disco performance 2026 Q2',type:'Dataset'}).length,1);
   const titles = findRecords(records,{q:'where does the money go?'}).filter(item=>item.title==='Where does the money go?');
   assert.equal(titles.length,2);
+});
+
+test('billing language gives the two intended paths while evidence searches and filters retain their scope', () => {
+  const prepaid='/receipt-check.html', bill='/learn.html?lesson=meter';
+  for (const q of ['NEPA bill', 'PHCN bill', 'my light bill', 'estimated billing']) {
+    assert.deepEqual(findRecords(records,{q}).slice(0,2).map(r=>r.url),[bill,prepaid],q);
+  }
+  for (const q of ['prepaid token','Why did I get fewer units?', 'how many units did my ₦5000 buy?', 'my meter is eating units']) {
+    assert.deepEqual(findRecords(records,{q}).slice(0,2).map(r=>r.url),[prepaid,bill],q);
+  }
+  for (const q of ['meter installations', 'NEPA privatisation history', 'billing efficiency report', '64.69%', 'split NEPA bill']) assert.deepEqual(billingChoices(q),[],q);
+  assert.equal(findRecords(records,{q:'split NEPA bill'})[0].url,'/shared-meter.html');
+  assert.equal(findRecords(records,{q:'NEPA took light'})[0].url,'/learn.html?lesson=grid');
+  const calculators=findRecords(records,{q:'NEPA bill',type:'Calculator'});
+  assert.equal(calculators[0].url,prepaid);
+  assert.ok(calculators.every(r=>r.type==='Calculator' && r.url!==bill));
+  assert.deepEqual(findRecords(records,{q:'NEPA bill',collection:'Project materials'}),[]);
 });

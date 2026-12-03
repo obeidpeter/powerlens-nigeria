@@ -1,7 +1,7 @@
 import {plannerLink} from './cost-per-sale-model.mjs';
 import {clock} from './market-model.mjs';
 import {fields, options} from './market-options-model.mjs';
-import {appliances, initialTarget, planWindow} from './service-window-model.mjs';
+import {appliances, initialTarget, planWindow, solarShiftLink} from './service-window-model.mjs';
 
 const form = document.querySelector('#window-form');
 const byId = id => document.getElementById(id);
@@ -90,6 +90,7 @@ function render() {
   const {hours, load, energy, results} = planWindow(target, settings);
   const span = clock(target.from) + ' to ' + clock(target.until) + (target.until <= target.from ? ' next day' : '');
   byId('window-target').textContent = span + ' · ' + hours.length + ' hours · ' + num(load) + ' kW running together · ' + num(energy) + ' kWh required.';
+  byId('window-quotes').href = solarShiftLink(target);
   byId('window-options').replaceChildren(...Object.entries(results).map(([id, result]) => resultCard(id, result, hours, settings, target)));
   const fullOptions = Object.keys(results).filter(id => results[id].full === hours.length);
   if (fullOptions.length) {

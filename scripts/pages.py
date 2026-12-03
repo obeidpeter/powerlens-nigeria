@@ -142,7 +142,7 @@ for page,(title,kicker,deck,lead) in sections.items():
   'tracker': [('Examine the Bayelsa mini-grid grant in 3D', 'grant')],
  }
  if page=='solutions':
-  base += '<nav class="story-related" aria-label="Electricity tools for home and business"><strong>For your home or business</strong><a href="/receipt-check.html">Check an Abuja receipt</a><a href="/before-you-rent.html">Compare properties before renting</a><a href="/cost-per-sale.html">Work out electricity cost per sale</a><a href="/solar-quotes.html">Compare solar quotes</a></nav>'
+  base += '<nav class="story-related" aria-label="Electricity tools for home and business"><strong>For your home or business</strong><a href="/receipt-check.html">Check an Abuja receipt</a><a href="/shared-meter.html">Split a shared electricity bill</a><a href="/before-you-rent.html">Compare properties before renting</a><a href="/cost-per-sale.html">Work out electricity cost per sale</a><a href="/solar-quotes.html">Compare solar quotes</a></nav>'
  if page=='tracker':
   base += '<section class="pl-section"><div class="pl-eyebrow">Six Months After the Ribbon</div><h2><a href="/after-the-ribbon.html">Did the lights stay on in Oloibiri?</a></h2><p>Follow the Bayelsa mini-grid from its commissioning announcement to what has since been reported about electricity at the clinic.</p></section>'
  if page in story_entries:

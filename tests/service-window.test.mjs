@@ -105,6 +105,7 @@ test('any edit hides handoff actions and a valid recomparison creates updated li
     const results = get('window-results'), gridLink = () => get('window-options').children[0].children.at(-1).href;
     assert.equal(results.hidden,false);
     assert.match(gridLink(),/from=18&until=22/);
+    assert.match(get('window-quotes').href,/from=18&until=22&equipment=fish%2Cstalls/);
     get('from').value = 20;
     form.dispatchEvent(new Event('input'));
     assert.equal(results.hidden,true);
@@ -117,6 +118,7 @@ test('any edit hides handoff actions and a valid recomparison creates updated li
     form.dispatchEvent(new Event('submit',{cancelable:true}));
     assert.equal(results.hidden,false);
     assert.match(gridLink(),/from=20&until=23/);
+    assert.match(get('window-quotes').href,/from=20&until=23/);
   } finally {
     if (previousDocument === undefined) delete globalThis.document; else globalThis.document = previousDocument;
     if (previousOption === undefined) delete globalThis.Option; else globalThis.Option = previousOption;

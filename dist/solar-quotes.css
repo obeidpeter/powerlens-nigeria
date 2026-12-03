@@ -9,6 +9,11 @@
 .quote-tool .quote-primary{background:var(--q-accent);color:#09232d;font-weight:700;border:1px solid transparent}
 .quote-goal{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:2rem;border-block:1px solid var(--q-border);padding:1.5rem 0}
 .quote-goal p,.quote-input .hint{color:var(--q-muted)}
+.quote-goal .quote-import{color:var(--q-accent);border-inline-start:3px solid currentColor;padding-inline-start:.8rem}
+.quote-goal-fields .quote-full-day{display:flex;align-items:center;gap:.6rem;min-height:44px;grid-column:1/-1}
+.quote-full-day input[type=checkbox]{width:1.2rem;min-height:0;height:1.2rem;margin:0;accent-color:var(--q-accent)}
+.quote-result .quote-coverage{font-weight:650;margin-bottom:.4rem}
+.quote-result progress{width:100%;height:.65rem;accent-color:var(--q-accent)}
 .quote-goal-fields,.quote-numbers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .quote-goal-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
 .quote-tool label{font-weight:600;font-size:.95rem;display:block;min-width:0}
