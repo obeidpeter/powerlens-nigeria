@@ -172,8 +172,29 @@ function drawPairMarkers(vp) {
   }
   vp.append(markers);
 }
+function mapKey(event, state) {
+  if (event.key === 'Enter' || event.key === ' ') {
+    event.preventDefault();
+    choose(state.id);
+    $('viewport').querySelector('[data-state="' + state.id + '"] [role="button"]').focus();
+    return;
+  }
+  const step = {ArrowRight:1, ArrowDown:1, ArrowLeft:-1, ArrowUp:-1}[event.key];
+  if (!step && event.key !== 'Home' && event.key !== 'End') return;
+  event.preventDefault();
+  event.stopPropagation();
+  const current = states.indexOf(state);
+  const next = event.key === 'Home' ? 0 : event.key === 'End' ? states.length-1 :
+    (current + step + states.length) % states.length;
+  const target = $('viewport').querySelector('[data-state="' + states[next].id + '"] [role="button"]');
+  $('viewport').querySelector('[tabindex="0"]').setAttribute('tabindex', '-1');
+  target.setAttribute('tabindex', '0');
+  target.focus();
+}
 function drawMap(){
-  const vp=$('viewport');vp.replaceChildren();
+  const vp=$('viewport');
+  const focusedState = vp.contains(document.activeElement) ? document.activeElement.closest('[data-state]')?.dataset.state : null;
+  vp.replaceChildren();
   if(comparisonPage&&!view3d)drawCoordinates(vp);
   if(layer==='terrain'){if(terrain)drawTerrain(vp);else loadTerrain();}
   if(layer==='night'){const b=dataset.night_extent;const [x,y]=mapPoint([b[0],b[3]]),[ex,ey]=mapPoint([b[2],b[1]]);const image=tag('image',{href:'/data/atlas-night-'+$('night-year').value+'.png',x,y,width:ex-x,height:ey-y,preserveAspectRatio:'none'});vp.append(image);}
@@ -181,13 +202,13 @@ function drawMap(){
   if(view3d)ordered.sort((a,b)=>a.sort-b.sort);
   for(const {f,s} of ordered){const z=height(s),g=tag('g');g.dataset.state=s.id;
     if(view3d&&layer!=='terrain')g.append(tag('path',{d:sides(f.geometry,z),fill:comparisonPage?'#253f50':'#72897e',stroke:'none','pointer-events':'none'}));
-    const label=comparisonPage?'Select '+name(s)+' for comparison':'Open '+name(s)+' profile';
-    const shape=tag('path',{d:layer==='terrain'?terrainOutline(f.geometry):outline(f.geometry,z),fill:fill(s),class:'map-state'+(s.id===selected?' selected':s.id===peer?' peer':''),'fill-rule':'evenodd',tabindex:'0',role:'button','aria-label':label,'aria-pressed':s.id===selected});
+    const label=comparisonPage?'Select '+name(s)+' for comparison':'Select '+name(s)+' to read its evidence';
+    const shape=tag('path',{d:layer==='terrain'?terrainOutline(f.geometry):outline(f.geometry,z),fill:fill(s),class:'map-state'+(s.id===selected?' selected':s.id===peer?' peer':''),'fill-rule':'evenodd',tabindex:s.id===(focusedState||selected)?'0':'-1',role:'button','aria-label':label,'aria-pressed':s.id===selected});
     if(layer==='terrain'&&s.id!==selected&&s.id!==peer)shape.style.stroke='#617c69';
     if(layer==='night'&&s.id!==selected&&s.id!==peer)shape.style.stroke='#a7c4b5';
     const title=tag('title');title.textContent=name(s);shape.append(title);g.append(shape);
     shape.addEventListener('click',()=>{if(performance.now()>=suppressClickUntil)choose(s.id);});
-    shape.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(s.id);const node=$('viewport').querySelector('[data-state="'+s.id+'"] [role="button"]');node?.focus();}});
+    shape.addEventListener('keydown',event=>mapKey(event,s));
     vp.append(g);}
   if(comparisonPage&&!view3d&&layer==='member'){
     // The image spans 2–15°E and 4–14°N in the map's geographic projection.
@@ -198,6 +219,7 @@ function drawMap(){
   if(!view3d&&$('lga').checked)for(const f of localShapes){const p=tag('path',{d:outline(f.geometry),fill:'none',stroke:layer==='night'?'#e3c8a1':comparisonPage?'#9db7c8':'#314e46','stroke-width':.72,'vector-effect':'non-scaling-stroke','pointer-events':'none'});vp.append(p);}
   if(comparisonPage&&!view3d)drawPairMarkers(vp);
   applyView();
+  if(focusedState)vp.querySelector('[data-state="'+focusedState+'"] [role="button"]')?.focus({preventScroll:true});
 }
 function legend(){
   const d=layers[layer];$('map-title').textContent=d.label;$('map-period').textContent=layer==='night'?'NASA · '+$('night-year').value:d.period;
@@ -207,7 +229,7 @@ function legend(){
   else if(layer==='market')items=[[marketColors[0],'Transition confirmed'],[marketColors[1],'Order published'],[missing,'Status unverified']];
   else if(layer!=='night')items=[[binary[1],layer==='disco'?'State overlap':'Documented here'],[binary[0],'No entry in reviewed source']];
   if(d.key&&states.some(s=>value(s)==null))items.push([missing,'Limited / unavailable']);
-  items.forEach(([color,t])=>{const span=el('span'),i=el('i');if(color===missing)i.className='atlas-hatch';else i.style.background=color;span.append(i,t+(d.unit==='%'&&color!==missing?'%':''));l.append(span);});
+  items.forEach(([color,t])=>{const span=el('span'),i=el('i');if(color===missing)i.className='atlas-hatch';else i.style.background=color;span.append(i,t+(d.unit&&color!==missing?(d.unit==='%'?'%':' '+d.unit):''));l.append(span);});
   const projectSources=[...new Set(states.flatMap(s=>s.projects.filter(p=>p.layer===layer).map(p=>p.source)))];
   const note=$('layer-note');note.replaceChildren(document.createTextNode(d.note+' '));
   if(projectSources.length>1){
@@ -396,6 +418,7 @@ function compare(){
   restart.hidden=!comparisonPinned;
   restart.textContent='Use '+name(byId.get(selected))+' and '+name(byId.get(peer));
   const table=el('table'),thead=el('thead'),tr=el('tr');
+  table.setAttribute('aria-label','State indicators, periods and units');
   const indicatorHeading=el('th','Indicator');
   indicatorHeading.scope='col';
   tr.append(indicatorHeading);
@@ -542,10 +565,11 @@ function bindCompactTools(){
   query.addEventListener('change',arrange);
 }
 async function start(){
-  bindCompactTools();
   const get=async path=>{const r=await fetch('/data/'+path);if(!r.ok)throw Error(path);return r.json();};
   let settlementData;
   [dataset,shapes,settlementData]=await Promise.all([get('atlas-states.json'),get('atlas-boundaries.geojson'),get('atlas-settlements.json').catch(()=>null)]);
+  bindCompactTools();
+  $('map').setAttribute('aria-label','Map of Nigeria. Use arrow keys on the map to pan, plus and minus to zoom. Tab once to the states. Use arrow keys to browse in alphabetical order, then Enter to select.');
   for(const s of dataset.states){
     const classes=settlementData?.states[s.id];
     const total=classes?Object.values(classes).reduce((a,v)=>a+v.area_km2,0):0;
@@ -622,12 +646,35 @@ function followOldComparison(){
   location.replace(old.href);
   return true;
 }
-if(!followOldComparison())start().catch(()=>{
-  const container=comparisonPage?$('pair-access'):$('profile');
-  container.replaceChildren(el('h2','Data could not load'),link('Open all state profiles in text','/states/'));
-  if($('finding-status')){
-    $('finding-indicator').replaceChildren(el('option','Measures unavailable'));
-    $('finding-status').replaceChildren('The survey data could not load. ',link('Open the state indicators CSV','/data/atlas-state-indicators.csv'));
+async function openAtlas() {
+  const workspace = $('workspace');
+  workspace.setAttribute('aria-busy','true');
+  try {
+    await start();
+    workspace.querySelector('.atlas-load-message')?.remove();
+    workspace.classList.remove('atlas-load-failed');
+    if(comparisonPage)for(const id of ['share-finding','compare'])$(id).hidden=false;
+    notice('Map ready.');
+    if(document.activeElement===document.body && workspace.dataset.retried)$('state').focus();
+  } catch {
+    workspace.classList.add('atlas-load-failed');
+    if(comparisonPage)for(const id of ['share-finding','compare'])$(id).hidden=true;
+    let panel=workspace.querySelector('.atlas-load-message');
+    if(!panel){panel=el('div',undefined,'atlas-load-message');workspace.prepend(panel);}
+    const retry=el('button','Try loading the map again');
+    retry.type='button';
+    retry.onclick=()=>{
+      retry.disabled=true;
+      retry.textContent='Loading map…';
+      workspace.dataset.retried='true';
+      openAtlas();
+    };
+    const message=el('p','You can still read the survey table and state profiles.');
+    panel.replaceChildren(el('h2','The map data could not load'),message,retry,' ',link('Browse state profiles','/states/'));
+    if(workspace.dataset.retried)retry.focus();
+    notice('Map unavailable. Try again or browse the state profiles.');
+  } finally {
+    workspace.removeAttribute('aria-busy');
   }
-  notice('The interactive atlas could not load.');
-});
+}
+if(!followOldComparison())openAtlas();

@@ -113,7 +113,7 @@ def evidence_table(rows, sources):
                      +'<td>'+measure+escape(row['unit'])+'</td><td><strong>'+escape(row['status'])+'</strong><small>'+escape(row['geographic_scope'])+'</small></td><td>'+source_text+'</td></tr>')
     return ('<details id="coverage" class="atlas-coverage-details"><summary>Indicator coverage and sources</summary>'
             '<p>Dates refer to the period measured. A unit without a value identifies a gap in the records reviewed for this profile.</p>'
-            '<div class="atlas-table-scroll" role="region" aria-label="Indicator coverage table" tabindex="0"><table class="atlas-register-table"><thead><tr>'
+            '<div class="atlas-table-scroll" role="region" aria-label="Indicator coverage table" tabindex="0"><table class="atlas-register-table" aria-label="Indicator coverage and sources"><thead><tr>'
             '<th scope="col">Indicator and period</th><th scope="col">Value and unit</th><th scope="col">Coverage</th><th scope="col">Evidence</th></tr></thead><tbody>'
             +''.join(cells)+'</tbody></table></div></details>')
 
@@ -143,8 +143,8 @@ def inventory_section(state, rows, sources):
 
 def directory(states, registers):
     body = ['<div class="atlas-intro"><div><div class="pl-eyebrow">PowerLens Atlas</div><h1>Where the evidence reaches</h1></div><p>Check which household surveys include a state and which project records you can trace to a place.</p></div>',
-            '<section aria-label="Coverage directory"><div class="atlas-coverage-controls" hidden><label for="coverage-query">State or territory<input type="search" id="coverage-query" placeholder="Find a state or Abuja"></label><label for="coverage-sample">2024 survey coverage<select id="coverage-sample"><option value="">All jurisdictions</option><option value="included">Surveyed</option><option value="outside">Outside sample</option></select></label><p id="coverage-count" role="status"></p></div>',
-            '<div class="atlas-table-scroll" tabindex="0" role="region" aria-label="State coverage directory"><table class="atlas-register-table" id="coverage-directory"><thead><tr><th scope="col">Jurisdiction</th><th scope="col">2021 MICS</th><th scope="col">2024 energy survey</th><th scope="col">Project evidence</th></tr></thead><tbody>']
+            '<section aria-label="Coverage directory"><div class="atlas-coverage-controls" hidden><label for="coverage-query">State or territory<input type="search" id="coverage-query" placeholder="Find a state or Abuja"></label><label for="coverage-sample">2024 survey coverage<select id="coverage-sample"><option value="">All jurisdictions</option><option value="included">Surveyed</option><option value="outside">Outside sample</option></select></label><button id="coverage-clear" type="button" hidden>Clear filters</button><p id="coverage-count" role="status"></p></div>',
+            '<div class="atlas-table-scroll" tabindex="0" role="region" aria-label="State coverage directory"><table class="atlas-register-table" id="coverage-directory" aria-label="Survey and project coverage by state"><thead><tr><th scope="col">Jurisdiction</th><th scope="col">2021 MICS</th><th scope="col">2024 energy survey</th><th scope="col">Project evidence</th></tr></thead><tbody>']
     for s in sorted(states,key=lambda v:v['name']):
         title = 'FCT (Abuja)' if s['id']=='fct' else s['name']
         sampled = s['pilot_grid_pct'] is not None

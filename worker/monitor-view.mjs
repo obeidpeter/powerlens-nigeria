@@ -25,6 +25,7 @@ export function filteredMonitorResponse(request,url,file) {
   const body=template.html
     .replace(/(<article class="mon-record" id="([^"]+)")/g,(all,opening,id)=>opening+(matching.has(id)?'':' hidden'))
     .replace(/(<input type="search" name="q" maxlength="180" value=")"/,(_,prefix)=>prefix+monitorAttribute(state.q)+'"')
+    .replace('<details id="ledger-more">', ['owner','stage','gap','money'].some(name=>state[name]) ? '<details id="ledger-more" open>' : '<details id="ledger-more">')
     .replace(/(<select name="([^"]+)">)([\s\S]*?)(<\/select>)/g,(all,start,name,options,end)=>{
       const value=state[name];
       return value ? start+options.replace('<option value="'+monitorAttribute(value)+'">','<option value="'+monitorAttribute(value)+'" selected>')+end : all;

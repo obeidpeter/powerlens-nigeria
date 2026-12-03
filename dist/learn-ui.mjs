@@ -1,7 +1,10 @@
 import {lessons,references,flowSteps} from './lesson-data.mjs';
 const el=(tag,attrs={},s='')=>{const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(s)e.textContent=s;return e};
 const qs=new URLSearchParams(location.search).get('lesson'),id=Object.hasOwn(lessons,qs)?qs:'flow',lesson=lessons[id],parent=document.getElementById('lesson');
-for(const a of document.querySelectorAll('#lessons a')) if(a.getAttribute('href')==='?lesson='+id)a.setAttribute('aria-current','page');
+for (const link of document.querySelectorAll('#lessons a')) {
+ const lessonId = new URL(link.href).searchParams.get('lesson');
+ if (lessonId === id) link.setAttribute('aria-current','page');
+}
 const head=el('section',{class:'plm-modelhead'});head.append(el('h2',{},lesson.title),el('p',{},lesson.lede));parent.append(head);
 const grid=el('section',{class:'plm-lesson-grid'}),left=el('div'),fig=el('figure',{class:'plm-figure'}),right=el('article',{class:'plm-lesson-copy'});
 left.append(fig);grid.append(left,right);parent.append(grid);
@@ -30,8 +33,30 @@ function flow(){
  for(let i=0;i<flowSteps.length;i++){const b=el('button',{class:'plm-chip',type:'button'},flowSteps[i][0]);b.addEventListener('click',()=>{selected=i;draw()});list.append(b);buttons.push(b);}
  function setMode(m){mode=m;planar.setAttribute('aria-pressed',String(mode==='diagram'));spatial.setAttribute('aria-pressed',String(mode==='scene'));draw();}
  planar.addEventListener('click',()=>setMode('diagram'));spatial.addEventListener('click',()=>setMode('scene'));
- function stop(){running=false;cancelAnimationFrame(animation);animate.textContent='Play flow';progress=0;draw()}
- animate.addEventListener('click',()=>{if(running){stop();return}running=true;animate.textContent='Pause flow';const t0=performance.now();function frame(t){progress=((t-t0)%5000)/5000;draw();if(running&&t-t0<15000)animation=requestAnimationFrame(frame);else stop()}animation=requestAnimationFrame(frame)});
+ const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+ function stop(){
+   running=false;
+   cancelAnimationFrame(animation);
+   animate.textContent=motionPreference.matches ? 'Next stage' : 'Play flow';
+   progress=0;
+   draw();
+ }
+ animate.textContent=motionPreference.matches ? 'Next stage' : 'Play flow';
+ motionPreference.addEventListener('change', stop);
+ animate.addEventListener('click',()=>{
+   if (motionPreference.matches) { selected=(selected+1)%flowSteps.length; draw(); return; }
+   if (running) { stop(); return; }
+   running=true;
+   animate.textContent='Pause flow';
+   const start=performance.now();
+   function frame(time){
+     progress=((time-start)%5000)/5000;
+     draw();
+     if(running && time-start<15000) animation=requestAnimationFrame(frame);
+     else stop();
+   }
+   animation=requestAnimationFrame(frame);
+ });
  document.addEventListener('visibilitychange',()=>{if(document.hidden&&running)stop()});
  function draw(){
   rotation.hidden=mode!=='scene';detailTitle.textContent=flowSteps[selected][0];desc.textContent=flowSteps[selected][1];buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===selected)));
@@ -43,7 +68,14 @@ function flow(){
    board.innerHTML=shell(html,'Six stages in the electricity and payments journey',520,244);
   }else{
    let canvas=board.querySelector('canvas');if(!canvas){board.replaceChildren();canvas=el('canvas',{width:1040,height:530,role:'img','aria-label':'Rotatable three-dimensional teaching model showing a generic generating plant, power lines and houses'});board.append(canvas);}
-   const ctx=canvas.getContext('2d');if(ctx){draw3D(ctx,angle,selected,running?progress:null);}
+   const ctx=canvas.getContext('2d');
+   if (!ctx) {
+     spatial.disabled=true;
+     setMode('diagram');
+     caption.textContent='This device could not draw the 3D scene. Choose any stage in the diagram.';
+     return;
+   }
+   draw3D(ctx,angle,selected,running?progress:null);
   }
   caption.textContent=mode==='scene'?'Illustrative 3D model. Rotate to see a generic plant, wires and homes. Billing and settlement have no physical route on the map.':'Select a stage to explore its role. The line follows a teaching sequence from energy resources to market settlement.';
  }
@@ -111,3 +143,6 @@ function bands(){
  names.forEach((n,i)=>{const b=el('button',{type:'button',class:'plm-chip'},'Band '+n);ctrl.append(b);items.push(b);b.addEventListener('click',()=>{chosen=i;draw()})});draw();
 }
 if(id==='flow')flow();else if(id==='money')money();else if(id==='tariffs')bands();else statInteraction();
+
+document.getElementById('lesson-reading')?.remove();
+head.id = 'lesson-text-' + id;

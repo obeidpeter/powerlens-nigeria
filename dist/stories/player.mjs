@@ -64,7 +64,6 @@ async function mount(){
     let caption=three?'Drag sideways to turn the model, or use the camera controls.':'Illustrated view · '+scene.section+'. Your choices update the results below.';
     if(three && scene.id==='futures')caption='Path A is on the left at the starting angle. Path B is on the right. Both use the local hours you choose.';
     if(three && paired && camera.focus!=='both')caption='Inside '+'street '+(camera.focus==='left'?'A.':'B.')+' Use the camera controls to turn and zoom.';
-    if(graphicsFailed)caption='Illustrated view · The model could not load on this device. You can still change every setting.';
     byId('scene-summary').textContent=caption;
     if(!three){
       const illustration=illustrationFor(scene.id,state,result);
@@ -75,7 +74,7 @@ async function mount(){
           figure.querySelector('figcaption').textContent=street.label;
         });
       }else showImage(poster,illustration);
-      byId('scene-summary').textContent=(graphicsFailed?'Illustrated view · ':'')+illustration.caption;
+      byId('scene-summary').textContent=(graphicsFailed?'The 3D model could not load. You can still change the settings in the illustrated view. ':'')+illustration.caption;
     }
   }
   function failGraphics(){

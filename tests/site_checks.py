@@ -177,6 +177,13 @@ class Checks:
             for id,count in p.ids.items(): self.check(count==1,f'{rel} duplicate id {id}','HTML')
             for t in p.tables:
                 self.check(t['rows']>0 and t['headers']>0,rel+' table has no rows or header cells','tables')
+                if rel.startswith('reports/'):
+                    heading_ids=t['attrs'].get('aria-labelledby','').split()
+                    self.check(bool(heading_ids) and all(value in p.ids for value in heading_ids),
+                               rel+' research table lacks a linked heading','tables')
+                if rel=='future.html':
+                    self.check('TWh' in t['attrs'].get('aria-label',''),
+                               rel+' scenario table lacks its unit in its accessible name','tables')
             targets={l['attrs']['for']:l for l in p.labels}
             for ident,lab in targets.items():
                 self.check(ident in p.ids,rel+' label target absent: '+ident,'labels')
@@ -212,7 +219,7 @@ class Checks:
         return not self.errors
 
     def reader_edition(self):
-        primary = [('Home','/'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Atlas','/atlas.html'),('About','/about.html')]
+        primary = [('Learn','/learn.html'),('State atlas','/atlas.html'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Media','/media.html')]
         footer_links = {'/about.html','/contact.html','/corrections.html','/privacy.html','/licence.html','/how-we-use-ai.html','/funding.html','/changes.html'}
         retired = re.compile(r'\b(?:reform tracker|programme, award and site ledger|evidence ledger|evidence register|lead investigation|research (?:reports|editions)|field edition)\b',re.I)
         chart = self.pages.get('changes.html')

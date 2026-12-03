@@ -165,3 +165,12 @@
   .episode-resources,.episode-transcript,.episode-reading {border:none;width:100%}
   .episode-resources thead,.episode-resources a,.episode-byline,.episode-resources .edition-meta {color:black!important}
 }
+
+.media-formats{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.5rem 0 1rem}
+.media-formats a{display:inline-flex;align-items:center;min-height:44px;color:var(--media-cyan);font-weight:650;text-underline-offset:.22em}
+:root[data-theme=light] .media-formats a{color:#095568}
+#watch,#episode-film-heading{scroll-margin-top:5rem}
+
+.media-edition:not(.recording-controls-ready) :is(.recording-chapters,.recording-passages) button,
+.media-edition.recording-controls-ready .recording-seek-link {display:none}
+.recording-seek-link {display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em}

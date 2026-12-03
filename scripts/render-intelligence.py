@@ -110,7 +110,7 @@ def render(page, title, description, content):
     image = "finance-relay-panel" if page == "/intelligence.html" else LEAD_IMAGES["intelligence"][0]
     path.write_text(f"""<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#091321"><title>{escape(title)} | PowerLens Nigeria</title><meta name="description" content="{escape(description, quote=True)}"><link rel="canonical" href="{ORIGIN}{page}"><meta property="og:title" content="{escape(title, quote=True)}"><meta property="og:description" content="{escape(description, quote=True)}"><meta property="og:image" content="{ORIGIN}/assets/grid-dark/{image}.webp"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/intelligence.css"><script defer src="/shell.js"></script></head>
-<body data-page="intelligence"><noscript><nav><a href="/">PowerLens home</a> · <a href="/intelligence.html">Intelligence</a> · <a href="/library.html">Library</a></nav></noscript><main class="pl-wrap pl-page fi-page" id="content">{content}</main></body></html>""", encoding="utf-8")
+<body data-page="intelligence"><noscript><nav aria-label="Site navigation"><a href="/">PowerLens home</a> · <a href="/intelligence.html">Intelligence</a> · <a href="/library.html">Library</a></nav></noscript><main class="pl-wrap pl-page fi-page" id="content">{content}</main></body></html>""", encoding="utf-8")
 
 
 def build_hub():

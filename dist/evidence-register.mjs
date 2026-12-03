@@ -2,13 +2,17 @@ const editionRoot = '/data/evidence-editions/';
 const pageSize = 10;
 const clean = text => String(text ?? '').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase();
 export function documentURL(value) { return String(value || '').split('#')[0]; }
-export function matchRecords(records, query) {
+function searchableText(row) {
+  return clean([row.title,row.detail,row.period,row.status,row.value,row.unit,row.geography,row.publisher,row.parent,row.locator].join(' '));
+}
+export function matchRecords(records, query, index) {
   const words = clean(query.q || '').trim().split(/\s+/).filter(Boolean);
   return records.filter(r => {
     if (query.record && r.id !== query.record) return false;
     if (query.product && r.product !== query.product) return false;
     if (query.source && documentURL(r.source_url) !== query.source) return false;
-    const haystack = clean([r.title,r.detail,r.period,r.status,r.value,r.unit,r.geography,r.publisher,r.parent,r.locator].join(' '));
+    if (!words.length) return true;
+    const haystack = index ? index.get(r) : searchableText(r);
     return words.every(word => haystack.includes(word));
   });
 }
@@ -300,6 +304,7 @@ async function start() {
     return cache.get(id);
   }
   const rows = await loadRows(current);
+  const searchIndex = new Map(rows.map(row => [row, searchableText(row)]));
   document.getElementById('register-search-label').textContent = 'Search the ' + rows.length.toLocaleString('en-NG') + ' records';
   document.getElementById('register-options').open = Boolean(selection.product || (selection.edition && current!==manifest.edition));
   const revisions=manifest.revisions || manifest.editions.map((id,index)=>({id,number:index+1,recorded:''}));
@@ -325,12 +330,12 @@ async function start() {
   let page = Math.max(1, Number.parseInt(selection.page,10) || 1);
   function render() {
     const query = {q:filters.q.value,product:filters.product.value,source:selection.source,record:selection.record};
-    const matches = matchRecords(rows,query);
+    const matches = matchRecords(rows,query,searchIndex);
     const last = Math.max(1,Math.ceil(matches.length / pageSize));
     page = Math.min(page,last);
     const slice = matches.slice((page-1)*pageSize,page*pageSize);
-    total.textContent = matches.length ? 'Showing ' + ((page-1)*pageSize+1) + '–' + ((page-1)*pageSize+slice.length) + ' of ' + matches.length + ' records.' : 'No records match these filters.';
-    if (selection.record || selection.source) total.append(' ',anchor('Browse the edition',permalink({edition:current})));
+    total.textContent = matches.length ? 'Showing ' + ((page-1)*pageSize+1) + '–' + ((page-1)*pageSize+slice.length) + ' of ' + matches.length + ' records.' : 'No matching records. Try fewer words or browse this edition.';
+    if (!matches.length || selection.record || selection.source) total.append(' ',anchor('Browse the edition',permalink({edition:current})));
     output.replaceChildren(...slice.map(r=>card(r,revision,archiveIndex.sources,manifest.sourceTitles || {})));
     pages.hidden = matches.length <= pageSize;
     pages.querySelector('span').textContent = 'Page ' + page + ' of ' + last;
@@ -372,6 +377,34 @@ async function start() {
   filters.hidden=false;
   document.getElementById('register-text-entry').hidden=true;
 }
-if (typeof document !== 'undefined') start().catch(()=>{
-  document.querySelector('#result-count').textContent='The register could not load. Download the CSV to read the records.';
-});
+export function deferRegisterSearch(connection, params) {
+  const reduced = connection?.saveData || ['slow-2g', '2g'].includes(connection?.effectiveType);
+  return Boolean(reduced) && !['edition','compare','record','product','q','source','page'].some(key => params.has(key));
+}
+
+async function openRegister(focusSearch = false) {
+  try {
+    await start();
+    if (focusSearch) document.querySelector('#filters input[type="search"]').focus();
+  } catch {
+    const note = document.querySelector('#result-count');
+    note.textContent = 'Interactive search could not load. Browse the current edition below or download its CSV. ';
+    note.append(anchor('Try loading the page again', location.href));
+  }
+}
+if (typeof document !== 'undefined') {
+  if (deferRegisterSearch(navigator.connection, new URLSearchParams(location.search))) {
+    const browse = document.querySelector('#register-text-entry');
+    const button = element('button', 'Load search and edition comparisons', 'pl-secondary');
+    button.type = 'button';
+    browse.after(button);
+    button.addEventListener('click', async () => {
+      button.disabled = true;
+      button.textContent = 'Loading search…';
+      await openRegister(true);
+      button.remove();
+    }, {once:true});
+  } else {
+    openRegister();
+  }
+}

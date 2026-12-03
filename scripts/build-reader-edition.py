@@ -13,12 +13,31 @@ EDITION_DAY = date.fromisoformat(EDITION_ISO)
 EDITION_DATE = f"{EDITION_DAY.day} {EDITION_DAY:%B %Y}"
 EDITION_LABEL = f"Public edition {CURRENT_EDITION['edition']}"
 
-MAIN = [('Home','/'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Atlas','/atlas.html'),('About','/about.html')]
+MAIN = [('Learn','/learn.html'),('State atlas','/atlas.html'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Media','/media.html')]
+# Current location uses the same six destinations on wide and narrow screens.
+SECTION_ROUTES = {
+    '/learn.html': {'/investigation.html', '/stories.html', '/history.html', '/street-mystery.html', '/hydropower.html'},
+    '/atlas.html': {'/atlas-compare.html', '/night-lights.html', '/atlas-coverage.html', '/regulators.html'},
+    '/tools.html': {'/models.html', '/market.html', '/market-power-options.html', '/solutions.html', '/shared-meter.html',
+                    '/before-you-rent.html','/solar-quotes.html','/cost-per-sale.html','/complaint-record.html','/gudu-week.html',
+                    '/receipt-check.html','/service-window.html'},
+    '/check.html': {'/headlines.html','/chart.html','/data.html','/intelligence.html','/figure-revisions.html',
+                    '/evidence-register.html','/review-calendar.html','/source-archive-coverage.html'},
+    '/monitor-ledger.html': {'/tracker.html','/after-the-ribbon.html','/bayelsa-grant.html','/reform-effects.html'},
+}
+SECTION_PREFIXES = (('/states/','/atlas.html'),('/distributors/','/atlas.html'),('/media/','/media.html'),
+                    ('/history/','/learn.html'),('/stories/','/learn.html'),('/intelligence/','/check.html'))
+
+def section_for(route):
+    for section, children in SECTION_ROUTES.items():
+        if route in children:
+            return section
+    return next((section for prefix, section in SECTION_PREFIXES if route.startswith(prefix)), None)
+
 FOOT = [('About','/about.html'),('Contact','/contact.html'),('Corrections','/corrections.html'),('Privacy','/privacy.html'),('Licence and credits','/licence.html'),('How we use AI','/how-we-use-ai.html'),('Funding','/funding.html'),('What changed','/changes.html')]
-FEATURE_SECTION = {
-    '/receipt-check.html':'/tools.html', '/service-window.html':'/tools.html',
-    '/atlas.html':'/atlas.html', '/evidence-register.html':'/check.html',
-    '/history/zungeru.html':None, '/media/metering-rollout.html':None,
+FEATURE_PAGES = {
+    '/receipt-check.html', '/service-window.html', '/atlas.html',
+    '/evidence-register.html', '/history/zungeru.html', '/media/metering-rollout.html',
 }
 TOOLS = [('Check your prepaid electricity receipt','/receipt-check.html','Trace your payment, deductions and electricity units. The built-in tariff lookup covers supported AEDC purchases in the FCT and Nasarawa.'),
          ('Plan power for my shop','/service-window.html','Compare supply options for your equipment and working hours.'),
@@ -29,6 +48,25 @@ TOOLS = [('Check your prepaid electricity receipt','/receipt-check.html','Trace 
          ('Compare market power options','/market-power-options.html','Compare grid, generator and solar supply against a market’s hourly demand and running costs.'),
          ('Find my electricity regulator','/regulators.html','Find the supplier and complaints route for your location.'),
          ('Prepare an electricity complaint','/complaint-record.html','Keep a printable record of your disputed bill, complaint reference, replies and local escalation route.')]
+# The homepage still features a short selection. The directory groups the full set by task.
+TOOL_GROUPS = [
+    ('Bills and household costs', [
+        TOOLS[0], TOOLS[2], TOOLS[3],
+        ('Estimate household power costs','/models.html?model=household','Compare annual costs for the same electricity use on grid, petrol, diesel, solar or a mix.'),
+    ]),
+    ('Shops and markets', [
+        TOOLS[1], TOOLS[5], TOOLS[4], TOOLS[6],
+        ('Estimate the cost of business outages','/models.html?model=sme','Use working hours, backup receipts and lost trading income to assess a proposed upgrade.'),
+    ]),
+    ('Complaints and customer support', [TOOLS[7], TOOLS[8]]),
+    ('Energy and policy scenarios', [
+        ('Test a tariff or subsidy','/models.html?model=tariff','See how discounted electricity units change a household bill and public funding.'),
+        ('Compare power plant output','/models.html?model=generation','Change the mix of gas, hydro and solar capacity to estimate annual energy.'),
+        ('Test electricity market reforms','/models.html?model=reform','See how supply, metering and collections affect unpaid costs.'),
+        ('Estimate a solar investment','/models.html?model=solar','Estimate equipment capacity, installation cost and the value of the power replaced.'),
+        ('Plan a state electricity project','/models.html?model=state','Compare projected demand, delivery and funding for an example project.'),
+    ]),
+]
 def links(pairs, path=''):
     return ''.join('<a href="'+url+'"'+(' aria-current="page"' if url==path else '')+'>'+escape(name)+'</a>' for name,url in pairs)
 def page(file, title, lead, body):
@@ -44,16 +82,21 @@ def home():
     path=DIST/'index.html';text=path.read_text()
     headline = '<h1 class="lead-headline"><a href="/investigation.html">Why do the <span>lights go</span> out?</a></h1>'
     text = re.sub(r'(<div class="grid-lead-copy">)\s*<h1 class="lead-headline">.*?</h1>', lambda m: m[1] + headline, text, count=1, flags=re.S)
-    actions = [('Read the explainer', '/investigation.html'),
-               ('Check your prepaid electricity receipt', '/receipt-check.html'),
-               ('Plan power for my shop', '/service-window.html'),
-               ('Check a number or a promise', '/check.html')]
+    actions = [('Read the explainer', '/investigation.html')]
+    text = text.replace('Trace Nigeria’s electricity from the power station to the socket.',
+                        'Follow electricity from the power station to your socket and see where supply breaks down.')
+    text = text.replace('>State atlas</strong>', '>Find my state</strong>').replace('>Electricity costs</strong>', '>Compare power costs</strong>').replace('>Monitor</strong>', '>Track electricity promises</strong>')
     hero = '<div class="pl-actions reader-actions">' + links(actions) + '</div>'
     text=re.sub(r'(<div class="grid-lead-copy">.*?)<div class="pl-actions[^"]*">.*?</div>',lambda m:m[1]+hero,text,count=1,flags=re.S)
-    extras='<section class="pl-section" aria-label="Household and business tools"><h2>Tools for your electricity</h2>'+cards([TOOLS[2],TOOLS[3],TOOLS[4]])+'</section>'
+    extras='<section class="pl-section" aria-label="Household and business tools"><h2>Tools for your electricity</h2>'+cards([TOOLS[1],TOOLS[2],TOOLS[3],TOOLS[4]])+'</section>'
     text=re.sub(r'<section (?:class="market-discovery"[^>]*|class="pl-section" aria-label="Household and business tools")>.*?</section>',lambda _:extras,text,count=1,flags=re.S)
     text = text.replace('Check an Abuja prepaid receipt line by line.', 'Trace a prepaid purchase line by line. For AEDC meters in the FCT or Nasarawa, check the rate for a supported date and band.')
     text=text.replace('/models.html?model=sme','/cost-per-sale.html')
+    products = re.search(r'<section class="flagship-section"[^>]*>.*?</section>',text,flags=re.S)
+    indicators_at = text.find('<section class="pl-strip" aria-label="National indicators">')
+    if products and 0 <= indicators_at < products.start():
+        without_products = text[:products.start()] + text[products.end():]
+        text = without_products[:indicators_at] + products[0] + '\n' + without_products[indicators_at:]
     if 'reader-image-credit' not in text:
         text=text.replace('<nav class="grid-shortcuts"', '<p class="reader-image-credit">Editorial illustration of the transmission network at dusk.</p><nav class="grid-shortcuts"',1)
     if 'reader-card-credit' not in text:
@@ -61,7 +104,8 @@ def home():
     path.write_text(text)
     return re.search(r'<section class="pl-strip" aria-label="National indicators">.*?</section>',text,flags=re.S)[0]
 def catalogue(indicators):
-    page('tools.html','Electricity tools','Choose the task you need to complete.',cards(TOOLS))
+    groups = ''.join(section(title, cards(items)) for title,items in TOOL_GROUPS)
+    page('tools.html','Electricity tools','Check a bill, compare power costs or test an energy decision.',groups)
     records=json.loads((DIST/'data/monitor-ledger.json').read_text())['records']
     promise_list='<ul class="reader-records">'+''.join(f'<li><a href="/monitor-ledger.html#{escape(r["id"])}">{escape(r["title"])}</a> · {escape(r["geography"])}</li>' for r in records)+'</ul>'
     search='<form action="/library.html" class="reader-search"><label for="research-query">Find a figure, source or promise</label><div><input id="research-query" name="q" type="search" placeholder="Try metering or Abuja"><button type="submit">Search</button></div></form>'
@@ -91,6 +135,8 @@ def consistent_names(text):
 def chrome(path):
     text=path.read_text()
     text=re.sub(r'<!--reader-nav-->.*?<!--/reader-nav-->|<!--reader-footer-->.*?<!--/reader-footer-->','',text,flags=re.S)
+    # Older editions put this button in the footer or just outside main.
+    text=re.sub(r'<div class="reader-theme-wrap">\s*<button\b[^>]*data-theme-switch[^>]*>.*?</button>\s*</div>|<button\b[^>]*data-theme-switch[^>]*>.*?</button>', '', text, flags=re.S)
     text=re.sub(r'<noscript><nav><a href="/">Overview</a> · <a href="/library.html">Library</a> · <a href="/reports/">[^<]*</a></nav></noscript>','',text)
     if path.name=='tracker.html' and 'id="bayelsa-pilot"' not in text:
         note='<section id="bayelsa-pilot" class="pl-story"><h2>Why start in Bayelsa?</h2><p>Six tracker records concern Bayelsa and another award spans six states, including Bayelsa. This gives readers a documented trail from a programme to named sites. These sites cannot establish how projects performed across Nigeria.</p><p><a href="/about/working-on.html">Read the fieldwork plan and its limits</a>.</p></section>'
@@ -105,9 +151,10 @@ def chrome(path):
     if not found:text=text.replace(main,main[:-1]+' id="content">',1)
     route='/'+path.relative_to(DIST).as_posix();route=route.replace('/index.html','/') if route.endswith('/index.html') else route
     nav=links(MAIN,route)
-    if route.startswith(('/states/', '/distributors/')) or route in ('/atlas-compare.html', '/night-lights.html', '/atlas-coverage.html', '/regulators.html'):
-        nav=nav.replace('href="/atlas.html"', 'href="/atlas.html" aria-current="location"', 1)
-    if route in FEATURE_SECTION:
+    current_section = section_for(route)
+    if current_section:
+        nav=nav.replace('href="'+current_section+'"','href="'+current_section+'" aria-current="location"',1)
+    if route in FEATURE_PAGES:
         tag=re.search(r'<body\b[^>]*>',text,flags=re.I)
         if tag and 'grid-after-dark-feature' not in tag[0]:
             body=tag[0]
@@ -118,10 +165,9 @@ def chrome(path):
             text=text[:tag.start()]+body+text[tag.end():]
         if '/feature-edition.css' not in text:
             text=text.replace('</head>','<link rel="stylesheet" href="/feature-edition.css"></head>',1)
-        section=FEATURE_SECTION[route]
-        if section and section!=route:
-            nav=nav.replace('href="'+section+'"','href="'+section+'" aria-current="location"',1)
-    banner=f'''<!--reader-nav--><a class="pl-skip" href="#{target}">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav">{nav}</nav><div class="pl-utilities"><a href="/library.html">Search</a><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu">{nav}</nav></details></div></div></header><!--/reader-nav-->'''
+    search_link=links([("Search","/library.html")],route)
+    theme_switch='<button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button>'
+    banner=f'''<!--reader-nav--><a class="pl-skip" href="#{target}">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav">{nav}</nav><div class="pl-utilities">{search_link}{theme_switch}<details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu">{nav}</nav></details></div></div></header><!--/reader-nav-->'''
     foot=f'''<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · {EDITION_LABEL} · <time datetime="{EDITION_ISO}">{EDITION_DATE}</time></p><nav aria-label="Publication information">{links(FOOT)}</nav></div></footer><!--/reader-footer-->'''
     text=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+banner,text,count=1,flags=re.I).replace('</body>',foot+'</body>')
     if '/reader-edition.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="/reader-edition.css"></head>')

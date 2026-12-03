@@ -65,7 +65,8 @@ def filters(records,sources):
     sample=urlencode({'q':'Bayelsa','kind':'Award','gap':'site-delivery'})
     return f'''<p class="mon-example">Explore <a id="monitor-example" href="/monitor-ledger.html?{escape(sample,quote=True)}">Bayelsa awards where site delivery is still unverified</a>.</p>
     <form id="ledger-filters" class="mon-filters" action="/monitor-ledger.html" method="get" role="search" aria-label="Search and filter promise records">
-    <label>Search records and milestones<input type="search" name="q" maxlength="180" value="" placeholder="Community, project or evidence"></label>{''.join(controls)}
+    <label>Search records and milestones<input type="search" name="q" maxlength="180" value="" placeholder="Community, project or evidence"></label>{controls[0]}
+    <details id="ledger-more"><summary>Filter by institution, milestone or funding</summary><div class="mon-filter-grid">{''.join(controls[1:])}</div></details>
     <div class="mon-filter-actions"><button type="submit">Apply filters</button><a href="/monitor-ledger.html" id="ledger-clear">Clear filters</a></div></form>
     <p id="ledger-status" role="status" aria-live="polite">{len(index)} records</p>
     <div id="ledger-sharing" class="mon-share" hidden><button type="button" id="ledger-copy">Copy view link</button><button type="button" id="ledger-share" hidden>Share view</button><span id="ledger-share-feedback" role="status"></span><label id="ledger-manual-copy" hidden>View address<input readonly type="url" id="ledger-view-link"></label></div>

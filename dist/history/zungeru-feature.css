@@ -21,13 +21,11 @@ main.hy-cinematic-page {width:100%; max-width:none; padding:0; margin:0;}
 .hy-hero .hy-hero-rail {position:relative;display:flex;gap:clamp(1.2rem,4vw,5rem);justify-content:space-between;align-items:start;}
 .hy-hero-rail::before {content:"";position:absolute;left:0;right:0;top:1.68rem;border-top:2px solid #c5dce1;z-index:-1;}
 .hy-hero-rail .hy-hero-stop {--edge:8px;--cut:polygon(var(--edge) 0,calc(100% - var(--edge)) 0,100% var(--edge),100% calc(100% - var(--edge)),calc(100% - var(--edge)) 100%,var(--edge) 100%,0 calc(100% - var(--edge)),0 var(--edge));flex:0 1 19rem;min-width:0;outline-offset:4px;color:#f9f2df;text-decoration:none;}
-.hy-stop-shape {display:grid;isolation:isolate;position:relative;width:100%;min-height:3.4rem;box-sizing:border-box;align-items:center;background:#c7d5d6;clip-path:var(--cut);}
-.hy-stop-shape::before {content:"";z-index:-1;position:absolute;inset:1.5px;background:#0c2636;clip-path:var(--cut);}
-.hy-hero-rail .hy-stop-shape strong {color:inherit;padding:.4rem .7rem;font:700 clamp(1.15rem,1.75vw,1.65rem)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;}
+.hy-stop-shape {display:grid;isolation:isolate;position:relative;width:100%;min-height:3.4rem;box-sizing:border-box;align-items:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);clip-path:var(--cut);}
+.hy-hero-rail .hy-hero-stop .hy-stop-shape strong {color:inherit;padding:.4rem .7rem;font:700 clamp(1.15rem,1.75vw,1.65rem)/1.05 "Barlow Condensed","Arial Narrow",sans-serif;}
 .hy-stop-date {display:block;padding:.35rem .25rem 0;color:#d3e2e6;font:550 .84rem/1.3 var(--sans);}
 .hy-hero-stop[aria-selected="true"] .hy-stop-shape,.hy-hero-rail:not([role="tablist"]) .hy-hero-stop:first-child .hy-stop-shape {background:var(--hy-amber);color:#1e1a12;}
-.hy-hero-stop[aria-selected="true"] .hy-stop-shape::before,.hy-hero-rail:not([role="tablist"]) .hy-hero-stop:first-child .hy-stop-shape::before {background:var(--hy-amber);}
-.hy-hero-stop:hover .hy-stop-shape,.hy-hero-stop:focus-visible .hy-stop-shape {background:var(--hy-cyan);}
+.hy-hero-stop:hover .hy-stop-shape,.hy-hero-stop:focus-visible .hy-stop-shape {border-color:var(--hy-cyan);}
 .hy-hero a:focus-visible {outline:3px solid #91ffff;outline-offset:3px;}
 .hy-cinematic .hy-milestone-panels {margin-top:clamp(1.1rem,2.2vw,2rem);}
 .hy-cinematic-page .hy-milestone-panel {scroll-margin-top:5rem;}

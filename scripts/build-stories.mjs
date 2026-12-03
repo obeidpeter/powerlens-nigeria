@@ -45,7 +45,7 @@ function shell(title,description,url,body,id=''){
   <script defer src="/shell.js"></script>${id?'<script type="module" src="/stories/player.mjs"></script>':''}
 </head>
 <body data-page="stories">
-  <noscript><nav class="studio-home"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">Electricity stories</a></nav></noscript>
+  <noscript><nav class="studio-home" aria-label="Story navigation"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">Electricity stories</a></nav></noscript>
   <main id="content" class="studio"${id?' data-scene="'+id+'"':''}>${body}</main>
 </body></html>`.replace(/^[ \t]+$/gm, '');
 }

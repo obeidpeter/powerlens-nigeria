@@ -239,3 +239,17 @@
   .atlas-compare-page .atlas-pair-evidence { margin-top:0; }
   .atlas-compare-page .atlas-pair-evidence details:first-child { border-top:0; }
 }
+
+.atlas-quick-reading { margin-top:1rem; border-block-start:1px solid var(--line); padding-top:.85rem; }
+.atlas-quick-reading h2 { margin:0; font-size:1.15rem; }
+.atlas-quick-reading p { margin:.35rem 0; }
+.atlas-quick-reading [role="status"] { font-weight:700; color:var(--ink); }
+#workspace.atlas-load-failed > :not(.atlas-load-message) { display:none; }
+.atlas-load-message { padding:1rem; border:1px solid var(--line); }
+.atlas-load-message h2 { margin-top:0; }
+
+:root[data-theme="light"] .atlas-warning {
+  color: #463312;
+  background: #fff3d8;
+  border-inline-start-color: #9c6414;
+}

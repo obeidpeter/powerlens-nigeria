@@ -1,3 +1,4 @@
+import {comparisonPairResponse} from './atlas-comparison.mjs';
 import {filteredMonitorResponse} from './monitor-view.mjs';
 // The build provides a map of public paths to immutable file bytes, sizes and validators.
 export function servePowerLensAsset(request, files) {
@@ -34,6 +35,10 @@ export function servePowerLensAsset(request, files) {
   }
 
   const file = files[pathname];
+  if (pathname === '/atlas-compare.html') {
+    const comparison = comparisonPairResponse(request,url,file);
+    if (comparison) return comparison;
+  }
   if (pathname === '/monitor-ledger.html') {
     const filtered = filteredMonitorResponse(request,url,file);
     if (filtered) return filtered;

@@ -77,11 +77,19 @@ main.pl-article .pl-metadata strong {
 }
 
 main.pl-article > .pl-report-table {
-  grid-column: wide;
+  grid-column: wide-start / wide-end;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  contain: inline-size;
   overflow-x: auto;
   margin-block: .35rem 1.35rem;
 }
 
+/* Long source paths and code lines must stay within the reading column. */
+main.pl-article :is(pre,code,p,li) {overflow-wrap:anywhere}
+main.pl-article :is(.sourceCode,pre) {min-inline-size:0;max-inline-size:100%}
+main.pl-article pre {overflow-x:auto;white-space:pre-wrap}
 main.pl-article .pl-report-table table {
   display: table;
   width: 100%;

@@ -1,8 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { gunzipSync, gzipSync } from 'node:zlib';
+import { runInNewContext } from 'node:vm';
 import { citationText } from '../dist/figure-search.mjs';
-import { billingChoices, findRecords, prepareRecords, relatedPages } from '../dist/library.mjs';
+import { billingChoices, findRecords, loadCatalogue, prepareRecords, relatedPages } from '../dist/library.mjs';
 
 const catalogue = JSON.parse(readFileSync(new URL('../dist/data/catalogue.json',import.meta.url),'utf8'));
 const records = prepareRecords(catalogue.records,catalogue.figures);
@@ -120,4 +122,92 @@ test('no-match links stay separate from exact numerical and filtered results',()
   assert.equal(relatedPages('solar genrator at my kiosk')[0].url,'/service-window.html');
   const html=readFileSync(new URL('../dist/library.html',import.meta.url),'utf8');
   assert.match(html,/<nav aria-label="Browse by task">[\s\S]*?href="\/regulators\.html"/);
+});
+
+test('reader tasks find lessons, technology assessments, research, promises and media',()=>{
+  const tasks=[
+    ['How does electricity reach homes?','/learn.html?lesson=flow'],
+    ['MW vs kWh','/learn.html?lesson=units'],['What is a megawatt?','/learn.html?lesson=units'],
+    ['tariff information','/learn.html?lesson=tariffs'],['gas to power','/reports/blueprint-02-solutions-assessment.html'],
+    ['solar energy solutions','/reports/blueprint-02-solutions-assessment.html'],['research publications','/reports/'],
+    ['compare two states','/atlas-compare.html'],['historical electricity statistics','/history.html'],
+    ['reform commitments','/monitor-ledger.html'],['watch a documentary','/media.html']
+  ];
+  for (const [query,route] of tasks) assert.equal(findRecords(records,{q:query})[0]?.url,route,query);
+});
+test('comparison searches carry the named pair without changing catalogue or filter scope',()=>{
+  const q='compare Rivers and Abuja';
+  const match=findRecords(records,{q})[0];
+  assert.equal(match.url,'/atlas-compare.html?state=rivers&peer=fct');
+  assert.match(match.title,/Rivers.*Federal Capital Territory/);
+  assert.equal(findRecords(records,{q:'Compare Abuja and Rivers'})[0].url,'/atlas-compare.html?state=fct&peer=rivers');
+  assert.equal(findRecords(records,{q,collection:'Project materials'}).some(row=>row.url.startsWith('/atlas-compare')),false);
+  assert.equal(records.some(row=>row.url.includes('peer=rivers')),false);
+});
+
+test('the search field and browsable catalogue arrive before any search request completes',()=>{
+  const html=readFileSync(new URL('../dist/library.html',import.meta.url),'utf8');
+  assert.match(html,/<form class="library-form"[^>]*>[\s\S]*?name="q"[^>]*>[\s\S]*?<\/form>/);
+  const indexStart=html.indexOf('class="reader-details library-index"');
+  const resultsStart=html.indexOf('id="results"');
+  assert.ok(indexStart>0 && indexStart<resultsStart);
+  assert.match(html.slice(indexStart,resultsStart),/Source publication/);
+});
+
+test('the compact text catalogue retains every public evidence destination and numerical observation',()=>{
+  const html=readFileSync(new URL('../dist/library.html',import.meta.url),'utf8');
+  const index=html.slice(html.indexOf('class="reader-details library-index"'),html.indexOf('id="results"'));
+  const attr=value=>value.replaceAll('&','&amp;').replaceAll('"','&quot;');
+  const entries=records.filter(row=>row.collection==='Electricity evidence');
+  for(const row of entries) {
+    assert.ok(index.includes('href="'+attr(row.url)+'"'),row.url);
+    if(row.type!=='Figure') continue;
+    assert.ok(index.includes(row.title.split(' · ')[0]),row.title);
+    assert.ok(index.includes(row.period), row.period);
+    assert.ok(index.includes('href="'+attr(row.reference[1])+'"'),row.reference[1]);
+  }
+
+});
+
+
+test('the early preload and fetch agree on one representation, with identical public records',async()=>{
+  const raw=readFileSync(new URL('../dist/data/catalogue.json',import.meta.url));
+  const packed=readFileSync(new URL('../dist/data/catalogue.json.gz',import.meta.url));
+  assert.deepEqual(gunzipSync(packed),raw);
+  const html=readFileSync(new URL('../dist/library.html',import.meta.url),'utf8');
+  const preloader=html.match(/<script data-catalogue-preload>([\s\S]*?)<\/script>/)[1];
+  for(const Decoder of [globalThis.DecompressionStream,null]) {
+    const preload=[];
+    runInNewContext(preloader,{DecompressionStream:Decoder,document:{
+      createElement:()=>({}),head:{append:link=>preload.push(link)}
+    }});
+    const calls=[];
+    const got=await loadCatalogue(async url=>{
+      calls.push(url);
+      return new Response(url.endsWith('.gz')?packed:raw);
+    },Decoder);
+    assert.equal(preload.length,1);
+    assert.equal(preload[0].as,'fetch');
+    assert.equal(preload[0].crossOrigin,'anonymous');
+    assert.deepEqual(calls,[preload[0].href]);
+    assert.deepEqual(got,catalogue);
+  }
+});
+
+test('a failed transfer, invalid gzip or invalid decoded JSON recovers via one canonical request',async()=>{
+  for(const failure of ['offline','missing','corrupt','malformed']) {
+    const calls=[];
+    const got=await loadCatalogue(async url=>{
+      calls.push(url);
+      if (url.endsWith('.gz')) {
+        if (failure==='offline') throw TypeError('Interrupted');
+        if (failure==='missing') return new Response(null,{status:404});
+        return new Response(failure==='corrupt'?'bad gzip':gzipSync('bad JSON'));
+      }
+      return Response.json({records:[]});
+    },DecompressionStream);
+    assert.deepEqual(calls,['/data/catalogue.json.gz','/data/catalogue.json']);
+    assert.deepEqual(got,{records:[]});
+  }
+  await assert.rejects(loadCatalogue(async()=>new Response(null,{status:503}),null),/unavailable/);
 });

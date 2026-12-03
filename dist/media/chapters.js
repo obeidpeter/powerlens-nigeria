@@ -8,7 +8,6 @@
   const elapsed = edition.querySelector('#audio-elapsed');
   const report = edition.querySelector('#chapter-status');
   const feature = edition.classList.contains('episode-feature');
-  const listen = edition.querySelector('#episode-listen');
   const currentPassage = edition.querySelector('#episode-current-passage');
   const chapterButtons = [...edition.querySelectorAll('.recording-chapters [data-seek]')];
   const passageButtons = [...edition.querySelectorAll('.recording-passages [data-seek]')];
@@ -44,7 +43,6 @@
       slider.setAttribute('aria-valuetext', clock(position) + ' of ' + clock(Number(slider.max)));
       toggle.toggleAttribute('data-playing', !audio.paused && !audio.ended);
       toggle.lastElementChild.textContent = audio.paused || audio.ended ? 'Play audio' : 'Pause audio';
-      if (listen) listen.textContent = audio.paused || audio.ended ? 'Listen' : 'Pause';
     }
     if (player === selected) {
       const position = player === audio ? pendingAudioPosition ?? player.currentTime : player.currentTime;
@@ -70,7 +68,6 @@
       report.textContent = 'The recording could not load. Use the download link or read the transcript.';
       if (player === audio) {
         edition.querySelector('.audio-controls').hidden = true;
-        if (listen) listen.hidden=true;
         audio.hidden = false;
       }
     });
@@ -122,10 +119,6 @@
     play(audio);
   }
   toggle.addEventListener('click', toggleAudio);
-  if (listen) {
-    listen.hidden=false;
-    listen.addEventListener('click',toggleAudio);
-  }
   edition.querySelector('.audio-controls').hidden = false;
   audio.hidden = true;
 
@@ -218,7 +211,8 @@
       row.hidden = !row.querySelector('p').textContent.toLocaleLowerCase().includes(needle);
       return !row.hidden;
     }).length;
-    count.textContent = needle ? matches + (matches === 1 ? ' passage' : ' passages') + ' found' : '';
+    count.textContent = !needle ? '' : matches === 0 ? 'No matching passages. Try a shorter phrase or clear the search.' : matches + (matches === 1 ? ' passage' : ' passages') + ' found';
   });
   edition.querySelector('.transcript-controls').hidden = false;
+  edition.classList.add('recording-controls-ready');
 })();

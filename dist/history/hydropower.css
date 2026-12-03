@@ -54,3 +54,7 @@
 @media (max-width:49rem) { .hyd-lab,.hyd-record-grid { grid-template-columns:1fr; } .hyd-stage { min-height:12rem; } .hyd-tools { flex-wrap:wrap; } }
 @media (max-width:24rem) { .hyd-tools button { min-width:2.65rem; } }
 @media print { .hyd-stage img { visibility:visible !important; } .hyd-stage canvas,.hyd-tools,.hyd-pin,.hyd-parts { display:none !important; } .hyd .hyd-part-detail[hidden] { display:block !important; } }
+
+:root[data-theme=light] .hyd-scene :is(.hyd-static,.hyd-tools span) {
+  color:#cadbe6;
+}

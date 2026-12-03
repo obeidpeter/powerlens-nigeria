@@ -42,10 +42,11 @@
   const list=d.timeline||[];
   const periods=[['Olusegun Obasanjo',1999,2007],['Umaru Musa Yar’Adua',2007,2010],['Goodluck Jonathan',2010,2015],['Muhammadu Buhari',2015,2023],['Bola Ahmed Tinubu',2023,2024]];
   const access=new Map((d.series.find(s=>s.id==='access')?.points||[]).map(p=>[Number(p.period),p.value]));
-  const compare=(a,b)=>table(['Administration','First calendar year','People with access','Last available year','People with access'],periods.filter(p=>p[0]===a||p[0]===b).map(([n,x,y])=>[n,x,access.get(x)+'%',y,access.get(y)+'%']));
+  const accessValue=year=>Number.isFinite(access.get(year))?access.get(year)+'%':'No published estimate';
+  const compare=(a,b)=>table(['Administration','First calendar year','People with access','Last available year','People with access'],periods.filter(p=>p[0]===a||p[0]===b).map(([n,x,y])=>[n,x,accessValue(x),y,accessValue(y)]));
   const compareBox=document.createElement('section');compareBox.className='pl-divider';out.after(compareBox);
   compareBox.innerHTML='<h2>Compare access across two administrations</h2><p>The World Bank series follows calendar years. Most handovers happened midyear. The latest estimate for the current administration is for 2024.</p><div class="pl-controls">'+field('First administration',periods.map(p=>p[0]),null,periods[0][0])+field('Second administration',periods.map(p=>p[0]),null,periods[4][0])+'</div><div class="comparison-table"></div>'+src('wdi-access')+'<p><a href="/reports/research-administrations.html">Read the output and investment evidence for each tenure</a></p>';
-  const updateCompare=()=>{const [a,b]=[...compareBox.querySelectorAll('select')].map(s=>s.value);compareBox.querySelector('.comparison-table').innerHTML=compare(a,b)};compareBox.addEventListener('input',updateCompare);updateCompare();
+  const updateCompare=()=>{const [a,b]=[...compareBox.querySelectorAll('select')].map(s=>s.value);compareBox.querySelector('.comparison-table').innerHTML=a===b?'<p role="status">Both choices show the same presidency. Choose a different second presidency to compare access.</p>':compare(a,b)};compareBox.addEventListener('input',updateCompare);updateCompare();
   drawControls(field('Administration',unique(list.map(i=>i.administration)),'All administrations')+'<a class="pl-textlink" href="/reports/">Read the historical analysis</a>',()=>{
    const [term]=vals(), items=list.filter(i=>!term||i.administration===term);
    const rail='<nav aria-label="Jump to timeline year" class="pl-timerail">'+[...new Set(items.map(i=>i.year))].map(y=>'<a href="#year-'+esc(y)+'">'+esc(y)+'</a>').join('')+'</nav>';

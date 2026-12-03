@@ -92,24 +92,38 @@ def apply_atlas_feature(src):
     return src
 
 
-def comparison_picker(states):
-    def options(selected):
-        return ''.join(f'<option value="{s["id"]}"' + (' selected' if s['id'] == selected else '') + '>'
+def comparison_picker(states, survey_url):
+    def access_value(state):
+        if state['partial']:
+            return 'Partial sample (seven local government areas)'
+        value = state.get('member_access_pct')
+        return f'{value:.1f}%' if value is not None else 'Unavailable'
+
+    by_id = {s["id"]: s for s in states}
+    first, second = by_id["lagos"], by_id["bayelsa"]
+    default_reading = "   |   ".join(s["name"] + " · " + access_value(s) for s in (first, second))
+
+    def options(selected, include_access=False):
+        return ''.join(f'<option value="{s["id"]}"' + (f' data-access="{access_value(s)}"' if include_access else '') + (' selected' if s['id'] == selected else '') + '>'
                        + escape('FCT (Abuja)' if s['id'] == 'fct' else s['name']) + '</option>' for s in states)
 
-    return f'''<section id="comparison-start" class="atlas-pair-start" aria-labelledby="pair-heading" hidden>
+    return f'''<section id="comparison-start" class="atlas-pair-start" aria-labelledby="pair-heading">
 <h2 id="pair-heading" class="atlas-sr">Choose two places</h2>
 <div class="atlas-pickers" id="pair-pickers">
-<label for="state">First state or FCT</label><select id="state">{options('lagos')}</select>
-<label for="pair-state">Compare with</label><select id="pair-state">{options('bayelsa')}</select></div>
+<label for="state">First state or FCT</label><select id="state" disabled>{options('lagos', include_access=True)}</select>
+<label for="pair-state">Compare with</label><select id="pair-state" disabled>{options('bayelsa')}</select></div>
+<div class="atlas-quick-reading"><h2>Electricity access in 2021</h2>
+<p id="pair-quick-result" role="status" aria-atomic="true">{escape(default_reading)}</p>
+<p>Share of people living in a household with electricity. The survey did not measure hours of supply. <a href="{escape(survey_url, quote=True)}">NBS and UNICEF survey, table SR.2.1</a></p></div>
 <nav class="atlas-pair-links" id="pair-profiles" aria-label="Open state profiles">
 <a class="atlas-profile-link" href="/states/lagos.html">Lagos profile</a>
 <a class="atlas-profile-link" href="/states/bayelsa.html">Bayelsa profile</a></nav></section>'''
 
 
 def apply_comparison_picker(src):
-    states = json.loads((DIST / 'data/atlas-states.json').read_text())['states']
+    dataset = json.loads((DIST / 'data/atlas-states.json').read_text())
+    survey_url = next(s['url'] for s in dataset['sources'] if s['id'] == 'mics')
     return re.sub(
         r'<!--atlas-pair-start-->.*?<!--/atlas-pair-start-->',
-        lambda _: '<!--atlas-pair-start-->' + comparison_picker(states) + '<!--/atlas-pair-start-->',
+        lambda _: '<!--atlas-pair-start-->' + comparison_picker(dataset['states'], survey_url) + '<!--/atlas-pair-start-->',
         src, count=1, flags=re.S)

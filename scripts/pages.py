@@ -84,7 +84,7 @@ lead_headline = '<h1 class="lead-headline">Why do the <span class="lead-ending">
 
 home=f'''<main id="content" class="pl-wrap">
 <section class="pl-hero grid-lead">
- <picture class="grid-lead-visual"><source media="(max-width: 640px)" srcset="/assets/grid-dark/hero-mobile.webp"><img src="/assets/grid-dark/hero.webp" width="1500" height="900" fetchpriority="high" alt="Illustration of transmission pylons and power lines against a blue dusk sky."></picture>
+ <picture class="grid-lead-visual"><source media="(max-width: 640px)" srcset="/assets/grid-dark/hero-mobile-440.webp 440w, /assets/grid-dark/hero-mobile.webp 760w" sizes="100vw"><img src="/assets/grid-dark/hero.webp" srcset="/assets/grid-dark/hero-960.webp 960w, /assets/grid-dark/hero.webp 1536w" sizes="(max-width: 930px) 57vw, 63vw" width="1536" height="1024" fetchpriority="high" alt="Illustration of transmission pylons and power lines against a blue dusk sky."></picture>
  <div class="grid-lead-copy"><h1 class="lead-headline">Why do the <span>lights go</span> out?</h1>
  <p>Trace Nigeria’s electricity from the power station to the socket.</p>
  <div class="pl-actions"><a class="pl-primary" href="/investigation.html">Read the investigation</a><a class="pl-secondary" href="/blueprint.html">Explore proposed reforms</a></div></div>
@@ -121,7 +121,7 @@ sections={
 'blueprint':('A national electricity reform blueprint','Independent policy review','The attached reform proposal puts payment first. We checked the figures, the legal route and the sequence against published evidence.','Read the claim audit alongside the phased blueprint. Each phase identifies an accountable owner, a dependency and a measure of delivery.'),
 'future':('Nigeria’s electricity futures','Scenario explorer','Explore what different paths could mean in 2030, 2035 and 2040. Each result depends on the assumptions shown.','These are conditional scenarios. Explore how the same planning horizon changes under different assumptions.'),
 'cases':('Lessons beyond Nigeria','International case studies','Compare how other countries expanded supply, financed connections and dealt with losses. Each case includes a limit on transfer to Nigeria.','Local institutions, affordability and the cost of capital matter when transferring a policy between countries.'),
-'library':('Research library','Source desk','Find state profiles, electricity tools and the sources behind a claim.',''),
+'library':('Search PowerLens','Research library','Find electricity lessons, state profiles, calculators, recordings and original sources.',''),
 'media':('PowerLens Media','Podcast and film','Watch the data films, listen to the podcast and explore the evidence behind each story.',''),
 'about':('About PowerLens Nigeria','Editorial standards','An independent research and media project for anyone who wants to understand the cost, reliability and governance of electricity in Nigeria.',''),
 }

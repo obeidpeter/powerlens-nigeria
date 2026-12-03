@@ -85,7 +85,7 @@ export function mountWorkbench(host, {onSettingsChange, onHourChange}) {
     table.children[hour].setAttribute('aria-current', 'true');
     if (deep) {
       modelLink.href = '#opt-assumptions';
-      modelLink.textContent = 'Detailed assumptions and costs';
+      modelLink.textContent = 'Enter equipment prices and see the cost breakdown';
     } else {
       const query = toQuery(currentSettings);
       if (hour !== 18) query.set('hour', String(hour));

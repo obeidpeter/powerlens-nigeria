@@ -121,7 +121,7 @@
       const records = items.filter(r => JSON.stringify([r.title, r.summary, r.data.category, r.data.guests, r.data.transcript]).toLowerCase().includes(q));
       const matches = editions.filter(r => [r.title, r.summary, r.transcript].join(' ').toLowerCase().includes(q));
       const count = records.length + matches.length;
-      status.textContent = count + ' recording' + (count === 1 ? '' : 's');
+      status.textContent = count ? count + ' recording' + (count === 1 ? '' : 's') : 'No matching recordings. Try a topic such as metering or clear the search.';
       list.replaceChildren(...matches.map(editionCard), ...records.map(episode));
     };
     search.oninput = render;

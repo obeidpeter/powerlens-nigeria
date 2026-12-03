@@ -5,38 +5,38 @@
 <link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/market-power-options.html">
 <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/market-options.css"><link rel="stylesheet" href="/solutions-workbench.css">
 <script defer src="/shell.js"></script><script type="module" src="/market-options-ui.mjs"></script><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script><link rel="stylesheet" href="/reader-edition.css"></head>
-<body><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/">Home</a><a href="/tools.html">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/">Home</a><a href="/tools.html">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav></details></div></div></header><!--/reader-nav--><main id="content" class="pl-wrap pl-page opt">
+<body><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav></details></div></div></header><!--/reader-nav--><main id="content" class="pl-wrap pl-page opt">
 <section class="lab-workbench" aria-labelledby="lab-title">
   <header class="lab-intro">
     <div class="lab-kicker"><a href="/solutions.html">Solutions Lab</a><span>Power supply comparison</span></div>
     <h1 id="lab-title">Power options for a market</h1>
     <p>Compare the cost and hours of supply for one illustrative working day in Yenagoa.</p>
-    <a class="lab-window-link" href="/service-window.html">Plan power for your own hours and equipment <span aria-hidden="true">→</span></a>
+    <a class="lab-window-link" href="/service-window.html">Plan power for your own hours and equipment</a>
   </header>
-  <section hidden id="owned-petrol" class="petrol-panel" aria-labelledby="owned-petrol-title">
-<h2 id="owned-petrol-title">Your petrol generator</h2>
-<p>What do you spend on fuel a day, and for how many hours? Use a day with a similar load. The estimate repeats that hourly cost across the working hours above.</p>
-<form>
-<label>How will you enter fuel costs? <select data-fuel="mode"><option value="spend">Daily spending and running hours</option><option value="volume">Pump price and measured litres per hour</option></select></label>
-<fieldset data-mode="spend"><legend>Recorded spending</legend><label>Petrol spending that day (₦) <input data-fuel="spend" type="number" min="0.01" max="100000000" step="any" inputmode="decimal"></label><label>Hours the generator ran that day <input data-fuel="run" type="number" min="0.01" max="24" step="any" inputmode="decimal"></label></fieldset>
-<fieldset data-mode="volume" hidden disabled><legend>Measured fuel use</legend><label>Price on your latest fuel receipt (₦/litre) <input data-fuel="price" type="number" min="0.01" max="100000" step="any" inputmode="decimal"></label><label>Litres per running hour at this load <input data-fuel="litres" type="number" min="0.001" max="1000" step="any" inputmode="decimal"></label></fieldset>
-<label>Continuous generator output (kW, optional) <input data-fuel="kw" type="number" min="0.01" max="1000" step="any" inputmode="decimal"></label></form>
-<p data-fuel="result" role="status">Enter your fuel figures to calculate the cost.</p>
-<p>Fuel for an already-owned generator. The estimate excludes repairs and purchase costs. The running rating checks sustained load only. Motor starting surges need a separate check.</p>
-<p class="petrol-actions"><a data-fuel="share" target="_blank" rel="noopener" hidden>Share result on WhatsApp</a> <button type="button" data-fuel="print">Print results</button> <a data-fuel="sale" hidden>Use this fuel cost per sale</a> <a href="/solar-quotes.html">Check an alternative solar quote</a></p>
-</section>
+
 
   <div class="lab-layout">
     <form id="lab-assumptions" class="lab-panel lab-inputs" hidden>
       <h2>Change assumptions</h2>
-      <label for="lab-load">Daily electricity demand</label>
+      <div class="lab-field">
+        <label for="lab-load">Daily electricity demand</label>
       <select id="lab-load"></select>
-      <label for="lab-fuel">Diesel price</label>
-      <input id="lab-fuel" type="number" min="0" max="10000" step="1" placeholder="Enter your ₦/litre">
-      <label for="lab-band">Grid service band (AEDC reference)</label><select id="lab-band"><option value="custom">Custom tariff and hours</option><option value="A" selected>Band A · 20 h/day</option><option value="B">Band B · 16 h/day</option><option value="C">Band C · 12 h/day</option><option value="D">Band D · 8 h/day</option><option value="E">Band E · 4 h/day</option></select>
-      <p id="lab-band-note"></p><label for="lab-tariff">Grid tariff (₦/kWh)</label><input id="lab-tariff" type="number" min="0" max="5000" step="any" required>
-      <label for="lab-duration">Grid supply window</label>
+      </div>
+      <div class="lab-field">
+        <label for="lab-fuel">Diesel price (₦/litre, if known)</label>
+      <input id="lab-fuel" type="number" min="0" max="10000" step="0.01" placeholder="Enter your price">
+      </div>
+      <div class="lab-field">
+        <label for="lab-band">Grid service band (AEDC reference)</label><select id="lab-band"><option value="custom">Custom tariff and hours</option><option value="A" selected>Band A · 20 h/day</option><option value="B">Band B · 16 h/day</option><option value="C">Band C · 12 h/day</option><option value="D">Band D · 8 h/day</option><option value="E">Band E · 4 h/day</option></select>
+      <p id="lab-band-note"></p>
+      </div>
+      <div class="lab-field">
+        <label for="lab-tariff">Grid tariff (₦/kWh)</label><input id="lab-tariff" type="number" min="0" max="5000" step="any" required>
+      </div>
+      <div class="lab-field">
+        <label for="lab-duration">Grid supply window</label>
       <select id="lab-duration"></select>
+      </div>
       <button type="submit">Update comparison</button>
       <p class="lab-feedback" role="status" id="lab-feedback"></p>
     </form>
@@ -81,8 +81,20 @@
   </div>
   <div class="lab-notes">
     <p>Each strip shows 24 one-hour intervals. The daily cost is the market’s annualised equipment and running costs divided by 365. Equipment images are illustrations.</p>
-    <a id="lab-details-link" href="/market-power-options.html">Full model and cost breakdown</a>
+    <a id="lab-details-link" href="/market-power-options.html">Enter equipment prices and see the cost breakdown</a>
   </div>
+  <details hidden id="owned-petrol" class="petrol-panel">
+<summary>Estimate fuel costs for your own petrol generator</summary>
+<p>What do you spend on fuel a day, and for how many hours? Use a day with a similar load. The estimate repeats that hourly cost across the market’s scheduled working hours.</p>
+<form>
+<label>How will you enter fuel costs? <select data-fuel="mode"><option value="spend">Daily spending and running hours</option><option value="volume">Pump price and measured litres per hour</option></select></label>
+<fieldset data-mode="spend"><legend>Recorded spending</legend><label>Petrol spending that day (₦) <input data-fuel="spend" type="number" min="0.01" max="100000000" step="any" inputmode="decimal"></label><label>Hours the generator ran that day <input data-fuel="run" type="number" min="0.01" max="24" step="any" inputmode="decimal"></label></fieldset>
+<fieldset data-mode="volume" hidden disabled><legend>Measured fuel use</legend><label>Price on your latest fuel receipt (₦/litre) <input data-fuel="price" type="number" min="0.01" max="100000" step="any" inputmode="decimal"></label><label>Litres per running hour at this load <input data-fuel="litres" type="number" min="0.001" max="1000" step="any" inputmode="decimal"></label></fieldset>
+<label>Continuous generator output (kW, optional) <input data-fuel="kw" type="number" min="0.01" max="1000" step="any" inputmode="decimal"></label></form>
+<p data-fuel="result" role="status">Enter your fuel figures to calculate the cost.</p>
+<p>Fuel for an already-owned generator. The estimate excludes repairs and purchase costs. The running rating checks sustained load only. Motor starting surges need a separate check.</p>
+<p class="petrol-actions"><a data-fuel="share" target="_blank" rel="noopener" hidden>Share result on WhatsApp</a> <button type="button" data-fuel="print">Print results</button> <a data-fuel="sale" hidden>Use this fuel cost per sale</a> <a href="/solar-quotes.html">Check an alternative solar quote</a></p>
+</details>
   <noscript><p>The cards show the starting scenario at 18:00. Enable JavaScript to change the inputs and explore all 24 hours.</p></noscript>
   <details class="lab-table" id="lab-table" hidden><summary>Hourly energy table</summary>
     <div class="lab-scroll" role="region" aria-label="Hourly energy comparison" tabindex="0"><table><caption>Demand, energy supplied and battery balance for each one-hour interval (kWh)</caption>
@@ -112,4 +124,4 @@
 <p>A full-service hour meets the entire scheduled load. A partial hour supplies some energy and an off hour supplies none. The model allocates partial supply first to the cold room, then ice making, the barber, tailor and stalls. An activity receiving less than its full energy requirement is labelled partial. These labels measure electrical coverage. Actual trading, sales, motor starts and food temperatures need measurements.</p>
 <p>The annual comparison repeats that settled example day 365 times at constant prices. It describes steady operation, excluding the initial charging period. The market pays its electricity bill and its chosen share of the additional site-specific upgrade. The balance is assigned to an external funder. The upgrade is assumed to fall outside the tariff. The market owns the generator or solar equipment and pays their annualised purchase and running costs. The comparison covers the costs represented here.</p>
 <p>Annualised equipment cost equals purchase cost multiplied by the capital recovery factor, r ÷ [1 − (1+r)<sup>−n</sup>], with r as a decimal annual financing rate and n as years. At zero interest use 1 ÷ n. The network improvement and solar array each last 15 years. The generator lasts eight years. Battery replacements use the selected interval and repeat at the same real price. Annual maintenance equals 5% of generator cost, 1.5% of array cost and 1% of battery cost. Network maintenance is assumed covered by the tariff. VAT, inflation, demand charges, fuel delivery, seasonal variation, lost income and shared upstream costs are outside this calculation.</p>
-<p>Fuel and equipment prices come from your receipts and dated supplier quotes. Demand, financing and weather are editable model assumptions. For an investment decision, use measured hourly demand and service, dated supplier quotes and the agreed network cost split.</p></details></section><p id="reader-offline" class="pl-source" role="status"></p></main><div class="reader-theme-wrap"><button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button></div><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 23 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a></nav></div></footer><!--/reader-footer--></body></html>
+<p>Fuel and equipment prices come from your receipts and dated supplier quotes. Demand, financing and weather are editable model assumptions. For an investment decision, use measured hourly demand and service, dated supplier quotes and the agreed network cost split.</p></details></section><p id="reader-offline" class="pl-source" role="status"></p></main><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 24 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a></nav></div></footer><!--/reader-footer--></body></html>

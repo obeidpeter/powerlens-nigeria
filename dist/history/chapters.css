@@ -1,4 +1,4 @@
-.hy-hub, .hy-page { --history-rule: #355069; --history-soft: #12243a; }
+.hy-hub, .hy-page { --history-rule: var(--line); --history-soft: var(--surface-raised); }
 .hy-hub { margin: 2rem 0 3rem; }
 .hy-hub h2, .hy-page h2, .hy-timeline-head { font: 500 clamp(1.55rem, 2.5vw, 2.4rem)/1.12 var(--serif); color: var(--forest); letter-spacing: -.035em; margin: 0 0 .85rem; }
 .hy-page h1 { max-width: 17ch; }
@@ -72,7 +72,10 @@
   .hy-bars li>span:last-child { font-size: .77rem; }
 }
 @media(max-width: 49rem) {
-  .hy-chapter-layout, .hy-project-link { grid-template-columns: 1fr; }
+  .hy-chapter-layout, .hy-project-link { grid-template-columns: minmax(0,1fr); }
+  .hy-chapter-layout > * {min-width:0}
+  .hy-figure details {max-inline-size:100%;overflow-x:auto}
+  .hy-figure :is(p,li,figcaption,th,td) {overflow-wrap:anywhere}
   .hy-project-link { gap: .6rem; }
   .hy-chapters { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .hy-chapters a { border-left: 0; border-bottom: 1px solid var(--history-rule); }
@@ -92,7 +95,7 @@
 .hy-feature-heading { padding-bottom: clamp(.9rem, 2.2vw, 1.6rem); }
 .hy-feature-heading .pl-eyebrow { margin: 0 0 .45rem; }
 .hy-feature-heading .pl-eyebrow span { color: var(--muted); }
-.hy-visual .hy-feature-heading h1 { max-width: none; margin: 0; color: var(--ink); font: 700 clamp(2.65rem,6vw,5.5rem)/.98 var(--display); letter-spacing: -.025em; }
+.hy-visual .hy-feature-heading h2 { max-width: none; margin: 0; color: var(--ink); font: 700 clamp(2.65rem,6vw,5.5rem)/.98 var(--display); letter-spacing: -.025em; }
 .hy-rail { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
 .hy-milestone { display: flex; flex-direction: column; min-width: 0; align-items: center; text-align: center; color: var(--ink); text-decoration: none; }
 .hy-milestone img { display: block; width: 100%; height: auto; aspect-ratio: 1.67; object-fit: cover; }
@@ -128,7 +131,7 @@
 .hy-trail h3 { margin: .3rem 0 .5rem; font: 700 clamp(1.35rem,2vw,1.8rem)/1.1 var(--display); }
 .hy-trail { margin-top: .85rem; }
 @media (max-width: 47rem) {
-  .hy-visual .hy-feature-heading h1 { font-size: clamp(2.4rem,8vw,4rem); }
+  .hy-visual .hy-feature-heading h2 { font-size: clamp(2.4rem,8vw,4rem); }
   .hy-milestone img { aspect-ratio: 1.15; }
   .hy-marker { height: 2rem; }
   .hy-milestone-panel { grid-template-columns: 1fr; }
@@ -146,3 +149,11 @@
 .hy-hydro-link img { width:clamp(6rem,19vw,13rem); height:auto; border-radius:.2rem; background:radial-gradient(ellipse,#193b49,#091724); }
 .hy-hydro-link strong { display:block; color:var(--accent); font:650 clamp(1.32rem,2.5vw,1.8rem)/1.05 var(--display); }
 .hy-hydro-link span span { display:block; font-size:.87rem; margin-top:.32rem; color:var(--muted); }
+
+.hy-archive-intro {max-width: 52rem;}
+.hy-archive-intro h1 {margin-block: .3rem .6rem;}
+.hy-archive-intro .pl-deck {margin-bottom: 0;}
+.hy-archive-links {display:flex;flex-wrap:wrap;gap:.35rem 1.2rem;}
+.hy-archive-links a {display:inline-flex;align-items:center;min-height:2.75rem;}
+
+:root[data-theme=light] a.hy-source-action {color:var(--on-accent)}

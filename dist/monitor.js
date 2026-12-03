@@ -14,7 +14,11 @@ function initialise() {
   let editingQuery=false;
 
   function render(state, restore=false) {
-    if (restore) for (const field of monitorFields) form.elements[field].value=state[field];
+    if (restore) {
+      for (const field of monitorFields) form.elements[field].value=state[field];
+      const more = document.getElementById('ledger-more');
+      if (more) more.open = monitorFields.slice(2).some(field => Boolean(state[field]));
+    }
     const shown=matchingMonitorIds(index,state);
     for (const record of records) record.hidden=!shown.has(record.id);
     status.textContent=monitorCount(shown.size);

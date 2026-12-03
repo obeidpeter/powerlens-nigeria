@@ -105,8 +105,20 @@
 .grid-after-dark-feature .window-planner #window-options .window-card {max-width:none}
 .grid-after-dark-feature .window-planner #window-target {margin-top:0}
 .grid-after-dark-feature .window-planner>.window-method{max-width:76ch;margin-top:1.8rem}
-:root[data-theme=light] .grid-after-dark-feature .window-planner {--shop-ink:#132c3c;--shop-cyan:#08636e;--shop-rule:#657d8a;--shop-amber:#f3af3e}
-:root[data-theme=light] .grid-after-dark-feature .window-edit,:root[data-theme=light] .window-supply-tabs button[aria-selected=true]:not(#window-tab-petrol){color:#fff}
+:root[data-theme=light] .grid-after-dark-feature .window-planner {
+  --shop-ink:#132c3c;--shop-cyan:#08636e;--shop-rule:#657d8a;--shop-amber:#f3af3e;
+  --window-soft:var(--muted);--window-accent:var(--accent);--window-edge:var(--reader-edge);
+}
+:root[data-theme=light] .grid-after-dark-feature .window-planner .window-edit,
+:root[data-theme=light] .window-planner .window-supply-tabs button[aria-selected=true]:not(#window-tab-petrol) {
+  background:var(--shop-cyan);color:var(--on-accent);
+}
+:root[data-theme=light] .window-planner .window-supply-tabs #window-tab-petrol[aria-selected=true] {
+  background:var(--shop-amber);color:#10151a;
+}
+:root[data-theme=light] .window-planner .window-feature-photo figcaption {
+  background:#102638;color:#fff5e8;
+}
 @media(max-width:650px) {
   .grid-after-dark-feature .window-planner .window-head {gap:.7rem;flex-wrap:wrap;padding-top:.95rem}
   .grid-after-dark-feature .window-planner .window-head h1 {font-size:clamp(2.9rem,10.8vw,4.4rem)}

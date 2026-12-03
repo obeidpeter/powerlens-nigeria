@@ -58,7 +58,7 @@ function requireReviewer(request,env) {
 function sameOrigin(request) {
   if (request.headers.get('Origin')!==new URL(request.url).origin) throw new QueueError('Use the form on this site.',403);
 }
-async function receive(request,env,formMode=false) {
+async function receive(request,env,formMode=false,files={}) {
   const actor=viewer(request);
   if (!actor) throw new QueueError('Submitting requires a signed-in PowerLens session.',401);
   sameOrigin(request);
@@ -69,9 +69,18 @@ async function receive(request,env,formMode=false) {
     const fields=new URLSearchParams(await boundedText(request,24576));
     key=fields.get('reference') || '';
     item={...Object.fromEntries(fields),format:'powerlens-correction-v1'};
+    const origin = new URL(request.url).origin;
+    item.page = (item.page || '').trim();
+    if (item.page.startsWith(origin + '/')) item.page = item.page.slice(origin.length);
   } else item=await requestBody(request);
   if (!/^[a-f0-9]{32}$/.test(key)) throw new QueueError('A submission reference is required.');
-  const payload=JSON.stringify(normalizeCorrection(item));
+  let payload;
+  try {
+    payload=JSON.stringify(normalizeCorrection(item));
+  } catch (error) {
+    if (formMode && error instanceof QueueError && error.status === 400) return plainForm(files, item, error.message, key);
+    throw error;
+  }
   const receipt=Array.from(crypto.getRandomValues(new Uint8Array(24)), byte=>byte.toString(16).padStart(2,'0')).join('');
   const timestamp=new Date().toISOString();
   await env.DB.prepare('INSERT INTO reader_corrections(receipt,actor,request_key,payload,received_at) VALUES(?,?,?,?,?) ON CONFLICT(actor,request_key) DO NOTHING')
@@ -195,9 +204,19 @@ function readerPage(title,body,code=200,files={}) {
   const html='<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'+htmlValue(title)+' | PowerLens Nigeria</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css"><script defer src="/reader-display.js"></script></head><body>'+header+'<main id="content" class="pl-wrap pl-page"><h1>'+htmlValue(title)+'</h1>'+body+'<p><a href="/corrections.html">Back to corrections</a> · <a href="/">PowerLens home</a></p></main>'+footer+'</body></html>';
   return new Response(html,{status:code,headers:{...jsonHeaders,'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer'}});
 }
-function plainForm(files) {
-  const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
-  return readerPage('Send a correction','<p>Omit personal details, meter numbers and tokens. Keep the private status link returned after submission.</p><form class="reader-plain-form" method="post" action="/corrections/form"><input type="hidden" name="reference" value="'+key+'"><label>Page path<input name="page" required maxlength="320" placeholder="/atlas.html"></label><label>Disputed passage or number<textarea name="claim" required maxlength="1800"></textarea></label><label>Reporting period (optional)<input name="period" maxlength="140"></label><label>Supporting HTTPS source<input type="url" name="source" required maxlength="2048"></label><label>Proposed correction<textarea name="change" required maxlength="1800"></textarea></label><button type="submit">Send correction</button></form>',200,files);
+function plainForm(files, fields={}, error='', reference='') {
+  const key = reference || Array.from(crypto.getRandomValues(new Uint8Array(16)), n=>n.toString(16).padStart(2,'0')).join('');
+  const value = name => htmlValue(fields[name]);
+  const message = error ? '<p role="alert">'+htmlValue(error)+' Your entries are below. Update the field and send again.</p>' : '';
+  const form = `<form class="reader-plain-form" method="post" action="/corrections/form">
+    <input type="hidden" name="reference" value="${htmlValue(key)}">
+    <label>PowerLens page link or path<input name="page" required maxlength="2048" placeholder="/atlas.html" value="${value('page')}"></label>
+    <label>Passage or number to check<textarea name="claim" required maxlength="1800">${value('claim')}</textarea></label>
+    <label>Reporting period (optional)<input name="period" maxlength="140" value="${value('period')}"></label>
+    <label>Supporting HTTPS source<input type="url" name="source" required maxlength="2048" value="${value('source')}"></label>
+    <label>Proposed correction<textarea name="change" required maxlength="1800">${value('change')}</textarea></label>
+    <button type="submit">Send correction</button></form>`;
+  return readerPage('Send a correction', '<p>Omit personal details, meter numbers and tokens. Keep the private status link returned after submission.</p>' + message + form, error ? 400 : 200, files);
 }
 async function publishedAmendments(db,url,files) {
   const offset=Number(url.searchParams.get('offset')||0);
@@ -223,7 +242,7 @@ export async function handleCorrections(request,env,publicFiles={}) {
     if (path==='/corrections/form') {
       if (!viewer(request)) throw new QueueError('Submitting requires a signed-in PowerLens session.',401);
       if (request.method==='GET') return plainForm(publicFiles);
-      if (request.method==='POST') return await receive(request,env,true);
+      if (request.method==='POST') return await receive(request,env,true,publicFiles);
     }
     if (path.startsWith('/corrections/status/') && request.method==='GET') {
       const token=path.slice('/corrections/status/'.length);

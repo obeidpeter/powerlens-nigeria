@@ -80,7 +80,7 @@ class MeteringRelease(unittest.TestCase):
         ids=[attrs["id"] for _,attrs in parsed.tags if "id" in attrs]
         self.assertEqual(len(ids),len(set(ids)))
         for ident in ("released-heading","listen","audio-toggle","audio-position","audio-elapsed",
-                      "episode-listen","chapters","transcript","sources","episode-current-passage","episode-all-passages"):
+                      "episode-film-heading","chapters","transcript","sources","episode-current-passage","episode-all-passages"):
             self.assertIn(ident,ids)
         self.assertTrue(any(tag=="audio" and "controls" in a for tag,a in parsed.tags))
         self.assertTrue(any(tag=="details" and a.get("id")=="episode-all-passages" and "open" in a for tag,a in parsed.tags))

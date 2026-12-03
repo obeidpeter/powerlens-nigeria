@@ -113,7 +113,12 @@ test('article and simulator navigation covers all topics, links and sources',()=
  const url=path=>new URL(path,import.meta.url), mh=fs.readFileSync(url('../dist/models.html'),'utf8'),lh=fs.readFileSync(url('../dist/learn.html'),'utf8');
  assert.equal(Object.keys(models).length,7);assert.equal(Object.keys(lessons).length,8);assert.equal(flowSteps.length,6);
  for(const id of Object.keys(models))assert(mh.includes('href="?model='+id+'"'));
- for(const [id,lesson] of Object.entries(lessons)){assert(lh.includes('href="?lesson='+id+'"'));assert(Object.hasOwn(models,lesson.model));for(const k of lesson.sources)assert(new URL(references[k][1]).protocol==='https:');}
+ const lessonLinks=[...lh.matchAll(/href="([^"]+)"/g)].map(([,href])=>new URL(href,'https://example.invalid/learn.html'));
+ for (const [id,lesson] of Object.entries(lessons)) {
+   assert(lessonLinks.some(link=>link.origin==='https://example.invalid' && link.pathname==='/learn.html' && link.searchParams.get('lesson')===id),id);
+   assert(Object.hasOwn(models,lesson.model));
+   for(const key of lesson.sources) assert.equal(new URL(references[key][1]).protocol,'https:');
+ }
 });
 
 test('SME break-even reflects the sign of extra cost and gained or lost trading hours', async () => {

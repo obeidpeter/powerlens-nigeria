@@ -25,6 +25,7 @@ body :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea) {
 :root[data-theme=light] :is(p,small,strong,span,b,em,time,summary,label,li,dd,dt,output) {color:inherit}
 :root[data-theme=light] :is(.pl-cap,.pl-eyebrow,.pl-source,.pl-count,.pl-note,.pl-deck,.pl-kicker,.receipt-help) {color:var(--muted)}
 :root[data-theme=light] a, :root[data-theme=light] a span, :root[data-theme=light] a strong {color:var(--accent)}
+:root[data-theme=light] :is(input,textarea)::placeholder {color:var(--muted);opacity:1}
 :root[data-theme=light] :is(button,select,input,textarea) {background:var(--surface);color:var(--ink);border-color:var(--reader-edge);color-scheme:light}
 :root[data-theme=light] :is(.pl-primary,.receipt-primary,.window-submit,button[type=submit]) {background:#075c6b;color:white;border-color:#075c6b}
 :root[data-theme=light] :is(button[type=submit],.pl-primary,.window-submit) :is(span,strong) {color:inherit}
@@ -70,4 +71,20 @@ body :is(input:not([type=range],[type=checkbox],[type=radio]),select,textarea) {
 @media print {
   .petrol-panel :is(form,details,.petrol-context),.petrol-panel p:not([data-fuel=result]) {display:none!important}
   .petrol-panel {break-inside:avoid;border:1px solid #777}
+}
+
+
+/* Keep display preferences within reach on every page, including small phones. */
+.pl-utilities .reader-theme {margin:0;min-width:44px;min-height:44px;padding:.4rem .7rem;font-size:.875rem}
+.pl-mobile-nav nav a[aria-current], .pl-utilities a[aria-current] {text-decoration:underline;text-underline-offset:.25em;font-weight:700}
+@supports (mask-image: linear-gradient(black,black)) {
+@media (max-width:580px) {
+  .pl-utilities .reader-theme {font-size:0;padding:0}
+  .pl-utilities .reader-theme::before {content:"";width:1.15rem;height:1.15rem;background:currentColor;
+    mask:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5'/%3E%3C/svg%3E")}
+  :root[data-theme=light] .pl-utilities .reader-theme::before {mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z'/%3E%3C/svg%3E")}
+}
+}
+@media (forced-colors:active) {
+  .pl-utilities .reader-theme::before {forced-color-adjust:none;color:ButtonText}
 }

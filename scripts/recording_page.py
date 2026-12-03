@@ -31,13 +31,12 @@ def player_html(feature=False):
     cues = (MEDIA / f"{SLUG}.vtt").read_text().strip().split("\n\n")[1:]
     cue_starts = [start_seconds(cue.split("\n", 1)[0]) for cue in cues]
     chapters = []
-    native_chapters = []
     for chapter in record["chapters"]:
         seconds = chapter["seconds"]
         title = escape(chapter["title"])
         spoken_start = next((start for start in cue_starts if int(start) == seconds), seconds)
-        chapters.append(f'<li><button type="button" data-seek="{seconds}" data-start="{spoken_start:.3f}" data-title="{title}"><time>{clock(seconds)}</time><span>{title}</span></button></li>')
-        native_chapters.append(f'<li><a href="/media/{SLUG}.mp3#t={spoken_start:.3f}">{clock(seconds)} · {title}</a></li>')
+        native = f'<a class="recording-seek-link" href="/media/{SLUG}.mp3#t={spoken_start:.3f}">{clock(seconds)} · {title}</a>'
+        chapters.append(f'<li>{native}<button type="button" data-seek="{seconds}" data-start="{spoken_start:.3f}" data-title="{title}"><time>{clock(seconds)}</time><span>{title}</span></button></li>')
 
     passages = []
     for cue in cues:
@@ -45,7 +44,8 @@ def player_html(feature=False):
         seconds = start_seconds(timing)
         stamp = clock(seconds)
         button = f'<button type="button" data-seek="{seconds:.3f}" data-title="Passage at {stamp}" aria-label="Play passage at {stamp}"><time>{stamp}</time></button>'
-        passages.append(f'<li>{button}<p>{escape(narration)}</p></li>')
+        native = f'<a class="recording-seek-link" href="/media/{SLUG}.mp3#t={seconds:.3f}" aria-label="Listen from {stamp}">{stamp}</a>'
+        passages.append(f'<li>{native}{button}<p>{escape(narration)}</p></li>')
 
     source_table = fill_template((TEMPLATES / "metering-sources.html").read_text(), {"SOURCE": escape(record["sourceUrl"], quote=True)})
     name = "metering-feature.html" if feature else "player.html"
@@ -54,7 +54,6 @@ def player_html(feature=False):
         "URL": "/media/" + SLUG, "SOURCE": escape(record["sourceUrl"], quote=True),
         "DURATION": clock(record["duration"]), "SECONDS": str(record["duration"]),
         "CHAPTERS": "\n".join(chapters), "TRANSCRIPT": "\n".join(passages), "SOURCE_TABLE": source_table,
-        "NATIVE_CHAPTERS": "\n".join(native_chapters),
         "OPENING": escape(cues[0].split("\n", 1)[1]),
     })
 

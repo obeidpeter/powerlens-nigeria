@@ -20,7 +20,7 @@ function caseMarkup(item, index) {
 
 const document = `<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#173f34"><title>Can both headlines be true? | PowerLens Nigeria</title><meta name="description" content="Compare pairs of electricity claims, inspect the dates, places and units, and check your verdict against the evidence."><link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/headlines.html"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/headlines.css"><script defer src="/shell.js"></script><script type="module" src="/headlines.mjs"></script></head>
-<body><noscript><nav class="pl-wrap"><a href="/">PowerLens Nigeria home</a></nav></noscript><main id="content" class="headline-page pl-wrap">
+<body><noscript><nav class="pl-wrap" aria-label="PowerLens home"><a href="/">PowerLens Nigeria home</a></nav></noscript><main id="content" class="headline-page pl-wrap">
 <header class="headline-intro"><p class="headline-edition">Evidence desk · ${esc(edition)}</p><h1>Can both headlines be true?</h1><p>Two claims can tell very different stories about electricity. Open the evidence, choose a verdict and see how the editor reached a conclusion.</p></header>
 <nav class="headline-index" aria-label="Choose a headline comparison">${headlineCases.map(x=>link([x.title,'#'+x.id])).join('')}</nav>
 ${headlineCases.map(caseMarkup).join('\n')}</main></body></html>`;

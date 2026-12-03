@@ -17,7 +17,7 @@ const page=`<!doctype html>
 <meta property="og:title" content="${title}"><meta property="og:description" content="${descr}">
 <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/mystery.css">
 <script defer src="/shell.js"></script><script type="module" src="/mystery-play.mjs"></script></head>
-<body><noscript><nav class="pl-wrap"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">Electricity stories</a></nav></noscript>
+<body><noscript><nav class="pl-wrap" aria-label="Story navigation"><a href="/">PowerLens Nigeria</a> · <a href="/stories.html">Electricity stories</a></nav></noscript>
 <main id="content" class="pl-wrap mystery"><header class="myst-head"><a href="/stories.html">Electricity stories</a>
 <h1>${title}</h1><p>A glowing window can send you down the wrong trail. Choose a case, read the accounts and decide what the evidence supports.</p></header>
 <nav class="myst-tabs" aria-label="Choose a case" hidden>${cases.map((c,i)=>`<button type="button" data-case="${c.id}" aria-pressed="${i===0}">${esc(c.name)}</button>`).join('')}</nav>

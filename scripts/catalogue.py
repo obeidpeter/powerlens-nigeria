@@ -36,7 +36,8 @@ def reading_layout(body):
    heading_id = match.group(1)
   elif tag.startswith('<table'):
    label = f'aria-labelledby="{heading_id}"' if heading_id else 'aria-label="Report table"'
-   return f'<div class="pl-report-table" role="region" {label} tabindex="0">' + tag
+   table = tag[:-1] + f' aria-labelledby="{heading_id}">' if heading_id else tag
+   return f'<div class="pl-report-table" role="region" {label} tabindex="0">' + table
   elif tag == '</table>':
    return tag + '</div>'
   return tag

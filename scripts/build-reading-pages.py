@@ -6,6 +6,7 @@ SVG attribute case and literal JSON in structured-data scripts must survive a re
 from collections import defaultdict
 from html import escape
 from pathlib import Path
+import gzip
 import json
 import re
 import subprocess
@@ -51,10 +52,11 @@ def edit_element(markup, key, contents):
     raise ValueError('Unclosed element '+key)
 
 
-def rows(headers, values):
+def rows(headers, values, label=None):
     head = ''.join('<th scope="col">'+escaped(v)+'</th>' for v in headers)
     body = ''.join('<tr>'+''.join('<td>'+v+'</td>' for v in row)+'</tr>' for row in values)
-    return '<div class="pl-tablebox"><table class="pl-table"><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'
+    name = ' aria-label="'+escaped(label)+'"' if label else ''
+    return '<div class="pl-tablebox"><table class="pl-table"'+name+'><thead><tr>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'
 
 
 def details(title, body):
@@ -93,18 +95,72 @@ def reading_library():
             "console.log(JSON.stringify(prepareRecords(d.records,d.figures)));")
     items = json.loads(subprocess.check_output(['node','--input-type=module','-e',expr],cwd=DIST.parent))
     grouped=defaultdict(list)
-    for v in items:
-        if v.get('collection') == 'Project materials':
+    by_figure=defaultdict(list)
+    counts=defaultdict(int)
+    for record in items:
+        if record.get('collection') == 'Project materials':
             continue
-        caption=' · '.join(str(x) for x in (v.get('geography'),v.get('period') or v.get('date'),v.get('organisation')) if x)
-        grouped[v['type']].append(link(v['title'],v.get('url'))+para(v.get('description'))+para(caption))
+        kind=record['type']
+        counts[kind]+=1
+        if kind=='Figure':
+            value, separator, metric=record['title'].partition(' · ')
+            # Combine observations only when their edition, source and definition match.
+            key=(metric if separator else record['title'], record['url'],tuple(record['reference']),
+                 record.get('description'),record.get('geography'),record.get('organisation'),
+                 record.get('date'),record.get('classification'))
+            by_figure[key].append((record.get('period'),value))
+            continue
+        caption=' · '.join(str(x) for x in (record.get('geography'),record.get('period') or record.get('date'),record.get('organisation')) if x)
+        content=link(record['title'],record.get('url'))
+        # Source titles and profile names identify their destination. Keep descriptive
+        # guidance for tasks and models where the distinction matters for selection.
+        if kind not in ('Source publication','State profile','Distributor profile','Dataset','Original research or methods'):
+            content+=para(record.get('description'))
+        if caption: content+=' · '+escaped(caption)
+        grouped[kind].append(content)
+    for (metric,href,reference,definition,scope,publisher,date,status),observations in by_figure.items():
+        original=link(reference[0],reference[1])
+        context=' · '.join(str(x) for x in (scope,publisher,date,status) if x)
+        values=' · '.join(escaped(str(period)+' — '+value) if period else escaped(value) for period,value in observations)
+        entry=link(metric,href)+para(definition)+para(context)+'<p>'+values+'</p>'
+        if href!=reference[1]: entry+='<p>Source · '+original+'</p>'
+        grouped['Figure'].append(entry)
+
     shortcuts = [
         ('Check your prepaid electricity receipt','/receipt-check.html'), ('Plan a shop shift','/service-window.html'),
         ('Find my distributor and complaint route','/regulators.html'), ('Check a published number','/check.html')
     ]
     simple_routes = '<nav aria-label="Browse by task">'+listing([link(label,href) for label,href in shortcuts])+'</nav>'
-    return simple_routes+''.join(details(k+' ('+str(len(v))+')',listing(v)) for k,v in sorted(grouped.items()))
+    return simple_routes+''.join(details(k+' ('+str(counts[k])+')',listing(v)) for k,v in sorted(grouped.items()))
 
+
+def library_shell(src, catalogue):
+    # Produce a portable gzip representation without changing the authoring catalogue.
+    source=(DIST/'data/catalogue.json').read_bytes()
+    compressed=gzip.compress(source,compresslevel=9,mtime=0)
+    variant=DIST/'data/catalogue.json.gz'
+    if not variant.exists() or variant.read_bytes()!=compressed:
+        variant.write_bytes(compressed)
+    old_preload='<link rel="preload" as="fetch" href="/data/catalogue.json" crossorigin="anonymous" media="(scripting: enabled)">'
+    src=src.replace(old_preload,'')
+    preload="""<script data-catalogue-preload>
+(() => {
+  const link=document.createElement('link');
+  link.rel='preload';
+  link.as='fetch';
+  link.crossOrigin='anonymous';
+  link.href=typeof DecompressionStream==='function' ? '/data/catalogue.json.gz' : '/data/catalogue.json';
+  document.head.append(link);
+})();
+</script>"""
+    if preload not in src:
+        src=src.replace('<script type="module" src="/library.mjs">',preload+'<script type="module" src="/library.mjs">',1)
+    form = """<form class="library-form" action="/library.html">
+<div class="library-searchrow"><label>What are you looking for?<input type="search" name="q" disabled placeholder="Try a figure, Abuja or a question about your bill"></label><button type="button" class="pl-secondary" data-search-reset disabled>Reset</button></div>
+<details class="library-filters"><summary>Filter results</summary><div class="pl-controls"><p>Filters open when search is ready.</p></div></details></form>"""
+    index = '<details class="reader-details library-index"><summary>Browse the full catalogue by type</summary>'+catalogue+'</details>'
+    src=edit_element(src,'controls',form+index+'<noscript><p>Use the catalogue above to browse without JavaScript.</p></noscript>')
+    return edit_element(src,'results','')
 
 def chart_tables():
     revision=read('data/chart-editions/current.json')['revision']
@@ -117,7 +173,7 @@ def chart_tables():
             source=refs.get(point.get('sourceId'),{})
             body.append([escaped(point['period']),escaped(point.get('value') if point.get('value') is not None else 'No published value'),
                          link(source.get('title','Source not recorded'),source.get('url'))])
-        blocks.append(details(s['label']+' ('+s['unit']+')',para(s['definition'])+rows(['Period',s['unit'],'Original source'],body)))
+        blocks.append(details(s['label']+' ('+s['unit']+')',para(s['definition'])+rows(['Period',s['unit'],'Original source'],body,label=s['label']+' ('+s['unit']+')')))
     return ''.join(blocks)
 
 
@@ -253,7 +309,7 @@ def rebuild():
     solutions=''.join(section(s['title'],para(s['where'])+para(s['benefit'])+para(s['tradeoff'])+para(s['gate'])+para(s['finance'])+para(s['timing'])+sources(s['sources'],sr)) for s in bp['solutions'])
     blueprint=''.join(section(s['title'],para(s['period'])+para(s['action'])+para(s['owner'])+para(s['cost'])+para(s['funding'])+para(s['dependencies'])+para(s['kpi'])+sources(s['sources'],sr)) for s in bp['phases'])
     blueprint+=''.join(details(s['title']+' · '+s['verdict'],para(s['detail'])+sources(s['sources'],sr)) for s in bp['findings'])
-    future=rows(['Pathway','Year','Central net supply (TWh)','Low (TWh)','High (TWh)','Assumption'],[[escaped(s[k]) for k in ('name','year','netTWh','lowTWh','highTWh','note')] for s in bp['scenarios']])
+    future=rows(['Pathway','Year','Central net supply (TWh)','Low (TWh)','High (TWh)','Assumption'],[[escaped(s[k]) for k in ('name','year','netTWh','lowTWh','highTWh','note')] for s in bp['scenarios']], 'Estimated net electricity supply by pathway and year (TWh)')
     fallback={'history':historic,'tracker':monitor,'library':reading_library(),'data':'<h2>Observation tables</h2>'+chart_tables()+'<h2>National observations</h2>'+observed,'cases':cases,'blueprint':blueprint,'solutions':solutions,'future':future}
     directory=atlas_directory()
     media=read('media/editions.json')['episodes']
@@ -280,7 +336,10 @@ def rebuild():
             if 'src="/atlas-navigation.js"' not in src:
                 src = src.replace('</head>', '<script defer src="/atlas-navigation.js"></script></head>', 1)
         if name in ('index','check'): src=indicator_check_links(src,reviews)
-        if name in fallback: src=edit_element(src,'results',fallback[name])
+        if name=='library':
+            src=library_shell(src,fallback[name])
+        elif name in fallback:
+            src=edit_element(src,'results',fallback[name])
         if name=='data':
             src=insert_gate(src,'/explore.js','Explore interactive charts','<div id="controls"')
         elif name in ('atlas','atlas-compare'):
@@ -299,8 +358,10 @@ def rebuild():
                     if anchor:
                         box='<section id="atlas-reading"><img class="reader-map-poster" src="/data/atlas-preview.svg" width="675" height="520" alt="Map of Nigeria’s states and the Federal Capital Territory">'+reading_table+'</section>'
                         src=src[:anchor.start()]+box+src[anchor.start():]
+            src=src.replace('<table class="pl-table"><thead><tr><th scope="col">Jurisdiction', '<table class="pl-table" aria-label="2021 household electricity survey by state"><thead><tr><th scope="col">Jurisdiction')
             if name=='atlas-compare':
-                src=insert_gate(src,module,'Show comparison','<section id="workspace"','workspace')
+                src=src.replace('data-reader-target="workspace">Show comparison</button>', 'data-reader-target="workspace">Explore the map and more indicators</button>')
+                src=insert_gate(src,module,'Explore the map and more indicators','<section id="workspace"','workspace')
             else:
                 src=insert_gate(src,module,'Open the interactive map','<section id="atlas-reading"','workspace')
             src=re.sub(r'(<section\b[^>]*id="workspace")(?![^>]*data-reader-deferred)',r'\1 hidden data-reader-deferred',src)
@@ -318,7 +379,10 @@ def rebuild():
         elif name=='media':
             src=edit_element(src,'published-media',listing(link(ep['title'],ep['path'])+para(ep['summary']) for ep in media))
         elif name=='chart':
-            src=src.replace('<p>Loading observations…</p>','<h2>Current published observation tables</h2>'+chart_tables())
+            tables='<h2>Current published observation tables</h2>'+chart_tables()
+            src,count=re.subn(r'<h2>Current published observation tables</h2>.*?(?=<noscript>)',lambda _: tables,src,count=1,flags=re.S)
+            if not count:
+                src=src.replace('<p>Loading observations…</p>',tables)
         elif name=='evidence-register':
             src=edit_element(src,'records',''.join(details(k+' ('+str(len(v))+')',listing(v)) for k,v in sorted(registry_groups.items())))
             src=edit_element(src,'result-count',escaped(str(len(register))+' records in the current edition'))

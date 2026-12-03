@@ -15,7 +15,7 @@
         <span class="episode-timer"><span id="audio-elapsed">0:00</span> / <span id="audio-duration">{{DURATION}}</span></span>
       </div>
       <div class="episode-actions">
-        <button id="episode-listen" type="button" hidden>Listen</button>
+        <a href="#episode-film-heading">Watch the film</a>
         <a id="transcript-tab" href="#transcript">Read transcript</a>
       </div>
       <p class="episode-byline">Synthetic narration <span>·</span> <time datetime="2026-12-01">1 December 2026</time></p>
@@ -25,7 +25,6 @@
     <section class="episode-chapter-list" id="chapters" aria-labelledby="chapters-tab">
       <h2><a id="chapters-tab" href="#chapters">Chapters</a></h2>
       <ol class="recording-chapters">{{CHAPTERS}}</ol>
-      <noscript><style>.episode-feature .recording-chapters{display:none}</style><ol class="episode-native-chapters">{{NATIVE_CHAPTERS}}</ol><p>Each link opens the audio at that chapter. You can also use the timestamps in the podcast or film controls.</p></noscript>
     </section>
     <section class="episode-transcript" id="transcript" aria-labelledby="episode-transcript-heading">
       <div class="episode-reading-head"><h2 id="episode-transcript-heading" tabindex="-1">Transcript</h2><a id="sources-tab" href="#sources">Open the data <span aria-hidden="true">↗</span></a></div>
@@ -43,7 +42,7 @@
       {{SOURCE_TABLE}}
     </section>
     <section class="episode-film" aria-labelledby="episode-film-heading">
-      <h2 id="episode-film-heading">Watch the captioned film</h2>
+      <h2 id="episode-film-heading" tabindex="-1">Watch the captioned film</h2>
       <video class="recording-film" controls playsinline preload="none" width="960" height="540" poster="/media/metering-rollout-poster.webp" aria-label="Watch the captioned metering film">
         <source src="{{URL}}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="{{URL}}.vtt" default>
         <a href="{{URL}}.mp4">Download the captioned film</a>

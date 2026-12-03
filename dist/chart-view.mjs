@@ -71,11 +71,15 @@ export function chartCsv(edition, series, points) {
   return rows.map(row => row.map(value => '"' + String(value ?? '').replaceAll('"', '""') + '"').join(',')).join('\r\n') + '\r\n';
 }
 
-export function chartError(container, message) {
+export function chartError(container, message, retry = false) {
   container.replaceChildren();
   const note = element('p', message + ' ', container);
   note.className = 'pl-note';
-  anchor(note, 'Choose a chart in the current data centre', '/data.html');
+  anchor(note, 'Choose a chart in the data centre', '/data.html');
+  if (retry) {
+    note.append(' · ');
+    anchor(note, 'Try this address again', location.href);
+  }
 }
 
 function chartFigure(parent, series, points) {
@@ -111,9 +115,12 @@ function chartFigure(parent, series, points) {
 function evidenceTable(parent, series, points, edition, opened) {
   const details = element('details', undefined, parent);
   details.open = opened;
-  element('summary', 'Accessible data table and original sources', details);
+  element('summary', 'Read the figures and their sources', details);
   const wrap = element('div', undefined, details);
   wrap.className = 'pl-tablebox';
+  wrap.tabIndex = 0;
+  wrap.setAttribute('role', 'region');
+  wrap.setAttribute('aria-label', series.label + ' figures and sources');
   const table = element('table', undefined, wrap);
   table.className = 'pl-table';
   element('caption', series.label + ' · ' + series.unit, table);
@@ -214,7 +221,7 @@ export async function mountChartExplorer(controls, chart) {
   try {
     edition = await loadEdition(params);
   } catch {
-    chartError(chart, 'This chart edition is unavailable.');
+    chartError(chart, 'This chart edition is unavailable.', true);
     return;
   }
   const initial = chartSelection(edition, params, 'recent');

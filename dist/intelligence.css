@@ -79,7 +79,7 @@
   padding: .95rem clamp(1rem, 2vw, 1.65rem) 1.2rem;
   border: 1px solid var(--line);
   border-radius: .35rem;
-  background: linear-gradient(115deg, var(--surface), #0d1b2b);
+  background: var(--surface-raised);
 }
 .fi-method details { margin: 0; }
 .fi-method summary {
@@ -123,7 +123,7 @@
 .fi-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .fi-art figcaption {
   position: absolute; bottom: .5rem; right: .5rem; padding: .12rem .4rem;
-  background: #091321e8; color: var(--ink); border: 1px solid var(--line); font-size: .75rem;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line); font-size: .75rem;
 }
 @media (max-width: 53rem) {
   .fi-cover {
@@ -150,12 +150,12 @@
   .fi-art, .fi-tools { display: none; }
   .fi-metrics, .fi-method { break-inside: avoid; margin-top: 1rem; }
 }
-.fi-water{border-left:3px solid var(--accent);padding:.4rem 1.4rem;margin:1.4rem 0;max-width:44rem;background:#0b192a}
+.fi-water{border-left:3px solid var(--accent);padding:.4rem 1.4rem;margin:1.4rem 0;max-width:44rem;background:var(--surface)}
 .fi-water figcaption{font:700 1.5rem/1.16 var(--display);margin-bottom:.85rem}
 .fi-water p{color:var(--muted);font-size:.875rem}
 .fi-bar{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;margin:.75rem 0;font-size:.96rem}
 .fi-bar strong,.fi-table td{font-variant-numeric:tabular-nums}
-.fi-track{background:#253e53;height:.56rem;grid-column:1/-1}
+.fi-track{background:var(--surface-raised);height:.56rem;grid-column:1/-1}
 .fi-track i{display:block;height:100%;background:var(--forest)}
 .fi-bar:nth-of-type(2) i{background:#79a9ff}.fi-bar:nth-of-type(3) i{background:var(--accent)}
 .fi-paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;margin:2.5rem 0}
@@ -172,7 +172,7 @@
 .fi-table td{text-align:right;white-space:nowrap}
 .fi-table td:last-child,.fi-table thead th:last-child{text-align:left;white-space:normal}
 .fi-table small{font-size:.875rem;white-space:nowrap}
-.fi-calcs{background:#112236;border-left:3px solid var(--forest);padding:1rem 1.2rem;max-width:56rem}
+.fi-calcs{background:var(--surface-raised);border-left:3px solid var(--forest);padding:1rem 1.2rem;max-width:56rem}
 .fi-calcs summary{cursor:pointer;font-weight:650}.fi-calcs dt{font-weight:650}.fi-calcs dd{margin:0 0 .7rem}
 .fi-links{padding-left:1.3rem}.fi-links li{margin:.35rem 0}
 @media(max-width:47rem){.fi-paths{grid-template-columns:1fr;gap:1.1rem}}

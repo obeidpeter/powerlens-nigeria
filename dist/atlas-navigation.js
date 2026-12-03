@@ -19,6 +19,8 @@
   const second = start && get('pair-state');
   const choices = first || place;
   const names = new Map(Array.from(choices?.options || [], option => [option.value, option.textContent]));
+  const quickResult = get('pair-quick-result');
+  const access = new Map(Array.from(first?.options || [], option => [option.value, option.dataset.access]));
   const settings = ['layer', 'disco', 'year', 'view', 'rotation', 'lga', 'zoom', 'pan', 'finding'];
 
   function updateLinks(state, peer) {
@@ -42,6 +44,8 @@
       anchor.href = destination(anchor.href, anchor.dataset.atlasState || state);
     }
     if (start) {
+      const reading = [state, peer].map(id => names.get(id) + ' · ' + access.get(id)).join('   |   ');
+      if (quickResult && quickResult.textContent !== reading) quickResult.textContent = reading;
       const links = get('pair-profiles').querySelectorAll('a');
       for (const [i, id] of [state, peer].entries()) {
         const anchor = links[i];
@@ -80,7 +84,8 @@
     };
     second.onchange = () => { peer = second.value; showPair(true); };
     showPair(false);
-    start.hidden = false;
+    first.disabled = false;
+    second.disabled = false;
   } else if (place) {
     const state = names.has(query.get('state')) ? query.get('state') : 'fct';
     updateLinks(state, names.has(query.get('against')) ? query.get('against') : null);

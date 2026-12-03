@@ -58,7 +58,7 @@ def wrapper(url, title, desc, body):
 <title>{htitle} | PowerLens History</title><meta name="description" content="{descr}"><link rel="canonical" href="{ORIGIN}{url}">
 <meta name="theme-color" content="#173f34"><meta property="og:title" content="{htitle}"><meta property="og:description" content="{descr}">
 <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/history/chapters.css">{feature_styles}<script defer src="/shell.js"></script>{RAIL_SCRIPT if 'data-milestone-rail' in body else ''}</head>
-<body data-page="history-chapter"{body_class}><noscript><nav><a href="/">Overview</a> · <a href="/history.html">PowerLens History</a> · <a href="/library.html">Library</a></nav></noscript>
+<body data-page="history-chapter"{body_class}><noscript><nav aria-label="Site navigation"><a href="/">Overview</a> · <a href="/history.html">PowerLens History</a> · <a href="/library.html">Library</a></nav></noscript>
 <main class="pl-wrap pl-page hy-page{page_class}" id="content">{body}</main></body></html>'''
 
 
@@ -82,7 +82,7 @@ def access_chart(ch, access, source):
         rows.append(f'<tr><th scope="row">{row["year"]}</th><td>{txt}</td></tr>')
     return f'''<figure class="hy-figure"><figcaption><strong>Electricity access during the term</strong><span>Share of Nigeria’s population with access, 0–100% scale</span></figcaption>
 <div class="hy-plot" aria-hidden="true"><div class="hy-axis"><span>100%</span><span>50%</span><span>0%</span></div><ul class="hy-bars">{"".join(bars)}</ul></div>
-<details><summary>Read the yearly values</summary><table><thead><tr><th scope="col">Year</th><th scope="col">Population with access</th></tr></thead><tbody>{"".join(rows)}</tbody></table></details>
+<details><summary>Read the yearly values</summary><table aria-label="Population with electricity access during {escape(ch['name'])}’s term"><thead><tr><th scope="col">Year</th><th scope="col">Population with access</th></tr></thead><tbody>{"".join(rows)}</tbody></table></details>
 <p class="hy-figure-note">Each value covers a full calendar year. Handover years include parts of two presidential terms. Access can include grid and off-grid electricity.</p>
 {source_line(source)}</figure>'''
 
@@ -173,7 +173,7 @@ def milestone_rail(project, data, cinematic=False):
 <div class="hy-milestone-panels hy-document-width">{"".join(panels)}</div></section>'''
     return f'''<section class="hy-visual" aria-labelledby="hy-project-title" data-milestone-rail>
 <header class="hy-feature-heading"><p class="pl-eyebrow">PowerLens History <span>· Niger State</span></p>
-<h1 id="hy-project-title">{escape(project["title"])}</h1></header>
+<h2 id="hy-project-title">{escape(project["title"])}</h2></header>
 <div class="hy-rail" aria-label="Zungeru project milestones">{"".join(tabs)}</div>
 <p class="hy-art-credit">AI-generated hydroelectric illustrations for PowerLens</p>
 <div class="hy-milestone-panels">{"".join(panels)}</div></section>'''
@@ -211,13 +211,16 @@ def update_hub(data):
             links = "".join(f'<li><span>{escape(rec["date"])}</span> {anchor(rec["url"],rec["title"])}</li>' for rec in records)
             entries.append(f'<li><strong>{escape(ch["name"])}</strong><ul>{links}</ul></li>')
         tracks.append(f'<details name="hy-theme"><summary>{track}</summary><ol>{"".join(entries)}</ol></details>')
-    panel = f'''<!--history-chapters:start-->{milestone_rail(project, data)}
+    panel = f'''<!--history-chapters:start--><header class="hy-archive-intro"><p class="pl-eyebrow">PowerLens History</p>
+<h1>Nigeria’s electricity history since 1999</h1><p class="pl-deck">Choose a presidency to see what changed in electricity policy, funding, infrastructure and access.</p></header>
+<section class="hy-hub" aria-labelledby="hy-chapter-title"><h2 id="hy-chapter-title">Choose a presidency</h2>
+{chapter_nav(data["chapters"])}
+<nav class="hy-archive-links" aria-label="More ways to explore electricity history"><a href="#hy-timeline">Browse the timeline</a><a href="#hy-themes">Explore by topic</a><a href="{project["url"]}">Follow the Zungeru project</a></nav></section>
+{milestone_rail(project, data)}
 <p class="hy-full-project">{anchor(project["url"], "Explore Zungeru’s financing and generation records")}</p>
 {hydro_link()}
-<section class="hy-hub" aria-labelledby="hy-chapter-title"><h2 id="hy-chapter-title">Read by administration</h2>
-{chapter_nav(data["chapters"])}
-<section class="hy-themes"><h2>Follow a theme across administrations</h2>{"".join(tracks)}</section></section>
-<h2 class="hy-timeline-head">Timeline of sector reforms</h2><!--history-chapters:end-->'''
+<section class="hy-hub hy-themes" id="hy-themes"><h2>Follow a theme across administrations</h2>{"".join(tracks)}</section>
+<h2 id="hy-timeline" class="hy-timeline-head">Timeline of sector reforms</h2><!--history-chapters:end-->'''
     target = DIST / "history.html"
     html = target.read_text()
     # The shared page generator provides the shell and the sector reform explorer.

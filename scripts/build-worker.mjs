@@ -5,8 +5,10 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 await import('./build-stories.mjs');
+await import('./build-lesson-reading.mjs');
 await import('./build-headlines.mjs');
 await import('./render-planner-tariffs.mjs');
+await import('./build-scenario-first-view.mjs');
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 // Regenerated stories and editorial pages must receive the same reading controls
@@ -62,8 +64,9 @@ async function collect(directory) {
 
 await collect(dist);
 if (!Object.hasOwn(files, '/index.html')) throw new Error('Missing the PowerLens homepage.');
-const [staticHandler, monitorView, monitorRules, correctionsHandler, manifest] = await Promise.all([
+const [staticHandler, atlasComparison, monitorView, monitorRules, correctionsHandler, manifest] = await Promise.all([
   readFile(path.join(root,'worker/static-response.mjs'),'utf8'),
+  readFile(path.join(root,'worker/atlas-comparison.mjs'),'utf8'),
   readFile(path.join(root,'worker/monitor-view.mjs'),'utf8'),
   readFile(path.join(dist,'monitor-filter.mjs'),'utf8'),
   readFile(path.join(root,'worker/corrections.mjs'),'utf8'),
@@ -76,7 +79,8 @@ const entry = `
 const powerLensPublicFiles = ${JSON.stringify(files)};
 ${monitorRules}
 ${monitorView.replace(/^import [^\n]+;\n/, '')}
-${staticHandler.replace(/^import [^\n]+;\n/, '')}
+${atlasComparison}
+${staticHandler.replace(/^(?:import [^\n]+;\n)+/, '')}
 ${correctionsHandler}
 export default {
   async fetch(request, env, ctx) {

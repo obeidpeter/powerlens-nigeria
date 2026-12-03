@@ -8,6 +8,12 @@
   theme.content = '#07111f';
   const menu = document.querySelector('.pl-mobile-nav');
   if (menu) {
+    document.addEventListener('pointerdown', event => {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    });
+    menu.addEventListener('focusout', event => {
+      if (menu.open && event.relatedTarget && !menu.contains(event.relatedTarget)) menu.open = false;
+    });
     menu.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menu.open) {
         menu.open = false;
@@ -15,7 +21,10 @@
       }
     });
   }
-  if (!document.querySelector('script[src="/freshness.js"]')) {
+  // Most articles have no review widget. Data and charts can mount one after load.
+  const needsReview = document.querySelector('[data-review-indicator],[data-review-series],[data-review-record]')
+    || document.body.dataset.page === 'data' || location.pathname === '/chart.html';
+  if (needsReview && !document.querySelector('script[src="/freshness.js"]')) {
     const script = document.createElement('script');
     script.src = '/freshness.js';
     document.head.append(script);

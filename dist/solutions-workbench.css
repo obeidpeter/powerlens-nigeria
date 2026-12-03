@@ -98,16 +98,14 @@
 .lab-table tr[aria-current="true"] { background: #1c3848; }
 .lab-sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media(max-width: 60rem) {
-  .lab-layout { grid-template-columns: 1fr; }
-  .lab-inputs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)) auto; gap: .4rem .7rem; align-items: end; }
-  .lab-inputs h2,.lab-feedback { grid-column: 1/-1; }
-  .lab-inputs label { grid-row: 2; margin: .3rem 0 0; }
-  .lab-inputs select { grid-row: 3; }
-  .lab-inputs button { grid-column: 4; grid-row: 3; margin: 0; padding-inline: .65rem; }
+  .lab-layout { grid-template-columns: minmax(0,1fr); }
+  .lab-inputs { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;align-items:start;min-width:0 }
+  .lab-inputs h2,.lab-feedback {grid-column:1 / -1}
+  .lab-inputs label {margin:.3rem 0}
+  .lab-inputs button {align-self:end;margin:0}
 }
 @media(max-width: 44rem) {
-  .lab-inputs { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  .lab-inputs button { grid-row: 4; grid-column: 1/-1; margin-top: .25rem; }
+  .lab-inputs {grid-template-columns:repeat(2,minmax(0,1fr))}
   .lab-cards { grid-template-columns: 1fr; }
   .lab-card { display: grid; grid-template-columns: minmax(5rem,32%) minmax(0,1fr); }
   .lab-card img { height: 100%; object-fit: cover; }
@@ -116,18 +114,11 @@
   .lab-caption { align-items: start; }
 }
 @media(max-width: 31rem) {
-  .lab-inputs { grid-template-columns: minmax(0, 1fr) minmax(10.5rem,1.18fr); }
-  .lab-inputs :is(label,select) { grid-row: auto; align-self: center; }
-  .lab-inputs label { grid-column: 1; margin: 0; }
-  .lab-inputs select { grid-column: 2; }
-  .lab-inputs button { grid-row: auto; }
-  .lab-kicker { font-size: .88rem; }
+  .lab-inputs {grid-template-columns:minmax(0,1fr)}
+  .lab-kicker {font-size:.88rem}
 }
-@media(max-width: 22rem) {
-  .lab-inputs { grid-template-columns: 1fr; }
-  .lab-inputs :is(label,select) { grid-column: 1; }
-  .lab-inputs label { margin-top: .35rem; }
-}
+.lab-field {min-width:0;display:flex;flex-direction:column}
+.lab-field :is(input,select) {box-sizing:border-box;width:100%;min-width:0;max-width:100%;font:inherit;min-height:44px}
 .opt > .lab-workbench { margin: 0 0 2rem; }
 
 .lab-window-link { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; font-weight: 700; }
@@ -142,3 +133,22 @@
 .petrol-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
 .petrol-actions :is(a,button) {display:inline-flex;align-items:center;min-height:48px;font:inherit}
 @media print { .lab-inputs,.lab-time,.lab-table,.lab-notes,.lab-intro,.lab-cards,.lab-caption,.opt-method,.opt-visit,.opt-sectionhead button,.opt form,.opt-actions,.petrol-actions,.petrol-panel form,.petrol-panel p:not([data-fuel=result]),#opt-feedback,#opt-app>section:last-child,#opt-band-note {display:none!important} .petrol-panel,.opt-results article {background:white!important;color:black!important;padding:.3rem!important;border:1px solid black!important} .opt section {margin:.5rem 0} .opt-results{display:block} }
+
+.lab-workbench .petrol-panel summary {cursor:pointer;font-weight:650;padding:.3rem 0}
+.lab-workbench .petrol-panel form,.lab-workbench .petrol-panel label {grid-template-columns:minmax(0,1fr);min-width:0}
+.lab-workbench .petrol-panel fieldset>label {max-width:100%}
+.lab-workbench .petrol-panel :is(input,select) {width:100%;min-width:0}
+:root[data-theme=light] .lab-workbench {
+  --lab-edge:var(--reader-edge);
+  --lab-soft:var(--muted);
+  --lab-cyan:var(--accent);
+  --lab-warm:var(--orange);
+}
+:root[data-theme=light] .lab-workbench :is(.lab-panel,.lab-card) {background:var(--surface)}
+:root[data-theme=light] .lab-workbench .lab-range output {color:var(--on-accent);background:var(--lab-cyan)}
+:root[data-theme=light] .lab-workbench .lab-inputs select {
+  background-color:var(--surface);color:var(--ink);
+  background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+}
+:root[data-theme=light] .lab-workbench .lab-inputs button:hover {background:var(--ink);color:var(--on-accent)}
+:root[data-theme=light] .lab-workbench .lab-table tr[aria-current=true] :is(td,th) {background:var(--surface-raised)}

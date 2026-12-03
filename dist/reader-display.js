@@ -10,6 +10,7 @@
     if (meta) meta.content = theme === 'light' ? '#f6f9fc' : '#091321';
     switches.forEach(button => {
       button.textContent = theme === 'light' ? 'Dark theme' : 'Light theme';
+      button.title = 'Switch to ' + button.textContent.toLowerCase();
       button.hidden = false;
     });
   }

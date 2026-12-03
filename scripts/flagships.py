@@ -27,9 +27,14 @@ def home_navigation():
     for name, url, question, feature, action, _ in PRODUCTS:
         page = url.removeprefix('/').removesuffix('.html')
         image = CARD_IMAGES[page]
+        responsive = ''
+        if image.endswith('.webp'):
+            small = image.removesuffix('.webp') + '-480.webp'
+            responsive = (f'srcset="/assets/grid-dark/{small} 480w, /assets/grid-dark/{image} 800w" '
+                          'sizes="(max-width: 33rem) 92vw, (max-width: 55rem) 45vw, min(29vw, 420px)" ')
         entries.append(
             f'<article><h3><a class="flagship-cover-link" href="{url}">'
-            f'<img class="flagship-cover" src="/assets/grid-dark/{image}" alt="" '
+            f'<img class="flagship-cover" src="/assets/grid-dark/{image}" {responsive}alt="" '
             f'width="720" height="300" loading="lazy" decoding="async"><span>PowerLens {name}</span></a></h3>'
             f'<p>{escape(question)}.</p>'
             f'<a class="flagship-action" href="{feature}">{escape(action)}</a></article>'

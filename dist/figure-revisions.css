@@ -14,7 +14,7 @@
 .rev-card[open] summary:after{transform:rotate(225deg);margin-block:.65rem .1rem}
 .rev-card summary>span:first-child{flex:1}.rev-card summary strong{display:block;font-size:1.16rem;color:#f1f6f7}
 .rev-card summary small{display:block;color:#bdd1dc;margin-top:.2rem;font-size:.875rem}
-.rev-status{font-size:.875rem;color:#92ddd7;text-align:right}.rev-card[data-status=revised] .rev-status{color:#ffcf9c}
+.rev-status{font-size:.875rem;color:var(--accent);text-align:right}.rev-card[data-status=revised] .rev-status{color:var(--orange)}
 .rev-detail{padding:0 1rem 1rem}.rev-versions{border-block:1px solid #314d61;display:grid;grid-template-columns:1fr 1fr}
 .rev-version{padding:1.15rem .75rem 1.15rem 0;min-width:0}.rev-version+div{border-left:1px solid #314d61;padding-left:1rem}
 .rev-version p{margin:.4rem 0;font-size:.92rem}.rev-version .rev-side-label{color:#b5cbd8;margin:0 0 .35rem}

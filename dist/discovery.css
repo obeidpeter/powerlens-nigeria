@@ -215,3 +215,11 @@ body[data-page="index"] .market-reading, body[data-page="index"] .market-reading
 .reader-feature nav a { display:block; padding:.6rem 0; font-weight:600; text-underline-offset:4px; }
 @media(max-width:850px){.reader-feature{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.reader-feature nav{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:.35rem 0 0;display:flex;flex-wrap:wrap;gap:0 1.25rem}}
 @media(max-width:580px){.reader-feature{grid-template-columns:minmax(0,1fr)}.reader-feature img{height:170px}.reader-feature nav{display:block}}
+
+.library-index {margin-block:1rem}
+.library-index > summary {width:fit-content;min-height:2.75rem;padding:.55rem 0;font-weight:600}
+body[data-page="library"] #results[aria-busy="true"] {min-block-size:min(55vh,25rem)}
+
+/* These labels sit on dark artwork in both themes. */
+:root[data-theme=light] .reader-feature figcaption {background:#102031;color:#edf5ff}
+:root[data-theme=light] .pl-timecov span {color:#d4e6f5}

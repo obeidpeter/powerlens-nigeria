@@ -74,3 +74,51 @@
   .sme-print-summary .sme-summary-sheet li { margin: .25em 0; }
   .sme-print-summary .sme-reopen::after { content: " · " attr(href); font-size: 9pt; overflow-wrap: anywhere; }
 }
+
+/* Keep scenario values readable on the fixed navy results surface in either theme. */
+.plm .plm-metrics .plm-metric b,
+.plm .plm-sme-results .sme-result strong,
+:root[data-theme=light] .plm .plm-sme-results :is(h2,h3,p) {color:#f3f8fd}
+.plm .plm-metrics .plm-metric-primary small {color:#8feaf1}
+.plm .plm-model-picker {margin:1rem 0 1.5rem;border-block:1px solid var(--m-line)}
+.plm .plm-model-picker summary,.plm .plm-more-settings summary {padding:.7rem 0;cursor:pointer;font-weight:650}
+.plm .plm-model-picker .plm-switches {margin:.3rem 0 0;border:0}
+.plm .plm-outcomes {min-width:0}
+.plm .plm-outcomes>.plm-metrics {margin:.8rem 0}
+.plm .plm-outcomes>.plm-footnote {margin:.85rem 0}
+.plm .plm-outcomes>.plm-panel {margin-top:1.2rem}
+.plm .plm-more-settings {margin-top:0;padding:.2rem 0;border-bottom:0}
+.plm .plm-metrics[hidden],.plm .plm-chart[hidden] {display:none}
+@media(min-width:761px) {
+  .plm-outcomes .plm-metrics {grid-template-columns:1fr}
+  .plm-outcomes .plm-metric,.plm-outcomes .plm-metric+.plm-metric {
+    display:flex;align-items:baseline;justify-content:space-between;gap:.8rem;padding:0;border:0;
+  }
+  .plm-outcomes .plm-metric b {font-size:clamp(1.25rem,2vw,1.85rem)}
+}
+
+#lesson-reading details {border-bottom:1px solid var(--m-line);padding:.4rem 0}
+#lesson-reading summary {cursor:pointer;font-weight:650;padding:.6rem .3rem;min-height:44px}
+#lesson-reading section {max-width:70ch;padding:.3rem .5rem 1rem}
+#lesson-reading section :is(h2,h3,p,ol) {margin:.7rem 0}
+.plm .plm-model-picker .plm-switches a[aria-current="page"] {color:var(--on-accent)}
+.plm .plm-outcomes .plot-legend {color:var(--m-muted)}
+@media(max-width:400px) {
+  .plm .plm-chart .plot-row {grid-template-columns:1fr auto;gap:.25rem .55rem}
+  .plm .plm-chart .rail {grid-column:1 / -1;grid-row:auto;order:1}
+}
+
+.plm .plm-field-error:not([hidden]) {color:var(--ink);font-weight:650}
+
+/* Teaching diagrams keep their navy surface in the light reading theme. */
+:root[data-theme=light] .plm #lessons a[aria-current="page"],
+:root[data-theme=light] .plm .plm-figure .plm-chip[aria-pressed="true"] {
+  background:var(--m-accent);
+  color:var(--on-accent);
+}
+:root[data-theme=light] .plm .plm-figure :is(.plm-chip,.plm-tool):not([aria-pressed="true"]) {
+  background:#173349;
+  color:#fff;
+}
+:root[data-theme=light] .plm .plm-figure :is(figcaption,label,output) {color:#e5f1f7}
+:root[data-theme=light] .plm .plm-figure :focus-visible {outline-color:#ffcb71}

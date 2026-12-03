@@ -1,14 +1,16 @@
 <section class="media-edition" aria-labelledby="released-heading" id="featured-recording">
   <header class="edition-intro">
-    <div class="edition-kicker"><a href="/media.html">PowerLens Media</a><span>Film &amp; podcast</span></div>
-    <h1 id="released-heading">{{TITLE}}</h1>
+    <h1>PowerLens Media</h1>
+    <p>Watch short films and listen to reporting on Nigeria’s electricity system.</p>
+    <nav class="media-formats" aria-label="Choose a format"><a href="#watch">Watch the film</a><a href="#listen">Listen to the podcast</a><a href="#transcript">Read the transcript</a></nav>
+    <h2 id="released-heading">{{TITLE}}</h2>
     <p class="edition-meta">1 December 2026 <span>·</span> {{DURATION}} <span>·</span> English with captions</p>
   </header>
   <div class="recording-layout">
-    <figure class="recording-screen">
+    <figure class="recording-screen" id="watch">
       <video class="recording-film" controls playsinline preload="none" width="960" height="540" poster="/media/metering-illustration.webp" aria-label="Watch the captioned metering film">
         <source src="{{URL}}.mp4" type="video/mp4">
-        <track kind="captions" srclang="en" label="English" src="{{URL}}.vtt">
+        <track kind="captions" srclang="en" label="English" src="{{URL}}.vtt" default>
         <a href="{{URL}}.mp4">Download the captioned film</a>
       </video>
       <figcaption>Cover illustration <span>·</span> Original PowerLens data film</figcaption>
@@ -44,7 +46,7 @@
         {{SOURCE_TABLE}}
       </section>
       <p class="edition-meta" role="status" id="chapter-status"></p>
-      <noscript><p>Use the timestamps to seek in the film or podcast.</p></noscript>
+      <noscript><p>Select a timestamp to open the audio at that point.</p></noscript>
     </div>
   </div>
 </section>

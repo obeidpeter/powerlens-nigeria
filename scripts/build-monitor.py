@@ -183,7 +183,7 @@ def citation(sid, label=None):
 
 
 def page(path, title, description, body, scripts=""):
-    doc = f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{h(title)} | PowerLens Nigeria</title><meta name="description" content="{h(description)}"><link rel="canonical" href="{ORIGIN}/{path}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/monitor.css"><script defer src="/shell.js"></script>{scripts}</head><body><noscript><nav class="pl-wrap"><a href="/">Home</a> · <a href="/tracker.html">PowerLens Monitor</a></nav></noscript><main class="pl-wrap pl-page monitor" id="content">{body}</main></body></html>'''
+    doc = f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{h(title)} | PowerLens Nigeria</title><meta name="description" content="{h(description)}"><link rel="canonical" href="{ORIGIN}/{path}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/monitor.css"><script defer src="/shell.js"></script>{scripts}</head><body><noscript><nav class="pl-wrap" aria-label="Site navigation"><a href="/">Home</a> · <a href="/tracker.html">PowerLens Monitor</a></nav></noscript><main class="pl-wrap pl-page monitor" id="content">{body}</main></body></html>'''
     (DIST / path).write_text(doc)
 
 

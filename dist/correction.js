@@ -8,6 +8,20 @@
   const params = new URL(location.href).searchParams;
   const pagePattern = /^\/(?!\/)[\w./#?=%&-]{0,319}$/;
 
+  function articlePath(value) {
+    const text = value.trim();
+    const path = text.startsWith(location.origin + '/') ? text.slice(location.origin.length) : text;
+    return pagePattern.test(path) ? path : null;
+  }
+
+  function fieldError(name, message) {
+    status.textContent = message;
+    const field = form.elements[name];
+    field.setAttribute('aria-invalid','true');
+    field.setAttribute('aria-describedby','correction-status');
+    field.focus();
+  }
+
   function sourceURL(value) {
     if (!value || value.length > 2048 || /[\s\x00-\x1f\\]/.test(value)) return false;
     try {
@@ -27,7 +41,9 @@
   if (sourceURL(source)) form.elements.source.value = source;
 
   let requestId, online = false;
-  form.addEventListener('input', () => {
+  form.addEventListener('input', event => {
+    event.target.removeAttribute?.('aria-invalid');
+    if (event.target.getAttribute?.('aria-describedby') === 'correction-status') event.target.removeAttribute('aria-describedby');
     requestId = null;
     status.replaceChildren();
     notePanel.hidden = true;
@@ -87,19 +103,29 @@
       if (location.hash === fragment) line.textContent = 'The receipt could not be checked. Keep the link and try again later.';
     }
   }
-  readJSON('/data/correction-channel.json').then(info => {
-    if (info.enabled !== true || info.canSubmit === false) {
-      document.querySelector('#channel-info').textContent = info.canSubmit === false
-        ? 'Sending requires a signed-in session. You can copy or download a draft to keep on this device.'
-        : 'Online intake is currently unavailable. Copy or download a draft to keep for later.';
-      return;
+  const retry = document.querySelector('#retry-channel');
+  async function checkChannel() {
+    if (retry) retry.hidden = true;
+    try {
+      const info = await readJSON('/data/correction-channel.json');
+      if (info.enabled !== true || info.canSubmit === false) {
+        document.querySelector('#channel-info').textContent = info.canSubmit === false
+          ? 'Sending requires a signed-in session. You can copy or download a draft to keep on this device.'
+          : 'Online intake is currently unavailable. Copy or download a draft to keep for later.';
+        return;
+      }
+      online = true; send.hidden = false; copy.classList.add('secondary');
+      document.querySelector('#channel-info').textContent = info.mode === 'interim-ai'
+        ? 'Send a correction for preliminary AI-assisted evidence review. Keep your private receipt link to see the site owner’s final decision and any amended page.'
+        : 'Submit to the editorial queue to receive a private status link. You can also copy the note or download it for an editor.';
+      document.querySelector('#review-queue').hidden = !info.reviewer;
+    } catch {
+      document.querySelector('#channel-info').textContent = 'We could not check whether online submission is available. Your draft is still here. You can copy it, download it, or try again.';
+      if (retry) retry.hidden = false;
     }
-    online = true; send.hidden = false; copy.classList.add('secondary');
-    document.querySelector('#channel-info').textContent = info.mode === 'interim-ai'
-      ? 'Send a correction for preliminary AI-assisted evidence review. Keep your private receipt link to see the site owner’s final decision and any amended page.'
-      : 'Submit to the editorial queue to receive a private status link. You can also copy the note or download it for an editor.';
-    document.querySelector('#review-queue').hidden = !info.reviewer;
-  }).catch(() => {});
+  }
+  retry?.addEventListener?.('click', checkChannel);
+  checkChannel();
   addEventListener('hashchange', checkReceipt);
   checkReceipt();
 
@@ -109,11 +135,11 @@
     item.format = 'powerlens-correction-v1';
     item.claim = item.claim.trim(); item.change = item.change.trim();
     if (!item.period.trim()) delete item.period;
-    if (!pagePattern.test(item.page)) {
-      status.textContent = 'Enter a site page path beginning with one slash.'; return;
-    }
-    if (!sourceURL(item.source)) { status.textContent = 'Enter an HTTPS source link.'; return; }
-    if (!item.claim || !item.change) { status.textContent = 'Describe the claim and correction.'; return; }
+    item.page = articlePath(item.page);
+    if (!item.page) { fieldError('page', 'Paste a link to a page on this PowerLens site, or enter its path, such as /atlas.html.'); return; }
+    if (!sourceURL(item.source)) { fieldError('source', 'Paste the full supporting source link, beginning with https://.'); return; }
+    if (!item.claim) { fieldError('claim', 'Enter the passage or number you want checked.'); return; }
+    if (!item.change) { fieldError('change', 'Describe what you think should change.'); return; }
     if (event.submitter === copy) {
       const sections = [
         'PowerLens Nigeria · Correction for editorial review',

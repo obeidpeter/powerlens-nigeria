@@ -7,13 +7,22 @@ export const pageSize = 12;
 const preferredTypes = new Set(['State profile', 'Calculator', 'Lesson', 'Commitment']);
 const filler = new Set('a an are as at can did do does for from have how i in is it me my of on our so the to what why with were was'.split(' '));
 const questions = {
+  '/learn.html?lesson=flow': ['How does electricity get to my house?', 'How does electricity reach homes?', 'how electricity gets to my home',
+    'generation transmission and distribution', 'generation versus distribution', 'generation vs distribution', 'difference between generation and distribution', 'how does the grid work?', 'understand how the grid works'],
+  '/history.html': ['historical electricity statistics','history of electricity in Nigeria','electricity history since 1999'],
+  '/media/metering-rollout.html': ['metering podcast', 'metering film'],
+  '/market-power-options.html': ['compare costs of electricity', 'compare cost of grid and generator', 'compare generator and solar power costs'],
+  '/monitor-ledger.html': ['electricity reform','reform commitments','electricity promises','track electricity reforms','government electricity projects'],
+  '/atlas-compare.html': ['compare two states', 'compare states', 'state comparison', 'compare state electricity'],
+  '/reports/blueprint-02-solutions-assessment.html': ['gas to power','gas power','gas-to-power research','gas rehabilitation','solar energy solutions','compare energy technologies'],
+  '/media.html': ['latest podcast','watch a documentary','watch a film','watch or listen','electricity films and podcasts'],
   '/learn.html?lesson=meter': [
     'Why is my electricity bill so high?', 'Why is my light bill too high?', 'Why did my bill go up?',
     'How do I check my estimated bill?', 'Why did I get fewer units?', 'How do I check my prepaid meter?'
   ],
-  '/learn.html?lesson=tariffs': ['What is Band A?', 'What is my service band?', 'Which band am I on?', 'How do I know my band?', 'How does my electricity tariff work?'],
+  '/learn.html?lesson=tariffs': ['What is Band A?', 'What is my service band?', 'Which band am I on?', 'How do I know my band?', 'How does my electricity tariff work?', 'tariff information', 'electricity tariff', 'tariff bands'],
   '/learn.html?lesson=grid': ['Why did my light go off?', 'Why is there no light?', 'Why does NEPA take light?', 'NEPA took light', 'They took light', 'Why are there power cuts?'],
-  '/learn.html?lesson=units': ['How much power does my appliance use?', 'What is a kilowatt hour?'],
+  '/learn.html?lesson=units': ['How much power does my appliance use?', 'What is a kilowatt hour?', 'MW vs kWh', 'MW and kWh', 'what is a megawatt', 'what is MW', 'what does MW mean', 'what does kWh mean', 'what does a kilowatt hour mean', 'power and energy units', 'difference between power and energy'],
   '/models.html?model=solar': ['How long until solar pays for itself?', 'solar payback'],
   '/models.html?model=sme': ['What do power cuts cost my business?', 'How much do I spend on backup power?', 'How much does it cost to run my gen?'],
   '/solar-quotes.html': ['How long will my inverter last?', 'Compare my inverter quotes']
@@ -150,7 +159,11 @@ export function prepareRecords(records, figures) {
   for (const [route,title,topic,type,aliases] of [
     [regulatorRoute,'Who regulates my electricity?','Electricity supply','Directory',['regulator lookup','complaint directory']],
     [editorialCorrection,'Suggest a correction to PowerLens','Editorial standards','Reader guide',['editorial corrections','report a mistake']],
-    [contactRoute,'Contact PowerLens','Editorial standards','Reader guide',['editorial contact']]
+    [contactRoute,'Contact PowerLens','Editorial standards','Reader guide',['editorial contact']],
+    [{url:'/data.html',detail:'Explore national figures by period. Open the chart controls to download the series.'},
+      'National electricity data','Electricity statistics','Data explorer',['historical data download','can I download historical data','download historical electricity data','national electricity statistics']],
+    [{url:'/reports/',detail:'Browse published studies, methods and files on Nigeria’s electricity sector.'},
+      'Research publications','Research','Research index',['research publications','research papers','download research']]
   ]) {
     if (!records.some(row=>row.url===route.url)) locations.push({
       url:route.url,title,description:route.detail,aliases,collection:readerCollection,topic,type,
@@ -191,6 +204,16 @@ export function findRecords(records, filters = {}) {
   const terms = meaningful.length ? meaningful : words;
   const collection = filters.collection ?? readerCollection;
   const choices = billingChoices(query,records);
+  // Preserve the order of places in a comparison question and open the matching Atlas pair.
+  let comparison = null;
+  if (/^(?:compare|comparison (?:of|between))\b/.test(query)) {
+    const states = records.filter(row=>row.type==='State profile').map(row=>{
+      const names = row.url === '/states/fct.html' ? ['abuja','fct','federal capital territory'] : [normalise(row.geography)];
+      const index = names.filter(name=>hasTerm(query,name)).map(name=>query.indexOf(name)).sort((a,b)=>a-b)[0];
+      return {index, name:row.geography, id:row.url.split('/').pop().replace('.html','')};
+    }).filter(state=>state.index!==undefined).sort((a,b)=>a.index-b.index);
+    if (states.length===2) comparison=states;
+  }
   return records.filter(row =>
     (!collection || row.collection === collection) &&
     (!filters.topic || row.topic === filters.topic) &&
@@ -199,6 +222,11 @@ export function findRecords(records, filters = {}) {
     (!filters.area || row.areas.includes(filters.area)) &&
     (!filters.type || row.type === filters.type)
   ).map(item => {
+    if (comparison && item.url==='/atlas-compare.html') {
+      const [first,second]=comparison;
+      const params=new URLSearchParams({state:first.id,peer:second.id});
+      return {item:{...item,title:'Compare '+first.name+' and '+second.name,url:item.url+'?'+params},score:600};
+    }
     const route = choices.findIndex(choice => choice.url === item.url);
     return {item, score:route < 0 ? relevance(item, query, terms) : 600 - route};
   })
@@ -269,29 +297,48 @@ function makeCard(record) {
   return card;
 }
 
+// Browsers that cannot decode gzip or receive a damaged copy use the canonical JSON.
+export async function loadCatalogue(fetchFile=fetch, Decoder=globalThis.DecompressionStream) {
+  if (typeof Decoder==='function') {
+    try {
+      const response=await fetchFile('/data/catalogue.json.gz');
+      if (response.ok && response.body) {
+        const decoded=response.body.pipeThrough(new Decoder('gzip'));
+        return await new Response(decoded).json();
+      }
+    } catch {
+      // An unsupported format, interrupted transfer or invalid JSON can use the text copy.
+    }
+  }
+  const response=await fetchFile('/data/catalogue.json');
+  if (!response.ok) throw Error('Catalogue unavailable');
+  return response.json();
+}
+
 async function mount() {
   const controls = document.getElementById('controls');
   const results = document.getElementById('results');
-  const textIndex = results.innerHTML;
+  controls.querySelector('[data-library-error]')?.remove();
+  const form = controls.querySelector('.library-form');
+  const search = form.elements.namedItem('q');
+  const reset = form.querySelector('[data-search-reset]');
+  const details = form.querySelector('.library-filters');
+  const more = details.querySelector('.pl-controls');
+  const address = new URL(location.href);
+  if (search.disabled) search.value = address.searchParams.get('q') || '';
+  search.disabled=false;
+  reset.disabled=true;
+  const waiting=event=>event.preventDefault();
+  form.addEventListener('submit',waiting);
+  results.setAttribute('aria-busy','true');
+  const loading=element('p','Loading search results…','pl-count');
+  loading.setAttribute('role','status');
+  results.replaceChildren(loading);
   try {
-    const response = await fetch('/data/catalogue.json');
-    if (!response.ok) throw Error('Catalogue unavailable');
-    const catalogue = await response.json();
+    const catalogue = await loadCatalogue();
     const records = prepareRecords(catalogue.records, catalogue.figures);
-    const address = new URL(location.href);
-    const fields = {};
-    const form = element('form','','library-form');
-    const searchRow = element('div','','library-searchrow');
-    const searchLabel = element('label','Find evidence or a tool');
-    const search = element('input');
-    search.type = 'search'; search.name = 'q'; search.placeholder = 'Try a figure, Abuja or a question about your bill';
-    search.value = address.searchParams.get('q') || '';
-    searchLabel.append(search); searchRow.append(searchLabel); fields.q = search;
-    const reset = element('button','Reset','pl-secondary');
-    reset.type = 'button'; searchRow.append(reset); form.append(searchRow);
-    const details = element('details','','library-filters'); const summary = element('summary','Filter results');
-    details.append(summary);
-    const more = element('div','','pl-controls'); details.append(more); form.append(details);
+    const fields = {q:search};
+    more.replaceChildren();
     const choices = [
       ['collection','Collection',null,[readerCollection,projectCollection,'All collections']],
       ['topic','Topic','All topics',unique(records.map(r=>r.topic))],
@@ -310,7 +357,7 @@ async function mount() {
       fields[name] = select; label.append(select); more.append(label);
     }
     if (choices.some(([name])=>address.searchParams.has(name))) details.open=true;
-    controls.replaceChildren(form);
+    reset.disabled=false;
     const status = element('p','','pl-count');
     status.setAttribute('role','status');status.tabIndex=-1;
     const routes = element('nav', '', 'library-bill-routes');
@@ -328,7 +375,14 @@ async function mount() {
       const pageCount = Math.max(1,Math.ceil(matches.length/pageSize));
       page = Math.min(page,pageCount);
       const start = (page-1)*pageSize;
-      const available = billingChoices(filters.q,records).filter(choice => matches.some(item => item.url === choice.url));
+      const browsing = !filters.q.trim() && !choices.some(([name])=>name==='collection'
+        ? fields[name].value!==readerCollection : Boolean(fields[name].value));
+      const available = browsing ? [
+        {url:'/learn.html',label:'Learn the basics',detail:'How electricity reaches a home.'},
+        {url:'/states/',label:'Find my state',detail:'State profiles and survey figures.'},
+        {url:'/tools.html',label:'Calculate a cost',detail:'Bills, generators and solar.'},
+        {url:'/reports/',label:'Browse research',detail:'Studies, sources and downloads.'}
+      ] : billingChoices(filters.q,records).filter(choice => matches.some(item => item.url === choice.url));
       routes.hidden = !available.length || page !== 1;
       function taskLink(choice) {
         const link = element('a');
@@ -383,9 +437,23 @@ async function mount() {
       fields.collection.value=readerCollection;page=1;refresh();search.focus();});
     refresh();
   } catch {
-    results.innerHTML=textIndex;
-    controls.replaceChildren(element('p','Search could not open. Browse the published catalogue below.'));
+    const retry=element('button','Try search again','pl-secondary');
+    retry.type='button';
+    retry.addEventListener('click',()=>{
+      retry.disabled=true;
+      results.setAttribute('aria-busy','true');
+      mount();
+    });
+    const message=element('div');
+    message.dataset.libraryError='';
+    const explanation=element('p','Search could not load. Browse the catalogue below or try again.');
+    explanation.setAttribute('role','status');
+    message.append(explanation,retry);
+    form.after(message);
+    results.replaceChildren();
+    controls.querySelector('.library-index').open=true;
   } finally {
+    form.removeEventListener('submit',waiting);
     results.setAttribute('aria-busy','false');
   }
 }

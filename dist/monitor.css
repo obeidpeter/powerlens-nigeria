@@ -64,7 +64,7 @@
 .trail-stage-title { color: var(--ink); font: 700 clamp(1.72rem, 2.65vw, 3rem)/1.05 var(--display); letter-spacing: -.012em; }
 .trail-choice[aria-selected="true"] .trail-stage-title { color: var(--accent); }
 .trail-subtitle { margin-top: .35rem; font-size: 1rem; color: var(--muted); }
-.trail-choice[data-stage="site"] .trail-subtitle { border: 1px solid #d19b58; border-radius: .25rem; padding: .15rem .5rem; color: #ffca84; font-size: .875rem; font-weight: 650; }
+.trail-choice[data-stage="site"] .trail-subtitle { border: 1px solid var(--orange); border-radius: .25rem; padding: .15rem .5rem; color: var(--orange); font-size: .875rem; font-weight: 650; }
 .trail-card { overflow: hidden; border: 1px solid #3c596d; background: linear-gradient(135deg, #102637, var(--surface)); border-radius: .53rem; }
 .trail-image { position: relative; margin: 0; }
 .trail-image img { width: 100%; height: auto; display: block; aspect-ratio: 2.5; object-fit: cover; }
@@ -105,3 +105,7 @@
 .mon-record[hidden],.mon-share[hidden],.mon-share [hidden],#ledger-outside[hidden]{display:none!important}
 .mon-gap {font-size:.95rem}
 @media print{.mon-share,.mon-filter-actions,.mon-example{display:none!important}}
+
+#ledger-more {flex-basis:100%;min-width:0;}
+#ledger-more summary {cursor:pointer;font-weight:650;min-height:2.75rem;align-content:center;}
+.mon-filter-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:.45rem 0 1rem;}

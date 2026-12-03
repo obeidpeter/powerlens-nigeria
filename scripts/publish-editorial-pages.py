@@ -35,7 +35,7 @@ def reading_lists():
     body='<h2>Start with a reader question</h2><ul>'+''.join('<li>'+anchor(t,u)+'</li>' for t,u in [
       ('Why do the lights go out?','/investigation.html'),('Bills fell. Cash collections rose.','/intelligence/2026-q2.html'),
       ('Which mini-grid grant reached Bayelsa?','/bayelsa-grant.html'),('What changed in the official figures?','/figure-revisions.html'),
-      ('Zungeru across three presidencies','/history/zungeru.html'),('Six Months After the Ribbon','/after-the-ribbon.html')])+'</ul>'
+      ('Zungeru across three presidencies','/history/zungeru.html'),('Six Months After the Ribbon','/after-the-ribbon.html'),('Which electricity reforms worked in other countries?','/cases.html')])+'</ul>'
     for group in dict.fromkeys(x['topic'] for x in front):
         body+='<h2>'+escape(group)+'</h2>'+list_entries([x for x in front if x['topic']==group])
     write_page('reports/index.html','Research','Read the documents, data and methods behind Nigeria’s electricity system.',body,False)

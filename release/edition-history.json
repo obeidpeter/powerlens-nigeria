@@ -2,10 +2,45 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 24,
+      "sourceRevisionDate": "2026-12-03",
+      "sourceRevisionAt": "2026-12-03T12:06:59Z",
+      "summary": "Find lessons, tools and media from the main menu. Compare state access without opening a map, change the most important calculator inputs first, and search the site using everyday questions.",
+      "evidenceFiles": [
+        "dist/library.mjs",
+        "dist/atlas-navigation.js",
+        "dist/models-ui.mjs",
+        "dist/media/metering-rollout.html",
+        "scripts/build-reader-edition.py"
+      ],
+      "readerChanges": [
+        [
+          "Find a lesson or a tool",
+          "/library.html",
+          "Search common electricity questions and jump to lessons, comparisons or tools."
+        ],
+        [
+          "Compare states without opening the map",
+          "/atlas-compare.html",
+          "Choose two places to see the survey figures, their year and any coverage limit."
+        ],
+        [
+          "Work out your power costs",
+          "/models.html?model=household",
+          "Start with four inputs. Open additional assumptions to change equipment and running costs."
+        ],
+        [
+          "Watch or listen to an episode",
+          "/media.html",
+          "Choose the film, audio or transcript."
+        ]
+      ]
+    },
+    {
       "edition": 23,
       "sourceRevisionDate": "2026-12-03",
       "sourceRevisionAt": "2026-12-03T11:10:33Z",
-      "commit": "7849ec8111d4e151e807139bf1ec43be91ff6ddb",
+      "commit": "0a7c8bec36afb48ee2269d6d4f32f255ce7c9dd1",
       "summary": "The Atlas now gives the local guide, national map, state comparison and profile directory distinct places in its navigation. Both comparison profile buttons are readable in light and dark themes. The prepaid receipt link names the task directly.",
       "evidenceFiles": [
         "dist/index.html",
