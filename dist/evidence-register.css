@@ -63,3 +63,16 @@
   .register-feature-citation {width:100%}
   .register-sheet dl {margin:1.2rem 0 0}
 }
+
+.register-search-entry {margin-bottom:clamp(1.5rem,3vw,2.6rem)}
+.register-search-entry #register-text-entry {display:inline-flex;align-items:center;min-height:44px}
+.register-search-entry #filters {display:block;max-width:52rem}
+.register-query {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:.65rem}
+.register-query label:first-child {grid-column:auto}
+.register-query input {width:100%}
+#register-search-label {font-size:1.08rem}
+.register-search-entry summary {width:fit-content;min-height:44px;padding:.65rem 0;cursor:pointer;color:var(--forest);font-weight:650}
+.register-options-fields {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) auto;gap:.75rem;align-items:end}
+.register-options-fields label:first-child {grid-column:auto}
+.register-options-fields select {width:100%}
+@media(max-width:40rem){.register-options-fields {grid-template-columns:minmax(0,1fr)}}

@@ -89,6 +89,7 @@ test('reader questions, supplier aliases and common spelling errors open existin
     ['how many hours can I run my genrator','/service-window.html'],
     ['how can I tell if my units are short','/receipt-check.html'],
     ['electricty reciept','/receipt-check.html'],
+    ['check my Nasarawa electricity receipt','/receipt-check.html'],
     ['PHEDC','/distributors/port-harcourt.html'],['JEDC complaint','/distributors/jos.html'],
     ['Ikeja complaint','/distributors/ikeja.html'],
     ['Federal Capital Territory complaint','/states/fct.html'],

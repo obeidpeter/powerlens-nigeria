@@ -1,3 +1,5 @@
+import directory from './data/complaint-routes.mjs';
+
 // Approved end-user prices per kWh. Only extend coverage after reading the
 // applicable non-maximum-demand rows and their printed period in the NERC order.
 export const julyNonMdRates = Object.freeze({ A:209.50, B:63.35, C:51.79, D:33.95, E:33.95 });
@@ -42,8 +44,17 @@ export function tariffReference(date) {
   return order ? {...order,rates:order.rates ?? julyNonMdRates,verified:'2026-12-03',reviewer:'PowerLens AI source review'} : null;
 }
 
+// The December, January, May and September retail tables name FCT and Nasarawa.
+export function supportsReceiptOrder(state,supplier) {
+  return (state==='fct' || state==='nasarawa') && supplier==='abuja';
+}
+
+export function receiptTariffReference(date,state,supplier) {
+  return supportsReceiptOrder(state,supplier) ? tariffReference(date) : null;
+}
+
 export const example = Object.freeze({
-  mode:'order', date:'2025-07-15', band:'A', paid:'10000.00', units:'40.00',
+  state:'fct', supplier:'abuja', mode:'order', date:'2025-07-15', band:'A', paid:'10000.00', units:'40.00',
   vat:'628.50', recovery:'991.50', other:'0.00', complete:'yes', tax:'separate', rate:''
 });
 
@@ -70,7 +81,10 @@ function isDate(value) {
 }
 
 export function checkReceipt(input) {
-  const {mode, date = '', band, tax, complete} = input;
+  const {state,supplier='',mode,date='',band,tax,complete} = input;
+  if (!Object.hasOwn(directory.states,state)) throw new Error('Choose the state or FCT where the meter is installed.');
+  const place=directory.states[state];
+  if (supplier && supplier!=='other' && !place.suppliers.includes(supplier)) throw new Error('Choose the supplier printed on the receipt for this location.');
   if (!['order','manual','unknown'].includes(mode) || !['yes','unknown'].includes(complete)) {
     throw new Error('Choose how to check the rate and whether all deductions are known.');
   }
@@ -82,19 +96,19 @@ export function checkReceipt(input) {
   if (mode === 'order') {
     if (!isDate(date)) throw new Error('Enter the purchase date to look up the matching order.');
     if (!Object.hasOwn(julyNonMdRates,band)) throw new Error('Select the non-maximum-demand band shown on the receipt.');
-    reference = tariffReference(date);
+    reference = receiptTariffReference(date,state,supplier);
     if (reference) {
       rate = reference.rates[band];
       basis = rate === null ? 'The published historical tables disagree for Band '+band+' in this month'
         : reference.label + ', Band ' + band + ' non-MD';
     } else {
-      basis = 'No verified AEDC non-MD rate in this checker for the purchase date';
+      basis = 'No verified rate in this checker for this location, supplier and purchase date';
     }
   } else if (mode === 'manual') {
     rate = numeric(input.rate,'the rate in naira per kWh',6);
     if (!rate) throw new Error('Enter a positive unit rate or choose “I do not know the rate”.');
     if (!['included','separate'].includes(tax)) throw new Error('Choose how the stated unit rate treats VAT.');
-    basis = 'Rate entered from the receipt or confirmed by AEDC';
+    basis = 'Rate entered from the receipt or confirmed by the supplier';
   }
   const vat = numeric(input.vat,'VAT',2,true);
   const recovery = numeric(input.recovery,'the recovery amount',2,true);
@@ -115,6 +129,7 @@ export function checkReceipt(input) {
     : !deductionsKnown ? 'partial'
     : Math.abs(gap) <= tolerance + 1e-7 ? 'aligned' : 'difference';
   return {
+    state, place:place.name, supplier, supplierName:directory.suppliers[supplier]?.label || '',
     date, mode, band, rate, basis, reference, paid, units, vat, recovery, other, taxIncluded,
     deductible:deductible/100, remainder, charged, gap, tolerance, status,
     complete:deductionsKnown, expected:rate===null?null:remainder/rate,
@@ -125,19 +140,19 @@ export function checkReceipt(input) {
 export function receiptVerdict(r) {
   if (r.status === 'unknown' && r.reference) return 'Cannot check the units at an approved rate. The published tables disagree for Band '+r.band+' in this month. Use the price printed on your receipt or ask AEDC to confirm it.';
   if (r.status === 'unknown') return r.mode === 'order'
-    ? 'Cannot check the units. The AEDC tariff table for this purchase date has not been verified here. Use the price printed on your receipt or ask AEDC to confirm it.'
+    ? 'Cannot check the units. This location, supplier and date have no verified tariff here. Use the price printed on your receipt or ask your supplier to confirm it.'
     : 'Cannot check the units until you confirm the unit rate for this purchase.';
   if (r.status === 'partial') return 'Cannot check the units until all deductions, including any separately charged VAT, are accounted for.';
   const basis = r.mode === 'order' ? 'the approved AEDC rate' : 'the rate you entered';
   if (r.status === 'aligned') return 'Units match '+basis+' within the precision printed on the receipt.';
   const difference = kwh(Math.abs(r.expected-r.units));
   return r.gap > 0 ? 'The credited units fall short by '+difference+' using '+basis+'.'
-    : 'The receipt credits '+difference+' more than the amount would buy using '+basis+'. Ask AEDC to explain the difference.';
+    : 'The receipt credits '+difference+' more than the amount would buy using '+basis+'. Ask your supplier to explain the difference.';
 }
 
 export function shareReceiptVerdict(r, origin, exampleLabel='') {
   const page = new URL('/receipt-check.html', origin);
-  return (exampleLabel ? exampleLabel+' ' : '')+'PowerLens Abuja receipt check. '+receiptVerdict(r)+' '+page.href;
+  return (exampleLabel ? exampleLabel+' ' : '')+'PowerLens receipt check · '+r.place+'. '+receiptVerdict(r)+' '+page.href;
 }
 
 const deductionFields = [
@@ -152,7 +167,7 @@ export function receiptGuidance(r) {
     if (r.mode==='order' && r.reference) {
       items.push('The historical orders give conflicting Band '+r.band+' rates for this month. Ask AEDC for the rate and VAT treatment that applied on '+r.date+'.');
     } else if (r.mode==='order') {
-      items.push('This checker has no verified Band '+r.band+' table for '+r.date+'. Look for the unit rate on that receipt or ask AEDC to confirm it for the purchase date.');
+      items.push('This checker has no verified Band '+r.band+' table for '+r.date+' for this location and supplier. Look for the unit rate on that receipt or ask the supplier to confirm it.');
     } else {
       items.push('Look for the price per kWh and whether it includes VAT. A price inferred from the remaining payment cannot establish an approved tariff.');
     }
@@ -172,7 +187,8 @@ export function receiptGuidance(r) {
 
 export function providerQuestion(r) {
   const when = r.date ? ' on '+r.date : '';
-  const lines = ['I paid '+naira(r.paid)+when+' for an AEDC prepaid purchase in Abuja and received '+kwh(r.units)+'.'];
+  const provider=r.supplierName ? ' from '+r.supplierName : '';
+  const lines = ['I paid '+naira(r.paid)+when+' for a prepaid purchase'+provider+' in '+r.place+' and received '+kwh(r.units)+'.'];
   const deductions = deductionFields.filter(f=>!(f.key==='vat' && r.taxIncluded && r.vat===null)).map(f=>[f.label,r[f.key]]);
   const known = deductions.filter(([,value]) => value !== null);
   const missing = deductions.filter(([,value]) => value === null);

@@ -41,8 +41,6 @@ def reader_panel(state):
     supplier = '<p>' + operator_links(state) + '</p><p>Match the supplier or subsidiary to the name printed on your bill.</p>'
     regulator = ('<p><strong>' + escape(row['name']) + '</strong></p><p>' + escape(date_label(row))
                  + '. ' + link('Jurisdiction source', row['source']) + '</p>')
-    if key == 'ogun':
-        regulator += '<p>NERC reported on 1 December that constitution of the commission was still pending. ' + link('NERC update', SOURCES['december']) + '</p>'
     procedure = SOURCES['federal_complaints'] if row['name'] == FEDERAL or key == 'akwa-ibom' else SOURCES['state_complaints']
     complaint = (complaint_route(state, row) + '<p>' + link('Prepare a complaint record', '/complaint-record.html')
                  + ' · ' + link('Official complaint procedure', procedure) + '</p>')

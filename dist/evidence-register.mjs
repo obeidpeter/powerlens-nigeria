@@ -300,6 +300,8 @@ async function start() {
     return cache.get(id);
   }
   const rows = await loadRows(current);
+  document.getElementById('register-search-label').textContent = 'Search the ' + rows.length.toLocaleString('en-NG') + ' records';
+  document.getElementById('register-options').open = Boolean(selection.product || (selection.edition && current!==manifest.edition));
   const revisions=manifest.revisions || manifest.editions.map((id,index)=>({id,number:index+1,recorded:''}));
   const revision=revisions.find(r=>r.id===current);
   filters.edition.replaceChildren(...[...revisions].reverse().map(r=>new Option(revisionLabel(r)+(r.id===manifest.edition?' (current)':''),r.id)));
@@ -346,7 +348,12 @@ async function start() {
     }
     page=1; render();
   }
-  filters.addEventListener('submit',e=>{e.preventDefault();refilter()});
+  filters.addEventListener('submit',event=>{
+    event.preventDefault();
+    refilter();
+    total.focus();
+    total.scrollIntoView({block:'start'});
+  });
   filters.q.addEventListener('input',refilter);
   filters.product.addEventListener('change',refilter);
   filters.edition.addEventListener('change',()=>{
@@ -361,8 +368,9 @@ async function start() {
     if (!step) return;
     page+=step; render(); total.tabIndex=-1; total.focus();
   });
-  filters.hidden=false;
   render();
+  filters.hidden=false;
+  document.getElementById('register-text-entry').hidden=true;
 }
 if (typeof document !== 'undefined') start().catch(()=>{
   document.querySelector('#result-count').textContent='The register could not load. Download the CSV to read the records.';

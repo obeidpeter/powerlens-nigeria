@@ -18,6 +18,7 @@ for (const command of [
   ['scripts/recording_page.py'],
   ['scripts/publish-editorial-pages.py'],
   ['scripts/build-reader-edition.py'],
+  ['scripts/feature-share-cards.py'],
   ['scripts/build-reading-pages.py'],
   ['scripts/build-reader-sitemap.py']
 ]) {

@@ -6,7 +6,26 @@
 <link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/service-window.html">
 <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/feature-edition.css"><link rel="stylesheet" href="/service-window.css">
 <script defer src="/shell.js"></script><script type="module" src="/service-window-ui.mjs"></script>
-<link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script></head><body class="grid-after-dark-feature"><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/">Home</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/">Home</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav></details></div></div></header><!--/reader-nav-->
+<link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script>
+<!--feature-share-->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="PowerLens Nigeria">
+<meta property="og:title" content="Power for my shop | PowerLens Solutions Lab">
+<meta property="og:description" content="Choose your hours and equipment, then compare the service gaps and daily cost of grid, petrol, diesel and solar with storage.">
+<meta property="og:url" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/service-window.html">
+<meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/service-window.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="PowerLens Nigeria · Shop Shift Planner. Illustration of sewing equipment, an iron and lights in a tailoring workshop.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power for my shop | PowerLens Solutions Lab">
+<meta name="twitter:description" content="Choose your hours and equipment, then compare the service gaps and daily cost of grid, petrol, diesel and solar with storage.">
+<meta name="twitter:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/service-window.jpg">
+<meta name="twitter:image:alt" content="PowerLens Nigeria · Shop Shift Planner. Illustration of sewing equipment, an iron and lights in a tailoring workshop.">
+<!--/feature-share-->
+</head><body class="grid-after-dark-feature"><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/">Home</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/">Home</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav></details></div></div></header><!--/reader-nav-->
 <main id="content" class="pl-wrap pl-page window-planner">
 
 <header class="window-head">
@@ -61,9 +80,9 @@
 <label>Continuous generator output (kW, optional) <input data-fuel="kw" type="number" min="0.01" max="1000" step="any" inputmode="decimal"></label></form>
 <p data-fuel="result" role="status">Enter your fuel figures to calculate the cost.</p>
 <p>Fuel for an already-owned generator. The estimate excludes repairs and purchase costs. Fuel spending appears beside the other options in the shift comparison. The running rating checks sustained load only. Motor starting surges need a separate check.</p>
-<p class="petrol-actions"><a data-fuel="share" target="_blank" rel="noopener" hidden>Share result on WhatsApp</a> <button type="button" data-fuel="print">Print results</button> <a data-fuel="sale" hidden>Use this fuel cost per sale</a> <a href="/solar-quotes.html">Check an alternative solar quote</a></p>
+<p class="petrol-actions"><a data-fuel="share" target="_blank" rel="noopener" hidden>Share result on WhatsApp</a> <button type="button" data-fuel="print">Print results</button> <a data-fuel="sale" hidden>Use this fuel cost per sale</a></p>
 </section></div>
-<p><a id="window-quotes" href="/solar-quotes.html">Compare two solar quotes for this shift</a></p>
+<p><a id="window-quotes">Compare solar quotes for this shift</a></p>
 <p id="window-outcome"></p><p class="petrol-actions"><a id="window-share" target="_blank" rel="noopener">Share shift results on WhatsApp</a> <button type="button" id="window-print">Print results</button></p>
 <details class="window-table"><summary>Inspect each hour</summary>
 <div class="window-scroll" tabindex="0" role="region" aria-label="Hourly service comparison"><table><caption>Energy available to your equipment in each requested hour (kWh)</caption><thead><tr><th scope="col">Hour starting</th><th scope="col">Required</th><th scope="col">Grid</th><th scope="col">Diesel</th><th scope="col">Solar + storage</th><th scope="col">Owned petrol</th></tr></thead><tbody id="window-rows"></tbody></table></div>

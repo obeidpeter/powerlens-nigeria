@@ -1,11 +1,37 @@
-import {checkReceipt, example, tariffReference, kwh, naira, price, providerQuestion, receiptGuidance, receiptVerdict, shareReceiptVerdict} from './receipt-check-model.mjs';
+import {checkReceipt, example, receiptTariffReference, supportsReceiptOrder, kwh, naira, price, providerQuestion, receiptGuidance, receiptVerdict, shareReceiptVerdict} from './receipt-check-model.mjs';
+
+import directory from './data/complaint-routes.mjs';
 
 const el = id => document.getElementById('receipt-'+id);
 const form = el('form');
 let exampleState = '';
 let latestResult = null;
 
+for (const [slug,place] of Object.entries(directory.states)) {
+  form.elements.state.add(new Option(place.name,slug));
+}
+let supplierState;
+function setSupplierChoices(state,selected='') {
+  const place=directory.states[state];
+  const select=form.elements.supplier;
+  select.replaceChildren(new Option(place ? 'Choose supplier if known' : 'Choose the meter location first',''));
+  select.disabled=!place;
+  if (place) {
+    for (const slug of place.suppliers) {
+      select.add(new Option(slug==='abuja' ? 'Abuja Electricity Distribution Plc (AEDC)' : directory.suppliers[slug].label,slug));
+    }
+    select.add(new Option('Another supplier on my receipt','other'));
+  }
+  select.value=selected;
+  supplierState=state;
+}
 function updateMode() {
+  const state=form.elements.state.value;
+  if (state!==supplierState) setSupplierChoices(state);
+  const supplier=form.elements.supplier.value;
+  const eligible=supportsReceiptOrder(state,supplier);
+  el('order-option').disabled=!eligible;
+  if (!eligible && form.elements.mode.value==='order') form.elements.mode.value='unknown';
   const mode = form.elements.mode.value;
   for (const [section,field,visible] of [
     ['order','band',mode==='order'], ['manual','rate',mode==='manual'], ['tax','tax',mode==='manual']
@@ -16,7 +42,7 @@ function updateMode() {
   }
   form.elements.date.required = mode==='order';
   const band = form.elements.band.value;
-  const reference = tariffReference(form.elements.date.value);
+  const reference = receiptTariffReference(form.elements.date.value,state,supplier);
   let help = 'The date is optional when the rate is unknown. Enter the exact number of decimal places printed for the units.';
   if (mode === 'manual') {
     help = 'Use a price confirmed for the date and class of this purchase. If its VAT treatment is unclear, choose “I do not know the rate”.';
@@ -27,6 +53,12 @@ function updateMode() {
     } else if (reference && band) {
       help = reference.label+' gives '+price(reference.rates[band])+' for Band '+band+' non-MD.';
     }
+  }
+  if (!eligible) {
+    const scope = !state || !supplier
+      ? 'Select AEDC in the FCT or Nasarawa to look up a published rate.'
+      : 'This location and supplier have no tariff table in the checker. Choose your confirmed price or continue without a rate.';
+    help = scope + ' ' + help;
   }
   el('rate-help').textContent = help;
 }
@@ -57,6 +89,7 @@ function row(label,value) {
 function render(r) {
   const recorded = amount => amount === null ? 'Not identified' : naira(amount);
   const rows = [
+    row('Meter location',r.place), row('Supplier',r.supplierName || (r.supplier==='other' ? 'Another supplier on the receipt' : 'Not identified')),
     row('Payment',naira(r.paid)),
     row(r.taxIncluded?'VAT already in unit rate':'VAT entered separately',recorded(r.vat)),
     row('Recovery entered',recorded(r.recovery)),
@@ -95,6 +128,8 @@ function render(r) {
   el('guidance').hidden=guidance.length===0;
   el('rate-actions').hidden=r.rate!==null || r.mode!=='order';
   el('lines').replaceChildren(...rows);
+  el('route').href='/regulators.html#'+r.state;
+  el('route').textContent=r.place+' complaint and regulator route';
   el('question').textContent=(exampleState?exampleState+' ':'')+providerQuestion(r);
   el('empty').hidden=true;
   el('values').hidden=false;
@@ -116,14 +151,17 @@ function run() {
   }
 }
 
-form.addEventListener('input',() => {
+function changed() {
   if (exampleState) exampleState='Edited fictional receipt.';
   clearResult('Check the receipt to update this breakdown.');
   updateMode();
-});
+}
+form.addEventListener('input',changed);
+form.addEventListener('change',changed);
 form.addEventListener('submit',event => { event.preventDefault(); run(); });
 function useExample() {
   form.reset();
+  setSupplierChoices(example.state,example.supplier);
   for (const [key,value] of Object.entries(example)) form.elements[key].value=value;
   updateMode();
   exampleState='Fictional worked receipt.';
@@ -151,7 +189,7 @@ el('start').addEventListener('click',event => {
   if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
   el('checker').scrollIntoView({block:'start'});
-  form.elements.paid.focus({preventScroll:true});
+  form.elements.state.focus({preventScroll:true});
 });
 function changeRateMode(mode) {
   form.elements.mode.value=mode;
@@ -171,7 +209,7 @@ el('complaint').addEventListener('click',event=>{
   const question=el('question').textContent.trim();
   if (!question) return;
   try {
-    sessionStorage.setItem('powerlens.complaint-draft.v1',JSON.stringify({question,state:'fct',supplier:'abuja'}));
+    sessionStorage.setItem('powerlens.complaint-draft.v1',JSON.stringify({question,state:latestResult.state,supplier:latestResult.supplier}));
   } catch {
     // The ordinary link still opens the blank local complaint record.
   }
@@ -196,7 +234,7 @@ el('copy').addEventListener('click',async () => {
 el('download').addEventListener('click',() => {
   const text=el('question').textContent;
   const link=document.createElement('a'), url=URL.createObjectURL(new Blob([text+'\n'], {type:'text/plain;charset=utf-8'}));
-  link.href=url;link.download='PowerLens-AEDC-receipt-question.txt';
+  link.href=url;link.download='PowerLens-receipt-question.txt';
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   el('share-status').textContent='Question prepared for download.';
 });

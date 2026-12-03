@@ -54,7 +54,13 @@ test('temporary receipt draft is consumed once, including when it is malformed; 
   assert.ok(!Object.hasOwn(draft,'token'));
   assert.equal(takeReceiptDraft(store),null);
   assert.equal(store.getItem(savedKey),saved);
-  for (const raw of ['{',JSON.stringify({question:'wrong location',state:'lagos',supplier:'eko'})]) {
+  for (const [state,supplier] of [['nasarawa','abuja'],['lagos','eko'],['ogun',''],['bayelsa','other']]) {
+    store.setItem(draftKey,JSON.stringify({state,supplier,question:'Please check these units.'}));
+    const received=takeReceiptDraft(store);
+    assert.equal(received.state,state);
+    assert.equal(received.supplier,supplier);
+  }
+  for (const raw of ['{',JSON.stringify({question:'wrong supplier for location',state:'lagos',supplier:'abuja'})]) {
     store.setItem(draftKey,raw);
     assert.equal(takeReceiptDraft(store),null);
     assert.equal(store.getItem(draftKey),null);
@@ -89,5 +95,17 @@ test('directory, distributor profiles and all state profiles link to the printab
   for (const file of ['regulators.html','distributors/abuja.html',...Object.keys(directory.states).map(s=>'states/'+s+'.html')]) {
     const html = readFileSync(new URL('../dist/'+file,import.meta.url),'utf8');
     assert.ok(html.includes('href="/complaint-record.html"'),file);
+  }
+});
+
+test('Ogun printed complaint records give the state order and the later federal statement',()=>{
+  const record = {...blankRecord(),state:'ogun',supplier:'ibadan'};
+  const print = recordText(record,'2026-12-03');
+  assert.match(print,/Report the issue to Ibadan DisCo customer care/);
+  assert.match(print,/2 November 2026/);
+  assert.match(print,/1 December 2026/);
+  for (const {text,url} of directory.states.ogun.complaint_evidence) {
+    assert.ok(print.includes(text));
+    assert.ok(print.includes(url));
   }
 });

@@ -38,6 +38,33 @@ test('dated NERC orders support A–D through September but Band E depends on th
   assert.equal(august.rate,null);
 });
 
+test('approved tariffs are restricted to the selected supplier, meter location and purchase date',()=>{
+  for (const state of ['fct','nasarawa']) {
+    for (const date of ['2025-07-15','2025-12-31','2026-01-10','2026-05-01','2026-09-30']) {
+      const r=check({state,date});
+      assert.equal(r.status,'aligned');
+      assert.equal(r.state,state);
+      assert.ok(r.reference.source);
+      assert.ok(providerQuestion(r).includes(r.place));
+    }
+  }
+  for (const [state,supplier] of [['kogi','abuja'],['niger','abuja'],['nasarawa','other'],['fct',''],['lagos','eko']]) {
+    const r=check({state,supplier});
+    assert.equal(r.rate,null);
+    assert.equal(r.reference,null);
+    assert.equal(r.status,'unknown');
+    if (state==='lagos') assert.doesNotMatch(providerQuestion(r),/AEDC|Abuja/);
+  }
+  const manual=check({state:'lagos',supplier:'ikeja',mode:'manual',rate:'209.50',tax:'separate'});
+  assert.equal(manual.status,'aligned');
+  assert.match(providerQuestion(manual),/Ikeja Electric in Lagos/);
+  assert.match(shareReceiptVerdict(manual,'https://powerlens.example'),/Lagos/);
+  assert.doesNotMatch(shareReceiptVerdict(manual,'https://powerlens.example'),/Abuja|approved/);
+  assert.throws(()=>check({state:''}),/meter is installed/);
+  assert.throws(()=>check({state:'constructor'}),/meter is installed/);
+  assert.throws(()=>check({state:'lagos',supplier:'abuja'}),/supplier/);
+});
+
 test('a later receipt can be checked at its entered price without claiming an approved tariff',()=>{
   const result=check({mode:'manual',date:'2026-12-03',rate:'209.50',tax:'separate'});
   assert.equal(result.status,'aligned');
@@ -147,7 +174,11 @@ test('receipt lines expose their notes with ordinary links, select one at a time
   ids.get('receipt-demo').querySelectorAll=()=>lines;
   const form=ids.get('receipt-form');
   form.reset=()=>{};
-  form.elements={mode:{value:'unknown'},band:{value:''},rate:{value:''},tax:{value:''},date:{value:''},paid:{focus:()=>{focused=true}}};
+  form.elements={mode:{value:'unknown'},band:{value:''},rate:{value:''},tax:{value:''},date:{value:''},
+    state:{value:'',add(){},focus(){focused=true}},supplier:{value:'',replaceChildren(){},add(){}}};
+  const oldOption=globalThis.Option;
+  globalThis.Option=class {constructor(label,value){this.text=label;this.value=value;}};
+  t.after(()=>{if(oldOption===undefined)delete globalThis.Option;else globalThis.Option=oldOption;});
   ids.get('receipt-checker').scrollIntoView=()=>{scrolled=true};
   const originalDocument=Object.getOwnPropertyDescriptor(globalThis,'document');
   const originalLocation=Object.getOwnPropertyDescriptor(globalThis,'location');

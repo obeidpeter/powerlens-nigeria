@@ -91,3 +91,15 @@ test('the feature shows original sources, exact amounts and the citation for the
   const empty=featureMarkup(undefined,first,second,{});
   assert.doesNotMatch(empty,/Copy citation|register-sheets|Series 2/);
 });
+
+test('register search and script-free browsing appear before the featured comparison', async () => {
+  const page = await readFile(new URL('evidence-register.html', root), 'utf8');
+  const featureStart = page.indexOf('<section id="register-feature"');
+  assert.ok(featureStart > 0);
+  const opening = page.slice(0, featureStart);
+  assert.ok(opening.includes('Search the ' + manifest.records + ' records'));
+  assert.match(opening, /<a[^>]+href="#register-browse"[^>]*>Browse the [\d,]+ source records<\/a>/);
+  assert.match(opening, /<form id="filters"[^>]+role="search"/);
+  assert.equal(page.match(/<input[^>]+type="search"[^>]+name="q"/g)?.length, 1);
+  assert.match(opening, /<button[^>]+type="submit">Search<\/button>/);
+});

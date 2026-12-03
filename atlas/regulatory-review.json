@@ -24,7 +24,24 @@
     "lagos": {"name": "Lagos State Electricity Regulatory Commission", "email": "info@laserc.com.ng", "order": "https://nerc.gov.ng/wp-content/uploads/2024/12/Transition-Order-for-Ikeja-Electric_18122024154325.pdf"},
     "nasarawa": {"name": "Nasarawa State Electricity Regulatory Commission", "contact": "https://www.naserc.na.gov.ng/", "contact_note": "NERC lists the office opposite the Federal Secretariat on Jos Road, Lafia.", "order": "https://nerc.gov.ng/resources/transfer-of-regulatory-oversight-to-nasarawa-state-electricity-regulatory-commission/"},
     "niger": {"name": "Niger State Electricity Regulatory Commission", "email": "info@nserc.ni.gov.ng", "order": "https://nerc.gov.ng/resources/transfer-of-regulatory-oversight-from-nerc-to-nserc-ibedc/"},
-    "ogun": {"name": "Ogun State Electricity Regulatory Commission", "email": "ccu@ogserc.org.ng", "contact": "https://ogserc.org.ng/consumer-complaint", "order": "https://nerc.gov.ng/resources/transfer-of-regulatory-oversight-from-nerc-to-ogerc-ie/"},
+    "ogun": {
+      "name": "Ogun State Electricity Regulatory Commission",
+      "email": "ccu@ogserc.org.ng",
+      "contact": "https://ogserc.org.ng/consumer-complaint",
+      "order": "https://nerc.gov.ng/resources/transfer-of-regulatory-oversight-from-nerc-to-ogerc-ie/",
+      "complaint_evidence": [
+        {
+          "text": "Ogun’s electricity commission (OGSERC) began operations under an order effective 2 November 2026. Section 9 allows you to refer a complaint to OGSERC if you are dissatisfied with the supplier’s response or the applicable response deadline passes.",
+          "label": "OGSERC commencement order, sections 2 and 9",
+          "url": "https://ogserc.org.ng/regulatory-instruments/orders-and-directives/ogserc-ord-2026-001"
+        },
+        {
+          "text": "On 1 December 2026, NERC reported that Ogun had yet to join the Forum of Nigerian Electricity Regulators because formal constitution of the commission was pending.",
+          "label": "NERC stakeholder meeting report, 1 December 2026",
+          "url": "https://nerc.gov.ng/media/nerc-holds-q4-2026-nesi-stakeholders-meeting/"
+        }
+      ]
+    },
     "ondo": {"name": "Ondo State Electricity Regulatory Bureau", "email": "ondoserb@gmail.com", "order": "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report.pdf#page=78"},
     "oyo": {"name": "Oyo State Electricity Regulatory Commission", "contact": "https://oyserc.oyostate.gov.ng/contact-us/", "order": "https://nerc.gov.ng/resources/oyo-state-transfer-of-regulatory-oversight/"},
     "plateau": {"name": "Plateau State Electricity Regulatory Commission", "contact_note": "NERC lists the office at the former Tati Hotel, Gada Biu, Jos. Its entry gives no phone or email.", "order": "https://nerc.gov.ng/wp-content/uploads/2025/03/Transfer-Order-PSERC.pdf"}

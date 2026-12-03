@@ -58,9 +58,9 @@ export function takeReceiptDraft(storage) {
   storage.removeItem(draftKey);
   try {
     const draft = JSON.parse(raw);
-    if (draft?.state !== 'fct' || draft.supplier !== 'abuja') return null;
+    if (!draft || !Object.hasOwn(directory.states,draft.state)) return null;
     const question = text(draft.question,2500);
-    return question ? {...blankRecord(), state:'fct',supplier:'abuja',issue:'prepaid',question} : null;
+    return question ? checkRecord({...blankRecord(),state:draft.state,supplier:draft.supplier,issue:'prepaid',question}) : null;
   } catch {
     return null;
   }
@@ -95,6 +95,10 @@ export function complaintRoute(record) {
   if (!place.contact && !place.email && !place.phone) links.push(['NERC state regulator directory',directory.directory]);
   links.push(['Jurisdiction source',place.source]);
   const contacts = [place.status,place.phone ? 'Regulator phone: ' + place.phone : '',place.note].filter(Boolean);
+  for (const note of place.complaint_evidence || []) {
+    contacts.push(note.text);
+    links.push([note.label, note.url]);
+  }
   return {first,next,contacts,links};
 }
 

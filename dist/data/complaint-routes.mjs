@@ -450,7 +450,19 @@ export default {
       "email": "ccu@ogserc.org.ng",
       "phone": "",
       "note": "",
-      "scope": "state"
+      "scope": "state",
+      "complaint_evidence": [
+        {
+          "text": "Ogun’s electricity commission (OGSERC) began operations under an order effective 2 November 2026. Section 9 allows you to refer a complaint to OGSERC if you are dissatisfied with the supplier’s response or the applicable response deadline passes.",
+          "label": "OGSERC commencement order, sections 2 and 9",
+          "url": "https://ogserc.org.ng/regulatory-instruments/orders-and-directives/ogserc-ord-2026-001"
+        },
+        {
+          "text": "On 1 December 2026, NERC reported that Ogun had yet to join the Forum of Nigerian Electricity Regulators because formal constitution of the commission was pending.",
+          "label": "NERC stakeholder meeting report, 1 December 2026",
+          "url": "https://nerc.gov.ng/media/nerc-holds-q4-2026-nesi-stakeholders-meeting/"
+        }
+      ]
     },
     "ondo": {
       "name": "Ondo",

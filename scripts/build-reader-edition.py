@@ -20,11 +20,13 @@ FEATURE_SECTION = {
     '/atlas.html':'/atlas.html', '/evidence-register.html':'/check.html',
     '/history/zungeru.html':None, '/media/metering-rollout.html':None,
 }
-TOOLS = [('Check my prepaid receipt','/receipt-check.html','Check credited units against a supported Abuja rate.'),
+TOOLS = [('Check my prepaid receipt','/receipt-check.html','Look up a supported AEDC tariff by band and purchase date for the FCT or Nasarawa. Compare that rate with the units on your receipt.'),
          ('Plan power for my shop','/service-window.html','Compare supply options for your equipment and working hours.'),
          ('Split a shared-meter bill','/shared-meter.html','Show each household its share and explain any unassigned amount.'),
          ('Before you rent','/before-you-rent.html','Compare meter access and backup charges at two properties.'),
          ('Compare solar quotes','/solar-quotes.html','Check usable storage and continuous output against a working shift.'),
+         ('Calculate electricity cost per sale','/cost-per-sale.html','Divide the electricity cost of your shift by the number of goods or services sold.'),
+         ('Compare market power options','/market-power-options.html','Compare grid, generator and solar supply against a market’s hourly demand and running costs.'),
          ('Find my electricity regulator','/regulators.html','Find the supplier and complaints route for your location.'),
          ('Prepare an electricity complaint','/complaint-record.html','Keep a printable record of your disputed bill, complaint reference, replies and local escalation route.')]
 def links(pairs, path=''):
@@ -40,10 +42,17 @@ def cards(options):
     return '<div class="reader-task-grid">'+''.join(f'<article><h3><a href="{url}">{escape(label)}</a></h3><p>{escape(detail)}</p></article>' for label,url,detail in options)+'</div>'
 def home():
     path=DIST/'index.html';text=path.read_text()
-    hero='<div class="pl-actions reader-actions">'+links([('Check my receipt','/receipt-check.html'),('Plan power for my shop','/service-window.html'),('Check a number or a promise','/check.html')])+'</div>'
+    headline = '<h1 class="lead-headline"><a href="/investigation.html">Why do the <span>lights go</span> out?</a></h1>'
+    text = re.sub(r'(<div class="grid-lead-copy">)\s*<h1 class="lead-headline">.*?</h1>', lambda m: m[1] + headline, text, count=1, flags=re.S)
+    actions = [('Read the explainer', '/investigation.html'),
+               ('Check an FCT or Nasarawa receipt', '/receipt-check.html'),
+               ('Plan power for my shop', '/service-window.html'),
+               ('Check a number or a promise', '/check.html')]
+    hero = '<div class="pl-actions reader-actions">' + links(actions) + '</div>'
     text=re.sub(r'(<div class="grid-lead-copy">.*?)<div class="pl-actions[^"]*">.*?</div>',lambda m:m[1]+hero,text,count=1,flags=re.S)
-    extras='<section class="pl-section" aria-label="Household and business tools"><h2>Tools for your electricity</h2>'+cards([TOOLS[2],TOOLS[3],TOOLS[4]])+'<p><a href="/investigation.html">Read the explainer on why the lights go out</a></p></section>'
-    text=re.sub(r'<section class="market-discovery".*?</section>',lambda _:extras,text,flags=re.S)
+    extras='<section class="pl-section" aria-label="Household and business tools"><h2>Tools for your electricity</h2>'+cards([TOOLS[2],TOOLS[3],TOOLS[4]])+'</section>'
+    text=re.sub(r'<section (?:class="market-discovery"[^>]*|class="pl-section" aria-label="Household and business tools")>.*?</section>',lambda _:extras,text,count=1,flags=re.S)
+    text = text.replace('Check an Abuja prepaid receipt line by line.', 'Trace a prepaid purchase line by line. For AEDC meters in the FCT or Nasarawa, check the rate for a supported date and band.')
     text=text.replace('/models.html?model=sme','/cost-per-sale.html')
     if 'reader-image-credit' not in text:
         text=text.replace('<nav class="grid-shortcuts"', '<p class="reader-image-credit">Editorial illustration of the transmission network at dusk.</p><nav class="grid-shortcuts"',1)

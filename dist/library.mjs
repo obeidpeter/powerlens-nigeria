@@ -35,7 +35,7 @@ const searchSpellings = new Map(Object.entries({
 }));
 const searchQuery = value => normalise(value).split(' ').map(word=>searchSpellings.get(word) ?? word).join(' ');
 
-const prepaidRoute = {url:'/receipt-check.html', label:'I bought prepaid units', detail:'Check an Abuja (AEDC) vending receipt.'};
+const prepaidRoute = {url:'/receipt-check.html', label:'I bought prepaid units', detail:'Check an AEDC prepaid receipt for a meter in the FCT or Nasarawa.'};
 const billedRoute = {url:'/learn.html?lesson=meter', label:'I received a bill', detail:'Check meter readings, charges and estimated bills.'};
 const regulatorRoute = {url:'/regulators.html', label:'Find my complaint route', detail:'Choose your state or the FCT to find the distributor and electricity regulator.'};
 const complaintRecord = {url:'/complaint-record.html',label:'Prepare my electricity complaint',detail:'Keep a record of your disputed bill, complaint reference and replies.'};
@@ -90,7 +90,7 @@ export function billingChoices(value, records=[]) {
     const state = records.find(row => row.type==='State profile' && [normalise(row.geography),...(row.url==='/states/fct.html'?['abuja','fct']:[])].some(name=>hasTerm(q,name)));
     const stateRoute = state && {url:state.url,label:state.geography+' electricity services',detail:'Find your distributor, regulator and complaint route.'};
     if (supplier && (complaint || tokenFault || supplier.code!=='AEDC')) return [supplier];
-    if (stateRoute && (complaint || tokenFault || state.url!=='/states/fct.html')) return [stateRoute];
+    if (stateRoute && (complaint || tokenFault || !['/states/fct.html','/states/nasarawa.html'].includes(state.url))) return [stateRoute];
     const localSupplier = supplyRoutes.find(row => hasTerm(q,normalise(row.place)));
     if (localSupplier && (complaint || tokenFault || localSupplier.code!=='AEDC')) return [localSupplier];
     if (complaint || tokenFault) return [regulatorRoute];

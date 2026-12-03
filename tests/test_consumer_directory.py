@@ -40,6 +40,23 @@ class ConsumerPages(unittest.TestCase):
         self.assertIn("constitution", (DIST / "states/ogun.html").read_text())
         self.assertIn("Akwa Ibom", (DIST / "regulators.html").read_text())
 
+    def test_ogun_places_both_dated_sources_with_escalation(self):
+        notices = json.loads((ROOT / "atlas/regulatory-review.json").read_text())["state_regulators"]["ogun"]["complaint_evidence"]
+        profile = (DIST / "states/ogun.html").read_text().split("<h3>How to complain</h3>")[1].split("<h3>")[0]
+        lookup = (DIST / "regulators.html").read_text().split('<tr id="ogun"')[1].split("</tr>")[0]
+        panel = (DIST / "atlas.html").read_text().split('<template id="atlas-service-ogun">')[1].split("</template>")[0].split("How do I complain?")[1]
+        self.assertEqual(len(notices), 2)
+        for content in (profile, lookup, panel):
+            self.assertIn("supplier on your bill", content)
+            self.assertLess(content.index("supplier on your bill"), content.index("2 November 2026"))
+            self.assertLess(content.index("2 November 2026"), content.index("1 December 2026"))
+            for notice in notices:
+                self.assertIn(notice["text"], content)
+                self.assertIn(notice["url"], content)
+        exported = next(row for row in rows(DIST / "data/state-regulators.csv") if row["jurisdiction"] == "Ogun")
+        self.assertEqual(exported["transfer_date"], "2025-06-23")
+        self.assertEqual(exported["complaint_guidance_sources"].split(" | "), [n["url"] for n in notices])
+
     def test_company_table_and_profiles_share_source_rows(self):
         brief = (DIST / "intelligence/2026-q2.html").read_text()
         section = brief.split('<section id="distributors"', 1)[1].split("</section>", 1)[0]

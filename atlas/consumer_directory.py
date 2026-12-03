@@ -85,6 +85,8 @@ def complaint_routes(states):
             note=regulator.get("contact_note", ""),
             scope="transition" if key == "akwa-ibom" else "federal" if regulator["name"] == FEDERAL else "state"
         )
+        if regulator.get("complaint_evidence"):
+            jurisdictions[key]["complaint_evidence"] = regulator["complaint_evidence"]
     return dict(reviewed=REVIEWED, directory=SOURCES["state_directory"], suppliers=operators, states=jurisdictions)
 
 
@@ -101,6 +103,13 @@ def regulator_contact(row):
     return " · ".join(parts)
 
 
+def complaint_evidence_html(row):
+    return "".join(
+        f'<p>{escape(note["text"])} {link(note["label"], note["url"])}</p>'
+        for note in row.get("complaint_evidence", [])
+    )
+
+
 def complaint_route(state, row):
     first = 'Report the issue to the customer care unit of the supplier on your bill. Keep the reference, date and its reply.'
     if state["id"] == "akwa-ibom":
@@ -109,13 +118,16 @@ def complaint_route(state, row):
         follow = "If it remains unresolved under federal oversight, take the reference to the appropriate NERC forum."
     else:
         follow = "If unresolved, escalate the complaint to the state regulator."
-    return f'<p>{first} {follow}</p><p>Supplier customer care · {operator_links(state, contacts=True)}</p><p>{regulator_contact(row)}</p>'
+    guidance = f'<p>{first}</p>{complaint_evidence_html(row)}' if row.get("complaint_evidence") else f'<p>{first} {follow}</p>'
+    return f'{guidance}<p>Supplier customer care · {operator_links(state, contacts=True)}</p><p>{regulator_contact(row)}</p>'
 
 
 def tools_for_state(key):
     entries = []
     if key == "fct":
         entries.append(link("Check an Abuja prepaid receipt", "/receipt-check.html"))
+    elif key == "nasarawa":
+        entries.append(link("Check an AEDC prepaid receipt", "/receipt-check.html"))
     entries.extend((link("Split a shared-meter payment", "/shared-meter.html"), link("Compare rental electricity costs", "/before-you-rent.html"), link("Plan a shop’s power", "/service-window.html")))
     return ' · '.join(entries)
 
@@ -131,8 +143,6 @@ def service_block(state, sources):
 <h3>Who regulates your supply?</h3><p><strong>{escape(row["name"])}</strong> · {escape(date_label(row))}. {evidence}</p>'''
     if key == "akwa-ibom":
         text += '<p>NERC published the transfer order in August 2026. Paragraph 8(f) prints a completion deadline in February 2026, earlier than the order. A confirmed handover date is still needed.</p>'
-    elif key == "ogun":
-        text += '<p>In its ' + link("1 December update", SOURCES["december"]) + ', NERC said constitution of the commission was pending. Its directory lists a complaint contact.</p>'
     elif key == "gombe":
         text += '<p>The original order set a July deadline. The ' + link("Q2 completion record", row["evidence"]) + ' lists Gombe by the end of June.</p>'
     elif key in REGULATORS:
@@ -178,12 +188,14 @@ def render_directories(states, layout, sources):
         issue = "Read the transfer order before escalating." if key == "akwa-ibom" else "Start with the supplier on your bill."
         state_rows.append(f'''<tr id="{key}" data-place="{escape((place_name(state) + ' ' + key).lower())}"><th scope="row">{state_link}</th>
 <td>{escape(row["name"])}<small>{escape(date_label(row))}</small><small>{link("Source", row["source"])}</small></td>
-<td>{issue}<small>{operator_links(state, contacts=True)}</small><small>{regulator_contact(row)}</small></td></tr>''')
+<td>{issue}{complaint_evidence_html(row)}<small>{operator_links(state, contacts=True)}</small><small>{regulator_contact(row)}</small></td></tr>''')
         export.append(dict(jurisdiction=place_name(state), distributor=" | ".join(state["distributors"]), regulator=row["name"],
                            status=row["status"], transfer_date=row["date"] if not row["date"].startswith("by ") else "",
                            confirmed_by=row["date"][3:] if row["date"].startswith("by ") else "", source=row["source"], status_evidence=row["evidence"],
                            contact=row.get("email") or row.get("phone") or row.get("contact") or row.get("contact_note"),
-                           contact_source=row.get("contact") or SOURCES["state_directory"], reviewed=REVIEWED, next_review_due=NEXT_REVIEW))
+                           contact_source=row.get("contact") or SOURCES["state_directory"], reviewed=REVIEWED, next_review_due=NEXT_REVIEW,
+                           complaint_guidance=" | ".join(note["text"] for note in row.get("complaint_evidence", [])),
+                           complaint_guidance_sources=" | ".join(note["url"] for note in row.get("complaint_evidence", []))))
     lookup = f'''<div class="atlas-intro"><div><div class="pl-eyebrow">State electricity markets</div><h1>Who regulates my electricity?</h1></div></div>
 <p>Find your state or the FCT, identify the supplier on your bill and keep your complaint reference. Each entry shows where to take an unresolved local complaint. {link("Keep a printable complaint record", "/complaint-record.html")}</p>
 <div class="atlas-coverage-controls" id="regulator-search" hidden><label for="state-filter">Find a state or Abuja<input type="search" id="state-filter" autocomplete="off"></label><span id="state-count" role="status"></span></div>

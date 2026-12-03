@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {initialTarget, planWindow, requiredHours} from '../dist/service-window-model.mjs';
+import {initialTarget, planWindow, readSolarShift, requiredHours} from '../dist/service-window-model.mjs';
 import {compare} from '../dist/market-options-model.mjs';
 
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-7, a + ' differs from ' + b);
@@ -71,6 +71,9 @@ test('both Solutions entry points expose the planner and its script exists', () 
   }
   const page = readFileSync(new URL('../dist/service-window.html', import.meta.url), 'utf8');
   assert.match(page, /src="\/service-window-ui\.mjs"/);
+  const quoteActions = [...page.matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/g)]
+    .map(match => match[0]).filter(link => /solar.quotes?|window-quotes/i.test(link));
+  assert.deepEqual(quoteActions, ['<a id="window-quotes">Compare solar quotes for this shift</a>']);
   const fallback = page.match(/<noscript>(.*?)<\/noscript>/s)[1];
   const money = new Intl.NumberFormat('en-NG', {style: 'currency', currency: 'NGN', maximumFractionDigits: 0});
   const {energy, results} = planWindow(initialTarget);
@@ -158,6 +161,29 @@ test('any edit hides handoff actions and a valid recomparison creates updated li
     panel.querySelector('form').dispatchEvent(new Event('input'));
     assert.match(decodeURIComponent(get('window-share').href),/Owned petrol generator · 7\/8 active hours fully supplied · ₦4,800 fuel only/);
     assert.match(get('window-quotes').href,/custom=/);
+    get('window-edit').dispatchEvent(new Event('click'));
+    get('from').value = '21';
+    get('until').value = '5';
+    const [machines, iron, lights] = get('window-custom-rows').children;
+    const field = (row, label) => row.children.find(child => child.children[0] === label).children[1];
+    field(machines, 'Starts at').value = '21';
+    field(iron, 'Starts at').value = '1';
+    field(iron, 'Watts per appliance').value = '800';
+    field(lights, 'Starts at').value = '21';
+    form.dispatchEvent(new Event('input'));
+    assert.equal(results.hidden, true);
+    form.dispatchEvent(new Event('submit', {cancelable:true}));
+    assert.equal(results.hidden, false);
+    for (const supply of ['grid','petrol','diesel','solar']) {
+      get('window-tab-' + supply).dispatchEvent(new Event('click'));
+      assert.equal(get('window-tab-' + supply).getAttribute('aria-selected'), 'true');
+      const url = new URL(get('window-quotes').href, globalThis.location.origin);
+      assert.equal(url.pathname, '/solar-quotes.html');
+      const saved = readSolarShift(url.hash);
+      assert.deepEqual([saved.from,saved.until,saved.load,saved.energy], [21,5,1.04,2.32]);
+      assert.deepEqual(saved.profile, [.24,.24,.24,.24,1.04,.24,.04,.04]);
+      assert.deepEqual(saved.equipment.map(item=>item.label), ['Sewing machine','Iron','LED light']);
+    }
   } finally {
     if(previousLocation===undefined) delete globalThis.location;else globalThis.location=previousLocation;
     if (previousDocument === undefined) delete globalThis.document; else globalThis.document = previousDocument;

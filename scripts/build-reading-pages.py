@@ -99,7 +99,7 @@ def reading_library():
         caption=' · '.join(str(x) for x in (v.get('geography'),v.get('period') or v.get('date'),v.get('organisation')) if x)
         grouped[v['type']].append(link(v['title'],v.get('url'))+para(v.get('description'))+para(caption))
     shortcuts = [
-        ('Check an Abuja prepaid receipt','/receipt-check.html'), ('Plan a shop shift','/service-window.html'),
+        ('Check an AEDC receipt in the FCT or Nasarawa','/receipt-check.html'), ('Plan a shop shift','/service-window.html'),
         ('Find my distributor and complaint route','/regulators.html'), ('Check a published number','/check.html')
     ]
     simple_routes = '<nav aria-label="Browse by task">'+listing([link(label,href) for label,href in shortcuts])+'</nav>'
