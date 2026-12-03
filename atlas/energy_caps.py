@@ -62,6 +62,13 @@ def check(source):
         assert item["url"].startswith("https://nerc.gov.ng/wp-content/uploads/") and item["url"].endswith("/" + item["file"]), key
         assert re.fullmatch(r"[0-9a-f]{64}", item["sha256"]), key
         assert "Monthly Energy Cap" in item["heading"] and "NERC/307/2022" in item["order_line"], key
+    if source.get("history"):
+        months = [entry["month"] for entry in source["history"]]
+        assert months == sorted(set(months)), "List historical cap months once, oldest first"
+        for entry in source["history"]:
+            assert re.fullmatch(r"\d{4}-\d\d", entry["month"]) and entry["month"] < source["month"]
+            assert re.fullmatch(r"\d{4}-\d\d", entry["consumed"]) and entry["consumed"] < entry["month"]
+            assert (ROOT / entry["rows"]).is_file(), entry["rows"] + ": missing historical cap table"
 
 
 def module(source):
@@ -78,7 +85,20 @@ def module(source):
             url=item["url"], heading=item["heading"], rows=item["rows"],
             states=list(dict.fromkeys(state_key(state) for state, _ in groups)),
             groups=[[state, unit, [[feeder, *values] for feeder, values in feeders.items()]] for (state, unit), feeders in groups.items()])
-    return dict(month=source["month"], consumed=source["consumed"], reviewed=source["retrieved"], index=source["index"], files=files)
+    out = dict(month=source["month"], consumed=source["consumed"], reviewed=source["retrieved"], index=source["index"], files=files)
+    if source.get("history"):
+        history = []
+        for entry in source["history"]:
+            with (ROOT / entry["rows"]).open(encoding="utf-8", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+            by_key = {}
+            for row in rows:
+                by_key.setdefault((row["distributor"], row["business_unit"], row["feeder"]), []).append(int(row["cap_kwh"]))
+            history.append(dict(month=entry["month"], consumed=entry["consumed"], caps={
+                "|".join(k): sorted(set(v)) for k, v in by_key.items()
+            }))
+        out["history"] = history
+    return out
 
 
 def csv_rows(source):

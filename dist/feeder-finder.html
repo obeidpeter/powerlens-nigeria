@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-NG"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>Find my feeder, cap and tariff | PowerLens Nigeria</title>
+<meta name="description" content="Search Nigerian electricity feeders by name, state or distributor to see your unmetered monthly cap, approved Band A–E prices, state regulator comparison and complaint route.">
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/feeder-finder.css">
+<script defer src="/shell.js"></script><script type="module" src="/feeder-finder.mjs"></script>
+<link rel="stylesheet" href="/reader-edition.css"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script>
+<!--publication-preview-->
+<link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/feeder-finder.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="PowerLens Nigeria">
+<meta property="og:title" content="Find my feeder, cap and tariff | PowerLens Nigeria">
+<meta property="og:description" content="Search Nigerian electricity feeders by name, state or distributor to see your unmetered monthly cap, approved Band A–E prices, state regulator comparison and complaint route.">
+<meta property="og:url" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/feeder-finder.html">
+<meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-nigeria.jpg">
+<meta property="og:image:alt" content="PowerLens Nigeria. A transmission line crosses the evening skyline.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Find my feeder, cap and tariff | PowerLens Nigeria">
+<meta name="twitter:description" content="Search Nigerian electricity feeders by name, state or distributor to see your unmetered monthly cap, approved Band A–E prices, state regulator comparison and complaint route.">
+<meta name="twitter:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-nigeria.jpg">
+<meta name="twitter:image:alt" content="PowerLens Nigeria. A transmission line crosses the evening skyline.">
+<!--/publication-preview-->
+</head><body><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav></details></div></div></header><!--/reader-nav-->
+<main id="content" class="pl-wrap pl-page reader-tool ff-tool">
+<header class="reader-head"><a href="/tools.html">Electricity tools</a><h1>Find my feeder, cap and tariff</h1><p>Search any feeder listed in NERC’s monthly energy-cap tables to check its unmetered kWh cap, your distributor’s approved Band A–E prices, any verified state-regulator tariff order, and open the right checker pre-filled.</p></header>
+<noscript><section class="reader-panel"><h2>Browse without scripts</h2><p>Download <a href="/data/energy-caps.csv">all feeder energy caps (CSV)</a>, <a href="/data/distributor-tariffs.csv">approved NERC distributor tariffs (CSV)</a>, and <a href="/data/state-tariffs.csv">state electricity regulator tariff orders (CSV)</a>, or open <a href="/distributors/">the distributor directory</a>.</p></section></noscript>
+<div id="ff-app" hidden>
+<section class="reader-panel" aria-labelledby="ff-search-heading">
+<h2 id="ff-search-heading">Search across all 11 distributors</h2>
+<p id="ff-intro-note" class="reader-note"></p>
+<div class="reader-grid">
+<label>State or FCT (optional)<select id="ff-state"><option value="">All states and the FCT</option></select></label>
+<label>Distributor (optional)<select id="ff-supplier"><option value="">All 11 distributors</option></select></label>
+</div>
+<label>Feeder, area or business unit name<input type="search" id="ff-query" placeholder="e.g. Garki, Lekki, Trans-Ekulu, Kano" autocomplete="off" spellcheck="false" enterkeyhint="search"></label>
+<p id="ff-count" role="status" aria-live="polite"></p>
+<ul id="ff-results" class="ff-results"></ul>
+</section>
+<section class="reader-panel" id="ff-detail" aria-label="Selected feeder details" hidden></section>
+<section class="reader-panel" aria-labelledby="ff-state-heading">
+<h2 id="ff-state-heading">Federal vs. state regulator tariff orders (Electricity Act 2023)</h2>
+<p>Sixteen states have completed regulatory transfer from NERC under the Electricity Act 2023. Where a state regulator has published an independent tariff order verified by PowerLens, it appears below alongside NERC’s federal MYTO benchmark.</p>
+<div id="ff-state-orders"></div>
+<p class="reader-note"><a href="/data/state-tariffs.csv">Download state-regulator tariff coverage (CSV)</a> · <a href="/regulators.html">See all 17 state regulators and transfer dates</a></p>
+</section>
+</div>
+<nav aria-label="Related electricity tools"><a href="/estimated-bill.html">Check an estimated bill</a><a href="/receipt-check.html">Check a prepaid receipt</a><a href="/supply-diary.html">Log your supply hours</a><a href="/distributors/">Compare distributors</a></nav>
+<p id="reader-offline" class="pl-source" role="status"></p>
+</main>
+<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 27 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

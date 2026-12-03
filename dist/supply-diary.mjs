@@ -350,6 +350,13 @@ window.addEventListener('storage',event => {
 const today = lagosNow();
 for (const key of ['change-date','total-date']) { id(key).value = today.slice(0,10); id(key).max = today.slice(0,10); }
 id('change-time').value = today.slice(11);
+const diaryParams = new URLSearchParams(location.search);
+const preState = diaryParams.get('state') || '';
+if (!diary.state && preState && Object.hasOwn(directory.states, preState)) {
+  const preSupplier = diaryParams.get('supplier') || '';
+  const validSupplier = preSupplier && (directory.states[preState].suppliers.includes(preSupplier) || preSupplier === 'other') ? preSupplier : '';
+  diary = {...diary, state: preState, supplier: validSupplier};
+}
 render();
 if (unreadable) status('The diary saved on this phone could not be read. Recording a new entry will ask before replacing it.');
 else if (!saving) status('This browser is not saving the diary. You can still record in this tab and download a backup.');

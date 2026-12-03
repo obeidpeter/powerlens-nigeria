@@ -1,5 +1,5 @@
 import directory from './data/complaint-routes.mjs';
-import {capMonth, consumedMonth, capsReviewed, capFile, businessUnits, findFeeders, appliedSupplier, capCoverage, checkBill, verdict,
+import {capMonth, consumedMonth, capsReviewed, capFile, businessUnits, feederById, findFeeders, appliedSupplier, capCoverage, checkBill, verdict,
   sourceLine, complaintQuestion, summaryText, energy} from './estimated-bill-model.mjs';
 
 const id = key => document.getElementById('bill-' + key);
@@ -222,4 +222,22 @@ id('about').replaceChildren(
   element('p','This check holds the ' + total.toLocaleString('en-NG') + ' rows NERC published in ' + capMonth + ' for ' + files + ' distribution companies. They cap the energy billed for electricity used in '
     + consumedMonth + '. For a bill that covers another month, open NERC’s file for that month.'),
   element('p','Each row gives a state, a business unit, a feeder and a cap in kWh. PowerLens read the files on ' + longDate(capsReviewed) + ' and keeps every row as printed.'));
+const incoming = new URLSearchParams(location.search);
+const initState = incoming.get('state') || '';
+if (initState && Object.hasOwn(directory.states, initState)) {
+  place = initState;
+  id('state').value = place;
+  supplierChoices();
+  const initSupplier = incoming.get('supplier') || '';
+  if (initSupplier && (directory.states[place].suppliers.includes(initSupplier) || initSupplier === 'other')) {
+    supplier = initSupplier;
+    id('supplier').value = supplier;
+  }
+  renderPlace();
+  const initFeeder = incoming.get('feeder');
+  if (initFeeder) {
+    const matched = feederById(applied(), initFeeder);
+    if (matched) choose(matched);
+  }
+}
 id('app').hidden = false;

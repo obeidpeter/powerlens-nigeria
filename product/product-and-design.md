@@ -1,6 +1,8 @@
 # PowerLens Nigeria product and interface specification
 
-**Edition 1.0 · 1 December 2026.** The site lets a reader answer a specific electricity question, see the evidence behind the answer and understand its limits. The first edition prioritises a household or business reader arriving on a phone. Researchers, teachers and public officials can reach the same underlying evidence, units and methods without a separate membership.
+**Edition 1.0 (1 December 2026) · Updated for Public Edition 27 (3 December 2026).** The site lets a reader answer a specific electricity question, see the evidence behind the answer and understand its limits. It prioritises a household or business reader arriving on a phone, with offline-capable PWA tools (`/tools.html`) and plain-language Nigerian Pidgin guides on the four core bill and outage tools. Researchers, teachers and public officials can reach the same underlying evidence, units, CSV downloads, Atom feeds and methods without a separate membership.
+
+> **Visual system update (Editions 12–27):** While Edition 1 launched with the warm paper palette documented in the historical table below (`#faf9f5` / Baskervville), Editions 12–27 adopted the **Grid After Dark** dark navy palette (`#091321` / `#07111f`, Barlow Condensed Bold display headings, `#50e6f2` high-contrast accents) paired with a reader-selectable **Light Theme** toggle (`#f6f9fc` / `#ffffff`, `reader-display.js`) meeting WCAG AA contrast in both themes. Public Edition 27 also added `/feeder-finder.html`, `/get-a-meter.html`, `/household-power.html`, `/grid-disturbances.html`, `/right-of-reply.html`, multi-case complaint tracking with a 15-working-day / 30-day escalation clock, WhatsApp exports across consumer tools, and CC BY 4.0 licensing.
 
 ## Questions and success criteria
 

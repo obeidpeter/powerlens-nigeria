@@ -1,0 +1,16 @@
+.hp-tool {max-width:980px}
+.hp-tool [hidden] {display:none!important}
+.hp-tool label {display:grid;gap:.3rem;font-weight:600;margin:.55rem 0}
+.hp-tool :where(input[type="number"],select) {width:100%;min-width:0}
+.hp-table input[type="number"] {width:5.5rem}
+.hp-surge-tag {display:inline-block;margin-left:.4rem;padding:.1rem .4rem;font-size:.78rem;border-radius:4px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
+.hp-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.75rem;margin:1rem 0}
+.hp-metrics div {padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.hp-metrics dt {font-size:.82rem;color:var(--muted)}
+.hp-metrics dd {margin:.2rem 0 0;font-weight:700;font-size:1.05rem}
+.hp-note {font-weight:400!important;font-size:.83rem!important;color:var(--muted)}
+.hp-warnings {margin:1rem 0;padding:.85rem 1rem;border-left:4px solid #e06c3a;background:var(--surface);border-radius:6px}
+.hp-warnings h3 {margin:0 0 .45rem}
+.hp-warnings ul {margin:0;padding-left:1.3rem}
+.hp-warnings li {margin:.35rem 0}
+.hp-wa-link {display:inline-flex;align-items:center;min-height:43px;padding:.55rem .95rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}

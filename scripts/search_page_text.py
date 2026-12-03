@@ -75,7 +75,7 @@ def add_pages(dist=DIST):
     catalogue["records"] = records
     encoded = json.dumps(catalogue, ensure_ascii=False, separators=(",", ":"))
     if index.read_text() != encoded:
-        index.write_text(encoded)
+        index.write_text(encoded, encoding='utf-8', newline='\n')
 
 
 if __name__ == "__main__":

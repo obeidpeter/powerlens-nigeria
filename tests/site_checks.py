@@ -379,7 +379,7 @@ class Checks:
         self.check({r['properties']['id'] for r in bounds}==STATES and len(bounds)==37,'State boundary IDs differ from expected profiles','profiles')
         directory=self.pages.get('states/index.html')
         self.check(bool(directory),'State profile directory absent','profiles')
-        profile_paths={str((self.root/'states'/Path(urlsplit(v).path).name).relative_to(self.root)) for v,_ in directory.links if urlsplit(v).path.endswith('.html')} if directory else set()
+        profile_paths={(self.root/'states'/Path(urlsplit(v).path).name).relative_to(self.root).as_posix() for v,_ in directory.links if urlsplit(v).path.endswith('.html')} if directory else set()
         for row in entries:
             slug=row['id']; path='states/'+slug+'.html'; p=self.pages.get(path)
             self.check(bool(p),path+' unavailable','profiles')

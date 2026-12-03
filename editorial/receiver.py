@@ -1,5 +1,6 @@
 """Reader intake on its own loopback port. Staff routes are handled by a separate service."""
 
+import contextlib
 import http.server
 import json
 import re
@@ -15,7 +16,7 @@ class ReaderHandler(Handler):
         if not self.server.limits.allow(self.client_address[0]):
             raise Problem("Please wait before retrying.", 429)
         path = urlsplit(self.path).path
-        with connect(self.server.path) as db:
+        with contextlib.closing(connect(self.server.path)) as db, db:
             user = authenticate(db, self.server.token)
             if self.command == "GET" and path == "/data/correction-channel.json":
                 return self.reply({"enabled": True})
@@ -63,7 +64,7 @@ def make_receiver(path, port, token, origin):
     url = urlsplit(origin)
     if url.path not in ("", "/") or url.query or url.fragment:
         raise Problem("Use the HTTPS site origin without a path.")
-    with connect(path) as db:
+    with contextlib.closing(connect(path)) as db, db:
         authenticate(db, token)
         if db.execute("PRAGMA user_version").fetchone()[0] < 2:
             raise Problem("Run manage.py init to add the receipt table to the database.")

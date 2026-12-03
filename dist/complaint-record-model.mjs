@@ -1,7 +1,10 @@
 import directory from './data/complaint-routes.mjs';
 
 export const savedKey = 'powerlens.complaint-record.v1';
+export const casesKey = 'powerlens.complaint-records.v2';
 export const draftKey = 'powerlens.complaint-draft.v1';
+export const maxCases = 25;
+export const cprSource = 'https://nerc.gov.ng/wp-content/uploads/2023/04/Customer%20Protection%20Regulations%202023_web.pdf#page=21';
 export const issues = {billing:'Bill or estimated charge', prepaid:'Prepaid purchase or credited units', meter:'Meter or connection', band:'Service band or tariff', supply:'Supply interruption', other:'Another electricity issue'};
 export const events = {contact:'Contacted supplier', reference:'Received a complaint reference', reply:'Received supplier reply', followup:'Followed up with supplier', escalated:'Raised the issue with the regulator', regulator:'Received regulator reply', resolved:'Resolved the complaint'};
 
@@ -52,7 +55,7 @@ export function checkRecord(raw) {
 }
 
 // The tools that can hand a question to this record, by the issue they set.
-const draftOrigins = {prepaid:'receipt check', band:'supply diary', billing:'bill check'};
+const draftOrigins = {prepaid:'receipt check', band:'supply diary', billing:'bill check', meter:'meter check'};
 export const draftOrigin = record => draftOrigins[record?.issue] || 'receipt check';
 
 // Remove the temporary question before parsing so even an invalid handoff is consumed.
@@ -77,6 +80,172 @@ export function saveRecord(storage, record, expectedCopy) {
   const value = JSON.stringify(checkRecord(record));
   storage.setItem(savedKey,value);
   return value;
+}
+
+export function caseLabel(record, fallback = 'Untitled complaint') {
+  const parts = [];
+  if (record.issue && issues[record.issue]) parts.push(issues[record.issue]);
+  if (record.supplier && record.supplier !== 'other' && directory.suppliers[record.supplier]) parts.push(directory.suppliers[record.supplier].label);
+  else if (record.supplier === 'other' && record.otherSupplier) parts.push(record.otherSupplier);
+  if (record.state && directory.states[record.state]) parts.push(directory.states[record.state].name);
+  if (record.reference) parts.push('Ref ' + record.reference);
+  return parts.length ? parts.join(' · ') : fallback;
+}
+
+export function loadCases(storage) {
+  const raw = storage.getItem(casesKey);
+  if (raw !== null) {
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.version !== 2 || !Array.isArray(parsed.cases)) throw new Error('The saved complaints list could not be read.');
+    return parsed.cases.map(item => {
+      if (!item || typeof item.id !== 'string' || !/^[a-z0-9-]{1,40}$/i.test(item.id)) throw new Error('A saved complaint has an invalid identifier.');
+      return {id:item.id, updatedAt:typeof item.updatedAt === 'string' ? item.updatedAt : '', record:checkRecord(item.record)};
+    });
+  }
+  const legacy = storage.getItem(savedKey);
+  if (legacy === null) return [];
+  const migrated = checkRecord(JSON.parse(legacy));
+  return [{id:'case-1', updatedAt:localDate(), record:migrated}];
+}
+
+export function nextCaseId(existing) {
+  const used = new Set(existing.map(item => item.id));
+  let n = existing.length + 1;
+  while (used.has('case-' + n)) n++;
+  return 'case-' + n;
+}
+
+export function saveCase(storage, record, caseId = null, today = localDate()) {
+  const clean = checkRecord(record);
+  const current = loadCases(storage);
+  const id = caseId && current.some(item => item.id === caseId) ? caseId : nextCaseId(current);
+  const exists = current.some(item => item.id === id);
+  if (!exists && current.length >= maxCases) throw new Error('You can keep up to ' + maxCases + ' complaint cases on this device. Delete a closed case before adding another.');
+  const entry = {id, updatedAt:today, record:clean};
+  const updated = exists ? current.map(item => item.id === id ? entry : item) : [...current, entry];
+  storage.setItem(casesKey, JSON.stringify({version:2, cases:updated}));
+  storage.setItem(savedKey, JSON.stringify(clean));
+  return {id, cases:updated};
+}
+
+export function deleteCase(storage, caseId) {
+  const current = loadCases(storage);
+  const remaining = current.filter(item => item.id !== caseId);
+  if (remaining.length) {
+    storage.setItem(casesKey, JSON.stringify({version:2, cases:remaining}));
+    storage.setItem(savedKey, JSON.stringify(remaining[0].record));
+  } else {
+    storage.removeItem(casesKey);
+    storage.removeItem(savedKey);
+  }
+  return remaining;
+}
+
+function addDays(isoDate, days) {
+  const d = new Date(isoDate + 'T12:00:00Z');
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0,10);
+}
+
+export function addWorkingDays(isoDate, count) {
+  const d = new Date(isoDate + 'T12:00:00Z');
+  let added = 0;
+  while (added < count) {
+    d.setUTCDate(d.getUTCDate() + 1);
+    const day = d.getUTCDay();
+    if (day !== 0 && day !== 6) added++;
+  }
+  return d.toISOString().slice(0,10);
+}
+
+export function workingDaysBetween(startIso, endIso) {
+  if (!validDate(startIso) || !validDate(endIso) || endIso <= startIso) return 0;
+  const d = new Date(startIso + 'T12:00:00Z');
+  const end = new Date(endIso + 'T12:00:00Z');
+  let count = 0;
+  while (d < end) {
+    d.setUTCDate(d.getUTCDate() + 1);
+    const day = d.getUTCDay();
+    if (day !== 0 && day !== 6) count++;
+  }
+  return count;
+}
+
+export function calendarDaysBetween(startIso, endIso) {
+  if (!validDate(startIso) || !validDate(endIso) || endIso <= startIso) return 0;
+  return Math.round((Date.parse(endIso + 'T12:00:00Z') - Date.parse(startIso + 'T12:00:00Z')) / 86400000);
+}
+
+// NERC Customer Protection Regulations 2023: 15 working days for initial CCU resolution,
+// up to a 30-day maximum (including written extension / one billing cycle for bill reconciliation) before Forum Office referral.
+export function escalationTimeline(record, today = localDate()) {
+  const ordered = chronological(record.entries);
+  const last = ordered.at(-1)?.entry;
+  if (last?.kind === 'resolved') return {status:'resolved', summary:'Marked resolved on ' + last.date + '.', source:cprSource};
+  if (last && ['escalated','regulator'].includes(last.kind)) {
+    return {status:'escalated', summary:'Escalated to the regulator (' + last.date + '). Keep the regulator’s reference and record every reply.', source:cprSource};
+  }
+  const firstContact = ordered.find(({entry}) => ['contact','reference'].includes(entry.kind))?.entry;
+  if (!firstContact) {
+    return {status:'unstarted', summary:'Add a “Contacted supplier” or “Received a complaint reference” entry to start the 15-working-day / 30-day escalation clock.', source:cprSource};
+  }
+  const started = firstContact.date;
+  const workingElapsed = workingDaysBetween(started, today);
+  const calendarElapsed = calendarDaysBetween(started, today);
+  const initialDue = addWorkingDays(started, 15);
+  const maxDue = addDays(started, 30);
+  const workingRemaining = Math.max(0, 15 - workingElapsed);
+  const calendarRemaining = Math.max(0, 30 - calendarElapsed);
+  const place = directory.states[record.state];
+  const stateNote = place?.scope === 'state'
+    ? ' Note: ' + place.regulator + ' regulates electricity in ' + place.name + ' and may set its own resolution window; the 15-working-day / 30-day benchmark below is NERC’s federal rule.'
+    : '';
+  const billingNote = record.issue === 'billing' ? ' Under Section 43 of NERC’s Customer Protection Regulations 2023, a billing reconciliation dispute must be resolved within one billing cycle (maximum 30 days).' : '';
+  if (calendarElapsed >= 30) {
+    return {
+      status:'ready', started, workingElapsed, calendarElapsed, initialDue, maxDue, workingRemaining:0, calendarRemaining:0, source:cprSource,
+      summary:'30 calendar days have passed since ' + started + ' (' + calendarElapsed + ' days elapsed). Under NERC Customer Protection Regulations 2023 (Section 43), you can escalate this unresolved complaint with your dated record and reference.' + billingNote + stateNote
+    };
+  }
+  if (workingElapsed >= 15) {
+    return {
+      status:'extended', started, workingElapsed, calendarElapsed, initialDue, maxDue, workingRemaining:0, calendarRemaining, source:cprSource,
+      summary:'15 working days have passed since ' + started + ' (due ' + initialDue + '). Ask your supplier for a written status update; the 30-day maximum window ends on ' + maxDue + ' (' + calendarRemaining + ' day' + (calendarRemaining === 1 ? '' : 's') + ' left).' + billingNote + stateNote
+    };
+  }
+  return {
+    status:'waiting', started, workingElapsed, calendarElapsed, initialDue, maxDue, workingRemaining, calendarRemaining, source:cprSource,
+    summary:'Supplier contacted on ' + started + ': ' + workingElapsed + ' of 15 working days elapsed (' + workingRemaining + ' working day' + (workingRemaining === 1 ? '' : 's') + ' until ' + initialDue + '; 30-day maximum deadline ' + maxDue + ').' + billingNote + stateNote
+  };
+}
+
+export function whatsappText(record, prepared = localDate()) {
+  const place = directory.states[record.state];
+  const supplier = record.supplier === 'other' ? record.otherSupplier || 'Supplier on bill' : directory.suppliers[record.supplier]?.label;
+  const timeline = escalationTimeline(record, prepared);
+  const lines = [
+    '*Electricity Complaint — ' + (supplier || 'Customer Care') + '*',
+    'Date: ' + prepared,
+    place ? 'Location: ' + place.name : '',
+    record.issue && issues[record.issue] ? 'Issue: ' + issues[record.issue] : '',
+    record.reference ? 'Complaint Ref: ' + record.reference : '',
+    record.amount ? 'Disputed Amount: ₦' + record.amount : '',
+    '',
+    record.question ? '*Request:* ' + record.question : '*Request:* Please review my electricity account issue and provide a written complaint reference.',
+  ].filter((line, index, arr) => line !== '' || (index > 0 && arr[index - 1] !== ''));
+  if (record.entries.length) {
+    const latest = chronological(record.entries).at(-1).entry;
+    lines.push('', '*Latest log (' + latest.date + '):* ' + events[latest.kind] + ' — ' + latest.note);
+  }
+  if (timeline.started) {
+    lines.push('', '*Timeline:* ' + timeline.summary);
+  }
+  lines.push('', 'Prepared with PowerLens Nigeria (no meter number or token included).');
+  return lines.join('\n');
+}
+
+export function whatsappLink(message) {
+  return 'https://wa.me/?text=' + encodeURIComponent(message);
 }
 
 export function chronological(entries) {

@@ -1,0 +1,28 @@
+{
+  "about": "State electricity regulator tariff orders verified under the Electricity Act 2023. atlas/state_tariffs.py validates this file and builds dist/data/state-tariffs.mjs and dist/data/state-tariffs.csv.",
+  "method": "Only rates published in an identified state regulator order or official regulatory notice are entered. States that have completed regulatory transfer from NERC without a transcribed state tariff order here remain listed as awaiting primary order verification.",
+  "reviewed": "2026-12-03",
+  "orders": [
+    {
+      "state": "enugu",
+      "state_name": "Enugu",
+      "regulator": "Enugu State Electricity Regulatory Commission (EERC)",
+      "utility": "MainPower Electricity Distribution Limited",
+      "parent_distributor": "enugu",
+      "authority": "state",
+      "order_number": "EERC/ORDER/2025/004",
+      "title": "MainPower Electricity Distribution Limited Tariff Order 2025",
+      "effective": "2025-08-01",
+      "url": "https://eerc.en.gov.ng/",
+      "nerc_notice_url": "https://nerc.gov.ng/media/application-of-multiple-tariff-regimes-inthe-nesi/",
+      "transfer_order_url": "https://nerc.gov.ng/resources/order-of-transfer-of-regulatory-oversight-of-the-electricity-market-in-enugu-state-from-nerc-to-eerc/",
+      "rates": {
+        "A": "160.40"
+      },
+      "frozen_bands": ["B", "C", "D", "E"],
+      "federal_benchmark_band_a": "209.50",
+      "notes": "EERC reduced the approved Band A end-user tariff for MainPower in Enugu State from ₦209.50/kWh to ₦160.40/kWh while freezing Bands B to E. NERC’s July 2025 notice on multiple tariff regimes highlighted how federal generation subsidies interact with subnational tariff orders. Check the tariff printed on your MainPower bill and EERC’s compliance portal for the active rate.",
+      "compliance_contact": "info@eerc.en.gov.ng"
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 """Editorial repository. SQLite transactions keep revisions and review decisions together."""
 
+import contextlib
 import datetime as dt
 import hashlib
 import json
@@ -118,17 +119,18 @@ def connect(path):
 def initialize(path):
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with connect(p) as db:
-        db.execute("PRAGMA journal_mode=WAL")
-        v = db.execute("PRAGMA user_version").fetchone()[0]
-        if v not in (0, 1, 2):
-            raise Problem(f"Unsupported schema {v}")
-        for target in range(v + 1, 3):
-            db.executescript(
-                "BEGIN IMMEDIATE;\n"
-                + (HERE / f"migrations/{target:03d}.sql").read_text()
-                + "\nCOMMIT;"
-            )
+    with contextlib.closing(connect(p)) as db:
+        with db:
+            db.execute("PRAGMA journal_mode=WAL")
+            v = db.execute("PRAGMA user_version").fetchone()[0]
+            if v not in (0, 1, 2):
+                raise Problem(f"Unsupported schema {v}")
+            for target in range(v + 1, 3):
+                db.executescript(
+                    "BEGIN IMMEDIATE;\n"
+                    + (HERE / f"migrations/{target:03d}.sql").read_text()
+                    + "\nCOMMIT;"
+                )
     os.chmod(p, 0o600)
 
 

@@ -151,7 +151,7 @@ def publish():
     revisions = revision_catalog(editions, tag, previous)
     manifest = {'edition': tag, 'records': len(rows), 'products': sorted({r['product'] for r in rows}),
                 'editions': editions, 'revisions': revisions, 'sourceTitles': source_titles(previous)}
-    (OUTPUT / 'current.json').write_text(json.dumps(manifest, separators=(',',':')))
+    (OUTPUT / 'current.json').write_text(json.dumps(manifest, separators=(',',':')), encoding='utf-8', newline='\n')
     html = (ROOT / 'scripts/evidence-register.template.html').read_text()
     build_archive_coverage(rows, tag)
     initial = []
@@ -162,7 +162,7 @@ def publish():
     downloads = ['<a download href="/data/evidence-editions/'+r['id']+'.csv">Register revision '+str(r['number'])+(' · '+escape(r['recorded']) if r['recorded'] else '')+' (CSV)</a>' for r in reversed(revisions)]
     feature = subprocess.run(['node', str(ROOT/'scripts/render-evidence-feature.mjs')], check=True, capture_output=True, text=True).stdout
     html = html.replace('REGISTER_FEATURE', feature).replace('EDITION_ID', tag).replace('REVISION_DOWNLOADS', ' · '.join(downloads)).replace('REGISTER_COUNT', str(len(rows))).replace('REGISTER_INITIAL', ''.join(initial))
-    (ROOT / 'dist/evidence-register.html').write_text(html)
+    (ROOT / 'dist/evidence-register.html').write_text(html, encoding='utf-8', newline='\n')
     print(f'Published shared evidence register with {len(rows)} records in revision {tag}.')
 
 

@@ -1,7 +1,7 @@
 import {checkReceipt, example, receiptTariffReference, supportsReceiptOrder, kwh, naira, price, providerQuestion, receiptGuidance, receiptVerdict, shareReceiptVerdict} from './receipt-check-model.mjs';
 
 import directory from './data/complaint-routes.mjs';
-import {tariffDistributors} from './tariff-model.mjs';
+import {federalVsStateComparison, tariffDistributors} from './tariff-model.mjs';
 
 const priced = new Map(tariffDistributors().map(row => [row.key,row]));
 
@@ -66,6 +66,12 @@ function updateMode() {
         ? 'NERC’s tariff order for '+priced.get(supplier).code+' does not name '+directory.states[state].name+'. Choose your confirmed price or continue without a rate.'
         : 'This location and supplier have no tariff table in the checker. Choose your confirmed price or continue without a rate.';
     help = scope + ' ' + help;
+  }
+  const stateCmp = state ? federalVsStateComparison(state, 'A') : null;
+  if (stateCmp) {
+    help += ' State regulator note (' + stateCmp.regulator + '): ' + stateCmp.orderNumber + ' set ' + stateCmp.utility
+      + ' Band A at ₦' + stateCmp.stateRate.toFixed(2) + '/kWh vs. NERC’s ₦' + stateCmp.federalRate.toFixed(2)
+      + '/kWh benchmark. Enter the exact rate printed on your receipt in “Price on my receipt” if your bill uses the state order.';
   }
   el('rate-help').textContent = help;
 }
@@ -251,5 +257,11 @@ el('download').addEventListener('click',() => {
 });
 el('print').addEventListener('click',() => { if (latestResult) window.print(); });
 form.reset();
+const receiptParams = new URLSearchParams(location.search);
+const preState = receiptParams.get('state') || '';
+if (preState && Object.hasOwn(directory.states, preState)) {
+  form.elements.state.value = preState;
+  setSupplierChoices(preState, receiptParams.get('supplier') || '');
+}
 updateMode();
 el('app').hidden=false;

@@ -13,15 +13,18 @@ def encoded(data):
 
 
 def atomic_write(path, data):
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as staging:
-        temporary = Path(staging.name)
-        try:
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as staging:
+            temporary = Path(staging.name)
             staging.write(data)
             staging.flush()
-            temporary.chmod(0o644)
-            temporary.replace(path)
-        finally:
+        temporary.chmod(0o644)
+        temporary.replace(path)
+    except BaseException:
+        if temporary is not None:
             temporary.unlink(missing_ok=True)
+        raise
 
 
 # Associate each headline with the exact national series, geography and precision.

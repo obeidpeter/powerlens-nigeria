@@ -10,6 +10,7 @@ import gzip
 import json
 import re
 import subprocess
+import sys
 from urllib.parse import urlsplit
 
 from atlas_reader_feature import apply_atlas_feature, apply_comparison_picker, atlas_nav
@@ -25,7 +26,7 @@ def read(path):
 def write(path, value):
     if not path.exists() or path.read_text() != value:
         path.parent.mkdir(exist_ok=True, parents=True)
-        path.write_text(value)
+        path.write_text(value, encoding='utf-8', newline='\n')
 
 
 def escaped(value):
@@ -400,4 +401,4 @@ def rebuild():
 
 if __name__=='__main__':
     rebuild()
-    subprocess.run(['python3',str(Path(__file__).with_name('check-reading-budgets.py')),'--offline'],check=True)
+    subprocess.run([sys.executable,str(Path(__file__).with_name('check-reading-budgets.py')),'--offline'],check=True)

@@ -1,3 +1,4 @@
+import contextlib
 import csv
 import datetime as dt
 import io
@@ -466,9 +467,9 @@ class ApiTests(RepositoryFixture):
                 self.assertEqual(set(status),{"revision","recordId","receivedAt","closedAt"})
                 orig_tag, _ = self.dump()
                 recovered = self.root / "recovered.sqlite"
-                with sqlite3.connect(recovered) as dest:
+                with contextlib.closing(sqlite3.connect(recovered)) as dest:
                     self.db.backup(dest)
-                with connect(recovered) as restored:
+                with contextlib.closing(connect(recovered)) as restored:
                     self.assertEqual(restored.execute("PRAGMA integrity_check").fetchone()[0], "ok")
                     self.assertEqual(restored.execute("SELECT receipt FROM correction_receipts").fetchone()[0], acknowledgment["receipt"])
                     self.assertEqual(export(restored,self.root / "restore-site",site,self.root),orig_tag)

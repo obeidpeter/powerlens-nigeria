@@ -30,6 +30,7 @@ class Metadata(HTMLParser):
 SECTION_IMAGES = {
     "/history": ("powerlens-history", "PowerLens editorial illustration from the history of Nigeria’s electricity sector."),
     "/intelligence": ("powerlens-intelligence", "PowerLens editorial illustration from the quarterly electricity finance brief."),
+    "/grid-disturbances.html": ("powerlens-intelligence", "PowerLens editorial illustration from the quarterly electricity finance brief."),
     "/solutions.html": ("powerlens-solutions", "PowerLens editorial illustration of electricity supply options."),
     "/market-power-options.html": ("powerlens-solutions", "PowerLens editorial illustration of electricity supply options."),
     "/reform-effects.html": ("powerlens-reform-effects", "PowerLens illustration from the tenant and tariff reporting guide."),
@@ -42,7 +43,7 @@ def artwork(path):
             return "/assets/share/" + name + ".jpg", alt
     if path.startswith(("/states/", "/atlas-", "/distributors/")):
         return "/assets/share/nigeria-atlas.jpg", "PowerLens Atlas. Map of Nigeria’s 36 states and the Federal Capital Territory."
-    if path in {"/tracker.html", "/monitor-ledger.html", "/bayelsa-grant.html", "/after-the-ribbon.html"}:
+    if path in {"/tracker.html", "/monitor-ledger.html", "/bayelsa-grant.html", "/after-the-ribbon.html", "/right-of-reply.html"}:
         return "/assets/share/powerlens-monitor.jpg", "PowerLens Monitor. A field engineer surveys an electricity connection."
     if path == "/media.html":
         return "/media/show-cover.jpg", "PowerLens Nigeria above two transmission pylons at dusk."
@@ -89,7 +90,7 @@ def publish():
             tags.extend(f'<meta {attr}="{prefix}:{k}" content="{escape(v, quote=True)}">' for k, v in values.items())
         document = head + "\n<!--publication-preview-->\n" + "\n".join(tags) + "\n<!--/publication-preview-->\n" + close + body
         if document != original:
-            file.write_text(document)
+            file.write_text(document, encoding='utf-8', newline='\n')
 
 
 if __name__ == "__main__":

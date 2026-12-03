@@ -1,8 +1,8 @@
 # PowerLens Nigeria project index
 
-**1 December 2026 · Private review edition**
+**3 December 2026 · Public Edition 27 (CC BY 4.0 for PowerLens text, tables and data)**
 
-Start with the sector study for the evidence, the national blueprint for the policy decisions, or the operating handbook for the practical launch and funding plan. To explore the website offline, serve the dist directory over localhost as described in release/operating-guide.md.
+Start with the sector study for the evidence, the national blueprint for the policy decisions, or the operating handbook for the practical launch and funding plan. Run `npm run dev` (Node.js 24+ and Python 3.12+) to preview the full Worker locally, `npm run build` to build `dist/server/index.js`, and `npm test` to run all Python and Node.js verification suites. See `release/operating-guide.md` and `.github/workflows/ci.yml` for full commands.
 
 ## The decision documents
 
@@ -32,6 +32,8 @@ Start with the sector study for the evidence, the national blueprint for the pol
 | dist/data/atlas-boundaries.geojson and dist/data/atlas-lga/ | Simplified polygons with source attribution. Local files load on demand. |
 | dist/data/atlas-states.json and atlas/README.md | State profiles, detailed layer definitions, sources, rights and rebuilding guide |
 | dist/data/global.json and dist/data/blueprint.json | Versioned public national evidence, reform evaluations and pathways |
+| dist/data/distributor-tariffs.csv, state-tariffs.csv and energy-caps.csv | NERC nationwide MYTO tariffs, Electricity Act 2023 state-regulator tariff orders (including Enugu EERC) and December 2026 feeder energy caps |
+| dist/data/disco-quarterly.csv, grid-disturbances.csv and right-of-reply.csv | Six-quarter DisCo scorecards (2025 Q1–2026 Q2), national grid collapse ledger and institutional right-of-reply tracker |
 | institution/*.csv | Budget inputs, drivers, finance controls, annual balances, source register and calendar |
 
 ## Product, operation and verification

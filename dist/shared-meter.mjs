@@ -119,7 +119,10 @@ function calculate(focus = true) {
       card.append(heading, element('p', householdDetail(result,row)));
       return card;
     }));
-    get('split-text').value = summaryText(result,edition);
+    const message = summaryText(result,edition);
+    get('split-text').value = message;
+    const wa = get('split-whatsapp');
+    if (wa) wa.href = 'https://wa.me/?text=' + encodeURIComponent(message);
     get('split-copy-status').textContent = '';
     get('split-status').textContent = 'Breakdown ready.';
     get('split-output').hidden = false;
