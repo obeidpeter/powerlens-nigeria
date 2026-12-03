@@ -2,6 +2,7 @@ from collections import defaultdict
 from html import escape
 from pathlib import Path
 from urllib.parse import urlencode
+import argparse
 import csv
 import json
 import re
@@ -27,7 +28,7 @@ def source_line(s):
     return f'<p class="hy-source">{anchor(s["url"], s["title"])} <span>· {escape(s["publisher"])} · {escape(s["date"])}</span></p>'
 
 
-def build_register():
+def read_register():
     data = json.loads((ROOT / "research/history-chapters.json").read_text())
     sources = data["sources"]
     with (ROOT / "research/national-source-register.csv").open(encoding="utf-8-sig") as f:
@@ -42,20 +43,23 @@ def build_register():
             rec["url"] = f'{ch["url"]}#{rec["id"]}'
     for project in data["projects"]:
         project["url"] = f'/history/{project["id"]}.html'
-    (DIST / "data/history-records.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     return data
 
 
 def wrapper(url, title, desc, body):
     htitle = escape(title)
     descr = escape(desc, quote=True)
+    is_zungeru = url == "/history/zungeru.html"
+    feature_styles = '<link rel="stylesheet" href="/feature-edition.css"><link rel="stylesheet" href="/history/zungeru-feature.css">' if is_zungeru else ''
+    page_class = ' hy-cinematic-page' if is_zungeru else ''
+    body_class = ' class="grid-after-dark-feature"' if is_zungeru else ''
     return f'''<!doctype html>
 <html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{htitle} | PowerLens History</title><meta name="description" content="{descr}"><link rel="canonical" href="{ORIGIN}{url}">
 <meta name="theme-color" content="#173f34"><meta property="og:title" content="{htitle}"><meta property="og:description" content="{descr}">
-<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/history/chapters.css"><script defer src="/shell.js"></script>{RAIL_SCRIPT if 'data-milestone-rail' in body else ''}</head>
-<body data-page="history-chapter"><noscript><nav><a href="/">Overview</a> · <a href="/history.html">PowerLens History</a> · <a href="/library.html">Library</a></nav></noscript>
-<main class="pl-wrap pl-page hy-page" id="content">{body}</main></body></html>'''
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/history/chapters.css">{feature_styles}<script defer src="/shell.js"></script>{RAIL_SCRIPT if 'data-milestone-rail' in body else ''}</head>
+<body data-page="history-chapter"{body_class}><noscript><nav><a href="/">Overview</a> · <a href="/history.html">PowerLens History</a> · <a href="/library.html">Library</a></nav></noscript>
+<main class="pl-wrap pl-page hy-page{page_class}" id="content">{body}</main></body></html>'''
 
 
 def chapter_nav(chapters, current=None):
@@ -127,7 +131,8 @@ def project_records(project, data):
         yield ch, rec, data["sources"][rec["source"]]
 
 
-def milestone_rail(project, data):
+def milestone_rail(project, data, cinematic=False):
+    first_source = None
     tabs = []
     panels = []
     for chapter, record, source in project_records(project, data):
@@ -137,7 +142,12 @@ def milestone_rail(project, data):
         label, art = ZUNGERU_MILESTONES[key]
         date = escape(record["date"])
         panel_id = f"milestone-{key}"
-        tabs.append(f'''<a class="hy-milestone" id="select-{key}" href="#{panel_id}">
+        if first_source is None:
+            first_source = source
+        if cinematic:
+            tabs.append(f'''<a class="hy-milestone hy-hero-stop" id="select-{key}" href="#{panel_id}"><span class="hy-stop-shape"><strong>{escape(label)}</strong></span><span class="hy-stop-date">{date}</span></a>''')
+        else:
+            tabs.append(f'''<a class="hy-milestone" id="select-{key}" href="#{panel_id}">
 <img src="/history/{art}" alt="" width="510" height="377" decoding="async">
 <span class="hy-marker" aria-hidden="true"></span><strong>{label}</strong><span class="hy-when">{date}</span></a>''')
         panels.append(f'''<article class="hy-milestone-panel" id="{panel_id}">
@@ -146,6 +156,21 @@ def milestone_rail(project, data):
 <div class="hy-milestone-source"><p class="hy-doc-org">{escape(source["publisher"])}</p>
 <p>{escape(source["title"])} · {escape(source["date"])}</p>
 {anchor(source["url"], "Read the source", ' class="hy-source-action" aria-label="Read the source for ' + label.lower() + '"')}</div></article>''')
+    if cinematic:
+        first, divider, remaining = project["title"].partition(" across ")
+        headline = (f'<span>{escape(first + " across")}</span> <span>{escape(remaining)}</span>'
+                    if divider else escape(project["title"]))
+        source_link = anchor(first_source["url"], "Read the source", ' id="hy-active-source" class="hy-hero-source" aria-label="Read the source for construction agreement"')
+        return f'''<section class="hy-cinematic" aria-labelledby="hy-project-title" data-milestone-rail data-first-milestone="select-zungeru-contract">
+<div class="hy-hero grid-after-dark-feature">
+<img class="hy-dusk" src="/assets/feature-edition/zungeru-dusk.webp" alt="" width="857" height="678" fetchpriority="high" decoding="async">
+<header class="hy-hero-copy"><p class="hy-feature-label">{anchor("/history.html","History")}<span>Niger State</span></p>
+<h1 id="hy-project-title">{headline}</h1>
+<p class="hy-hero-deck">A construction agreement in 2013. A concession decision in 2023. The first export of electricity in 2024. Follow the records behind each step at Nigeria’s Zungeru hydropower plant.</p>
+<div class="hy-source-row">{source_link}<span id="hy-active-credit" aria-live="polite">{escape(first_source["publisher"])}</span></div></header>
+<p class="hy-stamp">AI-generated editorial illustration · PowerLens</p>
+<nav class="hy-rail hy-hero-rail" aria-label="Zungeru project milestones">{"".join(tabs)}</nav></div>
+<div class="hy-milestone-panels hy-document-width">{"".join(panels)}</div></section>'''
     return f'''<section class="hy-visual" aria-labelledby="hy-project-title" data-milestone-rail>
 <header class="hy-feature-heading"><p class="pl-eyebrow">PowerLens History <span>· Niger State</span></p>
 <h1 id="hy-project-title">{escape(project["title"])}</h1></header>
@@ -167,13 +192,13 @@ def project_body(project, data):
             continue
         stages.append(f'''<li><span class="hy-stage-date">{escape(rec["date"])}<small>{anchor(rec["url"],ch["name"])}</small></span>
         <div><p class="hy-small">{escape(rec["kind"])}</p><h3>{escape(rec["title"])}</h3><p>{escape(rec["body"])}</p>{source_line(source)}</div></li>''')
-    return f'''<p class="hy-crumb">{anchor("/history.html","PowerLens History")} / Project history</p>
-{milestone_rail(project, data)}
+    return f'''{milestone_rail(project, data, cinematic=True)}
+<div class="hy-document-width hy-followup">
 {hydro_link()}
 <h2 class="hy-further-title">Financing and generation</h2>
 <ol class="hy-trail">{"".join(stages)}</ol>
 <aside class="hy-gap"><h2>Where did the power go?</h2><p>The national grid connects customers in many states. Zungeru’s generation figures establish output at the plant. Local supply hours would need dated observations from a named feeder or customer. Final project expenditure would need reconciled payment records.</p><p>{anchor("/states/niger.html","Explore Niger State in the Atlas")}</p></aside>
-{chapter_nav(data["chapters"])}<p class="hy-links">{anchor("/data/history-records.json","Download the project and chapter records (JSON)", " download")} · {anchor("/corrections.html?" + urlencode({"page":project["url"],"claim":project["title"]}),"Suggest a correction")}</p>'''
+{chapter_nav(data["chapters"])}<p class="hy-links">{anchor("/data/history-records.json","Download the project and chapter records (JSON)", " download")} · {anchor("/corrections.html?" + urlencode({"page":project["url"],"claim":project["title"]}),"Suggest a correction")}</p></div>'''
 
 
 def update_hub(data):
@@ -208,16 +233,28 @@ def update_hub(data):
     target.write_text(html)
 
 
+def render_project(project, data):
+    path = CHAPTER_DIR / (project["id"] + ".html")
+    path.write_text(wrapper(project["url"], project["title"], project["intro"], project_body(project, data)))
+
+
 def main():
+    parser = argparse.ArgumentParser(description="Render the PowerLens History edition.")
+    parser.add_argument("--zungeru-only", action="store_true", help="Render the Zungeru project page without updating any other output.")
+    args = parser.parse_args()
     CHAPTER_DIR.mkdir(exist_ok=True)
-    data = build_register()
+    data = read_register()
+    project = next(item for item in data["projects"] if item["id"] == "zungeru")
+    if args.zungeru_only:
+        render_project(project, data)
+        return
+    (DIST / "data/history-records.json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     with (DIST / "data/wdi-access.csv").open() as f:
         access = {int(row["year"]):row for row in csv.DictReader(f)}
-    project = data["projects"][0]
     for ch in data["chapters"]:
         page = wrapper(ch["url"], ch["name"] + " · " + ch["title"], ch["intro"], chapter_body(ch, data, access, project))
         (CHAPTER_DIR / (ch["id"] + ".html")).write_text(page)
-    (CHAPTER_DIR / (project["id"] + ".html")).write_text(wrapper(project["url"], project["title"], project["intro"], project_body(project,data)))
+    render_project(project, data)
     update_hub(data)
 
 

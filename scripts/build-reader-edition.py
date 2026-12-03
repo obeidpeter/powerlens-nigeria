@@ -15,6 +15,11 @@ EDITION_LABEL = f"Public edition {CURRENT_EDITION['edition']}"
 
 MAIN = [('Home','/'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Atlas','/atlas.html'),('About','/about.html')]
 FOOT = [('About','/about.html'),('Contact','/contact.html'),('Corrections','/corrections.html'),('Privacy','/privacy.html'),('Licence and credits','/licence.html'),('How we use AI','/how-we-use-ai.html'),('Funding','/funding.html'),('What changed','/changes.html')]
+FEATURE_SECTION = {
+    '/receipt-check.html':'/tools.html', '/service-window.html':'/tools.html',
+    '/atlas.html':'/atlas.html', '/evidence-register.html':'/check.html',
+    '/history/zungeru.html':None, '/media/metering-rollout.html':None,
+}
 TOOLS = [('Check my prepaid receipt','/receipt-check.html','Check credited units against a supported Abuja rate.'),
          ('Plan power for my shop','/service-window.html','Compare supply options for your equipment and working hours.'),
          ('Split a shared-meter bill','/shared-meter.html','Show each household its share and explain any unassigned amount.'),
@@ -91,6 +96,20 @@ def chrome(path):
     if not found:text=text.replace(main,main[:-1]+' id="content">',1)
     route='/'+path.relative_to(DIST).as_posix();route=route.replace('/index.html','/') if route.endswith('/index.html') else route
     nav=links(MAIN,route)
+    if route in FEATURE_SECTION:
+        tag=re.search(r'<body\b[^>]*>',text,flags=re.I)
+        if tag and 'grid-after-dark-feature' not in tag[0]:
+            body=tag[0]
+            if 'class="' in body:
+                body=body.replace('class="','class="grid-after-dark-feature ',1)
+            else:
+                body=body[:-1]+' class="grid-after-dark-feature">'
+            text=text[:tag.start()]+body+text[tag.end():]
+        if '/feature-edition.css' not in text:
+            text=text.replace('</head>','<link rel="stylesheet" href="/feature-edition.css"></head>',1)
+        section=FEATURE_SECTION[route]
+        if section and section!=route:
+            nav=nav.replace('href="'+section+'"','href="'+section+'" aria-current="location"',1)
     banner=f'''<!--reader-nav--><a class="pl-skip" href="#{target}">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav">{nav}</nav><div class="pl-utilities"><a href="/library.html">Search</a><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu">{nav}</nav></details></div></div></header><!--/reader-nav-->'''
     foot=f'''<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · {EDITION_LABEL} · <time datetime="{EDITION_ISO}">{EDITION_DATE}</time></p><nav aria-label="Publication information">{links(FOOT)}</nav></div></footer><!--/reader-footer-->'''
     text=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+banner,text,count=1,flags=re.I).replace('</body>',foot+'</body>')

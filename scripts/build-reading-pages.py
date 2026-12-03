@@ -11,6 +11,8 @@ import re
 import subprocess
 from urllib.parse import urlsplit
 
+from atlas_reader_feature import apply_atlas_feature
+
 DIST = Path(__file__).resolve().parents[1] / 'dist'
 
 
@@ -276,6 +278,8 @@ def rebuild():
             src=insert_gate(src,'/explore.js','Explore interactive charts','<div id="controls"')
         elif name in ('atlas','atlas-compare'):
             module='/atlas.js'
+            if name == 'atlas':
+                src = apply_atlas_feature(src)
             if name=='atlas-compare':
                 src=re.sub(r'<script\b[^>]*src="/atlas-finding.mjs"[^>]*></script>','',src)
             if 'id="atlas-reading"' not in src:

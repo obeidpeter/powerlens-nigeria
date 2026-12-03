@@ -25,17 +25,21 @@ def fill_template(template, values):
     return template
 
 
-def player_html():
+def player_html(feature=False):
     records = json.loads((MEDIA / "editions.json").read_text())["episodes"]
     record = next(item for item in records if item["id"] == SLUG)
+    cues = (MEDIA / f"{SLUG}.vtt").read_text().strip().split("\n\n")[1:]
+    cue_starts = [start_seconds(cue.split("\n", 1)[0]) for cue in cues]
     chapters = []
+    native_chapters = []
     for chapter in record["chapters"]:
         seconds = chapter["seconds"]
         title = escape(chapter["title"])
-        chapters.append(f'<li><button type="button" data-seek="{seconds}" data-title="{title}"><time>{clock(seconds)}</time><span>{title}</span></button></li>')
+        spoken_start = next((start for start in cue_starts if int(start) == seconds), seconds)
+        chapters.append(f'<li><button type="button" data-seek="{seconds}" data-start="{spoken_start:.3f}" data-title="{title}"><time>{clock(seconds)}</time><span>{title}</span></button></li>')
+        native_chapters.append(f'<li><a href="/media/{SLUG}.mp3#t={spoken_start:.3f}">{clock(seconds)} · {title}</a></li>')
 
     passages = []
-    cues = (MEDIA / f"{SLUG}.vtt").read_text().strip().split("\n\n")[1:]
     for cue in cues:
         timing, narration = cue.split("\n", 1)
         seconds = start_seconds(timing)
@@ -43,17 +47,32 @@ def player_html():
         button = f'<button type="button" data-seek="{seconds:.3f}" data-title="Passage at {stamp}" aria-label="Play passage at {stamp}"><time>{stamp}</time></button>'
         passages.append(f'<li>{button}<p>{escape(narration)}</p></li>')
 
-    return fill_template((TEMPLATES / "player.html").read_text(), {
+    source_table = fill_template((TEMPLATES / "metering-sources.html").read_text(), {"SOURCE": escape(record["sourceUrl"], quote=True)})
+    name = "metering-feature.html" if feature else "player.html"
+    return fill_template((TEMPLATES / name).read_text(), {
         "TITLE": escape(record["title"]), "SUMMARY": escape(record["summary"]),
         "URL": "/media/" + SLUG, "SOURCE": escape(record["sourceUrl"], quote=True),
         "DURATION": clock(record["duration"]), "SECONDS": str(record["duration"]),
-        "CHAPTERS": "\n".join(chapters), "TRANSCRIPT": "\n".join(passages),
+        "CHAPTERS": "\n".join(chapters), "TRANSCRIPT": "\n".join(passages), "SOURCE_TABLE": source_table,
+        "NATIVE_CHAPTERS": "\n".join(native_chapters),
+        "OPENING": escape(cues[0].split("\n", 1)[1]),
     })
 
 
 def write_edition(origin, title, summary):
     page = fill_template((TEMPLATES / "metering-page.html").read_text(), {
         "TITLE": escape(title), "SUMMARY": escape(summary, quote=True),
-        "ORIGIN": origin, "URL": "/media/" + SLUG, "PLAYER": player_html(),
+        "ORIGIN": origin, "URL": "/media/" + SLUG, "PLAYER": player_html(feature=True),
     })
     (MEDIA / (SLUG + ".html")).write_text(page)
+
+
+if __name__ == "__main__":
+    import xml.etree.ElementTree as ET
+    from urllib.parse import urlsplit
+    # The published podcast already records the site's origin. Re-render the page
+    # from recorded assets without synthesising a new voice or replacing the feed.
+    link = ET.parse(MEDIA / "feed.xml").findtext("./channel/link")
+    site = urlsplit(link)
+    record = next(item for item in json.loads((MEDIA / "editions.json").read_text())["episodes"] if item["id"] == SLUG)
+    write_edition(f"{site.scheme}://{site.netloc}", record["title"], record["summary"])

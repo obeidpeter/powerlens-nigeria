@@ -69,6 +69,33 @@ class MeteringRelease(unittest.TestCase):
         self.assertTrue(enclosure.get("url").endswith(self.edition["audio"]))
         self.assertIn(self.edition["path"],(DIST/"media.html").read_text())
 
+    def test_feature_player_retains_the_recorded_transcript_and_timecoded_chapters(self):
+        from html.parser import HTMLParser
+        class Tags(HTMLParser):
+            def __init__(self):
+                super().__init__(); self.tags = []
+            def handle_starttag(self, tag, attrs):
+                self.tags.append((tag, dict(attrs)))
+        parsed=Tags(); parsed.feed(self.page)
+        ids=[attrs["id"] for _,attrs in parsed.tags if "id" in attrs]
+        self.assertEqual(len(ids),len(set(ids)))
+        for ident in ("released-heading","listen","audio-toggle","audio-position","audio-elapsed",
+                      "episode-listen","chapters","transcript","sources","episode-current-passage","episode-all-passages"):
+            self.assertIn(ident,ids)
+        self.assertTrue(any(tag=="audio" and "controls" in a for tag,a in parsed.tags))
+        self.assertTrue(any(tag=="details" and a.get("id")=="episode-all-passages" and "open" in a for tag,a in parsed.tags))
+        slider=next(a for _,a in parsed.tags if a.get("id")=="audio-position")
+        self.assertEqual(float(slider["max"]),self.edition["duration"])
+        self.assertIn('1:18',self.page)
+        self.assertIn('Synthetic narration',self.page)
+        self.assertIn('AI-generated illustration · PowerLens Nigeria',self.page)
+        self.assertTrue((DIST/'assets/feature-edition/meter-at-dusk.webp').is_file())
+        chapter_positions=[float(a["data-start"]) for tag,a in parsed.tags if tag=="button" and "data-start" in a]
+        cues=[float(a["data-seek"]) for tag,a in parsed.tags if tag=="button" and "data-seek" in a and "data-start" not in a]
+        self.assertEqual(len(chapter_positions),len(self.edition["chapters"]))
+        self.assertTrue(all(start in cues for start in chapter_positions))
+        self.assertIn(self.edition["transcript"].split("\n\n")[0],self.page)
+
 
 if __name__ == "__main__":
     unittest.main()

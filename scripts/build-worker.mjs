@@ -14,6 +14,8 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 for (const command of [
   ['scripts/build-evidence-register.py'],
   ['scripts/source_archives.py','build','--strict-links'],
+  ['scripts/build-history.py', '--zungeru-only'],
+  ['scripts/recording_page.py'],
   ['scripts/publish-editorial-pages.py'],
   ['scripts/build-reader-edition.py'],
   ['scripts/build-reading-pages.py'],

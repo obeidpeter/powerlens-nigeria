@@ -32,14 +32,16 @@ export function mountAppliances(panel,addButton,exampleButton,from,until,presets
     if(focus) label.focus();
   }
   addButton.addEventListener('click',()=>{add({},true);changed();});
-  exampleButton.addEventListener('click',()=>{
-    from.value=String(tailoringExample.from);until.value=String(tailoringExample.until);
-    for(const input of presets) input.checked=false;
+  function setTarget(target,notify=true) {
+    from.value=String(target.from);until.value=String(target.until);
+    for(const input of presets) input.checked=target.equipment.includes(input.value);
     rows.splice(0,rows.length);panel.replaceChildren();
-    for(const row of tailoringExample.custom) add(row);
-    changed();
-  });
-  return {
+    addButton.disabled=false;
+    for(const row of target.custom || []) add(row);
+    if(notify) changed();
+  }
+  exampleButton.addEventListener('click',()=>setTarget(tailoringExample));
+  return {setTarget,
     get count() { return rows.length; },
     values(){return rows.map(r=>({label:r.label.value.trim(),watts:r.watts.valueAsNumber,quantity:r.quantity.valueAsNumber,
       from:Number(r.start.value),hours:r.duration.valueAsNumber}));}

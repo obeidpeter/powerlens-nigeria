@@ -22,12 +22,20 @@
       tab.tabIndex = current ? 0 : -1;
       panels[position].hidden = !current;
     });
+    const sourceAction = feature.querySelector('#hy-active-source');
+    if (sourceAction) {
+      const source = panels[index].querySelector('.hy-source-action');
+      sourceAction.href = source.href;
+      sourceAction.setAttribute('aria-label', source.getAttribute('aria-label'));
+      feature.querySelector('#hy-active-credit').textContent = panels[index].querySelector('.hy-doc-org').textContent;
+    }
     if (updateLink) history.replaceState(history.state, '', tabs[index].hash);
   }
 
   function selectFromLink() {
     const linked = tabs.findIndex(tab => tab.hash === location.hash);
-    select(linked >= 0 ? linked : tabs.length - 1);
+    const first = tabs.findIndex(tab => tab.id === feature.dataset.firstMilestone);
+    select(linked >= 0 ? linked : (first >= 0 ? first : tabs.length - 1));
   }
 
   tabs.forEach((tab, index) => {
@@ -39,7 +47,9 @@
     tab.addEventListener('keydown', event => {
       let position;
       switch (event.key) {
+        case 'ArrowUp':
         case 'ArrowLeft': position = (index - 1 + tabs.length) % tabs.length; break;
+        case 'ArrowDown':
         case 'ArrowRight': position = (index + 1) % tabs.length; break;
         case 'Home': position = 0; break;
         case 'End': position = tabs.length - 1; break;

@@ -11,3 +11,55 @@
 .register-citation button {cursor:pointer;color:var(--forest);background:transparent;border:1px solid var(--line)}
 .register-citation textarea {flex-basis:100%;min-height:7rem;padding:.6rem;font:inherit;color:var(--ink);background:var(--paper)}
 @media(max-width:45rem){.register .register-compare form {grid-template-columns:1fr}}
+
+/* The two paper colours and dated headings identify the snapshots at a glance. */
+.grid-after-dark-feature .register {max-width:84rem;padding-top:clamp(1.6rem,4vw,4.2rem)}
+.register-feature-head {margin:0 0 clamp(1.5rem,3.25vw,3.25rem)}
+.grid-after-dark-feature .register .register-feature-head h1 {
+  max-width:23ch;margin:.45rem 0 0;font:700 clamp(2.9rem,6.1vw,6rem)/.99 var(--display);
+  letter-spacing:-.025em;color:var(--ink)
+}
+.register .register-eyebrow {margin:0;font:600 clamp(1rem,1.8vw,1.5rem)/1.3 var(--sans);color:var(--accent)}
+.register-sheets {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.85rem,2.4vw,2.15rem)}
+.register-sheets .register-sheet {
+  min-width:0;border-radius:.45rem;background:#d9e8ee;color:#081724;padding:clamp(1.35rem,3vw,3rem);
+  box-shadow:0 1px 0 #fff9 inset,0 .6rem 1.6rem #030a1124
+}
+.register-sheets .register-sheet-later {background:#f2ebe0}
+.grid-after-dark-feature .register-sheet h2 {color:#091622;margin:0 0 .8rem;font:700 clamp(2.25rem,4vw,4.2rem)/1 var(--display);letter-spacing:-.017em}
+.grid-after-dark-feature .register-sheet .register-edition-tag {
+  display:inline-block;color:#fff;background:#354e62;border-radius:.22rem;font:600 .95rem/1.3 var(--sans);padding:.4rem .65rem;text-decoration:none
+}
+.register-sheet .register-edition-tag:hover {text-decoration:underline}
+.register-sheet dl {margin:clamp(1.45rem,3vw,2.8rem) 0 0}
+.register-sheet dl>div+div {padding-top:1rem;margin-top:1.4rem;border-top:1px solid #8b9da4}
+.register-sheet dt {font:650 clamp(.98rem,1.3vw,1.2rem)/1.3 var(--sans)}
+.register-sheet dd {margin:.42rem 0 0}
+.register-sheet .register-sheet-value {font:750 clamp(1.65rem,3.2vw,3.25rem)/1.15 var(--sans);letter-spacing:-.03em;overflow-wrap:anywhere}
+.grid-after-dark-feature .register-sheet .register-sheet-source {
+  display:inline;color:#0b2333;text-decoration:underline;text-decoration-color:#b4721d;text-decoration-thickness:.14em;
+  text-underline-offset:.2em;font:650 clamp(1.25rem,2vw,1.9rem)/1.35 var(--sans)
+}
+.register-sheet-later .register-sheet-source {border-inline-start:4px solid #158a99;padding-inline-start:.65rem}
+.grid-after-dark-feature .register-sheet .register-sheet-context {font:.94rem/1.46 var(--sans);color:#384c57;margin-top:.7rem}
+.grid-after-dark-feature .register-sheet a:focus-visible {outline:3px solid #0b6578;outline-offset:4px}
+.register-feature-foot {display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin:clamp(1.15rem,2.4vw,2.5rem) 0}
+.register-feature-foot>p {margin:0;max-width:49ch;font:650 clamp(1.15rem,2.1vw,1.8rem)/1.35 var(--sans);color:var(--ink)}
+.register-feature-foot .register-citation {margin:0}
+.grid-after-dark-feature .register-feature-foot .register-citation button {
+  color:#041a24;background:#59d8e7;border:1px solid #45c1d2;border-radius:.4rem;font:700 1rem/1.3 var(--sans);
+  padding:.78rem 1.2rem;min-height:48px
+}
+.register-feature-foot .register-citation button:before {content:"";display:inline-block;vertical-align:-2px;width:.78rem;height:.88rem;border:1.7px solid currentColor;border-radius:.1rem;margin-right:.65rem;box-shadow:-.15rem .15rem 0 -1px #59d8e7,-.15rem .15rem 0 .5px currentColor}
+.register-feature-citation:not(:has(button)) {display:none}
+.register-workbench {border-top:1px solid var(--line);padding-top:clamp(1.4rem,3.75vw,3.3rem);margin-top:clamp(1.8rem,4vw,3.8rem)}
+.register-intro {display:flex;justify-content:space-between;gap:1rem;align-items:flex-end;flex-wrap:wrap}
+.register-intro h2 {font:700 clamp(1.7rem,3vw,2.75rem)/1.12 var(--display);margin:.35rem 0}
+.register-intro .register-eyebrow {font-size:.9rem}
+.register-intro p {margin:.4rem 0}
+@media(max-width:43rem){
+  .register-sheets {grid-template-columns:1fr}
+  .register-feature-foot {align-items:flex-start;gap:.8rem}
+  .register-feature-citation {width:100%}
+  .register-sheet dl {margin:1.2rem 0 0}
+}

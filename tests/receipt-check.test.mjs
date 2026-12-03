@@ -124,3 +124,50 @@ test('fictional receipt annotations agree with the example and both complaint ha
   assert.match(html,/<a id="receipt-complaint" href="\/complaint-record\.html">/);
   assert.match(html,/<noscript>[\s\S]*?<a href="\/complaint-record\.html">/);
 });
+
+test('receipt lines expose their notes with ordinary links, select one at a time, and lead into the actual form',async t=>{
+  const {readFile}=await import('node:fs/promises');
+  const html=await readFile(new URL('../dist/receipt-check.html',import.meta.url),'utf8');
+  const ids=new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(match=>[match[1],new EventTarget()]));
+  const lines=[...html.matchAll(/<a href="(#receipt-note-[a-z]+)" data-receipt-line="([a-z]+)"([^>]*)>/g)].map(match=>{
+    const link=new EventTarget();
+    link.hash=match[1];
+    const attrs=new Map();
+    if (match[3].includes('data-receipt-default')) attrs.set('data-receipt-default','');
+    Object.assign(link,{
+      setAttribute:(name,value)=>attrs.set(name,value), removeAttribute:name=>attrs.delete(name),
+      hasAttribute:name=>attrs.has(name), getAttribute:name=>attrs.get(name)
+    });
+    assert.ok(ids.has(link.hash.slice(1)),'a real note exists when scripting is off');
+    return link;
+  });
+  assert.deepEqual(lines.map(link=>link.hash),['#receipt-note-paid','#receipt-note-vat','#receipt-note-recovery','#receipt-note-energy','#receipt-note-units']);
+  assert.match(html,/<a id="receipt-start"[^>]+href="#receipt-checker"/);
+  let focused=false,scrolled=false;
+  ids.get('receipt-demo').querySelectorAll=()=>lines;
+  const form=ids.get('receipt-form');
+  form.reset=()=>{};
+  form.elements={mode:{value:'unknown'},band:{value:''},rate:{value:''},tax:{value:''},date:{value:''},paid:{focus:()=>{focused=true}}};
+  ids.get('receipt-checker').scrollIntoView=()=>{scrolled=true};
+  const originalDocument=Object.getOwnPropertyDescriptor(globalThis,'document');
+  const originalLocation=Object.getOwnPropertyDescriptor(globalThis,'location');
+  Object.defineProperty(globalThis,'document',{configurable:true,value:{getElementById:id=>ids.get(id)}});
+  Object.defineProperty(globalThis,'location',{configurable:true,value:{hash:''}});
+  t.after(()=>{
+    if(originalDocument)Object.defineProperty(globalThis,'document',originalDocument);else delete globalThis.document;
+    if(originalLocation)Object.defineProperty(globalThis,'location',originalLocation);else delete globalThis.location;
+  });
+  await import('../dist/receipt-check.mjs');
+  function assertSelection(selected) {
+    assert.deepEqual(lines.filter(link=>link.getAttribute('aria-current')==='true'),[selected]);
+    for(const link of lines) assert.equal(ids.get(link.hash.slice(1)).hidden,link!==selected);
+  }
+  assertSelection(lines[3]);
+  for(const link of lines) {
+    link.dispatchEvent(new Event('click',{cancelable:true}));
+    assertSelection(link);
+  }
+  ids.get('receipt-start').dispatchEvent(new Event('click',{cancelable:true}));
+  assert.equal(scrolled,true);
+  assert.equal(focused,true);
+});

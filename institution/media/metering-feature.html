@@ -1,0 +1,54 @@
+<section class="media-edition episode-feature" id="featured-recording" aria-labelledby="released-heading">
+  <p class="feature-section-name"><a href="/media.html">Media</a></p>
+  <div class="episode-hero">
+    <figure class="episode-cover">
+      <img src="/assets/feature-edition/meter-at-dusk.webp" width="912" height="503" alt="Illustration of a keypad electricity meter outside a house at dusk." fetchpriority="high">
+      <figcaption>AI-generated illustration · PowerLens Nigeria</figcaption>
+    </figure>
+    <header class="episode-intro" id="listen">
+      <h1 id="released-heading">{{TITLE}}</h1>
+      <h2 id="listen-heading" class="episode-visually-hidden">Listen to the episode</h2>
+      <audio controls preload="none" aria-labelledby="listen-heading"><source src="{{URL}}.mp3" type="audio/mpeg"><a href="{{URL}}.mp3">Download the podcast</a></audio>
+      <div class="audio-controls feature-player" hidden>
+        <button class="audio-toggle" id="audio-toggle" type="button"><span aria-hidden="true" class="audio-icon"></span><span class="episode-visually-hidden">Play audio</span></button>
+        <input id="audio-position" type="range" min="0" max="{{SECONDS}}" step=".1" value="0" aria-label="Podcast position" aria-valuetext="0:00 of {{DURATION}}">
+        <span class="episode-timer"><span id="audio-elapsed">0:00</span> / <span id="audio-duration">{{DURATION}}</span></span>
+      </div>
+      <div class="episode-actions">
+        <button id="episode-listen" type="button" hidden>Listen</button>
+        <a id="transcript-tab" href="#transcript">Read transcript</a>
+      </div>
+      <p class="episode-byline">Synthetic narration <span>·</span> <time datetime="2026-12-01">1 December 2026</time></p>
+    </header>
+  </div>
+  <div class="episode-reading">
+    <section class="episode-chapter-list" id="chapters" aria-labelledby="chapters-tab">
+      <h2><a id="chapters-tab" href="#chapters">Chapters</a></h2>
+      <ol class="recording-chapters">{{CHAPTERS}}</ol>
+      <noscript><style>.episode-feature .recording-chapters{display:none}</style><ol class="episode-native-chapters">{{NATIVE_CHAPTERS}}</ol><p>Each link opens the audio at that chapter. You can also use the timestamps in the podcast or film controls.</p></noscript>
+    </section>
+    <section class="episode-transcript" id="transcript" aria-labelledby="episode-transcript-heading">
+      <div class="episode-reading-head"><h2 id="episode-transcript-heading" tabindex="-1">Transcript</h2><a id="sources-tab" href="#sources">Open the data <span aria-hidden="true">↗</span></a></div>
+      <p class="episode-passage" id="episode-current-passage">{{OPENING}}</p>
+      <details id="episode-all-passages" open><summary>Full transcript</summary>
+        <div class="transcript-controls" hidden><label for="transcript-query">Find a passage</label><input id="transcript-query" type="search" placeholder="Search the transcript"><span id="transcript-count" role="status"></span></div>
+        <ol class="recording-passages">{{TRANSCRIPT}}</ol>
+        <p class="recording-links"><a href="{{URL}}.txt" download>Download transcript</a><a href="{{URL}}.vtt" download>Download timed captions</a></p>
+      </details>
+    </section>
+  </div>
+  <p role="status" id="chapter-status" class="episode-playback-status"></p>
+  <div class="episode-resources">
+    <section id="sources" aria-labelledby="episode-source-heading"><h2 id="episode-source-heading">Where the numbers come from</h2>
+      {{SOURCE_TABLE}}
+    </section>
+    <section class="episode-film" aria-labelledby="episode-film-heading">
+      <h2 id="episode-film-heading">Watch the captioned film</h2>
+      <video class="recording-film" controls playsinline preload="none" width="960" height="540" poster="/media/metering-rollout-poster.webp" aria-label="Watch the captioned metering film">
+        <source src="{{URL}}.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="{{URL}}.vtt" default>
+        <a href="{{URL}}.mp4">Download the captioned film</a>
+      </video>
+      <p class="recording-links"><a href="{{URL}}.mp4" download>Download film</a><a href="{{URL}}.mp3" download>Download MP3</a><a href="/media/feed.xml">Podcast feed</a></p>
+    </section>
+  </div>
+</section>

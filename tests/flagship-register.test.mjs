@@ -66,3 +66,28 @@ test('record identity drives additions, removals and changes; row order and empt
   assert.deepEqual(result.map(r=>[r.id,r.kind]),[['c','added'],['a','changed'],['b','removed']]);
   assert.deepEqual(result[1].fields,['value','newField']);
 });
+
+test('the feature shows original sources, exact amounts and the citation for the active revision',async()=>{
+  const {featureMarkup,selectFeaturedChange,compareEditions}=await import('../dist/evidence-register.mjs');
+  const [first,second]=manifest.revisions;
+  const older=JSON.parse(await readFile(new URL('data/evidence-editions/'+first.id+'.json',root),'utf8'));
+  const later=JSON.parse(await readFile(new URL('data/evidence-editions/'+second.id+'.json',root),'utf8'));
+  const changes=compareEditions(older,later), chosen=selectFeaturedChange(changes);
+  const html=featureMarkup(chosen,first,second,manifest.sourceTitles);
+  assert.equal(html.match(/₦728[.]979 billion/g)?.length,2);
+  assert.ok(html.includes(chosen.before.source_url) && html.includes(chosen.after.source_url));
+  assert.match(html,/Earlier State House citation/);assert.match(html,/NGX weekly report/);
+  assert.match(html,/1 December 2026/);assert.match(html,/3 December 2026/);
+  assert.ok(html.includes('data-citation-edition="'+second.id+'"'));
+  assert.ok(html.includes('data-citation-record="'+chosen.id+'"'));
+  assert.equal(selectFeaturedChange(changes,'an-unrelated-record'),undefined);
+  const manual={id:'test',title:'Coverage <draft>',value:'22',unit:'% of accounts',period:'2026 Q2',source_url:'',status:'Reported'};
+  const added=featureMarkup({id:manual.id,kind:'added',after:manual},first,second,{});
+  assert.match(added,/Coverage &lt;draft&gt;/);assert.match(added,/Denominator: accounts/);
+  assert.match(added,/This edition has no entry/);assert.match(added,/Original source unrecorded/);
+  assert.doesNotMatch(added,/Series 2|weekly report|728[.]979/);
+  const removed=featureMarkup({id:manual.id,kind:'removed',before:manual},first,second,{});
+  assert.ok(removed.includes('data-citation-edition="'+first.id+'"'));
+  const empty=featureMarkup(undefined,first,second,{});
+  assert.doesNotMatch(empty,/Copy citation|register-sheets|Series 2/);
+});

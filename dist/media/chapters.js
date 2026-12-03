@@ -7,11 +7,14 @@
   const slider = edition.querySelector('#audio-position');
   const elapsed = edition.querySelector('#audio-elapsed');
   const report = edition.querySelector('#chapter-status');
+  const feature = edition.classList.contains('episode-feature');
+  const listen = edition.querySelector('#episode-listen');
+  const currentPassage = edition.querySelector('#episode-current-passage');
   const chapterButtons = [...edition.querySelectorAll('.recording-chapters [data-seek]')];
   const passageButtons = [...edition.querySelectorAll('.recording-passages [data-seek]')];
   const tabs = [...edition.querySelectorAll('.recording-tabs a')];
   const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
-  let selected = film;
+  let selected = feature ? audio : film;
   let pendingAudioPosition = null;
 
   function clock(seconds) {
@@ -22,26 +25,35 @@
   function highlight(buttons, position) {
     let current;
     for (const button of buttons) {
-      if (Number(button.dataset.seek) <= position) current = button;
+      if (Number(button.dataset.start ?? button.dataset.seek) <= position + .001) current = button;
     }
     for (const button of buttons) {
       if (button === current) button.setAttribute('aria-current', 'time');
       else button.removeAttribute('aria-current');
     }
+    return current;
   }
 
   function sync(player) {
     if (player === audio) {
       const position = pendingAudioPosition ?? audio.currentTime;
       slider.value = position;
+      const duration=Number(slider.max);
+      slider.style.setProperty('--played', Math.min(100,100*position/duration)+'%');
       elapsed.textContent = clock(position);
       slider.setAttribute('aria-valuetext', clock(position) + ' of ' + clock(Number(slider.max)));
       toggle.toggleAttribute('data-playing', !audio.paused && !audio.ended);
       toggle.lastElementChild.textContent = audio.paused || audio.ended ? 'Play audio' : 'Pause audio';
+      if (listen) listen.textContent = audio.paused || audio.ended ? 'Listen' : 'Pause';
     }
     if (player === selected) {
-      highlight(chapterButtons, player.currentTime);
-      highlight(passageButtons, player.currentTime);
+      const position = player === audio ? pendingAudioPosition ?? player.currentTime : player.currentTime;
+      highlight(chapterButtons, position);
+      const activePassage = highlight(passageButtons, position);
+      if (currentPassage && activePassage) {
+        const spoken = activePassage.closest('li').querySelector('p').textContent;
+        if (currentPassage.textContent!==spoken) currentPassage.textContent=spoken;
+      }
     }
   }
 
@@ -58,6 +70,7 @@
       report.textContent = 'The recording could not load. Use the download link or read the transcript.';
       if (player === audio) {
         edition.querySelector('.audio-controls').hidden = true;
+        if (listen) listen.hidden=true;
         audio.hidden = false;
       }
     });
@@ -72,6 +85,11 @@
   }
 
   audio.addEventListener('loadedmetadata', () => {
+    if (Number.isFinite(audio.duration) && audio.duration>0) {
+      slider.max=String(audio.duration);
+      const total=edition.querySelector('#audio-duration');
+      if (total) total.textContent=clock(audio.duration);
+    }
     if (pendingAudioPosition !== null) {
       audio.currentTime = pendingAudioPosition;
       pendingAudioPosition = null;
@@ -92,7 +110,7 @@
     sync(audio);
   });
 
-  toggle.addEventListener('click', () => {
+  function toggleAudio() {
     if (!audio.paused) {
       audio.pause();
       return;
@@ -102,13 +120,18 @@
       else audio.currentTime = film.currentTime;
     }
     play(audio);
-  });
+  }
+  toggle.addEventListener('click', toggleAudio);
+  if (listen) {
+    listen.hidden=false;
+    listen.addEventListener('click',toggleAudio);
+  }
   edition.querySelector('.audio-controls').hidden = false;
   audio.hidden = true;
 
   for (const button of [...chapterButtons, ...passageButtons]) {
     button.addEventListener('click', () => {
-      const seconds = Number(button.dataset.seek);
+      const seconds = Number(button.dataset.start ?? button.dataset.seek);
       if (selected === audio && audio.readyState < 1) pendingAudioPosition = seconds;
       else {
         if (selected === audio) pendingAudioPosition = null;
@@ -133,11 +156,16 @@
   }
 
   function fromLocation() {
+    if (feature) {
+      if (location.hash==='#transcript') edition.querySelector('#episode-all-passages').open=true;
+      return;
+    }
     const index = tabs.findIndex(tab => tab.hash === location.hash);
     show(index < 0 ? 1 : index);
   }
 
-  edition.querySelector('.recording-tabs').setAttribute('role', 'tablist');
+  const tablist=edition.querySelector('.recording-tabs');
+  if (tablist) tablist.setAttribute('role', 'tablist');
   tabs.forEach((tab, index) => {
     tab.setAttribute('role', 'tab');
     tab.setAttribute('aria-controls', panels[index].id);
@@ -160,6 +188,23 @@
       }
     });
   });
+  if (feature) {
+    const fullTranscript=edition.querySelector('#episode-all-passages');
+    fullTranscript.open=location.hash==='#transcript';
+    edition.querySelector('#transcript-tab').addEventListener('click',()=>{
+      fullTranscript.open=true;
+      edition.querySelector('#episode-transcript-heading').focus({preventScroll:true});
+    });
+    let expandedBeforePrint;
+    window.addEventListener('beforeprint',()=>{
+      expandedBeforePrint=fullTranscript.open;
+      fullTranscript.open=true;
+    });
+    window.addEventListener('afterprint',()=>{
+      if (expandedBeforePrint!==undefined) fullTranscript.open=expandedBeforePrint;
+    });
+    sync(audio);
+  }
   fromLocation();
   window.addEventListener('hashchange', fromLocation);
   window.addEventListener('popstate', fromLocation);

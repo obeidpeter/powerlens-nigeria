@@ -72,3 +72,96 @@
   .transcript-controls label { width:100%; }
 }
 @media print { .media-edition .recording-panel[hidden] { display:block !important; } }
+
+/* Metering feature and its synchronised audio reader */
+.metering-feature-page {background:#071521;color:#f7f5f0;padding:0 0 2rem}
+.episode-feature {--media-cyan:#56dfeb;--media-rule:#42606d;max-width:96rem;margin:0 auto}
+.episode-feature .feature-section-name,.episode-reading,.episode-resources,.episode-playback-status,.metering-feature-page>.story-related {width:min(92%,87rem);margin-inline:auto}
+.feature-section-name {margin-block:0;padding:clamp(.85rem,2vw,1.55rem) 0;font:700 clamp(2.25rem,3.75vw,3.5rem)/1 var(--display)}
+.episode-feature .feature-section-name a,.episode-feature .episode-chapter-list h2 a {color:inherit;text-decoration:none}
+.episode-feature .feature-section-name a:hover,.episode-feature .episode-chapter-list h2 a:hover {text-decoration:underline}
+.episode-hero {display:grid;grid-template-columns:minmax(0,1.48fr) minmax(0,1fr);background:#07303a}
+.episode-cover {margin:0;position:relative;min-width:0;overflow:hidden}
+.episode-cover img {display:block;width:100%;height:100%;min-height:19rem;object-fit:cover;object-position:49% 50%}
+.episode-cover figcaption {position:absolute;bottom:.65rem;left:.8rem;margin:0;background:#051019dd;color:#edf3f6;padding:.22rem .48rem;border-radius:2px;font-size:.73rem;line-height:1.35}
+.episode-intro {display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(1.25rem,3.1vw,3.5rem);background:linear-gradient(126deg,#092f37,#04232e);color:#fff}
+.episode-feature .episode-intro h1 {color:#fff;margin:0;max-width:14ch;font:700 clamp(2.65rem,5.1vw,5.15rem)/.99 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.episode-intro .pl-metadata {order:5;color:#bfd1d6;margin:.5rem 0 0;border:none;font-size:.78rem;line-height:1.45}
+.episode-visually-hidden {position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;clip-path:inset(50%)!important;overflow:hidden!important;white-space:nowrap!important}
+.episode-intro audio {display:block;width:100%;margin:1rem 0}
+.episode-feature .feature-player {display:flex;align-items:center;gap:.85rem;margin:clamp(1rem,2vw,1.75rem) 0}
+.episode-feature .audio-toggle {border-radius:50%;border:0;min-width:44px;min-height:44px;width:3rem;height:3rem;margin:0;padding:0;background:var(--media-cyan);color:#071521;cursor:pointer}
+.episode-feature .audio-toggle:hover {background:#a1f1f5}
+.feature-player input {flex:1;min-width:2.6rem;height:44px;margin:0;background:transparent;appearance:none;-webkit-appearance:none;cursor:pointer}
+.feature-player input::-webkit-slider-runnable-track {height:.34rem;background:linear-gradient(to right,#fabc50 var(--played,0%),#66808a var(--played,0%));border-radius:1rem}
+.feature-player input::-moz-range-track {height:.34rem;background:#66808a;border-radius:1rem}
+.feature-player input::-moz-range-progress {height:.34rem;background:#fabc50;border-radius:1rem}
+.feature-player input::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;width:.88rem;height:.88rem;margin-top:-.27rem;border:none;border-radius:50%;background:#fabc50}
+.feature-player input::-moz-range-thumb {width:.88rem;height:.88rem;background:#fabc50;border:0;border-radius:50%}
+.episode-timer {white-space:nowrap;font-variant-numeric:tabular-nums;font-size:.87rem}
+.episode-actions {display:flex;gap:.7rem;flex-wrap:wrap}
+.episode-actions :is(a,button) {display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #d1e0e6;border-radius:4px;background:transparent;color:white;text-decoration:none;font:600 1rem/1.2 var(--sans);padding:.65rem 1.25rem}
+.episode-actions button {background:#ffbb50;border-color:#ffbb50;color:#071521;min-width:7.75rem;cursor:pointer}
+.episode-actions button:hover {background:#ffd28b}
+.episode-actions a:hover {background:#164651;color:white}
+.episode-byline {margin:.7rem 0 0;color:#d3e3e8;font-size:.85rem}
+.episode-byline span {padding:0 .25rem}
+.episode-reading {display:grid;grid-template-columns:minmax(11rem,24%) minmax(0,1fr);gap:clamp(1.2rem,3vw,3rem);border-top:1px solid #76929c;padding:1.25rem 0 1rem;margin-top:clamp(1.25rem,2.2vw,2.1rem)}
+.episode-chapter-list {border-right:1px solid var(--media-rule);padding-right:clamp(.75rem,2vw,1.7rem)}
+.episode-feature h2 {color:inherit;font:700 clamp(1.55rem,2.65vw,2.65rem)/1.05 var(--display);margin:0 0 .75rem}
+.episode-feature .recording-chapters {display:block}
+.episode-native-chapters {padding-left:1.3rem}
+.episode-native-chapters a {display:inline-block;padding:.4rem;color:var(--media-cyan)}
+.episode-feature .recording-chapters button {align-items:center;gap:.55rem;padding:.55rem .45rem;color:inherit;font-weight:500}
+.episode-feature .recording-chapters time {font-size:.77rem;min-width:2.1rem}
+.episode-feature .recording-chapters button::after {content:"›";margin-left:auto}
+.episode-feature .recording-chapters [aria-current=time] {background:#3c3325;color:#ffd082;border-radius:4px}
+.episode-feature .recording-chapters [aria-current=time] time {color:#ffcf77}
+.episode-reading-head {display:flex;align-items:baseline;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.episode-feature .episode-reading-head a,.episode-resources a,.episode-transcript .recording-links a {color:var(--media-cyan);text-underline-offset:.2em}
+.episode-passage {margin:.4rem 0 1.3rem;max-width:40ch;font:500 clamp(1.5rem,3.05vw,2.65rem)/1.15 var(--sans);letter-spacing:-.025em}
+.episode-transcript summary {cursor:pointer;color:var(--media-cyan);min-height:44px;padding:.45rem 0}
+.episode-transcript .recording-passages {max-width:56rem}
+.episode-transcript .recording-passages p,.episode-transcript .transcript-controls {line-height:1.5}
+.episode-transcript .transcript-controls {margin-block:.5rem}
+.episode-feature .episode-playback-status {min-height:0;margin-block:0;color:#bed0d7;font-size:.87rem}
+.episode-playback-status:not(:empty) {padding-bottom:.75rem}
+.episode-resources {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(1.3rem,3.5vw,3.75rem);border-top:1px solid var(--media-rule);padding-top:clamp(1.2rem,2.3vw,2rem);margin-top:.6rem}
+.episode-resources .edition-meta {color:#c4d2d8}
+.episode-resources table {color:inherit}
+.episode-feature :is(a,button,input,summary):focus-visible {outline:3px solid #ffd17f;outline-offset:3px}
+@media(max-width:48rem) {
+  .episode-hero {grid-template-columns:minmax(0,1fr)}
+  .episode-cover img {min-height:0;height:auto;max-height:21rem;object-fit:cover}
+  .episode-intro {padding:1.25rem 4% 1.4rem}
+  .episode-feature .episode-intro h1 {max-width:20ch;font-size:clamp(2.5rem,8vw,3.8rem)}
+  .episode-reading,.episode-resources {grid-template-columns:1fr}
+  .episode-chapter-list {border:0;padding:0}
+  .episode-feature .recording-chapters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 .65rem}
+  .episode-feature .recording-chapters button {height:100%}
+  .episode-reading-head h2 {margin-bottom:.35rem}
+  .episode-intro .feature-player {max-width:34rem}
+}
+@media(max-width:26rem) {
+  .episode-feature .recording-chapters {grid-template-columns:1fr}
+  .episode-actions :is(a,button) {padding-inline:.8rem}
+}
+:root[data-theme=light] .metering-feature-page {background:#f8faf8;color:#122631}
+:root[data-theme=light] .episode-feature {--media-cyan:#0f6674;--media-rule:#a2b6bd}
+:root[data-theme=light] .episode-feature .episode-intro {--media-cyan:#56dfeb;background:linear-gradient(126deg,#092f37,#04232e);color:white}
+:root[data-theme=light] .episode-feature .episode-intro :is(h1,.episode-timer,.episode-actions a,.episode-byline,.pl-metadata) {color:white}
+:root[data-theme=light] .episode-cover figcaption {background:#051019dd;color:white}
+:root[data-theme=light] .episode-resources .edition-meta {color:#395463}
+:root[data-theme=light] .episode-feature :is(a,button,input,summary):focus-visible {outline-color:#c27900}
+@media print {
+  .metering-feature-page,.episode-feature,.episode-intro {background:white!important;color:black!important}
+  .episode-hero,.episode-reading,.episode-resources {display:block}
+  .episode-intro {padding:0}
+  .episode-feature .episode-intro h1 {color:black!important;font-size:24pt;max-width:none}
+  .episode-cover,.episode-chapter-list,.episode-film,.episode-actions,.feature-player,.episode-passage,.episode-playback-status,.episode-transcript summary,.transcript-controls,.episode-feature audio {display:none!important}
+  .episode-transcript details::details-content {content-visibility:visible!important;display:block!important}
+  .episode-transcript details>*,.episode-transcript .recording-passages li[hidden] {display:block!important}
+  .episode-transcript details>summary,.episode-transcript details>.recording-links,.episode-transcript details>.transcript-controls {display:none!important}
+  .episode-resources,.episode-transcript,.episode-reading {border:none;width:100%}
+  .episode-resources thead,.episode-resources a,.episode-byline,.episode-resources .edition-meta {color:black!important}
+}

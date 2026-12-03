@@ -367,6 +367,7 @@ function choose(id){
   if(!comparisonPage&&id===url.searchParams.get('against'))url.searchParams.set('against',selected);
   selected=id;
   $('state').value=id;
+  if(!comparisonPage)document.dispatchEvent(new CustomEvent('powerlens-atlas-place',{detail:id}));
   if(comparisonPage)refreshComparison();
   preview();
   localBounds();
@@ -580,6 +581,7 @@ async function start(){
     s.land_hamlet_pct=total?100*classes.Hamlet.area_km2/total:null;
   }
   states=dataset.states;byId=new Map(states.map(s=>[s.id,s]));sources=new Map(dataset.sources.map(s=>[s.id,s]));
+  if(!comparisonPage)url.search=location.search;
   const query=url.searchParams,ignored=[];
   function read(key,valid,fallback){
     if(!query.has(key))return fallback;
@@ -630,6 +632,7 @@ async function start(){
   const srcList=el('ul');for(const src of dataset.sources){const li=el('li');li.append(link(src.title,src.url),document.createTextNode(' · '+src.period+'. '+src.limitations));srcList.append(li);}$('source-notes').append(srcList);
   $('state-directory').replaceChildren(...states.map(s=>link(name(s),'/states/'+s.id+'.html')));
   bind();
+  if(!comparisonPage)document.dispatchEvent(new CustomEvent('powerlens-atlas-place',{detail:selected}));
   if(comparisonPage)refreshComparison();
   controls();
   if(comparisonPage&&location.hash==='#profile')$('profile').open=true;

@@ -130,8 +130,29 @@ function useExample() {
   run();
 }
 el('example').addEventListener('click',useExample);
-el('demo-use').hidden=false;
-el('demo-use').addEventListener('click',useExample);
+const paperLinks = Array.from(el('demo').querySelectorAll('[data-receipt-line]'));
+function selectReceiptLine(activeLink) {
+  for (const link of paperLinks) {
+    const active = link === activeLink;
+    document.getElementById(link.hash.slice(1)).hidden = !active;
+    if (active) link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  }
+}
+for (const link of paperLinks) {
+  link.addEventListener('click',event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    selectReceiptLine(link);
+  });
+}
+selectReceiptLine(paperLinks.find(link => link.hash === location.hash) || paperLinks.find(link => link.hasAttribute('data-receipt-default')));
+el('start').addEventListener('click',event => {
+  if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  el('checker').scrollIntoView({block:'start'});
+  form.elements.paid.focus({preventScroll:true});
+});
 function changeRateMode(mode) {
   form.elements.mode.value=mode;
   if (exampleState) exampleState='Edited fictional receipt.';

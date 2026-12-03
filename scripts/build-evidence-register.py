@@ -4,6 +4,7 @@ import hashlib
 import io
 import json
 import re
+import subprocess
 from datetime import datetime, timezone
 from html import escape
 from source_archives import render as build_archive_coverage
@@ -159,7 +160,8 @@ def publish():
         original = (' · <a href="' + escape(item['source_url'], quote=True) + '">Open source</a>') if item['source_url'] else ''
         initial.append('<article><h2>' + escape(item['title']) + '</h2><p>' + escape(where) + '</p><p>' + escape(item['detail']) + '</p><a href="' + escape(item['view'], quote=True) + '">Read in PowerLens</a>' + original + '</article>')
     downloads = ['<a download href="/data/evidence-editions/'+r['id']+'.csv">Register revision '+str(r['number'])+(' · '+escape(r['recorded']) if r['recorded'] else '')+' (CSV)</a>' for r in reversed(revisions)]
-    html = html.replace('EDITION_ID', tag).replace('REVISION_DOWNLOADS', ' · '.join(downloads)).replace('REGISTER_COUNT', str(len(rows))).replace('REGISTER_INITIAL', ''.join(initial))
+    feature = subprocess.run(['node', str(ROOT/'scripts/render-evidence-feature.mjs')], check=True, capture_output=True, text=True).stdout
+    html = html.replace('REGISTER_FEATURE', feature).replace('EDITION_ID', tag).replace('REVISION_DOWNLOADS', ' · '.join(downloads)).replace('REGISTER_COUNT', str(len(rows))).replace('REGISTER_INITIAL', ''.join(initial))
     (ROOT / 'dist/evidence-register.html').write_text(html)
     print(f'Published shared evidence register with {len(rows)} records in revision {tag}.')
 

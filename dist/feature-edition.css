@@ -1,0 +1,74 @@
+/* Shared masthead and type palette for the Grid After Dark feature pages. */
+.grid-after-dark-feature {
+  --feature-night: #07131e;
+  --feature-panel: #102330;
+  --feature-ivory: #faf2e4;
+  --feature-cyan: #56dfeb;
+  --feature-amber: #ffbd48;
+  --feature-rule: #486474;
+  --feature-display: "Barlow Condensed", "Arial Narrow", var(--sans);
+}
+@media screen {
+  body.grid-after-dark-feature { background-color: var(--feature-night); }
+  body.grid-after-dark-feature .pl-head {
+    background-color: var(--feature-night);
+    border-bottom: 1px solid var(--feature-rule);
+  }
+  body.grid-after-dark-feature .pl-head-inner {
+    min-height: 4.25rem;
+    width: min(93%, 86rem);
+  }
+  body.grid-after-dark-feature .pl-logo {
+    gap: .2em;
+    color: var(--feature-ivory);
+    font: 700 clamp(1.5rem, 2.2vw, 2rem)/1 var(--feature-display);
+  }
+  body.grid-after-dark-feature .pl-logo img { display: none; }
+  body.grid-after-dark-feature .pl-logo::before {
+    content: "";
+    display: inline-block;
+    width: .78em;
+    height: 1.15em;
+    margin-inline-end: .16em;
+    background-color: var(--feature-amber);
+    clip-path: polygon(69% 0, 56% 39%, 96% 39%, 24% 100%, 38% 57%, 6% 57%);
+  }
+  body.grid-after-dark-feature .pl-logo :is(b, span) {
+    font: inherit;
+    letter-spacing: -.01em;
+    text-transform: none;
+    padding: 0;
+    border: 0;
+    color: inherit;
+  }
+  body.grid-after-dark-feature .pl-head :is(.pl-nav, .pl-utilities) a {
+    color: var(--feature-ivory);
+  }
+  body.grid-after-dark-feature .pl-head a[aria-current="page"],
+  body.grid-after-dark-feature .pl-head a[aria-current="location"] {
+    color: var(--feature-cyan);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .5em;
+  }
+  :root[data-theme="light"] body.grid-after-dark-feature {
+    --feature-night: #f6f8f8;
+    --feature-panel: #e8f0f1;
+    --feature-ivory: #172735;
+    --feature-cyan: #07596b;
+    --feature-amber: #a45503;
+    --feature-rule: #738795;
+  }
+}
+@media (max-width: 36rem) {
+  body.grid-after-dark-feature .pl-head-inner {
+    width: 94%;
+    min-height: 3.75rem;
+    gap: .55rem;
+  }
+  body.grid-after-dark-feature .pl-utilities { margin-left: auto; gap: .65rem; }
+  body.grid-after-dark-feature .pl-logo { font-size: clamp(1.3rem, 6vw, 1.8rem); }
+}
+@media (forced-colors: active) {
+  body.grid-after-dark-feature .pl-logo::before { background-color: LinkText; }
+}

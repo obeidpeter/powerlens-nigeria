@@ -86,7 +86,9 @@ test('any edit hides handoff actions and a valid recomparison creates updated li
     append(...children) { this.children.push(...children); }
     replaceChildren(...children) { this.children = children; }
     add(option) { this.append(option); }
-    setAttribute() {}
+    attrs = new Map();
+    setAttribute(key,value) {this.attrs.set(key,String(value));}
+    getAttribute(key) {return this.attrs.get(key);}
     setCustomValidity() {}
     get valueAsNumber() { return Number(this.value); }
   }
@@ -109,6 +111,28 @@ test('any edit hides handoff actions and a valid recomparison creates updated li
     await import('../dist/service-window-ui.mjs');
     const results = get('window-results'), gridLink = () => get('window-options').children[0].children.at(-1).href;
     assert.equal(results.hidden,false);
+    assert.equal(get('window-energy').textContent,'2.52 kWh');
+    assert.equal(get('window-peak').textContent,'1.24 kW peak');
+    assert.equal(get('window-shift-kind').textContent,'Illustrative shift');
+    assert.equal(get('window-schedule').children[0].children[0].textContent,'2 sewing machines');
+    assert.deepEqual(get('window-options').children.map(card=>card.hidden),[true,false,true,true]);
+    assert.equal(get('window-tab-petrol').getAttribute('aria-selected'),'true');
+    get('window-tab-diesel').dispatchEvent(new Event('click'));
+    assert.equal(get('window-options').children[2].hidden,false);
+    assert.equal(get('window-fuel-inputs').hidden,true);
+    const left=new Event('keydown',{cancelable:true});Object.defineProperty(left,'key',{value:'ArrowLeft'});
+    get('window-tab-diesel').dispatchEvent(left);
+    assert.equal(get('window-tab-petrol').getAttribute('aria-selected'),'true');
+    assert.equal(get('window-fuel-inputs').hidden,false);
+    get('window-edit').dispatchEvent(new Event('click'));
+    assert.equal(get('window-editor').hidden,false);
+    assert.equal(get('window-edit').getAttribute('aria-expanded'),'true');
+    get('window-cold-example').dispatchEvent(new Event('click'));
+    assert.equal(get('window-shift-kind').textContent,'Edits pending');
+    assert.equal(get('window-energy').textContent,'—');
+    form.dispatchEvent(new Event('submit',{cancelable:true}));
+    assert.equal(get('window-editor').hidden,true);
+    assert.equal(get('window-shift-kind').textContent,'Your shift');
     assert.match(gridLink(),/from=18&until=22/);
     assert.match(get('window-quotes').href,/from=18&until=22&equipment=fish%2Cstalls/);
     get('from').value = 20;
@@ -189,4 +213,25 @@ test('custom labels, wattages and in-shift periods are validated for the form an
   assert.throws(()=>planWindow({...target,custom:Array(13).fill(row)}),RangeError);
   const {profile}=planWindow({...target,equipment:['barber']});
   assert.deepEqual(profile,[.55,.6,.55,.55,.55,.55]);
+});
+
+test('the photographic planner renders the approved illustration and a valid tailoring schedule before scripts',()=>{
+  const page=readFileSync(new URL('../dist/service-window.html',import.meta.url),'utf8');
+  const strip=/<figure class="window-feature-photo">([\s\S]*?)<\/figure>/.exec(page)[1];
+  assert.equal((strip.match(/<img /g)||[]).length,1);
+  assert.match(strip,/src="\/assets\/feature-edition\/tailor-workbench.webp"/);
+  assert.match(strip,/<figcaption>Editorial illustration/i);
+  assert.match(page,/<h1>Power for my shop<\/h1>/);
+  assert.match(page,/aria-controls="window-editor"/);
+  assert.match(page,/2 sewing machines<\/th><td>09:00–15:00/);
+  assert.match(page,/1 iron<\/th><td>13:00–14:00/);
+  assert.match(page,/4 LED lights<\/th><td>09:00–17:00/);
+  assert.match(page,/id="window-energy">2.52 kWh/);
+  assert.match(page,/id="window-peak">1.24 kW peak/);
+  const supplies = ['grid','petrol','diesel','solar'];
+  assert.deepEqual([...page.matchAll(/id="window-tab-(\w+)" role="tab"/g)].map(m=>m[1]),supplies);
+  for (const supply of supplies) {
+    assert.ok(page.includes('aria-controls="window-panel-'+supply+'"'));
+    assert.ok(page.includes('role="tabpanel" aria-labelledby="window-tab-'+supply+'"'));
+  }
 });

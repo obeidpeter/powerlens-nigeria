@@ -46,6 +46,67 @@ export function compareEditions(earlier, later) {
   return changes;
 }
 
+const bondRecordId='monitor-federal-legacy-power-debt-settlement-federal-legacy-power-debt-settlement-m2';
+const htmlText=value=>String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export function selectFeaturedChange(changes, recordId) {
+  if (recordId) return changes.find(c=>c.id===recordId);
+  return changes.find(c=>c.id===bondRecordId) || changes.find(c=>c.kind==='changed') || changes[0];
+}
+function shownValue(row) {
+  if (row.value==='' || row.value==null) return row.status || 'Unrecorded';
+  if (/^NGN\b/.test(row.unit) && /^\d+$/.test(row.value)) {
+    const amount=BigInt(row.value);
+    if (amount>=1000000000n) {
+      const fraction=String(amount%1000000000n).padStart(9,'0').replace(/0+$/,'');
+      return '₦'+(amount/1000000000n).toLocaleString('en-NG')+(fraction?'.'+fraction:'')+' billion';
+    }
+    return '₦'+amount.toLocaleString('en-NG');
+  }
+  return [row.value,row.unit].filter(Boolean).join(' ');
+}
+function sourceName(row,titles) {
+  if (row.id===bondRecordId && row.publisher==='Nigerian Exchange Limited' && /weekly/i.test(row.locator)) return 'NGX weekly report';
+  if (row.id===bondRecordId && row.publisher==='State House, Abuja') return 'Earlier State House citation';
+  return row.source_title || titles[documentURL(row.source_url)] || row.publisher || row.locator || 'Original source';
+}
+function featureSheet(row,revision,side,titles) {
+  const date=revision.recorded ? new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(revision.recorded+'T00:00:00Z')) : 'Register revision '+revision.number;
+  const label=side==='earlier'?'Earlier edition':'Later edition';
+  const badge=row ? '<a class="register-edition-tag" href="'+htmlText(permalink({edition:revision.id,record:row.id}))+'">'+label+' · revision '+htmlText(revision.number)+'</a>'
+    : '<span class="register-edition-tag">'+label+' · revision '+htmlText(revision.number)+'</span>';
+  const opening='<section aria-label="'+label+'" class="register-sheet register-sheet-'+side+'"><h2>'+htmlText(date)+'</h2>'+badge;
+  if (!row) return opening+'<p class="register-absent">This edition has no entry for the record.</p></section>';
+  const title=sourceName(row,titles);
+  const labelValue=row.value==='' || row.value==null?'Evidence status':/^NGN\b/.test(row.unit)?'Reported amount':'Reported figure';
+  const source=row.source_url?'<a class="register-sheet-source" href="'+htmlText(row.source_url)+'">'+htmlText(title)+'</a>':'Original source unrecorded';
+  const context=[row.period,row.locator && row.locator!==title && row.locator].filter(Boolean).join(' · ');
+  const denominator=recordDenominator(row);
+  return opening+'<dl><div><dt>'+labelValue+'</dt><dd class="register-sheet-value">'+htmlText(shownValue(row))+'</dd>'
+    +(denominator?'<dd class="register-sheet-context">Denominator: '+htmlText(denominator)+'</dd>':'')
+    +'</div><div><dt>Source</dt><dd>'+source+'</dd>'+(context?'<dd class="register-sheet-context">'+htmlText(context)+'</dd>':'')+'</div></dl></section>';
+}
+export function featureMarkup(change, earlier, later, titles={}) {
+  if (!change) return '<header class="register-feature-head"><p class="register-eyebrow">PowerLens Research</p><h1 id="register-title">Source register</h1></header>';
+  const active=change.after || change.before;
+  const title=change.id===bondRecordId?'Series 2 power bond':active.title;
+  let summary=change.kind==='added'?'This entry first appears in the later edition.':'The later edition omits this entry.';
+  if (change.kind==='changed') {
+    const sameValue=change.before.value!=='' && change.before.value===change.after.value && change.before.unit===change.after.unit;
+    if (sameValue && change.fields.includes('source_url')) summary=/^NGN\b/.test(active.unit)?'The citation changed. Both editions report the same amount.':'The citation changed. Both editions report the same figure.';
+    else if (change.fields.includes('value') || change.fields.includes('unit')) summary='The reported figure changed between editions.';
+    else summary='The record was revised. See the individual field changes below.';
+  }
+  const rev=change.after?later:earlier;
+  return '<header class="register-feature-head"><p class="register-eyebrow">'+htmlText(title)+'</p><h1 id="register-title">What changed in the evidence?</h1></header><div class="register-sheets">'
+    +featureSheet(change.before,earlier,'earlier',titles)+featureSheet(change.after,later,'later',titles)
+    +'</div><div class="register-feature-foot"><p>'+htmlText(summary)+'</p><div class="register-feature-citation" data-citation-edition="'+htmlText(rev.id)+'" data-citation-record="'+htmlText(active.id)+'"></div></div>';
+}
+
+function recordDenominator(row) {
+  return row.denominator || row.unit?.match(/^% of (.+)$/i)?.[1]
+    || (row.unit==='%' && row.detail?.match(/\bout of (\d[\d,]* [^.]+)\.?$/i)?.[1]) || '';
+}
+
 export function recordCitation(row, revision, titles, origin) {
   const value = row.value !== '' && row.value != null ? [row.value,row.unit].filter(Boolean).join(' ') : '';
   const sourceTitle = row.source_title || titles[documentURL(row.source_url)];
@@ -53,8 +114,7 @@ export function recordCitation(row, revision, titles, origin) {
   const url = path=>new URL(path,origin).href;
   const scope = [row.geography,row.period].filter(Boolean).join(' · ');
   const citation = [row.title, [value,scope].filter(Boolean).join(' · ')];
-  const denominator = row.denominator || row.unit?.match(/^% of (.+)$/i)?.[1]
-    || (row.unit==='%' && row.detail?.match(/\bout of (\d[\d,]* [^.]+)\.?$/i)?.[1]);
+  const denominator = recordDenominator(row);
   if (value && denominator) citation.push('Denominator: '+denominator);
   else if (value && /%|percent/i.test(row.unit) && row.detail) citation.push('Measurement basis: '+row.detail);
   if (attribution) citation.push('Source: '+attribution);
@@ -143,7 +203,16 @@ function comparisonCard(change, earlier, later) {
   return node;
 }
 
-function setupComparison(revisions, current, compareId, loadRows) {
+function activateFeatureCitation(feature, row, revision, titles) {
+  const holder=feature.querySelector('.register-feature-citation');
+  if (!holder || holder.dataset.citationRecord!==row.id || holder.dataset.citationEdition!==revision.id) return;
+  const control=citationControl(recordCitation(row,revision,titles,location.origin));
+  const button=control.querySelector('button');
+  button.setAttribute('aria-label','Copy citation for '+row.title+', '+revisionLabel(revision));
+  holder.replaceChildren(control);
+}
+
+function setupComparison(revisions, current, compareId, loadRows, titles, recordId) {
   const box=document.querySelector('#register-comparison');
   const form=document.querySelector('#compare-form');
   const status=document.querySelector('#compare-status');
@@ -180,6 +249,10 @@ function setupComparison(revisions, current, compareId, loadRows) {
   status.textContent='Loading both revisions…';
   Promise.all([loadRows(requested.id),loadRows(current.id)]).then(([a,b])=>{
     const changes=compareEditions(a,b);
+    const selected=selectFeaturedChange(changes,recordId);
+    const feature=document.querySelector('#register-feature');
+    feature.innerHTML=featureMarkup(selected,requested,current,titles);
+    if (selected) activateFeatureCitation(feature,selected.after || selected.before,selected.after?current:requested,titles);
     const count=kind=>changes.filter(c=>c.kind===kind).length;
     status.textContent=revisionLabel(requested)+' to '+revisionLabel(current)+'. '+count('added')+' added, '+count('removed')+' removed, '+count('changed')+' changed.';
     let shown=0;
@@ -203,15 +276,21 @@ async function getJSON(path) {
 async function start() {
   const filters = document.querySelector('#filters'), output = document.querySelector('#records');
   const total = document.querySelector('#result-count'), pages = document.querySelector('#pages');
+  const selection = Object.fromEntries(new URLSearchParams(location.search));
+  const feature=document.querySelector('#register-feature');
+  const defaultFeature=feature.innerHTML;
+  const genericFeature=()=>{feature.innerHTML=featureMarkup(null);};
+  if (['edition','compare','record','product','q','source','page'].some(k=>selection[k])) genericFeature();
   const [manifest, archiveIndex] = await Promise.all([
     getJSON(editionRoot + 'current.json'),
     getJSON('/data/source-archives/index.json').catch(() => ({sources:{}}))
   ]);
   const editions = new Set(manifest.editions);
-  const selection = Object.fromEntries(new URLSearchParams(location.search));
   if (selection.edition && !editions.has(selection.edition)) {
     total.textContent = 'That edition is unavailable.';
     total.append(' ',anchor('Open the current register','/evidence-register.html'));
+    output.replaceChildren();
+    document.querySelector('#register-csv').textContent='Download current edition (CSV)';
     return;
   }
   const current = selection.edition || manifest.edition;
@@ -224,7 +303,18 @@ async function start() {
   const revisions=manifest.revisions || manifest.editions.map((id,index)=>({id,number:index+1,recorded:''}));
   const revision=revisions.find(r=>r.id===current);
   filters.edition.replaceChildren(...[...revisions].reverse().map(r=>new Option(revisionLabel(r)+(r.id===manifest.edition?' (current)':''),r.id)));
-  setupComparison(revisions,revision,selection.compare,loadRows);
+  const titles=manifest.sourceTitles || {};
+  function bindDefaultFeature() {
+    const defaultControl=feature.querySelector('.register-feature-citation');
+    if (!defaultControl) return;
+    const sourceRevision=revisions.find(r=>r.id===defaultControl.dataset.citationEdition);
+    if (sourceRevision) loadRows(sourceRevision.id).then(sourceRows=>{
+      const row=sourceRows.find(r=>r.id===defaultControl.dataset.citationRecord);
+      if (row) activateFeatureCitation(feature,row,sourceRevision,titles);
+    }).catch(()=>{});
+  }
+  bindDefaultFeature();
+  setupComparison(revisions,revision,selection.compare,loadRows,titles,selection.record);
   [...new Set(rows.map(r=>r.product))].sort().forEach(p=>filters.product.add(new Option(p,p)));
   filters.edition.value = current;
   filters.product.value = selection.product || '';
@@ -248,7 +338,14 @@ async function start() {
     const qs = new URLSearchParams(params).toString();
     history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
   }
-  function refilter() { delete selection.record; delete selection.source; page=1; render(); }
+  function refilter() {
+    delete selection.record; delete selection.source;
+    if (!selection.compare && (filters.q.value || filters.product.value)) genericFeature();
+    else if (!selection.compare && current===manifest.edition) {
+      feature.innerHTML=defaultFeature;bindDefaultFeature();
+    }
+    page=1; render();
+  }
   filters.addEventListener('submit',e=>{e.preventDefault();refilter()});
   filters.q.addEventListener('input',refilter);
   filters.product.addEventListener('change',refilter);

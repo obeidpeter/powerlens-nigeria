@@ -4,7 +4,7 @@ import {mountPetrol} from './trader-fuel-ui.mjs';
 import {plannerLink} from './cost-per-sale-model.mjs';
 import {clock} from './market-model.mjs';
 import {fields, options, costInputs} from './market-options-model.mjs';
-import {appliances, initialTarget, planWindow, solarShiftLink} from './service-window-model.mjs';
+import {appliances, initialTarget, tailoringExample, planWindow, solarShiftLink} from './service-window-model.mjs';
 
 const form = document.querySelector('#window-form');
 const byId = id => document.getElementById(id);
@@ -40,6 +40,83 @@ const equipmentInputs = appliances.map(appliance => {
 });
 const custom=mountAppliances(byId('window-custom-rows'),byId('window-add'),byId('window-example'),
   form.elements.namedItem('from'),form.elements.namedItem('until'),equipmentInputs,invalidateComparison);
+custom.setTarget(tailoringExample, false);
+byId('window-cold-example').addEventListener('click', () => custom.setTarget(initialTarget));
+
+const editButton = byId('window-edit');
+const editor = byId('window-editor');
+editButton.hidden = false;
+function showEditor(open) {
+  editor.hidden = !open;
+  editButton.setAttribute('aria-expanded', String(open));
+  if (open) form.elements.namedItem('from').focus?.();
+}
+editButton.addEventListener('click', () => {
+  if (editor.hidden || activeView) showEditor(editor.hidden);
+  else form.elements.namedItem('from').focus?.();
+});
+
+const tabOrder = ['grid', 'petrol', 'diesel', 'solar'];
+let selected = 'petrol';
+let cards = {};
+function selectSupply(id, focus = false) {
+  selected = id;
+  for (const key of tabOrder) {
+    const tab = byId('window-tab-' + key);
+    const current = key === id;
+    tab.setAttribute('aria-selected', String(current));
+    tab.tabIndex = current ? 0 : -1;
+    if (cards[key]) cards[key].hidden = !current;
+  }
+  byId('window-fuel-inputs').hidden = id !== 'petrol';
+  if (focus) byId('window-tab-' + id).focus?.();
+}
+for (const [index, key] of tabOrder.entries()) {
+  const button = byId('window-tab-' + key);
+  button.addEventListener('click', () => selectSupply(key));
+  button.addEventListener('keydown', event => {
+    const count = tabOrder.length;
+    const destinations = {ArrowLeft: (index + count - 1) % count, ArrowRight: (index + 1) % count, Home: 0, End: count - 1};
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault();
+    selectSupply(tabOrder[destinations[event.key]], true);
+  });
+}
+
+const exampleNames = {'Sewing machine': 'sewing machine', Iron: 'iron', 'LED light': 'LED light'};
+function scheduleRows(target) {
+  const shiftHours = (target.until - target.from + 24) % 24 || 24;
+  const lines = appliances
+    .filter(item => target.equipment.includes(item.key))
+    .map(item => ({name: item.label, from: target.from, hours: shiftHours}));
+  for (const appliance of target.custom) {
+    const {label, quantity, from, hours} = appliance;
+    const name = Object.hasOwn(exampleNames, label)
+      ? quantity + ' ' + exampleNames[label] + (quantity === 1 ? '' : 's')
+      : quantity + ' × ' + label;
+    lines.push({name, from, hours});
+  }
+  return lines.map(line => {
+    const startOffset = (line.from - target.from + 24) % 24;
+    const startsTomorrow = target.from + startOffset >= 24;
+    const endsTomorrow = target.from + startOffset + line.hours >= 24;
+    const startLabel = clock(line.from) + (startsTomorrow ? ' next day' : '');
+    const endLabel = clock((line.from + line.hours) % 24) + (endsTomorrow ? ' next day' : '');
+    const row = node('tr');
+    const name = node('th', line.name);
+    name.scope = 'row';
+    row.append(name, node('td', startLabel + '–' + endLabel));
+    return row;
+  });
+}
+function showSchedule(target, plan) {
+  const example = target.from === tailoringExample.from && target.until === tailoringExample.until &&
+    target.equipment.length === 0 && JSON.stringify(target.custom) === JSON.stringify(tailoringExample.custom);
+  byId('window-shift-kind').textContent = example ? 'Illustrative shift' : 'Your shift';
+  byId('window-energy').textContent = num(plan.energy) + ' kWh';
+  byId('window-peak').textContent = num(plan.load) + ' kW peak';
+  byId('window-schedule').replaceChildren(...scheduleRows(target));
+}
 const settingInputs = {};
 for (const [group, name] of Object.entries({all: 'Financing', ...options})) {
   const fieldset = node('fieldset');
@@ -114,9 +191,17 @@ function paint(view,petrolResult) {
   const {hours, load, energy, active, profile, results}=plan;
   const names=Object.entries(results);
   const scheduleDescription=span+' · '+hours.length+' shift hours · '+active+' hours with demand · '+num(load)+' kW peak · '+num(energy)+' kWh required.';
+  showSchedule(target,plan);
   byId('window-target').textContent=scheduleDescription;
   byId('window-quotes').href=solarShiftLink(target);
-  byId('window-options').replaceChildren(...names.map(([id,r])=>resultCard(id,r,hours,settings,target)),petrolCard(petrolResult,target));
+  cards=Object.fromEntries(names.map(([id,r])=>[id,resultCard(id,r,hours,settings,target)]));
+  cards.petrol=petrolCard(petrolResult,target);
+  for(const key of tabOrder) {
+    const card=cards[key];
+    card.id='window-panel-'+key;card.setAttribute('role','tabpanel');card.setAttribute('aria-labelledby','window-tab-'+key);card.tabIndex=0;
+  }
+  byId('window-options').replaceChildren(...tabOrder.map(k=>cards[k]));
+  selectSupply(selected);
   const fullOptions=names.filter(([,r])=>r.full===active && r.dailyCost!==null);
   if(fullOptions.length) {
     const minimum=Math.min(...fullOptions.map(([,r])=>r.dailyCost));
@@ -153,6 +238,14 @@ function render() {
 }
 function invalidateComparison() {
   activeView=null;
+  byId('window-shift-kind').textContent='Edits pending';
+  byId('window-energy').textContent='—';
+  byId('window-peak').textContent='Apply to update';
+  const pendingRow = node('tr');
+  const message = node('td', 'Apply your edits to update the schedule.');
+  message.colSpan = 2;
+  pendingRow.append(message);
+  byId('window-schedule').replaceChildren(pendingRow);
   petrol.clear?.();
   byId('window-results').hidden = true;
   equipmentInputs[0].setCustomValidity(equipmentInputs.some(input => input.checked) || custom.count ? '' : 'Select a preset or add an appliance.');
@@ -169,6 +262,8 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   try {
     render();
+    showEditor(false);
+    byId('window-tab-'+selected).focus?.();
     byId('window-status').textContent='Comparison updated. '+byId('window-outcome').textContent;
   } catch(error) {
     invalidateComparison();
