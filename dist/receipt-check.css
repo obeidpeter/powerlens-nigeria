@@ -20,7 +20,7 @@
 .receipt-buttons button { min-height:44px; padding:.5rem .8rem; border:1px solid #5e8291; border-radius:.3rem; color:#eaf6fa; background:#152737; font:600 1rem var(--sans); cursor:pointer; }
 .receipt-buttons .receipt-primary { color:#071522; background:#60e1e7; border-color:#60e1e7; }
 .receipt-tool :is(input,select,button,a,[tabindex]):focus-visible { outline:3px solid #60e1e7; outline-offset:3px; }
-#receipt-status,#receipt-result-status { font-weight:650; color:#e8f7fa; }
+#receipt-status,#receipt-result-status { font-weight:650; color:var(--ink,#e8f7fa); }
 .receipt-method { margin-top:2.25rem; max-width:75ch; }
 @media (max-width:800px) { .receipt-layout { grid-template-columns:1fr; } }
 @media (max-width:520px) { .receipt-grid { grid-template-columns:1fr; } }

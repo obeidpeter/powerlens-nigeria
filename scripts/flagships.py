@@ -86,12 +86,29 @@ def library_entries():
          'Turn a turbine cutaway, change water flow and compare modeled output with the record for Zungeru.', ['Zungeru', 'dam', 'turbine', '3D']),
         ('Plan power for the hours you need', '/service-window.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
          'Compare grid, diesel and solar coverage for a shift and work out the fuel cost of your own petrol generator.', ['evening power', '6 to 10 p.m.', 'service window']),
+        ('Log your electricity supply hours', '/supply-diary.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
+         'Record when the light comes on and goes off. Compare your hours each day with the minimum for the service band on your bill, and take the record to your supplier.',
+         ['supply diary', 'supply-hours diary', 'hours of supply', 'hours of light', 'outage log', 'power cut diary', 'Band A hours', 'service band hours']),
+        ('Check an estimated bill against the monthly cap', '/estimated-bill.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
+         'No meter? Compare the units on your bill with the monthly cap NERC set for your feeder, and take the result to your supplier.',
+         ['estimated billing', 'no meter', 'unmetered customer', 'energy cap', 'monthly energy cap', 'feeder cap', 'NERC cap']),
+        ('Compare the electricity distributors', '/distributors/', 'PowerLens Intelligence', 'Dataset', 'Nigeria',
+         'Compare the 11 distribution companies on metering, bills collected, energy billed, market payments and losses, quarter by quarter, from NERC’s reports. '
+         'Each company’s page adds complaints, appeals and approved prices.',
+         ['DisCo scorecard', 'DisCo scorecards', 'distributor scorecard', 'distribution company results', 'metering rate by DisCo', 'collection efficiency by DisCo', 'ATC&C losses', 'customer care']),
+        ('Follow and reuse PowerLens', '/follow.html', 'Evidence and methods', 'Reader guide', 'Nigeria',
+         'Follow new editions, the promise tracker and published corrections by feed. Find the data downloads, how to cite PowerLens and the licence.',
+         ['RSS', 'Atom feed', 'feed reader', 'subscribe to updates', 'cite PowerLens', 'reuse the data', 'data licence']),
+        ('Data dictionary', '/data-dictionary.html', 'Evidence and methods', 'Reader guide', 'Nigeria',
+         'What each PowerLens download contains, column by column, with its source and coverage.',
+         ['CSV downloads', 'column definitions', 'codebook', 'open data', 'download the data', 'data downloads']),
         ('What did it cost to stay open in Gudu?', '/about/working-on.html#gudu', 'Reporting plans', 'Proposed study', 'Gudu, Abuja, Federal Capital Territory, Nigeria',
          'Follow the reporting plan for five traders over seven days and see which observations still need to be collected.', ['Gudu Market', 'trader diary', 'field reporting']),
     ]:
         yield dict(title=title, url=url, topic=topic, type=kind, geography=geography,
                    description=description, aliases=aliases, organisation='PowerLens Nigeria',
-                   date='2026-12-03' if url in ('/complaint-record.html','/shared-meter.html','/solar-quotes.html','/service-window.html') else '2026-12-02')
+                   date='2026-12-03' if url in ('/complaint-record.html','/shared-meter.html','/solar-quotes.html','/service-window.html','/supply-diary.html',
+                                              '/estimated-bill.html','/distributors/','/follow.html','/data-dictionary.html') else '2026-12-02')
     for slug, label in [('obasanjo','Olusegun Obasanjo'),('yaradua','Umaru Musa Yar’Adua'),
                         ('jonathan','Goodluck Jonathan'),('buhari','Muhammadu Buhari'),('tinubu','Bola Ahmed Tinubu')]:
         yield dict(title=f'Electricity under {label}',url=f'/history/{slug}.html',topic='PowerLens History',

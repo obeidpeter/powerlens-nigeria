@@ -1,0 +1,417 @@
+{
+ "title": "Distribution company results in NERC's quarterly reports, first quarter of 2025 to second quarter of 2026",
+ "retrieved": "2026-12-03",
+ "prints": "research/disco-quarterly-prints.csv",
+ "method": "Each row of the prints file is one figure as NERC printed it: the quarter it describes, the report that printed it, the table and the page. A report prints its own quarter and repeats the quarter before it, and its appendix of meter installations repeats earlier quarters, so most figures were printed more than once. Rows were read from the text layer of the six files named here and compared with a second, separate reading of the same files. A sample of pages was read by eye from page images. Thousands separators are removed. A complaints figure printed as 0 under a note that the data were not available carries the status not-available.",
+ "reports": [
+  {
+   "quarter": "2025-Q1",
+   "url": "https://nerc.gov.ng/wp-content/uploads/2025/07/2025_Q1_Report.pdf",
+   "file": "2025_Q1_Report.pdf",
+   "sha256": "6fc3ac9bac41d49b3e095cffd7643a8602d460675db51d6dcc6c25b35a79e56a",
+   "bytes": 2570618,
+   "pages": 92
+  },
+  {
+   "quarter": "2025-Q2",
+   "url": "https://nerc.gov.ng/wp-content/uploads/2025/10/2025_Q2-Report.pdf",
+   "file": "2025_Q2-Report.pdf",
+   "sha256": "e7deea4bc20b4d3b891bfc3c6a0a2cf3725a0e5400fdd37f996cfc8c61cd897f",
+   "bytes": 2588173,
+   "pages": 96
+  },
+  {
+   "quarter": "2025-Q3",
+   "url": "https://nerc.gov.ng/wp-content/uploads/2026/01/2025_Q3-Report.pdf",
+   "file": "2025_Q3-Report.pdf",
+   "sha256": "a4b56b46a761bebe6a3ed352a853caa0dc90e1f4c20b23fbf1a8b56779cda707",
+   "bytes": 2669302,
+   "pages": 98
+  },
+  {
+   "quarter": "2025-Q4",
+   "url": "https://nerc.gov.ng/wp-content/uploads/2026/04/2025_Q4-Report.pdf",
+   "file": "2025_Q4-Report.pdf",
+   "sha256": "e57a69ee0bd5e1a6c830a5c5a5a747cfbe6815945c8c784408a9c2ee1c780232",
+   "bytes": 3006294,
+   "pages": 92
+  },
+  {
+   "quarter": "2026-Q1",
+   "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf",
+   "file": "2026_Q1-Report.pdf",
+   "sha256": "1be8a56e42dce098e8de313ce71af9129ddc52517755668b7afd9b115be62f86",
+   "bytes": 3895395,
+   "pages": 94
+  },
+  {
+   "quarter": "2026-Q2",
+   "url": "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf",
+   "file": "2026_Q2_Report.pdf",
+   "sha256": "a817ef753ca65a542c8b9f0a00d2e38bc0ae601646ec5b165c08d5972b83daf7",
+   "bytes": 2284069,
+   "pages": 93
+  }
+ ],
+ "forum_offices": {
+  "2025-Q1": {
+   "abuja": "Abuja and Lafia",
+   "aba": "Umuahia",
+   "benin": "Asaba",
+   "eko": "Eko",
+   "enugu": "Abakaliki, Akwa, Enugu, Owerri, & Umuahia",
+   "ibadan": "Ibadan, Abeokuta, Ilorin & Osogbo",
+   "ikeja": "Ikeja",
+   "jos": "Bauchi, Gombe, Jos & Makurdi",
+   "kaduna": "Gusau, Kaduna, Kebbi & Sokoto",
+   "kano": "Jigawa, Kano & Katsina",
+   "port-harcourt": "Calabar, Port Harcourt & Uyo",
+   "yola": "Yola, Damaturu"
+  },
+  "2025-Q2": {
+   "abuja": "Abuja and Lafia",
+   "aba": "Umuahia",
+   "benin": "Asaba",
+   "enugu": "Abakaliki, Akwa & Umuahia",
+   "ibadan": "Ilorin & Osogbo",
+   "jos": "Bauchi, Gombe, Jos & Makurdi",
+   "kaduna": "Gusau, Kaduna, Kebbi & Sokoto",
+   "kano": "Jigawa, Kano & Katsina",
+   "port-harcourt": "Calabar, Port Harcourt & Uyo",
+   "yola": "Yola, Damaturu"
+  },
+  "2025-Q3": {
+   "abuja": "Abuja and Lafia",
+   "aba": "Umuahia",
+   "benin": "Asaba",
+   "enugu": "Abakaliki, Awka & Umuahia",
+   "ibadan": "Ilorin & Osogbo",
+   "jos": "Bauchi, Gombe, Jos & Makurdi",
+   "kaduna": "Gusau, Kaduna, Kebbi & Sokoto",
+   "kano": "Kano & Katsina",
+   "port-harcourt": "Calabar, Port Harcourt & Uyo",
+   "yola": "Yola, Damaturu"
+  },
+  "2025-Q4": {
+   "abuja": "Abuja and Lafia",
+   "benin": "Asaba",
+   "enugu": "Abakaliki, Awka & Umuahia 1 &2",
+   "ibadan": "Ilorin & Osogbo",
+   "jos": "Bauchi, Gombe, Jos & Makurdi",
+   "kaduna": "Gusau, Kaduna, Kebbi & Sokoto",
+   "kano": "Kano & Katsina",
+   "port-harcourt": "Calabar, Port Harcourt & Uyo",
+   "yola": "Yola, Damaturu"
+  },
+  "2026-Q1": {
+   "abuja": "Abuja and Lafia",
+   "benin": "Asaba",
+   "enugu": "Abakaliki, Awka & Umuahia 1 &2",
+   "ibadan": "Ilorin & Osogbo",
+   "jos": "Bauchi, Gombe, Jos & Makurdi",
+   "kaduna": "Gusau, Kaduna, Kebbi & Sokoto",
+   "kano": "Kano & Katsina",
+   "port-harcourt": "Calabar, Port Harcourt & Uyo",
+   "yola": "Yola, Damaturu"
+  },
+  "2026-Q2": {
+   "abuja": "Abuja and Lafia",
+   "benin": "Asaba",
+   "enugu": "Abakaliki and Awka",
+   "ibadan": "Ilorin and Osogbo",
+   "jos": "Bauchi, Gombe and Makurdi",
+   "kaduna": "Gusau, Kaduna, Kebbi and Sokoto",
+   "kano": "Kano and Katsina",
+   "port-harcourt": "Calabar, Port Harcourt and Uyo",
+   "yola": "Yola and Damaturu"
+  }
+ },
+ "complaints_left_out": {
+  "2025-Q3": {
+   "statement": "complaints-2025-q3",
+   "states": [
+    "Edo",
+    "Ekiti",
+    "Enugu",
+    "Imo",
+    "Kogi",
+    "Lagos",
+    "Ogun",
+    "Ondo",
+    "Oyo"
+   ]
+  },
+  "2025-Q4": {
+   "statement": "complaints-2025-q4",
+   "states": [
+    "Abia",
+    "Anambra",
+    "Bayelsa",
+    "Edo",
+    "Ekiti",
+    "Enugu",
+    "Imo",
+    "Kogi",
+    "Lagos",
+    "Niger",
+    "Nasarawa",
+    "Ogun",
+    "Ondo",
+    "Oyo",
+    "Plateau"
+   ]
+  },
+  "2026-Q1": {
+   "statement": "complaints-2026-q1",
+   "states": [
+    "Abia",
+    "Anambra",
+    "Bayelsa",
+    "Edo",
+    "Ekiti",
+    "Enugu",
+    "Imo",
+    "Gombe",
+    "Kogi",
+    "Lagos",
+    "Niger",
+    "Nasarawa",
+    "Ogun",
+    "Ondo",
+    "Oyo",
+    "Plateau"
+   ]
+  },
+  "2026-Q2": {
+   "statement": "complaints-2026-q2",
+   "states": [
+    "Abia",
+    "Anambra",
+    "Bayelsa",
+    "Edo",
+    "Ekiti",
+    "Enugu",
+    "Imo",
+    "Gombe",
+    "Kogi",
+    "Lagos",
+    "Niger",
+    "Nasarawa",
+    "Ogun",
+    "Ondo",
+    "Oyo",
+    "Plateau"
+   ]
+  }
+ },
+ "breaks": [
+  {
+   "distributor": "enugu",
+   "after": "2025-Q3",
+   "reason": "aba-row",
+   "measures": [
+    "active_registered_customers",
+    "metered_active_customers",
+    "metering_rate_pct"
+   ]
+  }
+ ],
+ "statements": [
+  {
+   "id": "billing-efficiency-basis",
+   "report": "2025-Q2",
+   "pdf_page": 38,
+   "printed_page": 32,
+   "text": "The methodology for determining Energy accounting efficiency is the same as what was used to determine Billing efficiency in prior reports. Commencing 2025/Q2 (this report), the Commission will determine the Billing Efficiency of DisCos using commercial parameters (Section 2.3.3)."
+  },
+  {
+   "id": "billing-efficiency-definition",
+   "report": "2026-Q2",
+   "pdf_page": 39,
+   "printed_page": 32,
+   "text": "Billing efficiency (BE) of a DisCo is a measure of the ratio of the naira value of energy billed by the DisCo to customers relative to the naira value of the total energy supplied to the customers over a period."
+  },
+  {
+   "id": "billing-efficiency-vat",
+   "report": "2026-Q1",
+   "pdf_page": 39,
+   "printed_page": 33,
+   "text": "Beginning 2026/Q1, the allowed tariff used in the computation of the naira value of energy received is adjusted for Value Added Tax (VAT)."
+  },
+  {
+   "id": "loss-formula",
+   "report": "2026-Q2",
+   "pdf_page": 44,
+   "printed_page": 37,
+   "text": "ATC&C Loss [1 - (Billing Efficiency × Collection Efficiency)] × 100"
+  },
+  {
+   "id": "loss-target",
+   "report": "2026-Q2",
+   "pdf_page": 44,
+   "printed_page": 37,
+   "text": "The target ATC&C reflects the efficient operational losses which the DisCo is expected to incur in its operations, and this is recoverable from its allowed tariffs."
+  },
+  {
+   "id": "active-customers",
+   "report": "2025-Q2",
+   "pdf_page": 67,
+   "printed_page": 61,
+   "text": "In April 2025, the Commission carried out a rebasing of the registered electricity customers in the NESI to reflect only active registered customers. An active registered customer is a customer who vended or was billed at least once within a 12-month period."
+  },
+  {
+   "id": "energy-accounting",
+   "report": "2026-Q2",
+   "pdf_page": 38,
+   "printed_page": 31,
+   "text": "An energy accounting efficiency of 70% means that if a DisCo offtakes/distributes 100GWh worth of electricity, it is only able to bill its customers for 70GWh."
+  },
+  {
+   "id": "collection",
+   "report": "2026-Q2",
+   "pdf_page": 42,
+   "printed_page": 35,
+   "text": "A collection efficiency of 70% implies that for every ₦100.00 worth of energy billed to customers by DisCos, only ₦70.00 was recovered from the billed customers."
+  },
+  {
+   "id": "remittance",
+   "report": "2026-Q2",
+   "pdf_page": 46,
+   "printed_page": 39,
+   "text": "DisCos are expected to remit 100% of the invoices received from the MO for transmission and administrative service costs."
+  },
+  {
+   "id": "remittance-dro",
+   "report": "2026-Q2",
+   "pdf_page": 46,
+   "printed_page": 39,
+   "text": "The DRO represents the total GenCo invoice that is billed to the DisCos by NBET based on what the allowed DisCo tariffs can cover"
+  },
+  {
+   "id": "remittance-subsidy",
+   "report": "2026-Q2",
+   "pdf_page": 46,
+   "printed_page": 39,
+   "text": "In the absence of cost-reflective tariffs, the Government undertakes to cover the resultant gap (between the cost-reflective and allowed tariff) in the form of tariff subsidies."
+  },
+  {
+   "id": "remittance-full",
+   "report": "2026-Q2",
+   "pdf_page": 46,
+   "printed_page": 39,
+   "text": "DisCos are expected to pay 100% of their DROs."
+  },
+  {
+   "id": "complaints-2025-q3",
+   "report": "2025-Q3",
+   "pdf_page": 72,
+   "printed_page": 66,
+   "text": "As of the end of 2025/Q2, the Commission had completed the transfer of regulatory oversight to nine (9) states- Edo, Ekiti, Enugu, Imo, Kogi, Lagos, Ogun, Ondo and Oyo States. Consequently, the customer complaints data presented in this report (2025/Q3) exclude complaints from these States."
+  },
+  {
+   "id": "complaints-lagos",
+   "report": "2025-Q3",
+   "pdf_page": 73,
+   "printed_page": 67,
+   "text": "The significant decrease in complaints filed at the DisCo-CCUs is because the Commission’s report no longer captures customer complaints from Eko and Ikeja DisCos."
+  },
+  {
+   "id": "complaints-2025-q4",
+   "report": "2025-Q4",
+   "pdf_page": 67,
+   "printed_page": 61,
+   "text": "As of the end of 2025/Q4, the Commission had completed the transfer of regulatory oversight to fifteen (15) states- Abia, Anambra, Bayelsa, Edo, Ekiti, Enugu, Imo, Kogi, Lagos, Niger, Nasarawa, Ogun, Ondo, Oyo and Plateau States. Consequently, the customer complaints data presented in this report (2025/Q4) exclude complaints from these States."
+  },
+  {
+   "id": "complaints-2025-q4-missing",
+   "report": "2025-Q4",
+   "pdf_page": 69,
+   "printed_page": 63,
+   "text": "As at the time of compiling this report, customer complaint data for Enugu, Ibadan, and Port Harcourt DisCos were not available."
+  },
+  {
+   "id": "complaints-2026-q1",
+   "report": "2026-Q1",
+   "pdf_page": 68,
+   "printed_page": 62,
+   "text": "As of the end of 2026/Q1, the Commission had completed the transfer of regulatory oversight to sixteen (16) states- Abia, Anambra, Bayelsa, Edo, Ekiti, Enugu, Imo, Gombe, Kogi, Lagos, Niger, Nasarawa, Ogun, Ondo, Oyo and Plateau States. Consequently, the customer complaints data presented in this report (2026/Q1) exclude complaints from these States."
+  },
+  {
+   "id": "complaints-2026-q1-missing",
+   "report": "2026-Q1",
+   "pdf_page": 70,
+   "printed_page": 64,
+   "text": "As at the time of compiling this report, customer complaint data for Ibadan was not available. In Q4, 2025, Customer complaints data for Enugu, Ibadan and Port Harcourt were not available"
+  },
+  {
+   "id": "complaints-2026-q2",
+   "report": "2026-Q2",
+   "pdf_page": 66,
+   "printed_page": 59,
+   "text": "As of the end of 2026/Q2, the Commission had completed the transfer of regulatory oversight to sixteen (16) states; Abia, Anambra, Bayelsa, Edo, Ekiti, Enugu, Imo, Gombe, Kogi, Lagos, Niger, Nasarawa, Ogun, Ondo, Oyo and Plateau States. Consequently, the customer complaints data presented in this report (2026/Q2) exclude complaints from these States."
+  },
+  {
+   "id": "forum-received",
+   "report": "2026-Q2",
+   "pdf_page": 70,
+   "printed_page": 63,
+   "text": "Appeals received include outstanding appeals from the preceding quarter."
+  },
+  {
+   "id": "forum-resolved",
+   "report": "2026-Q2",
+   "pdf_page": 70,
+   "printed_page": 63,
+   "text": "Appeals resolved exclude 8 appeals rejected and 2 appeals withdrawn."
+  },
+  {
+   "id": "forum-role",
+   "report": "2026-Q2",
+   "pdf_page": 66,
+   "printed_page": 59,
+   "text": "The Commission set up Forum Offices to hear and resolve customer complaints not satisfactorily resolved at the DisCo-CCUs."
+  },
+  {
+   "id": "forum-lagos",
+   "report": "2025-Q2",
+   "pdf_page": 73,
+   "printed_page": 67,
+   "text": "Following the transfer of regulatory oversight to Lagos State, Ikeja and Eko Forum Offices were closed."
+  },
+  {
+   "id": "forum-jos",
+   "report": "2025-Q4",
+   "pdf_page": 66,
+   "printed_page": 60,
+   "text": "Following the transfer of regulatory oversight to Plateau State, the Forum Office in Jos was closed during the quarter."
+  },
+  {
+   "id": "forum-umuahia",
+   "report": "2026-Q1",
+   "pdf_page": 67,
+   "printed_page": 61,
+   "text": "Following the transfer of regulatory oversight to Abia State, the Forum Office in Umuahia was closed during the quarter."
+  },
+  {
+   "id": "meters-2026-q1-revised",
+   "report": "2026-Q2",
+   "pdf_page": 63,
+   "printed_page": 56,
+   "text": "Following data reconciliation arising from updated submissions by DisCos, the number of customers metered in 2026/Q1 was revised from 357,495 reported in the 2026/Q1 report to 426,985."
+  },
+  {
+   "id": "meters-2026-q1-footnote",
+   "report": "2026-Q2",
+   "pdf_page": 64,
+   "printed_page": 57,
+   "text": "Compared with the figures reported in the 2026/Q1 report, these numbers have been updated based on revised submissions by the respective DisCos."
+  },
+  {
+   "id": "ibadan-energy-revised",
+   "report": "2026-Q1",
+   "pdf_page": 39,
+   "printed_page": 33,
+   "text": "Following an updated KPI submission by Ibadan DisCo, the value of energy billed reported for the DisCo in the 2025/Q4 report has been revised."
+  }
+ ]
+}

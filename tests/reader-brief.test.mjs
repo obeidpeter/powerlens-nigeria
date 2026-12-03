@@ -8,7 +8,7 @@ import {findRecords,prepareRecords} from '../dist/library.mjs';
 test('common reader searches open the matching task before other publications',()=>{
   const data=JSON.parse(readFileSync(new URL('../dist/data/catalogue.json',import.meta.url)));
   const records=prepareRecords(data.records,data.figures);
-  const tasks={NEPA:'/learn.html?lesson=meter',PHCN:'/learn.html?lesson=meter',light:'/learn.html?lesson=meter',token:'/receipt-check.html',units:'/receipt-check.html',band:'/learn.html?lesson=tariffs','crazy bill':'/learn.html?lesson=meter','estimated bill':'/learn.html?lesson=meter',gen:'/service-window.html','I pass my neighbour':'/service-window.html'};
+  const tasks={NEPA:'/learn.html?lesson=meter',PHCN:'/learn.html?lesson=meter',light:'/learn.html?lesson=meter',token:'/receipt-check.html',units:'/receipt-check.html',band:'/learn.html?lesson=tariffs','crazy bill':'/learn.html?lesson=meter','estimated bill':'/estimated-bill.html',gen:'/service-window.html','I pass my neighbour':'/service-window.html'};
   const discos={AEDC:'abuja',BEDC:'benin',EKEDC:'eko',EEDC:'enugu',IBEDC:'ibadan',IKEDC:'ikeja',JED:'jos',KAEDCO:'kaduna',KEDCO:'kano',PHED:'port-harcourt',YEDC:'yola'};
   for(const [name,slug] of Object.entries(discos)) tasks[name]='/distributors/'+slug+'.html';
   for (const [q,url] of Object.entries(tasks)) assert.equal(findRecords(records,{q})[0]?.url,url,q);

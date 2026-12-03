@@ -69,9 +69,17 @@ test('same distributed CSV is listed once while distinct lesson and report with 
 
 test('billing language gives the two intended paths while evidence searches and filters retain their scope', () => {
   const prepaid='/receipt-check.html', bill='/learn.html?lesson=meter';
-  for (const q of ['NEPA bill', 'PHCN bill', 'my light bill', 'estimated billing']) {
+  for (const q of ['NEPA bill', 'PHCN bill', 'my light bill']) {
     assert.deepEqual(findRecords(records,{q}).slice(0,2).map(r=>r.url),[bill,prepaid],q);
   }
+  for (const q of ['estimated billing', 'my estimated bill', 'bill for a house with no meter', 'unmetered', 'energy cap']) {
+    assert.deepEqual(findRecords(records,{q}).slice(0,2).map(r=>r.url),['/estimated-bill.html',bill],q);
+  }
+  for (const q of ['supply hours', 'hours of light', 'How many hours of light should I get?', 'Am I getting my band’s hours?']) {
+    assert.equal(findRecords(records,{q})[0].url,'/supply-diary.html',q);
+  }
+  for (const q of ['compare DisCos', 'How is my DisCo performing?', 'DisCo scorecard']) assert.equal(findRecords(records,{q})[0].url,'/distributors/',q);
+  for (const q of ['estimated billing statistics', 'meter installations']) assert.deepEqual(billingChoices(q),[],q);
   for (const q of ['prepaid token','Why did I get fewer units?', 'how many units did my ₦5000 buy?', 'my meter is eating units']) {
     assert.deepEqual(findRecords(records,{q}).slice(0,2).map(r=>r.url),[prepaid,bill],q);
   }

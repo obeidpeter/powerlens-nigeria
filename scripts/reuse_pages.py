@@ -59,6 +59,11 @@ def anchor(label, url):
     return '<a href="' + escape(url, quote=True) + '">' + escape(label) + '</a>'
 
 
+def code(name):
+    """A column name or code that may wrap after an underscore on a narrow screen."""
+    return '<code>' + escape(name).replace('_', '_<wbr>') + '</code>'
+
+
 def size(count):
     return f'{count / 1024:,.0f} KB' if count >= 1024 else f'{count} bytes'
 
@@ -76,13 +81,19 @@ def dictionary_body():
             facts.append(('Terms of the source material', row['upstreamTerms']))
         facts.append(('Used on', anchor(row['page'], row['page'])))
         listing = ''.join('<dt>' + escape(label) + '</dt><dd>' + (value if '<a ' in value else escape(value)) + '</dd>' for label, value in facts)
-        columns = ''.join('<tr><th scope="row"><code>' + escape(name) + '</code></th><td>' + escape(meaning) + '</td></tr>' for name, meaning in row['columns'])
+        columns = ''.join('<tr><th scope="row">' + code(name) + '</th><td>' + escape(meaning) + '</td></tr>' for name, meaning in row['columns'])
+        codes = ''
+        if row.get('codes'):
+            listed = ''.join('<tr><th scope="row">' + code(name) + '</th><td>' + escape(meaning) + '</td></tr>' for name, meaning in row['codes']['values'])
+            codes = ('<div class="pl-report-table" role="region" aria-label="Values of ' + escape(row['codes']['column'], quote=True) + ' in ' + escape(row['file'], quote=True)
+                     + '" tabindex="0"><table><caption>Values of <code>' + escape(row['codes']['column']) + '</code></caption>'
+                     '<thead><tr><th scope="col">Value</th><th scope="col">What it measures</th></tr></thead><tbody>' + listed + '</tbody></table></div>')
         parts.append(
             '<section id="' + row['anchor'] + '"><h2>' + escape(row['title']) + '</h2><p>' + escape(row['summary']) + '</p>'
             '<p><a download href="/data/' + row['file'] + '">Download ' + row['file'] + '</a> · ' + f'{row["count"]:,} rows · ' + size(row['bytes']) + '</p>'
             '<dl class="pl-dl">' + listing + '</dl>'
             '<div class="pl-report-table" role="region" aria-label="Columns of ' + escape(row['file'], quote=True) + '" tabindex="0"><table><caption>Columns</caption>'
-            '<thead><tr><th scope="col">Column</th><th scope="col">What it holds</th></tr></thead><tbody>' + columns + '</tbody></table></div></section>')
+            '<thead><tr><th scope="col">Column</th><th scope="col">What it holds</th></tr></thead><tbody>' + columns + '</tbody></table></div>' + codes + '</section>')
     parts.append('<section><h2>Reusing a download</h2>' + licence_statement()
                  + '<p>' + anchor('How to cite PowerLens and follow new releases', '/follow.html') + '.</p></section>')
     return ''.join(parts)

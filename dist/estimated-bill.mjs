@@ -148,10 +148,10 @@ function renderResult() {
   id('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(text);
   const complaint = id('complaint');
   if (question) {
-    complaint.removeAttribute('aria-disabled');
+    complaint.removeAttribute('data-blank');
     id('complaint-note').textContent = 'The complaint record opens with a question built from this result. Edit it before you send it to your supplier.';
   } else {
-    complaint.setAttribute('aria-disabled','true');
+    complaint.setAttribute('data-blank','');
     id('complaint-note').textContent = 'This check raises no question about the cap. The complaint record is there for any other problem with the bill.';
   }
   id('share-status').textContent = '';
@@ -192,7 +192,7 @@ id('form').addEventListener('submit',event => {
 });
 
 id('complaint').addEventListener('click',event => {
-  if (id('complaint').hasAttribute('aria-disabled') || !result) return;
+  if (id('complaint').hasAttribute('data-blank') || !result) return;
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   try {
     sessionStorage.setItem('powerlens.complaint-draft.v1',JSON.stringify({question:complaintQuestion(result, feeder, place), state:place, supplier:applied(), issue:'billing'}));

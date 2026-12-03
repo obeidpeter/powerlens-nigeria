@@ -39,7 +39,7 @@
 
 .bill-link {display:inline-flex;align-items:center;min-height:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);text-decoration:none}
 .bill-link:hover {border-color:var(--accent)}
-.bill-link[aria-disabled] {opacity:.62}
+#bill-complaint[data-blank] {background:var(--surface);color:var(--ink);border-color:var(--line)}
 .bill-rules li {margin:.6rem 0;max-width:74ch;line-height:1.55}
 .bill-rules p {max-width:74ch;line-height:1.55}
 .bill-notes {max-width:82ch;margin:2rem 0}

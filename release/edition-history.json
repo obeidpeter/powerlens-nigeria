@@ -2,6 +2,54 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 26,
+      "sourceRevisionDate": "2026-12-03",
+      "sourceRevisionAt": "2026-12-03T18:34:02Z",
+      "summary": "Log your supply hours, check an estimated bill against NERC’s cap, and see every distributor’s approved prices and quarterly results. Follow new work by feed and keep the tools on your phone.",
+      "evidenceFiles": [
+        "dist/supply-diary-model.mjs",
+        "dist/estimated-bill-model.mjs",
+        "research/tariff-orders.json",
+        "research/energy-caps.json",
+        "research/disco-quarterly.json",
+        "atlas/scorecards.py",
+        "scripts/reader_feeds.py",
+        "dist/app.webmanifest"
+      ],
+      "readerChanges": [
+        [
+          "Log your supply hours",
+          "/supply-diary.html",
+          "Record when the light comes on and goes off. The diary sets your days against the hours your band commits and carries the record into a complaint."
+        ],
+        [
+          "Check an estimated bill against the cap",
+          "/estimated-bill.html",
+          "Find your feeder in NERC’s December 2026 energy caps and compare its cap with the kWh on your bill."
+        ],
+        [
+          "See each distributor’s approved prices",
+          "/distributors/",
+          "Every distributor page shows the tariff table from its December 2026 NERC order. The receipt check, calculators and planners can start from those prices."
+        ],
+        [
+          "Compare the distributors over six quarters",
+          "/distributors/#compare",
+          "Metering, collection, losses, complaints and forum appeals from NERC’s quarterly reports for January 2025 to June 2026. Each report’s table and page are listed."
+        ],
+        [
+          "Follow new work by feed",
+          "/follow.html",
+          "Feeds list new editions, promise-tracker milestones and published corrections. The data dictionary explains every download, column by column."
+        ],
+        [
+          "Keep the tools on your phone",
+          "/tools.html",
+          "Save every tool for use without a connection and add PowerLens to your home screen."
+        ]
+      ]
+    },
+    {
       "edition": 25,
       "sourceRevisionDate": "2026-12-03",
       "sourceRevisionAt": "2026-12-03T12:51:21Z",

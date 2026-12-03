@@ -78,15 +78,35 @@
   {
    "file": "disco-quarterly.csv",
    "title": "Distributor performance by quarter",
-   "summary": "Quarterly figures for each of the 11 distributors, from NERC’s quarterly reports: energy received, billing, collections, losses, metering, complaints and appeals.",
+   "summary": "Quarterly figures for each of the 11 distributors, from the quarterly reports of the Nigerian Electricity Regulatory Commission (NERC): metering, energy, billing, collections, market payments, losses, complaints and appeals.",
    "row": "One row for each quarter, distributor and measure.",
    "page": "/distributors/",
-   "coverage": "The quarters and measures NERC published. A measure is missing for a distributor where NERC’s table leaves it out.",
-   "temporalCoverage": null,
+   "coverage": "January 2025 to June 2026, from the six quarterly reports NERC published for those quarters. Where two reports print different figures for the same quarter, the row carries the newer report’s figure and keeps the first in first_printed_value. Counts of active customers start in April to June 2025. Rows for Aba Power end with July to September 2025. Complaint rows for Eko and Ikeja end with April to June 2025. The row for all companies together carries the page name all.",
+   "temporalCoverage": "2025-01-01/2026-06-30",
    "sources": [
     [
-     "NERC quarterly reports",
-     "https://nerc.gov.ng/resource-category/quarterly-reports/"
+     "NERC First Quarter 2025 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2025/07/2025_Q1_Report.pdf"
+    ],
+    [
+     "NERC Second Quarter 2025 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2025/10/2025_Q2-Report.pdf"
+    ],
+    [
+     "NERC Third Quarter 2025 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/01/2025_Q3-Report.pdf"
+    ],
+    [
+     "NERC Fourth Quarter 2025 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/04/2025_Q4-Report.pdf"
+    ],
+    [
+     "NERC First Quarter 2026 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf"
+    ],
+    [
+     "NERC Second Quarter 2026 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf"
     ]
    ],
    "upstreamTerms": "NERC retains rights in its reports. The figures are facts transcribed with attribution.",
@@ -96,46 +116,159 @@
      "Reporting quarter, as YYYY-Qn."
     ],
     [
+     "period_start",
+     "First day of the quarter, as YYYY-MM-DD."
+    ],
+    [
+     "period_end",
+     "Last day of the quarter, as YYYY-MM-DD."
+    ],
+    [
      "distributor",
-     "Short name of the distribution company."
+     "Name of the distribution company. The row for all companies together reads All distribution companies."
     ],
     [
      "distributor_slug",
-     "The distributor’s PowerLens page name."
+     "The distributor’s PowerLens page name. /distributors/{distributor_slug}.html opens its page. Aba Power (aba) and the row for all companies (all) have no page."
     ],
     [
-     "metric",
-     "Short code for the measure. The dictionary page lists each code."
+     "measure",
+     "Short code for what the row measures. The second table lists each code."
     ],
     [
      "value",
-     "The figure as printed in the report."
+     "The figure as printed, without thousands separators. Blank where NERC said the data were not available."
     ],
     [
      "unit",
-     "Unit of the value."
+     "Unit of the value: %, GWh, NGN billion, customers, complaints, appeals or sittings."
     ],
     [
-     "report_quarter",
-     "The quarterly report the figure was read from. A later report can restate an earlier quarter."
+     "status",
+     "Reads not-available where NERC printed 0 under a note that the data were not available. Blank otherwise."
     ],
     [
-     "table",
-     "Number of the table in that report."
+     "source_report",
+     "The quarterly report the figure was read from, as YYYY-Qn. It is the newest report that prints the figure, so it can be later than the quarter."
     ],
     [
-     "pdf_page",
+     "source_table",
+     "The table or appendix in that report."
+    ],
+    [
+     "source_pdf_page",
      "Page of the PDF file that carries the table."
+    ],
+    [
+     "source_printed_page",
+     "Page number printed at the foot of that page."
     ],
     [
      "source_url",
      "Link to the report on NERC’s website."
     ],
     [
-     "note",
-     "Anything a reader needs to interpret the figure, such as a restatement."
+     "first_printed_value",
+     "The figure NERC first printed for the quarter, where a later report printed a different one. Blank where the figure did not change."
+    ],
+    [
+     "first_printed_report",
+     "The report that printed that first figure, as YYYY-Qn. Blank where the figure did not change."
+    ],
+    [
+     "reviewed",
+     "Date PowerLens last read the reports, as YYYY-MM-DD."
     ]
-   ]
+   ],
+   "codes": {
+    "column": "measure",
+    "values": [
+     [
+      "active_registered_customers",
+      "Registered customers who bought units or were billed at least once in twelve months, counted on the last day of the quarter. Reported from April to June 2025."
+     ],
+     [
+      "metered_active_customers",
+      "Active registered customers with a meter on the last day of the quarter."
+     ],
+     [
+      "metering_rate_pct",
+      "Metered active customers as a percentage of active registered customers."
+     ],
+     [
+      "customers_metered_in_quarter",
+      "Customers metered during the quarter."
+     ],
+     [
+      "energy_offtake_gwh",
+      "Energy the company received in the quarter, in gigawatt-hours."
+     ],
+     [
+      "energy_billed_gwh",
+      "Energy the company billed to customers in the quarter, in gigawatt-hours."
+     ],
+     [
+      "energy_accounting_efficiency_pct",
+      "Energy billed as a percentage of energy received. NERC’s first-quarter 2025 report calls this billing efficiency."
+     ],
+     [
+      "billing_efficiency_pct",
+      "The naira value of energy billed as a percentage of the naira value of the energy received at the allowed tariff. Reported from April to June 2025."
+     ],
+     [
+      "total_billings_ngn_billion",
+      "Value of the bills issued to customers in the quarter, in billions of naira."
+     ],
+     [
+      "revenue_collected_ngn_billion",
+      "Money collected from customers in the quarter, in billions of naira."
+     ],
+     [
+      "collection_efficiency_pct",
+      "Money collected as a percentage of the bills issued."
+     ],
+     [
+      "atcc_loss_pct",
+      "Aggregate technical, commercial and collection loss: 100 minus the product of billing efficiency and collection efficiency, as a percentage. NERC changed how it measures billing efficiency from its second-quarter 2025 report."
+     ],
+     [
+      "atcc_loss_target_pct",
+      "The loss NERC sets as the company’s target for the year."
+     ],
+     [
+      "market_invoice_ngn_billion",
+      "Invoices for the quarter from NBET, the bulk power trader, and from the Market Operator, in billions of naira. NERC’s tables head the column DRO Adjusted Invoice."
+     ],
+     [
+      "market_remittance_ngn_billion",
+      "What the company paid NBET and the Market Operator against those invoices, in billions of naira."
+     ],
+     [
+      "market_remittance_performance_pct",
+      "Payments as a percentage of those invoices."
+     ],
+     [
+      "complaints_received",
+      "Complaints customers lodged with the company’s customer care units in the quarter. From its third-quarter 2025 report NERC leaves out states whose regulation has moved to a state regulator."
+     ],
+     [
+      "forum_appeals_received",
+      "Appeals before the NERC forum offices listed for the company, including appeals still open from the quarter before."
+     ],
+     [
+      "forum_appeals_resolved",
+      "Appeals those offices resolved. Appeals rejected or withdrawn are left out."
+     ],
+     [
+      "forum_appeals_pending",
+      "Appeals those offices list as pending."
+     ],
+     [
+      "forum_sittings",
+      "Sittings those offices held in the quarter."
+     ]
+    ]
+   }
   },
   {
    "file": "disco-performance-2026-q2.csv",
@@ -216,6 +349,64 @@
     [
      "source_tables",
      "Numbers of the report tables the row draws on."
+    ]
+   ]
+  },
+  {
+   "file": "energy-caps.csv",
+   "title": "Monthly energy caps for customers without a meter",
+   "summary": "The most energy that can be billed to an unmetered customer on each feeder for the month, as printed in NERC’s monthly energy cap files.",
+   "row": "One row for each row NERC’s files print: a state, a business unit, a feeder and its cap.",
+   "page": "/estimated-bill.html",
+   "coverage": "The files NERC published for December 2026, one for each of the 11 distributors. Names are kept as printed, including names the files cut short. A feeder that a file lists more than once keeps every row.",
+   "temporalCoverage": "2026-12",
+   "sources": [
+    [
+     "NERC monthly energy caps",
+     "https://nerc.gov.ng/resource-category/monthly-energy-caps/"
+    ]
+   ],
+   "upstreamTerms": "NERC retains rights in its files. The figures are facts transcribed with attribution.",
+   "columns": [
+    [
+     "distributor_slug",
+     "The distributor’s PowerLens page name. /distributors/{distributor_slug}.html opens its page."
+    ],
+    [
+     "state_as_printed",
+     "State as NERC’s file prints it."
+    ],
+    [
+     "business_unit",
+     "Business unit of the distributor, as printed."
+    ],
+    [
+     "feeder",
+     "Name of the feeder, as printed."
+    ],
+    [
+     "cap_kwh",
+     "The cap for the month, in kilowatt-hours."
+    ],
+    [
+     "cap_month",
+     "Month the cap applies to, as YYYY-MM."
+    ],
+    [
+     "energy_consumed_month",
+     "Month of energy consumption named in the file’s heading, as YYYY-MM."
+    ],
+    [
+     "source_url",
+     "Link to the file on NERC’s website."
+    ],
+    [
+     "source_page",
+     "Page of the PDF file that carries the row."
+    ],
+    [
+     "reviewed",
+     "Date PowerLens last compared the row with the file, as YYYY-MM-DD."
     ]
    ]
   },

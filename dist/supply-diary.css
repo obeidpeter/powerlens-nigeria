@@ -49,7 +49,8 @@
 
 .diary-link {display:inline-flex;align-items:center;min-height:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);text-decoration:none}
 .diary-link:hover {border-color:var(--accent)}
-.diary-link[aria-disabled] {opacity:.62}
+#diary-complaint:is([data-blank],[aria-disabled]) {background:var(--surface);color:var(--ink);border-color:var(--line)}
+#diary-complaint[aria-disabled] {color:var(--muted);border-style:dashed;cursor:not-allowed}
 .diary-file {display:inline-grid;gap:.3rem;margin:0;font-weight:400}
 .diary-tool pre {white-space:pre-wrap;font:inherit;line-height:1.55;margin:.6rem 0;overflow-wrap:anywhere}
 #diary-entries {padding-left:1.4rem}

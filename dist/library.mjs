@@ -30,7 +30,10 @@ const questions = {
   '/models.html?model=solar': ['How long until solar pays for itself?', 'solar payback'],
   '/models.html?model=sme': ['how much petrol does my gen use','generator petrol consumption','What do power cuts cost my business?', 'How much do I spend on backup power?', 'How much does it cost to run my gen?'],
   '/after-the-ribbon.html': ['did the power station actually start generating','did the project deliver power','check whether the project delivered electricity'],
-  '/solar-quotes.html': ['solar for my shop','can a battery run my freezer','compare solar and inverter quotes','How long will my inverter last?', 'Compare my inverter quotes']
+  '/solar-quotes.html': ['solar for my shop','can a battery run my freezer','compare solar and inverter quotes','How long will my inverter last?', 'Compare my inverter quotes'],
+  '/supply-diary.html': ['Am I getting my band’s hours?', 'How many hours of light should I get?', 'How many hours of supply for Band A?', 'record power cuts', 'keep a record of outages', 'track hours of light'],
+  '/estimated-bill.html': ['Is my estimated bill too high?', 'How much can I be billed without a meter?', 'What is the energy cap for my feeder?', 'I have no meter', 'bill for a house with no meter'],
+  '/distributors/': ['Which DisCo is best?', 'How is my DisCo performing?', 'compare DisCos', 'compare distribution companies', 'which DisCo has the most meters', 'DisCo losses', 'complaints by DisCo']
 };
 const normalise = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
   .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/%/g,' percent ').replace(/\bper cent\b/g,'percent').replace(/₦/g,' naira ')
@@ -51,6 +54,8 @@ const searchQuery = value => normalise(value).split(' ').map(word=>searchSpellin
 
 const prepaidRoute = {url:'/receipt-check.html', label:'I bought prepaid units', detail:'Check a prepaid receipt against your distribution company’s approved rate.'};
 const billedRoute = {url:'/learn.html?lesson=meter', label:'I received a bill', detail:'Check meter readings, charges and estimated bills.'};
+const estimatedRoute = {url:'/estimated-bill.html', label:'I have no meter', detail:'Compare an estimated bill with NERC’s monthly cap for your feeder.'};
+const diaryRoute = {url:'/supply-diary.html', label:'Log my supply hours', detail:'Record when power comes on and goes off. Compare the hours with the minimum for your band.'};
 const regulatorRoute = {url:'/regulators.html', label:'Find my complaint route', detail:'Choose your state or the FCT to find the distributor and electricity regulator.'};
 const complaintRecord = {url:'/complaint-record.html',label:'Prepare my electricity complaint',detail:'Keep a record of your disputed bill, complaint reference and replies.'};
 const editorialCorrection = {url:'/corrections.html',label:'Correct a PowerLens publication',detail:'Flag an error in a published chart, article or figure.'};
@@ -71,6 +76,8 @@ function everydayRoutes(q) {
   if (['nepa','phcn','light','crazy bill'].includes(q)) return [billedRoute,prepaidRoute];
   if (['unit','units','token','tokens'].includes(q)) return [prepaidRoute,billedRoute];
   if (['band','band a','service band'].includes(q)) return [{url:'/learn.html?lesson=tariffs',label:'Check my service band',detail:'Understand service bands and tariff orders.'}];
+  if (['supply hours','hours of supply','hours of light','light hours','outage diary','supply diary','power cut diary'].includes(q)) return [diaryRoute];
+  if (['no meter','unmetered','energy cap','monthly energy cap','estimated bill cap'].includes(q)) return [estimatedRoute,billedRoute];
   if (['gen','generator','petrol generator','i pass my neighbour','i better pass my neighbour','i pass my neighbor'].includes(q)) return [plannerRoute];
   const distributor = supplyRoutes.find(row => row.names.includes(q));
   return distributor ? [distributor] : [];
@@ -99,6 +106,9 @@ export function billingChoices(value, records=[]) {
   const billed = /^(?:bill[s]?|(?:my )?(?:estimated bill(?:ing)?|post\s?paid))$/.test(q) ||
     /\b(?:nepa|phcn|aedc|light|electricity|power|estimated|post\s?paid)\s+bill(?:s|ing)?\b/.test(q) ||
     /\b(?:my|our|this|the)\s+bill\b/.test(q);
+  // An estimated bill has its own check: the monthly cap NERC sets for the feeder.
+  const estimated = /\bestimated\b/.test(q) && /\bbill(?:s|ing|ed)?\b/.test(q) || /\b(?:no|without (?:a )?) ?meter\b/.test(q) && /\bbill(?:s|ing|ed)?\b/.test(q) ||
+    /\b(?:unmetered|energy cap)\b/.test(q);
   const tokenFault = /\btoken\b/.test(q) && /\b(rejected|invalid|failed|refused|error|accept|accepting)\b/.test(q);
   if (complaint || tokenFault || prepaid) {
     const supplier = supplyRoutes.find(row => row.names.some(name=>hasTerm(q,name)));
@@ -115,6 +125,7 @@ export function billingChoices(value, records=[]) {
   const fuel = generator || /\b(petrol|fuel)\b/.test(q);
   const shopOrSpend = /\b(shop|salon|stall|kiosk|shift|spent|spend|spending|refill|running|run)\b/.test(q);
   if (fuel && shopOrSpend || generator && /\b(cost|hours?)\b/.test(q)) return [plannerRoute];
+  if (estimated) return [estimatedRoute, billedRoute];
   return billed ? [billedRoute, prepaidRoute] : [];
 }
 

@@ -7,6 +7,7 @@ from html import escape
 from pathlib import Path
 
 import energy_caps
+import scorecards
 import tariffs
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -307,6 +308,8 @@ def finance_table():
 def render_directories(states, layout, sources):
     tariffs.write(TARIFFS)
     energy_caps.write(energy_caps.load())
+    results = scorecards.Book(scorecards.load())
+    scorecards.write(results)
     payload = json.dumps(complaint_routes(states), ensure_ascii=False, indent=2)
     (DIST / "data/complaint-routes.mjs").write_text("// Generated from the reviewed Atlas consumer directory.\nexport default " + payload + ";\n")
     state_rows = []
@@ -364,9 +367,6 @@ def render_directories(states, layout, sources):
         assert areas
         profiles = ' · '.join(link(place_name(s), f'/states/{s["id"]}.html#your-electricity') for s in areas)
         directory += link(title, distro_path(key))
-        stats = "".join(f'<dt>{label}</dt><dd>{Decimal(row[col]):.2f}{unit}</dd>' for col,label,unit in (
-            ("billing_ngn_billion", "Bills issued", " billion naira"), ("collections_ngn_billion", "Cash collected", " billion naira"),
-            ("collection_efficiency_pct", "Collection efficiency", "%")))
         licensed = ""
         with_licensees = [s for s in areas if licensees(s)]
         if with_licensees:
@@ -379,8 +379,9 @@ def render_directories(states, layout, sources):
         body = f'''<div class="atlas-intro"><div><div class="pl-eyebrow">Electricity distributors</div><h1>{escape(title)}</h1></div></div><h2>Where the network operates</h2><p>{profiles}</p><p>Select your place for your regulator and escalation route. A state can contain several operators. Check the supplier or local subsidiary on your bill. {link("Source for operating areas", sources["distribution"]["url"])}</p>{licensed}
 <h2>Contact customer care</h2><p>Report the billing or supply issue to the operator on your bill and keep the reference for follow-up. {link(title + " customer care", company["contact"])} · {link("Check your regulator", "/regulators.html")} · {link("Keep a complaint record", "/complaint-record.html")}</p>{caution}
 {tariff_block(distro_slug(key), areas)}
-<h2>Tools for customers</h2><p>{tools_for_distributor(distro_slug(key))}</p><h2>What the company reported</h2>
-<p>April–June 2026 · Whole distributor reporting territory. Cash collected includes payments against older bills. Collection efficiency uses total customer bills as its denominator.</p><dl>{stats}</dl>
-<p>{link("NERC Table 7, printed page 36", Q2)} · {link("Compare all 11 distributors", "/intelligence/2026-q2.html#distributors")} · {link("Download the CSV", "/data/disco-performance-2026-q2.csv")}</p><p class="atlas-meta">Checked {pretty_date(REVIEWED)}.</p><p>{link("Distributor directory", "/distributors/")}</p>'''
-        (DIST / distro_path(key).lstrip("/")).write_text(layout(title + " customer guide", "Customer care, supply areas, tools and quarterly billings for " + title + ".", body, "distributors", subpage=True))
-    (out / "index.html").write_text(layout("Electricity distributors", "Find your electricity supplier and verified customer routes.", directory + '</div>', "distributors"))
+<h2>Tools for customers</h2><p>{tools_for_distributor(distro_slug(key))}</p>
+{scorecards.section(results, distro_slug(key), [s["name"] for s in areas])}
+<p>{link("Data brief: bills and collections, April–June 2026", "/intelligence/2026-q2.html#distributors")} · {link("Distributor directory", "/distributors/")}</p>'''
+        (DIST / distro_path(key).lstrip("/")).write_text(layout(title + " customer guide", "Customer care, supply areas, prices, tools and quarterly results for " + title + ".", body, "distributors", subpage=True))
+    directory += '</div>' + scorecards.comparison(results, lambda slug: "/distributors/" + slug + ".html")
+    (out / "index.html").write_text(layout("Electricity distributors", "Find your electricity supplier, its customer care and how its quarterly results compare.", directory, "distributors"))

@@ -197,7 +197,9 @@ function renderShare(current, result) {
   id('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(short);
   const complaint = id('complaint'), note = id('complaint-note');
   const ready = Boolean(question) && Boolean(current.state) && !example;
-  complaint.toggleAttribute('aria-disabled',!ready);
+  // The example cannot be sent on; a diary with no question yet still opens the blank complaint record.
+  if (example) complaint.setAttribute('aria-disabled','true'); else complaint.removeAttribute('aria-disabled');
+  complaint.toggleAttribute('data-blank',!ready && !example);
   if (ready) note.textContent = 'The complaint record opens with a question built from your figures. You can edit it there.';
   else if (example) note.textContent = 'The example cannot be sent to a complaint record.';
   else if (question) note.textContent = 'Choose your state above so the complaint record can show the right route.';
@@ -267,11 +269,8 @@ id('more').addEventListener('click',() => { showAll = true; render(); });
 
 id('complaint').addEventListener('click',event => {
   const current = active(), question = complaintQuestion(current);
-  if (id('complaint').hasAttribute('aria-disabled')) {
-    // The blank worksheet is still a useful destination, except from the example.
-    if (example) event.preventDefault();
-    return;
-  }
+  if (id('complaint').hasAttribute('aria-disabled')) { event.preventDefault(); return; }
+  if (id('complaint').hasAttribute('data-blank')) return;
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   try {
     sessionStorage.setItem('powerlens.complaint-draft.v1',JSON.stringify({question, state:current.state, supplier:current.supplier, issue:'band'}));
