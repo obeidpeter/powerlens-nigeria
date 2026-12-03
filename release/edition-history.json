@@ -2,6 +2,53 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 21,
+      "sourceRevisionDate": "2026-12-03",
+      "sourceRevisionAt": "2026-12-03T04:54:11Z",
+      "commit": "9916c28384a5f2c153a224d1089c6d42480d2904",
+      "summary": "Redesigned six Grid After Dark pages around working examples, local electricity help and dated sources. Readers can trace a receipt, plan a shop shift, find a complaint route, follow the Zungeru timeline, compare bond citations and listen to the metering episode by chapter.",
+      "evidenceFiles": [
+        "dist/receipt-check.html",
+        "dist/service-window.html",
+        "dist/atlas.html",
+        "dist/history/zungeru.html",
+        "dist/evidence-register.html",
+        "dist/media/metering-rollout.html"
+      ],
+      "readerChanges": [
+        [
+          "Trace a prepaid purchase",
+          "/receipt-check.html",
+          "Select a line on a fictional Abuja receipt to see where the payment went, then check the amounts on your own receipt."
+        ],
+        [
+          "Plan power for a shop shift",
+          "/service-window.html",
+          "Edit the tailoring shop’s appliances and operating hours. The planner calculates the shift’s energy use and peak load, then compares supply options."
+        ],
+        [
+          "Find electricity help by place",
+          "/atlas.html",
+          "Choose a state or the FCT to find the supplier, regulator and complaint route. Open the full state profile, map or comparison from there."
+        ],
+        [
+          "Trace Zungeru’s first grid export",
+          "/history/zungeru.html",
+          "Select the construction agreement, operating concession or first grid export to read the dated account and open its original source."
+        ],
+        [
+          "See what changed in a citation",
+          "/evidence-register.html",
+          "Compare the Series 2 power bond citations side by side. Both register editions record ₦728.979 billion. The later edition cites the NGX listing."
+        ],
+        [
+          "Listen to the metering figures",
+          "/media/metering-rollout.html",
+          "Jump to an audio chapter or search the timestamped transcript. Open NERC’s September and October 2026 tables to check metering coverage and the pace of new installations."
+        ]
+      ]
+    },
+    {
       "edition": 20,
       "sourceRevisionDate": "2026-12-03",
       "sourceRevisionAt": "2026-12-03T04:36:19Z",

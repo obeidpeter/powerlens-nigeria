@@ -1,9 +1,13 @@
 # PowerLens Nigeria December 2026 edition
-**Public edition 20, 3 December 2026. National indicators reviewed 1 December 2026. Independent reader and device validation remains open.**
+**Public edition 21, 3 December 2026. National indicators reviewed 1 December 2026. Independent reader and device validation remains open.**
 
 The website connects three questions. How much electricity is generated and paid for? Who receives service, and how do we know? Which improvements could change the bill and the hours of supply for users? A secondary school reader can begin with the lead explainer. A policymaker or investor can follow its evidence into the data, source registers and audit.
 
-The December 3 update adds guided search, an annotated fictional receipt with a local complaint record, appliance schedules for a working shift, source register edition comparisons and shareable promise tracker filters. It also includes dated Abuja tariff coverage, petrol-generator scenarios, supplier and regulator directories, archived-source links where available, and the national indicator review calendar. Reading pages support script-free access and selected tools can reopen offline.
+Edition 21 redesigns six Grid After Dark pages. On the [Abuja receipt](/receipt-check.html), select a line to see how ₦10,000 becomes 40.00 kWh. In the [shop planner](/service-window.html), edit a tailoring shift and compare the power it needs. Choose a place in the [Atlas](/atlas.html) to find its electricity supplier, regulator and complaint route.
+
+Trace the [Zungeru timeline](/history/zungeru.html) from construction agreement to first grid export. Compare the [Series 2 bond citations](/evidence-register.html) to see why the source changed while the amount stayed the same. The [metering episode](/media/metering-rollout.html) has audio chapters, a searchable transcript and links to the monthly NERC tables.
+
+Edition 20 introduced guided search, an annotated fictional receipt with a local complaint record, appliance schedules for a working shift, source register edition comparisons and shareable promise tracker filters. That edition also added dated Abuja tariff coverage, petrol-generator scenarios, supplier and regulator directories, archived-source links where available, and the national indicator review calendar. Reading pages support script-free access and selected tools can reopen offline.
 
 ## Available in this edition
 
