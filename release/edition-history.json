@@ -2,6 +2,79 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 20,
+      "sourceRevisionDate": "2026-12-03",
+      "sourceRevisionAt": "2026-12-03T04:36:19Z",
+      "commit": "7d39cdedbadb4643817e718d4256015c14f486d8",
+      "summary": "Added guided search, a fictional annotated receipt, a complaint worksheet, appliance-by-appliance shift scheduling, source register comparisons and shareable promise tracker filters. This edition also includes the reader tools, evidence and accessibility changes listed below.",
+      "evidenceFiles": [
+        "dist/library.mjs",
+        "dist/receipt-check.html",
+        "dist/complaint-record.html",
+        "dist/service-window-model.mjs",
+        "dist/evidence-register.mjs",
+        "dist/monitor-filter.mjs",
+        "dist/regulators.html",
+        "dist/review-calendar.html",
+        "dist/source-archive-coverage.html",
+        "dist/reader-display.js"
+      ],
+      "readerChanges": [
+        [
+          "Find a tool from an everyday question",
+          "/library.html",
+          "Search routes questions about a bill, units, a generator or the local electricity supplier to the relevant tool and evidence."
+        ],
+        [
+          "Read an Abuja prepaid receipt",
+          "/receipt-check.html",
+          "A fictional annotated receipt explains the deductions and units. The checker distinguishes an unidentified charge from a confirmed zero and shows which dated rates it can verify."
+        ],
+        [
+          "Keep an electricity complaint record",
+          "/complaint-record.html",
+          "Carry the receipt question into a local worksheet, record references and replies, and print the record for follow-up."
+        ],
+        [
+          "Plan around appliance hours",
+          "/service-window.html",
+          "Compare options using the hours each appliance runs, then take the working schedule into a solar quote or cost-per-sale estimate."
+        ],
+        [
+          "Compare source register editions",
+          "/evidence-register.html",
+          "Copy a dated citation for an entry and inspect additions, changes and removals between archived editions of the register."
+        ],
+        [
+          "Share a filtered promise tracker",
+          "/monitor-ledger.html",
+          "Open or share a filtered view of the programme, award and site records with its selection preserved."
+        ]
+      ],
+      "earlierChanges": [
+        [
+          "Household and business tools",
+          "/tools.html",
+          "Three tasks lead the homepage. The shop planner includes petrol costs, and the supplier and regulator directories cover the states and the FCT."
+        ],
+        [
+          "Check the numbers",
+          "/check.html",
+          "National indicators link to their next editorial checks. The quarterly finance brief includes all 11 reporting distributors."
+        ],
+        [
+          "Read the evidence",
+          "/source-archive-coverage.html",
+          "The site labels reporting methods, links available archived sources and identifies evidence gaps. Monitor records show the unchanged DARES credit closure and the corrected Series 2 citation."
+        ],
+        [
+          "Read and use the tools",
+          "/about.html",
+          "Core reading pages include text before scripts run, graphics load on request and eight tools support offline use, including the complaint worksheet. The site offers a light theme and explains the corrections workflow and its use of AI."
+        ]
+      ]
+    },
+    {
       "edition": 19,
       "sourceRevisionDate": "2026-12-03",
       "sourceRevisionAt": "2026-12-03T03:04:57Z",

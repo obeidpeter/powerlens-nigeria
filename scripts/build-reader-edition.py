@@ -1,10 +1,18 @@
 """Build the task pages and common, script-independent navigation for PowerLens."""
 from html import escape
 from pathlib import Path
+from datetime import date
 import json
 import re
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
+EDITION_HISTORY = json.loads((ROOT / 'release/edition-history.json').read_text())['editions']
+CURRENT_EDITION = EDITION_HISTORY[0]
+EDITION_ISO = CURRENT_EDITION['sourceRevisionDate']
+EDITION_DAY = date.fromisoformat(EDITION_ISO)
+EDITION_DATE = f"{EDITION_DAY.day} {EDITION_DAY:%B %Y}"
+EDITION_LABEL = f"Public edition {CURRENT_EDITION['edition']}"
+
 MAIN = [('Home','/'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Atlas','/atlas.html'),('About','/about.html')]
 FOOT = [('About','/about.html'),('Contact','/contact.html'),('Corrections','/corrections.html'),('Privacy','/privacy.html'),('Licence and credits','/licence.html'),('How we use AI','/how-we-use-ai.html'),('Funding','/funding.html'),('What changed','/changes.html')]
 TOOLS = [('Check my prepaid receipt','/receipt-check.html','Check credited units against a supported Abuja rate.'),
@@ -50,9 +58,14 @@ def information():
     article('licence.html','Licence and credits','Check the permission and attribution for each item before reusing it.',section('PowerLens material','<p>A general open licence for PowerLens text, graphics and downloads has yet to be published. Keep the original source and edition with any citation. Where a figure comes from another publisher, use the terms supplied by that publisher.</p>')+section('Third-party material','<ul><li>The state boundaries credit OCHA and OSGOF under <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>.</li><li>The lead explainer credits Meneoma’s Lagos generator photograph under CC BY-SA 4.0. See the <a href="/investigation.html">original credit</a>.</li><li>The <a href="/night-lights.html">night-lights viewer</a> identifies NASA Earth Observatory and NASA/NOAA imagery, its years and its processing.</li><li>Inter, Barlow Condensed and Baskervville use the SIL Open Font License. '+links([('Inter licence','/assets/Inter-LICENSE.txt'),('Barlow Condensed licence','/assets/Barlow-Condensed-LICENSE.txt'),('Baskervville licence','/assets/Baskervville-LICENSE.txt')])+'</li></ul>'))
     article('how-we-use-ai.html','How we use AI','PowerLens uses AI assistance in site development, drafting and preliminary evidence review.',section('Words, images and audio','<p>AI assists with code, visual development and drafts. Editorial illustrations depict a subject. Documentary photographs, measured observations and satellite imagery carry their own credits. The metering film and podcast use a synthetic voice reading the published script. The chart uses the cited metering figures.</p><p><a href="/media/metering-rollout.html">Read the script and source</a>.</p>')+section('Evidence and decisions','<p>The interim reviewer checks disputed claims against independently located originals, including period, units and denominator. Preliminary assessments remain private. The site owner makes the final publication decision. A field report needs interviews or firsthand observations with a documented method. AI-generated scenes or voices cannot establish that anyone was interviewed or visited.</p>'))
     article('funding.html','Funding','The published budget describes a proposed operating model.', '<p>The figures are planning assumptions. Actual contributions, funding sources and amounts have yet to be disclosed in the published record. The draft charter sets out how support and conflicts would be declared.</p><p><a href="/reports/institution-ownership-and-editorial-charter.html">Read the draft charter</a>.</p>')
-    history=json.loads((ROOT/'release/edition-history.json').read_text())['editions']
-    entries=''.join('<li><strong>Edition '+str(row['edition'])+'</strong> · <time>'+escape(row['sourceRevisionDate'])+'</time><p>'+escape(row['summary'])+'</p></li>' for row in history)
-    article('changes.html','What changed','The dates below identify the saved source revisions.',section('3 December 2026 · Changes under review','<p>Reader tasks moved to the homepage. This source adds editorial disclosures, petrol-generator costs and local supply and complaint routes. Search recognises everyday questions. The receipt guide leads into a printable complaint record. The shop planner accepts appliance schedules, the source register compares editions, and filtered promise views can be shared. In Monitor, the DARES credit closure is identified as unchanged and the Series 2 transaction has a replacement citation.</p>')+section('Edition history','<p><a href="/corrections-log.html">Public corrections log</a>.</p><ol reversed>'+entries+'</ol>'))
+    def history_entry(row):
+        detail=''
+        for key,label in [('readerChanges','Reader tools and reporting'),('earlierChanges','Other changes included in this edition')]:
+            if row.get(key):
+                detail+='<h3>'+label+'</h3><ul>'+''.join('<li><a href="'+escape(url,quote=True)+'">'+escape(title)+'</a>. '+escape(description)+'</li>' for title,url,description in row[key])+'</ul>'
+        return '<li><strong>Edition '+str(row['edition'])+'</strong> · <time datetime="'+escape(row['sourceRevisionDate'])+'">'+escape(row['sourceRevisionDate'])+'</time><p>'+escape(row['summary'])+'</p>'+detail+'</li>'
+    entries=''.join(history_entry(row) for row in EDITION_HISTORY)
+    article('changes.html','What changed','Reader-facing changes by PowerLens edition, newest first. The dates identify the saved content revisions.',section('Edition history','<p><a href="/corrections-log.html">Public corrections log</a>.</p><ol reversed>'+entries+'</ol>'))
     article('corrections-log.html','Public corrections log','Published article amendments authorised through the corrections desk.', '<p><a href="/corrections/amendments">Read the current list of published amendments</a>. Each entry shows the decision date, amended page and public reason. Private submissions and preliminary assessments remain in the review queue.</p><p><a href="/changes.html">Read the edition change history</a>.</p>')
 def consistent_names(text):
     terms=[('Programme, award and site ledger','Promise tracker'),('programme, award and site ledger','promise tracker'),('Evidence register','Source register'),('evidence register','source register'),('Evidence ledger','Promise tracker'),('evidence ledger','promise tracker'),('Reform tracker','Monitor'),('reform tracker','promise tracker'),('Research editions','Research'),('Research reports','Research'),('Lead investigation','Lead explainer'),('lead investigation','lead explainer'),('Read the investigation','Read the explainer'),('Bayelsa grant investigation','Bayelsa grant trace'),('Gudu field edition','Gudu fieldwork plan')]
@@ -68,6 +81,8 @@ def chrome(path):
     if path.name=='tracker.html' and 'id="bayelsa-pilot"' not in text:
         note='<section id="bayelsa-pilot" class="pl-story"><h2>Why start in Bayelsa?</h2><p>Six tracker records concern Bayelsa and another award spans six states, including Bayelsa. This gives readers a documented trail from a programme to named sites. These sites cannot establish how projects performed across Nigeria.</p><p><a href="/about/working-on.html">Read the fieldwork plan and its limits</a>.</p></section>'
         text=text.replace('</main>',note+'</main>',1)
+    if path == DIST/'about.html':
+        text=re.sub(r'<p>Public edition \d+ · [^<]+?</p>', '<p>'+EDITION_LABEL+' · '+EDITION_DATE+'.</p>',text,count=1)
     match=re.search(r'<main\b[^>]*>',text)
     if not match:return
     main=match[0]
@@ -77,7 +92,7 @@ def chrome(path):
     route='/'+path.relative_to(DIST).as_posix();route=route.replace('/index.html','/') if route.endswith('/index.html') else route
     nav=links(MAIN,route)
     banner=f'''<!--reader-nav--><a class="pl-skip" href="#{target}">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav">{nav}</nav><div class="pl-utilities"><a href="/library.html">Search</a><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu">{nav}</nav></details></div></div></header><!--/reader-nav-->'''
-    foot=f'''<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 19 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information">{links(FOOT)}</nav></div></footer><!--/reader-footer-->'''
+    foot=f'''<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · {EDITION_LABEL} · <time datetime="{EDITION_ISO}">{EDITION_DATE}</time></p><nav aria-label="Publication information">{links(FOOT)}</nav></div></footer><!--/reader-footer-->'''
     text=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+banner,text,count=1,flags=re.I).replace('</body>',foot+'</body>')
     if '/reader-edition.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="/reader-edition.css"></head>')
     path.write_text(consistent_names(text))

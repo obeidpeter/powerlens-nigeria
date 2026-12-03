@@ -1,7 +1,9 @@
 # PowerLens Nigeria December 2026 edition
-**Public edition 19, 3 December 2026. National indicators reviewed 1 December 2026. Independent reader and device validation remains open.**
+**Public edition 20, 3 December 2026. National indicators reviewed 1 December 2026. Independent reader and device validation remains open.**
 
 The website connects three questions. How much electricity is generated and paid for? Who receives service, and how do we know? Which improvements could change the bill and the hours of supply for users? A secondary school reader can begin with the lead explainer. A policymaker or investor can follow its evidence into the data, source registers and audit.
+
+The December 3 update adds guided search, an annotated fictional receipt with a local complaint record, appliance schedules for a working shift, source register edition comparisons and shareable promise tracker filters. It also includes dated Abuja tariff coverage, petrol-generator scenarios, supplier and regulator directories, archived-source links where available, and the national indicator review calendar. Reading pages support script-free access and selected tools can reopen offline.
 
 ## Available in this edition
 
