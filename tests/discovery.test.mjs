@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { citationText } from '../dist/figure-search.mjs';
-import { billingChoices, findRecords, prepareRecords } from '../dist/library.mjs';
+import { billingChoices, findRecords, prepareRecords, relatedPages } from '../dist/library.mjs';
 
 const catalogue = JSON.parse(readFileSync(new URL('../dist/data/catalogue.json',import.meta.url),'utf8'));
 const records = prepareRecords(catalogue.records,catalogue.figures);
@@ -80,4 +80,43 @@ test('billing language gives the two intended paths while evidence searches and 
   assert.equal(calculators[0].url,prepaid);
   assert.ok(calculators.every(r=>r.type==='Calculator' && r.url!==bill));
   assert.deepEqual(findRecords(records,{q:'NEPA bill',collection:'Project materials'}),[]);
+});
+
+test('reader questions, supplier aliases and common spelling errors open existing local services',()=>{
+  const cases=[
+    ['how much will petrol cost for my shop','/service-window.html'],
+    ['I spent ₦6,000 on fuel','/service-window.html'],
+    ['how many hours can I run my genrator','/service-window.html'],
+    ['how can I tell if my units are short','/receipt-check.html'],
+    ['electricty reciept','/receipt-check.html'],
+    ['PHEDC','/distributors/port-harcourt.html'],['JEDC complaint','/distributors/jos.html'],
+    ['Ikeja complaint','/distributors/ikeja.html'],
+    ['Federal Capital Territory complaint','/states/fct.html'],
+    ['who regulates electricity in Bayelsa','/states/bayelsa.html'],
+    ['where can I report a fault','/regulators.html'],
+    ['my token was rejected','/regulators.html'],
+    ['Ikeja prepaid token was rejected','/distributors/ikeja.html'],
+    ['prepare my complaint','/complaint-record.html'],
+    ['how do I report a mistake in your chart','/corrections.html'],
+    ['contact the PowerLens editor','/contact.html']
+  ];
+  for (const [q,destination] of cases) assert.equal(findRecords(records,{q})[0]?.url,destination,q);
+  for (const q of ['check my Lagos electricity receipt','verify Ikeja electricity receipt','EEDC prepaid token']) {
+    const hits=findRecords(records,{q});
+    assert.ok(hits.length,q);
+    assert.notEqual(hits[0].url,'/receipt-check.html',q);
+  }
+});
+
+test('no-match links stay separate from exact numerical and filtered results',()=>{
+  for (const q of ['petrol price index report','generator efficiency 2025','AEDC collections Q2']) {
+    assert.deepEqual(billingChoices(q,records),[],q);
+  }
+  assert.deepEqual(findRecords(records,{q:'electricty receipt',collection:'Project materials'}),[]);
+  assert.deepEqual(findRecords(records,{q:'how much will petrol cost for my shop',type:'Figure'}),[]);
+  assert.deepEqual(findRecords(records,{q:'64.687% electricity',type:'Figure'}),[]);
+  assert.equal(relatedPages('64.687% electricity')[0].url,'/check.html');
+  assert.equal(relatedPages('solar genrator at my kiosk')[0].url,'/service-window.html');
+  const html=readFileSync(new URL('../dist/library.html',import.meta.url),'utf8');
+  assert.match(html,/<nav aria-label="Browse by task">[\s\S]*?href="\/regulators\.html"/);
 });

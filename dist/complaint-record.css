@@ -1,0 +1,26 @@
+.complaint-tool {max-width:960px}
+.complaint-header p, .complaint-tool .reader-panel>p {max-width:72ch}
+.complaint-tool [hidden] {display:none!important}
+.complaint-tool :where(label) {display:grid;gap:.35rem;align-content:start;margin:.7rem 0;font-weight:600}
+.complaint-tool :where(label) small {font-weight:400;color:var(--muted)}
+.complaint-tool :where(input,select,textarea) {width:100%;min-width:0}
+.complaint-tool :where(textarea) {resize:vertical}
+.complaint-tool .reader-grid {gap:0 .8rem}
+.complaint-layout {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:1rem;align-items:start}
+.complaint-tool .reader-panel {padding:clamp(1rem,2.8vw,1.55rem)}
+.complaint-tool h2 {font-size:clamp(1.45rem,3vw,2rem)}
+.complaint-route a,.complaint-tool pre,.complaint-tool li {overflow-wrap:anywhere}
+.complaint-route h3 {margin:1rem 0 .35rem}
+.complaint-tool pre {white-space:pre-wrap;font:inherit;line-height:1.55;margin:1.25rem 0 .25rem}
+#entry-list {padding-left:1.5rem}
+#entry-list li {margin:.8rem 0;padding-block:.35rem}
+#entry-list p {white-space:pre-wrap;margin:.35rem 0}
+#complaint-status:not(:empty) {border-left:3px solid var(--accent);padding:.65rem;background:var(--surface)}
+@media(max-width:720px) {.complaint-layout {grid-template-columns:minmax(0,1fr);gap:0}}
+@media print {
+ body:has(#complaint-app:not([hidden])) .complaint-header, #complaint-app:not([hidden])>.complaint-layout, #draft-choice, #complaint-log, #complaint-storage, #complaint-status, #complaint-output h2, #complaint-output .reader-actions {display:none!important}
+ body:has(#complaint-app:not([hidden])) #complaint-guide {display:none!important}
+ #complaint-output,.complaint-paper {padding:0;border:0;background:white;color:black}
+ #complaint-summary {white-space:pre-wrap;font:11pt/1.4 Arial,sans-serif;color:black}
+ .complaint-paper dt {margin:.8em 0}
+}

@@ -15,7 +15,7 @@ import json
 import re
 
 ROOT=Path(__file__).resolve().parents[1]/'dist'
-TOOLS={'receipt-check','service-window','check','numbers','shared-meter','before-you-rent','solar-quotes','cost-per-sale','market-power-options','market','models','solutions','regulators','who-regulates'}
+TOOLS={'complaint-record','receipt-check','service-window','check','numbers','shared-meter','before-you-rent','solar-quotes','cost-per-sale','market-power-options','market','models','solutions','regulators','who-regulates'}
 
 class Assets(HTMLParser):
     def __init__(self):
@@ -77,7 +77,7 @@ def size(path):
 
 def offline_manifest():
     entries={}
-    for page in ('receipt-check','shared-meter','before-you-rent','solar-quotes','service-window','market-power-options','cost-per-sale'):
+    for page in ('complaint-record','receipt-check','shared-meter','before-you-rent','solar-quotes','service-window','market-power-options','cost-per-sale'):
         file=page+'.html';paths=sorted(dependencies(file))
         digest=hashlib.sha256(b''.join((ROOT/p).read_bytes() for p in paths)).hexdigest()[:16]
         entries['/'+file]={'revision':digest,'assets':['/'+p for p in paths]}

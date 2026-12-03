@@ -1,37 +1,93 @@
-(() => {
-  const form = document.querySelector('#ledger-filters');
-  if (!form) return;
-  const records = [...document.querySelectorAll('.mon-record')];
-  const status = document.getElementById('ledger-status');
-  const fields = form.elements;
-  function apply() {
-    const query = fields.query.value.trim().toLocaleLowerCase();
-    const terms = query.split(/\s+/).filter(Boolean);
-    let count = 0;
-    for (const record of records) {
-      const haystack = [record.dataset.geo, record.dataset.owner, record.querySelector('h2').textContent].join(' ').toLocaleLowerCase();
-      const match = (!fields.kind.value || record.dataset.kind === fields.kind.value)
-          && (!fields.owner.value || record.dataset.owner === fields.owner.value)
-          && (!fields.money.value || record.dataset.money.split('|').includes(fields.money.value))
-          && terms.every(term => haystack.includes(term));
-      record.hidden = !match;
-      if (match) count++;
-    }
-    status.textContent = count + (count === 1 ? ' record' : ' records') + ' · Reviewed 1 December 2026';
-    if (count === 0) status.textContent += '. Try a different place, project or institution.';
+import {monitorFields, monitorFilterState, monitorViewURL, matchingMonitorIds, monitorCount} from './monitor-filter.mjs';
+
+const form=document.getElementById('ledger-filters');
+const indexNode=document.getElementById('monitor-search-index');
+if (form && indexNode) initialise();
+
+function initialise() {
+  const index=JSON.parse(indexNode.textContent);
+  const records=Array.from(document.querySelectorAll('article.mon-record'));
+  const status=document.getElementById('ledger-status');
+  const outside=document.getElementById('ledger-outside');
+  const manual=document.getElementById('ledger-manual-copy');
+  const feedback=document.getElementById('ledger-share-feedback');
+  let editingQuery=false;
+
+  function render(state, restore=false) {
+    if (restore) for (const field of monitorFields) form.elements[field].value=state[field];
+    const shown=matchingMonitorIds(index,state);
+    for (const record of records) record.hidden=!shown.has(record.id);
+    status.textContent=monitorCount(shown.size);
+    feedback.textContent=''; manual.hidden=true;
+    outside.hidden=true;
   }
-  function revealTarget() {
-    const target = document.getElementById(location.hash.slice(1));
-    const record = target?.closest('.mon-record');
+  function anchor() {
+    let id;
+    try {id=decodeURIComponent(location.hash.slice(1));} catch {return;}
+    const target=document.getElementById(id);
+    const record=target?.closest('article.mon-record');
     if (!record) return;
-    if (record.hidden) { form.reset(); apply(); }
-    record.querySelector('details').open = true;
-    if (target !== record) target.scrollIntoView();
+    if (record.hidden) {
+      outside.hidden=false;
+      outside.querySelector('a').href=monitorViewURL(location.href,{},true).href;
+    } else {
+      const detail=target.closest('details') || record.querySelector('details');
+      if (detail) detail.open=true;
+      target.scrollIntoView();
+    }
   }
-  form.hidden = false;
-  form.addEventListener('submit', e => e.preventDefault());
-  form.addEventListener('input', apply);
-  form.addEventListener('reset', () => requestAnimationFrame(apply));
-  window.addEventListener('hashchange', revealTarget);
-  revealTarget();
-})();
+  function restore() {
+    editingQuery=false;
+    render(monitorFilterState(new URL(location.href).searchParams,index),true);
+    anchor();
+  }
+  function change(mode) {
+    const state=monitorFilterState(new URLSearchParams(new FormData(form)),index);
+    const next=monitorViewURL(location.href,state,false);
+    if (next.href !== location.href) history[mode+'State'](null,'',next);
+    render(state);
+  }
+  form.elements.q.addEventListener('input',() => {
+    change(editingQuery ? 'replace' : 'push');
+    editingQuery=true;
+  });
+  form.elements.q.addEventListener('blur',() => {editingQuery=false;});
+  form.addEventListener('change',event => {
+    if(event.target.tagName==='SELECT') { editingQuery=false; change('push'); }
+  });
+  form.addEventListener('submit',event => {event.preventDefault(); editingQuery=false; change('push');});
+  document.getElementById('ledger-clear').addEventListener('click',event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    for(const name of monitorFields) form.elements[name].value='';
+    editingQuery=false; change('push');
+  });
+
+  function shareURL() {
+    return monitorViewURL(location.href,monitorFilterState(new URLSearchParams(new FormData(form)),index)).href;
+  }
+  function showCopyField(url) {
+    manual.hidden=false;
+    const field=document.getElementById('ledger-view-link');
+    field.value=url; field.focus(); field.select();
+    feedback.textContent='Copy the selected view address.';
+  }
+  document.getElementById('ledger-copy').addEventListener('click',async () => {
+    const url=shareURL();
+    try {
+      if (!navigator.clipboard?.writeText) throw new Error();
+      await navigator.clipboard.writeText(url);
+      manual.hidden=true; feedback.textContent='View link copied.';
+    } catch { showCopyField(url); }
+  });
+  const share=document.getElementById('ledger-share');
+  share.hidden=typeof navigator.share!=='function';
+  share.addEventListener('click',async () => {
+    const url=shareURL();
+    try {await navigator.share({title:'PowerLens promise tracker',url});}
+    catch (error) {if(error.name!=='AbortError')showCopyField(url);}
+  });
+  document.getElementById('ledger-sharing').hidden=false;
+  addEventListener('popstate',restore); addEventListener('hashchange',restore);
+  restore();
+}

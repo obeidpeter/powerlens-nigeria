@@ -12,7 +12,7 @@
 <h1>Power for your working hours</h1>
 <p>Which supply can run your equipment from the moment you open until you close? Set a shift and compare its coverage and cost.</p>
 </header>
-<noscript><section><h2>Work out a shift without scripts</h2><p>A cold store and stall lights need 1.95 kW for four hours, or 7.8 kWh. With full grid coverage, 7.8 × ₦209.50 = ₦1,634.10 (₦1,634 rounded) at the historical AEDC rate. For an owned petrol generator, divide yesterday’s fuel spending by its actual running hours. If ₦4,800 bought six hours at the same load, four hours would cost ₦3,200 in fuel. Enter your own bills and quotes with JavaScript enabled.</p></section></noscript>
+<noscript><section><h2>Work out a shift without scripts</h2><p>A cold store and stall lights need 1.95 kW for four hours, or 7.8 kWh. With full grid coverage, 7.8 × ₦209.50 = ₦1,634.10 (₦1,634 rounded) at the historical AEDC rate. For an owned petrol generator, divide yesterday’s fuel spending by its actual running hours. If ₦4,800 bought six hours at the same load, four hours would cost ₦3,200 in fuel. Enter your own bills and quotes with JavaScript enabled.</p><p>In the tailoring example, two 100 W machines for six hours use 1.20 kWh, a 1,000 W iron for one hour uses 1 kWh, and four 10 W lights for eight hours use 0.32 kWh. The shift needs 2.52 kWh in total. When all appliances overlap, running output must reach 1.24 kW.</p></section></noscript>
 <div id="window-app" hidden>
 <section hidden id="owned-petrol" class="petrol-panel" aria-labelledby="owned-petrol-title">
 <h2 id="owned-petrol-title">Your petrol generator</h2>
@@ -23,7 +23,7 @@
 <fieldset data-mode="volume" hidden disabled><legend>Measured fuel use</legend><label>Price on your latest fuel receipt (₦/litre) <input data-fuel="price" type="number" min="0.01" max="100000" step="any" inputmode="decimal"></label><label>Litres per running hour at this load <input data-fuel="litres" type="number" min="0.001" max="1000" step="any" inputmode="decimal"></label></fieldset>
 <label>Continuous generator output (kW, optional) <input data-fuel="kw" type="number" min="0.01" max="1000" step="any" inputmode="decimal"></label></form>
 <p data-fuel="result" role="status">Enter your fuel figures to calculate the cost.</p>
-<p>Fuel for an already-owned generator. The estimate excludes repairs and purchase costs. The running rating checks sustained load only. Motor starting surges need a separate check.</p>
+<p>Fuel for an already-owned generator. The estimate excludes repairs and purchase costs. Fuel spending appears beside the other options in the shift comparison. The running rating checks sustained load only. Motor starting surges need a separate check.</p>
 <p class="petrol-actions"><a data-fuel="share" target="_blank" rel="noopener" hidden>Share result on WhatsApp</a> <button type="button" data-fuel="print">Print results</button> <a data-fuel="sale" hidden>Use this fuel cost per sale</a> <a href="/solar-quotes.html">Check an alternative solar quote</a></p>
 </section>
 
@@ -32,9 +32,13 @@
 <fieldset><legend>Working hours</legend>
 <div class="window-time-fields"><label>From <select name="from"></select></label><label>Until <select name="until"></select></label></div>
 <p>Times are local to Nigeria. The shift can cross midnight. Choose the same start and end for 24 hours.</p></fieldset>
-<fieldset><legend>Equipment running together</legend><div id="window-equipment"></div>
-<p>Each selection draws the stated power for every hour of the shift. Demand is zero outside it.</p></fieldset>
+<fieldset><legend>Preset equipment for the whole shift</legend><div id="window-equipment"></div>
+<p>Each preset draws the stated power in every shift hour. Add timed appliances below for equipment used for part of the shift.</p></fieldset>
 </div>
+<section class="window-custom" aria-labelledby="window-custom-title"><h2 id="window-custom-title">Your appliances and running times</h2>
+<p>Enter watts per appliance from the label, the quantity running together, the start time and the number of whole hours used. Overlapping appliances add to the load. For two separate running periods, add a row for each one.</p>
+<div id="window-custom-rows"></div><div class="window-custom-actions"><button id="window-add" type="button">Add an appliance</button> <button id="window-example" type="button">Use tailoring shop example</button></div>
+<p>The example replaces your schedule with an eight-hour shift using two sewing machines for six hours, an iron for one and lighting for eight. Its wattages are teaching values.</p></section>
 <details class="window-assumptions"><summary>Change supply sizes, hours and prices</summary><label for="window-band">Grid service band (AEDC reference)</label><select id="window-band"><option value="custom">Custom tariff and hours</option><option value="A" selected>Band A · 20 h/day</option><option value="B">Band B · 16 h/day</option><option value="C">Band C · 12 h/day</option><option value="D">Band D · 8 h/day</option><option value="E">Band E · 4 h/day</option></select><p id="window-band-note"></p><div id="window-settings"></div></details>
 <button class="window-submit" type="submit">Compare my shift</button>
 <p id="window-status" role="status"></p>
@@ -45,11 +49,11 @@
 <div id="window-options"></div>
 <p id="window-outcome"></p><p class="petrol-actions"><a id="window-share" target="_blank" rel="noopener">Share shift results on WhatsApp</a> <button type="button" id="window-print">Print results</button></p>
 <details class="window-table"><summary>Inspect each hour</summary>
-<div class="window-scroll" tabindex="0" role="region" aria-label="Hourly service comparison"><table><caption>Energy available to your equipment in each requested hour (kWh)</caption><thead><tr><th scope="col">Hour starting</th><th scope="col">Required</th><th scope="col">Grid</th><th scope="col">Diesel</th><th scope="col">Solar + storage</th></tr></thead><tbody id="window-rows"></tbody></table></div>
+<div class="window-scroll" tabindex="0" role="region" aria-label="Hourly service comparison"><table><caption>Energy available to your equipment in each requested hour (kWh)</caption><thead><tr><th scope="col">Hour starting</th><th scope="col">Required</th><th scope="col">Grid</th><th scope="col">Diesel</th><th scope="col">Solar + storage</th><th scope="col">Owned petrol</th></tr></thead><tbody id="window-rows"></tbody></table></div>
 </details></section>
 </div>
 <section class="window-method"><h2>How to read the comparison</h2>
-<p>A fully supplied hour covers every selected load for that hour. A partial hour has an energy shortfall. An off hour supplies none. The daily cost covers annualised equipment, maintenance and energy or fuel for the same shift repeated 365 days a year.</p>
+<p>A fully supplied active hour covers every scheduled load for that hour. Idle hours have zero demand and are excluded from the coverage denominator and petrol running costs. A partial hour has an energy shortfall. An off hour supplies none. The daily cost covers annualised equipment, maintenance and energy or fuel for the same shift repeated 365 days a year.</p>
 <p>The grid follows the supply hours you enter. Its cost includes your energy bill and your share of the network upgrade. Diesel runs up to the generator limit. Solar serves the load first and can charge the battery outside your shift. The battery starts each repeating day at the previous day’s ending charge. The example excludes motor starting surges, weather changes and other site loads. For 24-hour refrigeration, select a 24-hour window.</p>
 <p>The starting grid price uses the signed <span data-planner-order-month>September 2026</span> AEDC Band A non-maximum-demand reference for the FCT and Nasarawa. Check the rate and hours on your own bill. The opening calculation assumes an existing connection with no additional upgrade. Diesel, generator purchase, solar and battery prices come from the reader’s receipts or quotes. Blank prices leave the cost open. <a data-planner-order-source href="https://nerc.gov.ng/wp-content/uploads/2026/09/AEDC_HOLDCO_YSS_September_2026_088.pdf#page=7">NERC rate table</a>.</p>
 <p><a href="/cost-per-sale.html">Calculate electricity cost per haircut or product</a> using your shift’s output.</p>

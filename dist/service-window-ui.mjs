@@ -1,4 +1,5 @@
-import {referenceNote, setBandControls} from './trader-fuel.mjs';
+import {mountAppliances} from './window-appliance-inputs.mjs';
+import {referenceNote, setBandControls,petrolPlan} from './trader-fuel.mjs';
 import {mountPetrol} from './trader-fuel-ui.mjs';
 import {plannerLink} from './cost-per-sale-model.mjs';
 import {clock} from './market-model.mjs';
@@ -22,7 +23,10 @@ for (const name of ['from', 'until']) {
   for (let hour = 0; hour < 24; hour++) select.add(new Option(clock(hour), String(hour)));
   select.value = String(initialTarget[name]);
 }
-const petrol = mountPetrol(byId('owned-petrol'));
+let activeView=null;
+const petrol = mountPetrol(byId('owned-petrol'), result=>{
+  if (activeView) paint(activeView,result);
+});
 const equipmentInputs = appliances.map(appliance => {
   const input = node('input');
   input.type = 'checkbox';
@@ -34,6 +38,8 @@ const equipmentInputs = appliances.map(appliance => {
   byId('window-equipment').append(label);
   return input;
 });
+const custom=mountAppliances(byId('window-custom-rows'),byId('window-add'),byId('window-example'),
+  form.elements.namedItem('from'),form.elements.namedItem('until'),equipmentInputs,invalidateComparison);
 const settingInputs = {};
 for (const [group, name] of Object.entries({all: 'Financing', ...options})) {
   const fieldset = node('fieldset');
@@ -65,14 +71,14 @@ function configSummary(id, assumptions) {
 function resultCard(id, result, hours, assumptions, target) {
   const card = node('article', undefined, 'window-card');
   card.append(node('h3', options[id]), node('p', configSummary(id, assumptions), 'window-config'));
-  card.append(node('p', result.full + ' of ' + hours.length + ' hours fully supplied', 'window-coverage'));
+  card.append(node('p', result.full + ' of ' + result.active + ' active hours fully supplied', 'window-coverage'));
   const strip = node('div', undefined, 'window-strip');
   strip.setAttribute('aria-hidden', 'true');
   for (const row of result.rows) strip.append(node('span', undefined, row.condition));
   card.append(strip, node('p', result.partial + ' partial · ' + result.off + ' off'));
   const list = node('dl');
   for (const [label, value] of [
-    ['Hours short of target', hours.length - result.full],
+    ['Active hours short of target', result.active - result.full],
     ['Energy shortfall', num(result.missing) + ' kWh'],
     ['Cost per shift', (result.dailyCost === null ? 'Enter your prices' : money.format(result.dailyCost))]
   ]) {
@@ -91,46 +97,65 @@ function resultCard(id, result, hours, assumptions, target) {
   card.append(unitLink);
   return card;
 }
-function render() {
-  byId('window-results').hidden = true;
-  const target = {
-    from: Number(form.elements.namedItem('from').value), until: Number(form.elements.namedItem('until').value),
-    equipment: equipmentInputs.filter(input => input.checked).map(input => input.value)
-  };
-  const settings = Object.fromEntries(Object.entries(settingInputs).map(([key, input]) => [key, String(input.value).trim() === '' ? null : input.valueAsNumber]));
-  const {hours, load, energy, results} = planWindow(target, settings);
-  const span = clock(target.from) + ' to ' + clock(target.until) + (target.until <= target.from ? ' next day' : '');
-  petrol.update(results.grid.rows, target);
-  byId('window-target').textContent = span + ' · ' + hours.length + ' hours · ' + num(load) + ' kW running together · ' + num(energy) + ' kWh required.';
-  byId('window-quotes').href = solarShiftLink(target);
-  byId('window-options').replaceChildren(...Object.entries(results).map(([id, result]) => resultCard(id, result, hours, settings, target)));
-  const fullOptions = Object.keys(results).filter(id => results[id].full === hours.length && results[id].dailyCost !== null);
-  if (fullOptions.length) {
-    const minimum = Math.min(...fullOptions.map(id => results[id].dailyCost));
-    const cheapest = fullOptions.filter(id => Math.abs(results[id].dailyCost - minimum) < 0.005);
-    byId('window-outcome').textContent = 'Lowest available cost among fully priced grid, diesel and solar scenarios covering the shift is ' + money.format(minimum) + ' (' + cheapest.map(id => options[id]).join(' and ') + ').';
+function petrolCard(r,target) {
+  const card=node('article',undefined,'window-card'), active=r.active;
+  card.append(node('h3','Owned petrol generator'),node('p','Fuel only. Excludes purchase and maintenance.','window-config'));
+  card.append(node('p', r.full===null ? 'Coverage unknown · enter continuous kW.' : r.full+' of '+active+' active hours fully supplied','window-coverage'));
+  if (r.full!==null) card.append(node('p',r.partial+' partial · '+num(r.missing)+' kWh short'));
+  card.append(node('p',r.dailyCost===null ? 'Fuel cost pending · '+r.issue : 'Petrol cost per shift: '+money.format(r.dailyCost)));
+  if (r.dailyCost!==null) {
+    card.append(node('p',r.working+' = '+money.format(r.hourly)+'/h × '+active+' running hours.'));
+    const link=node('a','Use this fuel cost per sale');link.href=plannerLink('petrol',r,target);card.append(link);
+  } else {const edit=node('a','Enter petrol figures');edit.href='#owned-petrol';card.append(edit);}
+  return card;
+}
+function paint(view,petrolResult) {
+  const {target,settings,plan,span}=view;
+  const {hours, load, energy, active, profile, results}=plan;
+  const names=Object.entries(results);
+  const scheduleDescription=span+' · '+hours.length+' shift hours · '+active+' hours with demand · '+num(load)+' kW peak · '+num(energy)+' kWh required.';
+  byId('window-target').textContent=scheduleDescription;
+  byId('window-quotes').href=solarShiftLink(target);
+  byId('window-options').replaceChildren(...names.map(([id,r])=>resultCard(id,r,hours,settings,target)),petrolCard(petrolResult,target));
+  const fullOptions=names.filter(([,r])=>r.full===active && r.dailyCost!==null);
+  if(fullOptions.length) {
+    const minimum=Math.min(...fullOptions.map(([,r])=>r.dailyCost));
+    const winners=fullOptions.filter(([,r])=>Math.abs(r.dailyCost-minimum)<0.005);
+    byId('window-outcome').textContent='Lowest priced grid, diesel or solar scenario covering every active hour: '+money.format(minimum)+' ('+winners.map(([id])=>options[id]).join(' and ')+'). The owned petrol figure counts fuel spending only.';
   } else {
-    byId('window-outcome').textContent = 'No fully priced grid, diesel or solar scenario covers every selected hour. Inspect the shortfalls and enter missing quotes.';
+    byId('window-outcome').textContent='No fully priced grid, diesel or solar scenario covers every active hour. The owned petrol figure counts fuel spending only.';
   }
-  byId('window-rows').replaceChildren(...hours.map((hour, index) => {
-    const tr = node('tr');
-    const th = node('th', clock(hour) + (hour < target.from ? ' next day' : ''));
-    th.scope = 'row';
-    tr.append(th, node('td', num(load)));
-    for (const id of Object.keys(options)) {
-      const row = results[id].rows[index];
-      tr.append(node('td', num(row.supplied) + ' (' + row.condition + ')'));
+  byId('window-rows').replaceChildren(...hours.map((hour,i)=>{
+    const tr=node('tr'),th=node('th',clock(hour)+(hour<target.from?' next day':''));th.scope='row';
+    tr.append(th,node('td',num(profile[i])));
+    for (const r of [...Object.values(results),petrolResult]) {
+      const row=r.rows[i];
+      tr.append(node('td',row.supplied===null ? 'Unknown' : num(row.supplied)+' ('+row.condition+')'));
     }
     return tr;
   }));
-  const lines = Object.entries(results).map(([id,r]) => options[id] + ' · ' + r.full + '/' + hours.length + ' full hours · ' + (r.dailyCost === null ? 'cost pending' : money.format(r.dailyCost)));
-  byId('window-share').href = 'https://wa.me/?text=' + encodeURIComponent('PowerLens · ' + span + '\n' + lines.join('\n') + '\n' + (globalThis.location?.origin || '') + '/service-window.html');
-  byId('window-results').hidden = false;
+  const lines = names.map(([id,r])=>options[id]+' · '+r.full+'/'+active+' active hours fully supplied · '+(r.dailyCost===null?'cost pending':money.format(r.dailyCost)));
+  lines.push('Owned petrol generator · '+(petrolResult.full===null?'coverage unknown':petrolResult.full+'/'+active+' active hours fully supplied')+' · '+(petrolResult.dailyCost===null?'fuel cost pending':money.format(petrolResult.dailyCost)+' fuel only'));
+  byId('window-share').href='https://wa.me/?text='+encodeURIComponent('PowerLens · '+scheduleDescription+'\n'+lines.join('\n')+'\n'+(globalThis.location?.origin || '')+'/service-window.html');
+  byId('window-results').hidden=false;
+}
+function render() {
+  byId('window-results').hidden=true;
+  const target={from:Number(form.elements.namedItem('from').value),until:Number(form.elements.namedItem('until').value),
+    equipment:equipmentInputs.filter(i=>i.checked).map(i=>i.value),custom:custom.values()};
+  const settings=Object.fromEntries(Object.entries(settingInputs).map(([key,input])=>[key,String(input.value).trim()==='' ? null : input.valueAsNumber]));
+  const plan=planWindow(target,settings);
+  const span=clock(target.from)+' to '+clock(target.until)+(target.until<=target.from?' next day':'');
+  activeView={target,settings,plan,span};
+  // A real fuel panel calls paint itself, including on any later change made to its own form.
+  const current=petrol.update(plan.results.grid.rows,target);
+  if(!current) paint(activeView,petrolPlan({mode:'spend'},plan.results.grid.rows));
 }
 function invalidateComparison() {
+  activeView=null;
   petrol.clear?.();
   byId('window-results').hidden = true;
-  equipmentInputs[0].setCustomValidity(equipmentInputs.some(input => input.checked) ? '' : 'Select at least one equipment load.');
+  equipmentInputs[0].setCustomValidity(equipmentInputs.some(input => input.checked) || custom.count ? '' : 'Select a preset or add an appliance.');
   byId('window-status').textContent = 'Inputs changed. Select Compare my shift to update the results.';
 }
 form.addEventListener('input', invalidateComparison);
@@ -142,8 +167,13 @@ form.addEventListener('invalid', event => {
 }, true);
 form.addEventListener('submit', event => {
   event.preventDefault();
-  render();
-  byId('window-status').textContent = 'Comparison updated. ' + byId('window-outcome').textContent;
+  try {
+    render();
+    byId('window-status').textContent='Comparison updated. '+byId('window-outcome').textContent;
+  } catch(error) {
+    invalidateComparison();
+    byId('window-status').textContent=error.message;
+  }
 });
 byId('window-print').addEventListener('click',()=>window.print());
 render();

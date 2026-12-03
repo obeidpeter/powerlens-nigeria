@@ -1,4 +1,4 @@
-import {checkReceipt, example, tariffReference, kwh, naira, price, providerQuestion, receiptVerdict, shareReceiptVerdict} from './receipt-check-model.mjs';
+import {checkReceipt, example, tariffReference, kwh, naira, price, providerQuestion, receiptGuidance, receiptVerdict, shareReceiptVerdict} from './receipt-check-model.mjs';
 
 const el = id => document.getElementById('receipt-'+id);
 const form = el('form');
@@ -39,6 +39,8 @@ function clearResult(prompt) {
   el('source').removeAttribute('href');
   el('question').textContent = '';
   el('lines').replaceChildren();
+  el('guidance').hidden = true;
+  el('guidance-list').replaceChildren();
   el('empty').hidden = false;
   el('empty').textContent = prompt;
   el('status').textContent = '';
@@ -63,8 +65,8 @@ function render(r) {
     row('Units credited',kwh(r.units))
   ];
   if (r.rate!==null) {
-    rows.push(row('Comparison rate',price(r.rate)), row('Units this amount would buy',kwh(r.expected)),
-      row('Value of units credited',naira(r.charged)), row('Balance minus value of units',naira(r.gap)));
+    rows.push(row('Comparison rate',price(r.rate)), row(r.complete?'Units this amount would buy':'Provisional units from known deductions',kwh(r.expected)),
+      row('Value of units credited',naira(r.charged)), row(r.complete?'Balance minus value of units':'Provisional balance minus value of units',naira(r.gap)));
   } else if (r.implied!==null) {
     rows.push(row('Balance divided by credited units',price(r.implied)));
   }
@@ -84,6 +86,14 @@ function render(r) {
       ' · verified '+r.reference.verified+' by '+r.reference.reviewer;
   } else { citation.removeAttribute('href'); citation.textContent=''; }
   el('result-note').textContent=explanation;
+  const guidance=receiptGuidance(r);
+  el('guidance-list').replaceChildren(...guidance.map(text=>{
+    const li=document.createElement('li');
+    li.textContent=text;
+    return li;
+  }));
+  el('guidance').hidden=guidance.length===0;
+  el('rate-actions').hidden=r.rate!==null || r.mode!=='order';
   el('lines').replaceChildren(...rows);
   el('question').textContent=(exampleState?exampleState+' ':'')+providerQuestion(r);
   el('empty').hidden=true;
@@ -107,17 +117,43 @@ function run() {
 }
 
 form.addEventListener('input',() => {
-  if (exampleState) exampleState='Edited illustrative receipt.';
+  if (exampleState) exampleState='Edited fictional receipt.';
   clearResult('Check the receipt to update this breakdown.');
   updateMode();
 });
 form.addEventListener('submit',event => { event.preventDefault(); run(); });
-el('example').addEventListener('click',() => {
+function useExample() {
   form.reset();
   for (const [key,value] of Object.entries(example)) form.elements[key].value=value;
   updateMode();
-  exampleState='Illustrative receipt.';
+  exampleState='Fictional worked receipt.';
   run();
+}
+el('example').addEventListener('click',useExample);
+el('demo-use').hidden=false;
+el('demo-use').addEventListener('click',useExample);
+function changeRateMode(mode) {
+  form.elements.mode.value=mode;
+  if (exampleState) exampleState='Edited fictional receipt.';
+  clearResult('Check the receipt to update this breakdown.');
+  updateMode();
+  if (mode==='manual') {
+    form.elements.rate.focus();
+  } else {
+    form.requestSubmit();
+  }
+}
+el('use-manual').addEventListener('click',()=>changeRateMode('manual'));
+el('use-unknown').addEventListener('click',()=>changeRateMode('unknown'));
+el('complaint').addEventListener('click',event=>{
+  if (!latestResult || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const question=el('question').textContent.trim();
+  if (!question) return;
+  try {
+    sessionStorage.setItem('powerlens.complaint-draft.v1',JSON.stringify({question,state:'fct',supplier:'abuja'}));
+  } catch {
+    // The ordinary link still opens the blank local complaint record.
+  }
 });
 el('clear').addEventListener('click',() => {
   form.reset(); exampleState=''; updateMode();

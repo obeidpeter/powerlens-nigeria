@@ -59,6 +59,8 @@ def library_entries():
     for title, url, topic, kind, geography, description, aliases in [
         ('Check an Abuja electricity receipt', '/receipt-check.html', 'PowerLens Solutions Lab', 'Calculator', 'Abuja, Federal Capital Territory, Nigeria',
          'Reconcile payment, deductions, rate and electricity units on a prepaid receipt and prepare a question for the provider.', ['token', 'AEDC', 'prepaid', 'tariff']),
+        ('Prepare an electricity complaint', '/complaint-record.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',
+         'Keep a printable record of a disputed bill, complaint reference, supplier replies and local escalation route.', ['complaint record', 'complaint letter', 'document a billing dispute', 'complaint reference', 'complaint worksheet']),
         ('Before you rent', '/before-you-rent.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',
          'Compare electricity arrangements for two flats or shops and take private questions to the next viewing.', ['landlord', 'tenant', 'property viewing', 'shared meter']),
         ('Split a shared electricity bill', '/shared-meter.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
@@ -78,13 +80,13 @@ def library_entries():
         ('Inside a hydropower station', '/hydropower.html', 'PowerLens History', 'Interactive model', 'Niger State, Nigeria',
          'Turn a turbine cutaway, change water flow and compare modeled output with the record for Zungeru.', ['Zungeru', 'dam', 'turbine', '3D']),
         ('Plan power for the hours you need', '/service-window.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
-         'Choose when equipment needs to run and compare hours supplied and costs for grid power, diesel and solar with storage.', ['evening power', '6 to 10 p.m.', 'service window']),
+         'Compare grid, diesel and solar coverage for a shift and work out the fuel cost of your own petrol generator.', ['evening power', '6 to 10 p.m.', 'service window']),
         ('What did it cost to stay open in Gudu?', '/about/working-on.html#gudu', 'Reporting plans', 'Proposed study', 'Gudu, Abuja, Federal Capital Territory, Nigeria',
          'Follow the reporting plan for five traders over seven days and see which observations still need to be collected.', ['Gudu Market', 'trader diary', 'field reporting']),
     ]:
         yield dict(title=title, url=url, topic=topic, type=kind, geography=geography,
                    description=description, aliases=aliases, organisation='PowerLens Nigeria',
-                   date='2026-12-03' if url in ('/shared-meter.html','/solar-quotes.html','/service-window.html') else '2026-12-02')
+                   date='2026-12-03' if url in ('/complaint-record.html','/shared-meter.html','/solar-quotes.html','/service-window.html') else '2026-12-02')
     for slug, label in [('obasanjo','Olusegun Obasanjo'),('yaradua','Umaru Musa Yar’Adua'),
                         ('jonathan','Goodluck Jonathan'),('buhari','Muhammadu Buhari'),('tinubu','Bola Ahmed Tinubu')]:
         yield dict(title=f'Electricity under {label}',url=f'/history/{slug}.html',topic='PowerLens History',

@@ -70,6 +70,24 @@ def operator_links(state, contacts=False):
     return " · ".join(links)
 
 
+def complaint_routes(states):
+    operators = {name.lower().replace(" ", "-"): company for name, company in COMPANIES.items()}
+    operators["aba-power"] = dict(label="Aba Power (ring-fenced area)", contact=REVIEW["aba_contact"])
+    by_label = {company["label"]: name for name, company in operators.items()}
+    jurisdictions = {}
+    for state in states:
+        regulator = route(state)
+        key = state["id"]
+        jurisdictions[key] = dict(
+            name=place_name(state), suppliers=[by_label[label] for label in state["distributors"]],
+            regulator=regulator["name"], status=date_label(regulator), source=regulator["source"],
+            contact=regulator.get("contact", ""), email=regulator.get("email", ""), phone=regulator.get("phone", ""),
+            note=regulator.get("contact_note", ""),
+            scope="transition" if key == "akwa-ibom" else "federal" if regulator["name"] == FEDERAL else "state"
+        )
+    return dict(reviewed=REVIEWED, directory=SOURCES["state_directory"], suppliers=operators, states=jurisdictions)
+
+
 def regulator_contact(row):
     parts = []
     if row.get("email"):
@@ -122,7 +140,7 @@ def service_block(state, sources):
     elif key != "fct":
         text += '<p>Use the federal route for unresolved complaints unless the supplier identifies a later state transfer order for your service area.</p>'
     text += f'''<h3>How to complain</h3>{complaint_route(state, row)}
-<p>{link("Official complaint procedure", route_guide)} · {link("Look up another state", "/regulators.html")}</p>
+<p>{link("Make a printable complaint record", "/complaint-record.html")} · {link("Official complaint procedure", route_guide)} · {link("Look up another state", "/regulators.html")}</p>
 <h3>Tools you can use here</h3><p>{tools_for_state(key)}</p>
 <p class="atlas-meta">Consumer routes checked {pretty_date(REVIEWED)}.</p></section>'''
     return text
@@ -149,6 +167,8 @@ def finance_table():
 
 
 def render_directories(states, layout, sources):
+    payload = json.dumps(complaint_routes(states), ensure_ascii=False, indent=2)
+    (DIST / "data/complaint-routes.mjs").write_text("// Generated from the reviewed Atlas consumer directory.\nexport default " + payload + ";\n")
     state_rows = []
     export = []
     for state in states:
@@ -165,7 +185,7 @@ def render_directories(states, layout, sources):
                            contact=row.get("email") or row.get("phone") or row.get("contact") or row.get("contact_note"),
                            contact_source=row.get("contact") or SOURCES["state_directory"], reviewed=REVIEWED, next_review_due=NEXT_REVIEW))
     lookup = f'''<div class="atlas-intro"><div><div class="pl-eyebrow">State electricity markets</div><h1>Who regulates my electricity?</h1></div></div>
-<p>Find your state or the FCT, identify the supplier on your bill and keep your complaint reference. Each entry shows where to take an unresolved local complaint.</p>
+<p>Find your state or the FCT, identify the supplier on your bill and keep your complaint reference. Each entry shows where to take an unresolved local complaint. {link("Keep a printable complaint record", "/complaint-record.html")}</p>
 <div class="atlas-coverage-controls" id="regulator-search" hidden><label for="state-filter">Find a state or Abuja<input type="search" id="state-filter" autocomplete="off"></label><span id="state-count" role="status"></span></div>
 <div class="atlas-table-scroll" role="region" aria-label="Regulators for 36 states and the FCT" tabindex="0"><table class="atlas-register-table"><caption>Local supply and complaint contacts · Checked {pretty_date(REVIEWED)}</caption>
 <thead><tr><th scope="col">Place</th><th scope="col">Regulator and transfer evidence</th><th scope="col">Complaint route</th></tr></thead><tbody>{''.join(state_rows)}</tbody></table></div>
@@ -195,7 +215,7 @@ def render_directories(states, layout, sources):
             ("billing_ngn_billion", "Bills issued", " billion naira"), ("collections_ngn_billion", "Cash collected", " billion naira"),
             ("collection_efficiency_pct", "Collection efficiency", "%")))
         body = f'''<div class="atlas-intro"><div><div class="pl-eyebrow">Electricity distributors</div><h1>{escape(title)}</h1></div></div><h2>Where the network operates</h2><p>{profiles}</p><p>Select your place for your regulator and escalation route. A state can contain several operators. Check the supplier or local subsidiary on your bill. {link("Source for operating areas", sources["distribution"]["url"])}</p>
-<h2>Contact customer care</h2><p>Report the billing or supply issue to the operator on your bill and keep the reference for follow-up. {link(title + " customer care", company["contact"])} · {link("Check your regulator", "/regulators.html")}</p>
+<h2>Contact customer care</h2><p>Report the billing or supply issue to the operator on your bill and keep the reference for follow-up. {link(title + " customer care", company["contact"])} · {link("Check your regulator", "/regulators.html")} · {link("Keep a complaint record", "/complaint-record.html")}</p>
 <h2>Tools for customers</h2><p>{tools_for_state("fct" if key == "Abuja" else "")}</p><h2>What the company reported</h2>
 <p>April–June 2026 · Whole distributor reporting territory. Cash collected includes payments against older bills. Collection efficiency uses total customer bills as its denominator.</p><dl>{stats}</dl>
 <p>{link("NERC Table 7, printed page 36", Q2)} · {link("Compare all 11 distributors", "/intelligence/2026-q2.html#distributors")} · {link("Download the CSV", "/data/disco-performance-2026-q2.csv")}</p><p class="atlas-meta">Checked {pretty_date(REVIEWED)}.</p><p>{link("Distributor directory", "/distributors/")}</p>'''

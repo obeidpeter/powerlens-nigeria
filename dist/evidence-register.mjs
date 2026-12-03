@@ -25,7 +25,67 @@ function anchor(text, href) {
   return el;
 }
 function permalink(params) { return '/evidence-register.html?' + new URLSearchParams(params); }
-function card(r, edition, archives) {
+export function revisionLabel(revision) {
+  if (!revision.recorded) return 'Register revision '+revision.number;
+  const date = new Intl.DateTimeFormat('en-GB',{dateStyle:'long',timeZone:'UTC'}).format(new Date(revision.recorded+'T00:00:00Z'));
+  return 'Register revision '+revision.number+' · '+date;
+}
+
+export function compareEditions(earlier, later) {
+  const before = new Map(earlier.map(row=>[row.id,row]));
+  const after = new Map(later.map(row=>[row.id,row]));
+  const changes = [];
+  for (const [id, row] of after) {
+    const old = before.get(id);
+    if (!old) { changes.push({id,kind:'added',after:row}); continue; }
+    const fields = [...new Set([...Object.keys(old),...Object.keys(row)])]
+      .filter(key=>key!=='id' && (old[key] ?? '') !== (row[key] ?? ''));
+    if (fields.length) changes.push({id,kind:'changed',before:old,after:row,fields});
+  }
+  for (const [id,row] of before) if (!after.has(id)) changes.push({id,kind:'removed',before:row});
+  return changes;
+}
+
+export function recordCitation(row, revision, titles, origin) {
+  const value = row.value !== '' && row.value != null ? [row.value,row.unit].filter(Boolean).join(' ') : '';
+  const sourceTitle = row.source_title || titles[documentURL(row.source_url)];
+  const attribution = [...new Set([row.publisher,sourceTitle,row.locator].filter(Boolean))].join(', ');
+  const url = path=>new URL(path,origin).href;
+  const scope = [row.geography,row.period].filter(Boolean).join(' · ');
+  const citation = [row.title, [value,scope].filter(Boolean).join(' · ')];
+  const denominator = row.denominator || row.unit?.match(/^% of (.+)$/i)?.[1]
+    || (row.unit==='%' && row.detail?.match(/\bout of (\d[\d,]* [^.]+)\.?$/i)?.[1]);
+  if (value && denominator) citation.push('Denominator: '+denominator);
+  else if (value && /%|percent/i.test(row.unit) && row.detail) citation.push('Measurement basis: '+row.detail);
+  if (attribution) citation.push('Source: '+attribution);
+  if (row.published) citation.push('Source date: '+row.published);
+  if (row.source_url) citation.push(url(row.source_url));
+  else citation.push('No original source recorded for this entry.');
+  citation.push('PowerLens Nigeria, '+revisionLabel(revision),url(permalink({edition:revision.id,record:row.id})));
+  return citation.filter(Boolean).join('\n');
+}
+
+function citationControl(text) {
+  const wrap=element('div',undefined,'register-citation');
+  const button=element('button','Copy citation');button.type='button';
+  const status=element('span');status.setAttribute('role','status');
+  const manual=element('textarea');manual.readOnly=true;manual.hidden=true;
+  manual.setAttribute('aria-label','Citation text');manual.value=text;
+  button.addEventListener('click',async()=>{
+    try {
+      await navigator.clipboard.writeText(text);
+      manual.hidden=true;status.textContent='Citation copied.';
+    } catch {
+      manual.hidden=false;manual.focus();manual.select();
+      status.textContent='Citation selected. Copy it using your device.';
+    }
+  });
+  wrap.append(button,status,manual);
+  return wrap;
+}
+
+function card(r, revision, archives, titles) {
+  const edition=revision.id;
   const result = element('article');
   result.append(element('p', [r.product,r.status].filter(Boolean).join(' · '), 'record-meta'));
   result.append(element('h2', r.value !== '' ? r.title + ' · ' + [r.value,r.unit].filter(Boolean).join(' ') : r.title));
@@ -46,8 +106,94 @@ function card(r, edition, archives) {
   const correction = new URLSearchParams({page,claim:r.title + (r.value ? ' · ' + r.value + ' ' + r.unit : ''),period:r.period});
   if (r.source_url && r.source_url.startsWith('https://')) correction.set('source',r.source_url);
   nav.append(anchor('Suggest a correction','/corrections.html?' + correction.toString()));
-  result.append(nav);
+  result.append(nav,citationControl(recordCitation(r,revision,titles,location.origin)));
   return result;
+}
+
+const fieldNames = {title:'Claim', product:'Product', value:'Value', unit:'Unit', detail:'Evidence and scope',
+  status:'Status', period:'Reporting period', geography:'Place covered', source_url:'Original source',
+  source_title:'Source title', denominator:'Denominator', publisher:'Publisher', published:'Source date',
+  reviewed:'Review date', locator:'Source location', parent:'Related record', view:'PowerLens page'};
+function comparisonCard(change, earlier, later) {
+  const node=element('article');
+  const record=change.after || change.before;
+  node.append(element('p',{added:'Added',changed:'Changed',removed:'Removed'}[change.kind],'record-meta'),element('h3',record.title));
+  const links=element('div',undefined,'record-links');
+  for (const [row,rev] of [[change.before,earlier],[change.after,later]]) {
+    if (row) links.append(anchor(revisionLabel(rev),permalink({edition:rev.id,record:row.id})));
+  }
+  if (change.kind==='changed') {
+    const values=element('dl');
+    for (const field of change.fields) {
+      values.append(element('dt',fieldNames[field] || field));
+      for (const [name,row] of [['Before',change.before],['After',change.after]]) {
+        const entry=element('dd');entry.append(element('strong',name+' '));
+        const value=row[field]??'';
+        if (field==='source_url' && value) entry.append(anchor(value,value));
+        else entry.append(document.createTextNode(value===''?'Unrecorded':String(value)));
+        values.append(entry);
+      }
+    }
+    node.append(values);
+  } else {
+    const summary = [record.geography,record.period,record.status,[record.value,record.unit].filter(Boolean).join(' ')].filter(Boolean);
+    node.append(element('p',summary.join(' · ')),element('p',record.detail));
+  }
+  node.append(links);
+  return node;
+}
+
+function setupComparison(revisions, current, compareId, loadRows) {
+  const box=document.querySelector('#register-comparison');
+  const form=document.querySelector('#compare-form');
+  const status=document.querySelector('#compare-status');
+  const output=document.querySelector('#compare-results');
+  const earlier=form.elements.compare, later=form.elements.edition;
+  if (revisions.length<2) {box.hidden=true;return;}
+  for (const rev of revisions.slice(1)) later.add(new Option(revisionLabel(rev),rev.id));
+  const requested=revisions.find(r=>r.id===compareId);
+  later.value=current.number===revisions[0].number ? revisions[1].id : current.id;
+  function populateEarlier() {
+    const end=revisions.find(r=>r.id===later.value);
+    const choices=revisions.filter(r=>r.number<end.number);
+    const keep=earlier.value;
+    earlier.replaceChildren(...choices.map(r=>new Option(revisionLabel(r),r.id)));
+    earlier.value=choices.some(r=>r.id===keep)?keep:choices.at(-1).id;
+  }
+  populateEarlier();later.addEventListener('change',populateEarlier);
+  form.addEventListener('submit',()=>{
+    for (const name of ['q','product']) {
+      const value=document.querySelector('#filters').elements[name].value;
+      if (value) {
+        const field=document.createElement('input');field.type='hidden';field.name=name;field.value=value;
+        form.append(field);
+      }
+    }
+  });
+  if (requested && requested.number<current.number) earlier.value=requested.id;
+  form.hidden=false;
+  if (!compareId) return;
+  box.open=true;
+  if (!requested || requested.number>=current.number) {
+    status.textContent='Select two available revisions in chronological order.';return;
+  }
+  status.textContent='Loading both revisions…';
+  Promise.all([loadRows(requested.id),loadRows(current.id)]).then(([a,b])=>{
+    const changes=compareEditions(a,b);
+    const count=kind=>changes.filter(c=>c.kind===kind).length;
+    status.textContent=revisionLabel(requested)+' to '+revisionLabel(current)+'. '+count('added')+' added, '+count('removed')+' removed, '+count('changed')+' changed.';
+    let shown=0;
+    const more=element('button','Show more changes');more.type='button';
+    function showNext() {
+      const next=changes.slice(shown,shown+25);
+      more.remove();
+      for (const change of next) output.append(comparisonCard(change,requested,current));
+      shown+=next.length;
+      if (shown<changes.length) output.append(more);
+    }
+    more.addEventListener('click',showNext);
+    showNext();
+  }).catch(()=>{status.textContent='The comparison could not load. The edition CSV remains available below.';});
 }
 async function getJSON(path) {
   const response = await fetch(path);
@@ -69,8 +215,16 @@ async function start() {
     return;
   }
   const current = selection.edition || manifest.edition;
-  const rows = await getJSON(editionRoot + current + '.json');
-  manifest.editions.filter(id=>id!==manifest.edition).forEach(id=>filters.edition.add(new Option(id,id)));
+  const cache=new Map();
+  function loadRows(id) {
+    if (!cache.has(id)) cache.set(id,getJSON(editionRoot+id+'.json'));
+    return cache.get(id);
+  }
+  const rows = await loadRows(current);
+  const revisions=manifest.revisions || manifest.editions.map((id,index)=>({id,number:index+1,recorded:''}));
+  const revision=revisions.find(r=>r.id===current);
+  filters.edition.replaceChildren(...[...revisions].reverse().map(r=>new Option(revisionLabel(r)+(r.id===manifest.edition?' (current)':''),r.id)));
+  setupComparison(revisions,revision,selection.compare,loadRows);
   [...new Set(rows.map(r=>r.product))].sort().forEach(p=>filters.product.add(new Option(p,p)));
   filters.edition.value = current;
   filters.product.value = selection.product || '';
@@ -85,12 +239,12 @@ async function start() {
     const slice = matches.slice((page-1)*pageSize,page*pageSize);
     total.textContent = matches.length ? 'Showing ' + ((page-1)*pageSize+1) + '–' + ((page-1)*pageSize+slice.length) + ' of ' + matches.length + ' records.' : 'No records match these filters.';
     if (selection.record || selection.source) total.append(' ',anchor('Browse the edition',permalink({edition:current})));
-    output.replaceChildren(...slice.map(r=>card(r,current,archiveIndex.sources)));
+    output.replaceChildren(...slice.map(r=>card(r,revision,archiveIndex.sources,manifest.sourceTitles || {})));
     pages.hidden = matches.length <= pageSize;
     pages.querySelector('span').textContent = 'Page ' + page + ' of ' + last;
     pages.firstElementChild.disabled = page === 1;
     pages.lastElementChild.disabled = page === last;
-    const params = Object.fromEntries(Object.entries({...query,edition:selection.edition,page:page>1?page:null}).filter(([,v])=>v));
+    const params = Object.fromEntries(Object.entries({...query,edition:selection.edition,compare:selection.compare,page:page>1?page:null}).filter(([,v])=>v));
     const qs = new URLSearchParams(params).toString();
     history.replaceState(null,'',location.pathname+(qs?'?'+qs:''));
   }

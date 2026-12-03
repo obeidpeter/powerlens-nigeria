@@ -34,9 +34,9 @@ test('interactive graphics need a reader action; standalone and embedded charts 
   assert.ok(read('media.html').includes('preload="none"'));
 });
 
-test('seven offline caches contain local published resources only and the receipt calculation model', () => {
+test('eight offline caches contain local published resources only and the receipt calculation model', () => {
   const tools=manifest.POWERLENS_OFFLINE_TOOLS;
-  assert.equal(Object.keys(tools).length,7);
+  assert.equal(Object.keys(tools).length,8);
   for (const [page,entry] of Object.entries(tools)) {
     assert.ok(entry.assets.includes(page));
     assert.match(entry.revision,/^[a-f0-9]{16}$/);
@@ -47,6 +47,7 @@ test('seven offline caches contain local published resources only and the receip
     }
   }
   assert.ok(tools['/receipt-check.html'].assets.includes('/receipt-check-model.mjs'));
+  assert.ok(tools['/complaint-record.html'].assets.includes('/data/complaint-routes.mjs'));
 });
 
 test('offline fallback requires a network error, and only serves the selected tool shell', async () => {

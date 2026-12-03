@@ -96,7 +96,12 @@ def reading_library():
             continue
         caption=' · '.join(str(x) for x in (v.get('geography'),v.get('period') or v.get('date'),v.get('organisation')) if x)
         grouped[v['type']].append(link(v['title'],v.get('url'))+para(v.get('description'))+para(caption))
-    return ''.join(details(k+' ('+str(len(v))+')',listing(v)) for k,v in sorted(grouped.items()))
+    shortcuts = [
+        ('Check an Abuja prepaid receipt','/receipt-check.html'), ('Plan a shop shift','/service-window.html'),
+        ('Find my distributor and complaint route','/regulators.html'), ('Check a published number','/check.html')
+    ]
+    simple_routes = '<nav aria-label="Browse by task">'+listing([link(label,href) for label,href in shortcuts])+'</nav>'
+    return simple_routes+''.join(details(k+' ('+str(len(v))+')',listing(v)) for k,v in sorted(grouped.items()))
 
 
 def chart_tables():
@@ -298,7 +303,7 @@ def rebuild():
         elif name=='evidence-register':
             src=edit_element(src,'records',''.join(details(k+' ('+str(len(v))+')',listing(v)) for k,v in sorted(registry_groups.items())))
             src=edit_element(src,'result-count',escaped(str(len(register))+' records in the current edition'))
-        if name in ('receipt-check','shared-meter','before-you-rent','solar-quotes','service-window','market-power-options','cost-per-sale') and 'id="reader-offline"' not in src:
+        if name in ('complaint-record','receipt-check','shared-meter','before-you-rent','solar-quotes','service-window','market-power-options','cost-per-sale') and 'id="reader-offline"' not in src:
             src=src.replace('</main>','<p id="reader-offline" class="pl-source" role="status"></p></main>',1)
         if 'src="/reader-display.js"' not in src:
             src=src.replace('</head>','<link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script></head>',1)

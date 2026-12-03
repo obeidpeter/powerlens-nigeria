@@ -4,14 +4,21 @@ import hashlib
 import io
 import json
 import re
+from datetime import datetime, timezone
 from html import escape
 from source_archives import render as build_archive_coverage
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urldefrag, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'dist/data'
 OUTPUT = DATA / 'evidence-editions'
+# The first manifests contained only content hashes. Dates below are the
+# UTC dates those exact snapshots first appeared in the source repository.
+LEGACY_REVISIONS = [
+    {'id':'07fe9b5355a444c8', 'number':1, 'recorded':'2026-12-01'},
+    {'id':'b917156d5ef95159', 'number':2, 'recorded':'2026-12-03'},
+]
 
 
 def load_json(path):
@@ -90,6 +97,31 @@ def observations():
                          series['unit'], s['title'], s['organisation'])
 
 
+def revision_catalog(editions, current, previous):
+    known = {r['id']: r for r in previous.get('revisions', LEGACY_REVISIONS)}
+    number = max((r['number'] for r in known.values()), default=0)
+    for revision in [e for e in editions if e != current] + [current]:
+        if revision not in known:
+            number += 1
+            known[revision] = {'id': revision, 'number': number,
+                               'recorded': datetime.now(timezone.utc).date().isoformat() if revision == current else ''}
+    return sorted((known[e] for e in editions), key=lambda r: r['number'])
+
+
+def source_titles(previous):
+    # Match only the original document URL. A table number or page remains
+    # the locator on the record and can differ between records of that document.
+    titles = dict(previous.get('sourceTitles', {}))
+    for sources in [load_json(DATA/'global.json')['sources'],
+                    load_json(DATA/'monitor-ledger.json')['sources'],
+                    load_json(DATA/'history-records.json')['sources'].values(),
+                    csv_rows(DATA/'atlas-sources.csv'), csv_rows(ROOT/'models/evidence.csv')]:
+        for source in sources:
+            if source.get('url') and source.get('title'):
+                titles.setdefault(urldefrag(source['url']).url, source['title'])
+    return titles
+
+
 def publish():
     rows = list(observations())
     ids = [r['id'] for r in rows]
@@ -112,8 +144,12 @@ def publish():
             raise ValueError('Published evidence revision changed: ' + path.name)
         if not path.exists():
             path.write_bytes(data)
+    manifest_path = OUTPUT / 'current.json'
+    previous = load_json(manifest_path) if manifest_path.exists() else {}
+    editions = sorted(p.stem for p in OUTPUT.glob('*.json') if p.stem != 'current')
+    revisions = revision_catalog(editions, tag, previous)
     manifest = {'edition': tag, 'records': len(rows), 'products': sorted({r['product'] for r in rows}),
-                'editions': sorted(p.stem for p in OUTPUT.glob('*.json') if p.stem != 'current')}
+                'editions': editions, 'revisions': revisions, 'sourceTitles': source_titles(previous)}
     (OUTPUT / 'current.json').write_text(json.dumps(manifest, separators=(',',':')))
     html = (ROOT / 'scripts/evidence-register.template.html').read_text()
     build_archive_coverage(rows, tag)
@@ -122,7 +158,8 @@ def publish():
         where = ' · '.join(x for x in (item['geography'], item['period'], item['status']) if x)
         original = (' · <a href="' + escape(item['source_url'], quote=True) + '">Open source</a>') if item['source_url'] else ''
         initial.append('<article><h2>' + escape(item['title']) + '</h2><p>' + escape(where) + '</p><p>' + escape(item['detail']) + '</p><a href="' + escape(item['view'], quote=True) + '">Read in PowerLens</a>' + original + '</article>')
-    html = html.replace('EDITION_ID', tag).replace('REGISTER_COUNT', str(len(rows))).replace('REGISTER_INITIAL', ''.join(initial))
+    downloads = ['<a download href="/data/evidence-editions/'+r['id']+'.csv">Register revision '+str(r['number'])+(' · '+escape(r['recorded']) if r['recorded'] else '')+' (CSV)</a>' for r in reversed(revisions)]
+    html = html.replace('EDITION_ID', tag).replace('REVISION_DOWNLOADS', ' · '.join(downloads)).replace('REGISTER_COUNT', str(len(rows))).replace('REGISTER_INITIAL', ''.join(initial))
     (ROOT / 'dist/evidence-register.html').write_text(html)
     print(f'Published shared evidence register with {len(rows)} records in revision {tag}.')
 

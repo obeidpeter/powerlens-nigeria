@@ -10,6 +10,20 @@ test('evening load and cross-midnight window share the same battery-only calcula
   assert.deepEqual(eveningTarget({from:'23:45',until:'01:15',load:2}), {kw:2,duration:1.5,energy:3,label:'23:45 to 01:15 next day'});
   for (const x of [{from:'00:00',until:'00:00',load:1},{from:'25:00',until:'01:00',load:1},{from:'01:00',until:'02:00',load:0}]) assert.throws(()=>eveningTarget(x));
 });
+test('scheduled equipment uses peak watts for the inverter and the sum of hourly loads for the battery',()=>{
+  const values={from:'23:00',until:'03:00',load:2,profile:[0.25,0.25,2,0]};
+  const plan=eveningTarget(values);
+  assert.equal(plan.energy,2.5);
+  assert.equal(plan.duration,4);
+  const quote=(inverter,capacity)=>compareQuote({inverter,capacity,basis:'ac'},plan);
+  assert.equal(quote(2,2.5).coveredHours,4);
+  assert.equal(quote(2,1.5).coveredHours,2.5);
+  assert.equal(quote(1,10).coveredHours,2);
+  assert.equal(quote(1,10).coverageLimit,'power');
+  assert.equal(compareQuote({kva:1,capacity:10,basis:'ac'},plan).coveredHours,null);
+  assert.equal(eveningTarget({...values,profile:null}).energy,8);
+  for(const profile of [[0.25,2],[2,2,-1,0],[1,1,1,1]])assert.throws(()=>eveningTarget({...values,profile}),/schedule/);
+});
 test('nominal, usable DC, and delivered AC inputs apply each loss only once',()=>{
   const res=(basis,capacity,usable,efficiency)=>compareQuote({basis,capacity,usable,efficiency},target);
   assert.equal(res('nominal',10,80,90).delivered,7.2);

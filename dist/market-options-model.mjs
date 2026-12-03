@@ -57,7 +57,7 @@ function demandAt(hour,load,iceStart) {
 function allocate(row,supply) {
   let available = supply;
   const status = {};
-  for (const key of priorities.fish) {
+  for (const key of Object.hasOwn(row.tasks,'custom') ? [...priorities.fish,'custom'] : priorities.fish) {
     const need = row.tasks[key];
     const assigned = Math.min(need,available);
     available -= assigned;
@@ -94,9 +94,9 @@ function scheduledProfile(schedule) {
   if (!Array.isArray(schedule) || schedule.length !== 24) throw new RangeError('Expected 24 hourly loads');
   return Array.from(schedule, (row, hour) => {
     if (!row || typeof row !== 'object' || Array.isArray(row) ||
-        Object.keys(row).some(key => !priorities.fish.includes(key))) throw new RangeError('Unknown hourly load');
+        Object.keys(row).some(key => key !== 'custom' && !priorities.fish.includes(key))) throw new RangeError('Unknown hourly load');
     const tasks = {};
-    for (const key of priorities.fish) {
+    for (const key of Object.hasOwn(row,'custom') ? [...priorities.fish,'custom'] : priorities.fish) {
       const kw = row[key] === undefined ? 0 : row[key];
       if (!Number.isFinite(kw) || kw < 0) throw new RangeError('Hourly loads must be non-negative kW');
       tasks[key] = kw;

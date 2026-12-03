@@ -56,3 +56,13 @@
 .window-head,.window-method,.petrol-panel form,.petrol-panel p:not([data-fuel=result]),#window-form,.petrol-actions,#window-results>a,#window-results p:has(a),.window-table,.window-card>a,.window-strip {display:none!important}
 #window-options {display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem} .window-card,.petrol-panel {background:white!important;color:black!important;border:1px solid black;padding:.3rem} .window-planner p,.window-planner h3{color:black!important} .window-planner{font-size:10pt}.window-planner h2{margin:.5rem 0}.window-card dl div{display:block}
 }
+.window-custom {margin:1.1rem 0}
+.window-custom fieldset {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9rem),1fr));gap:.6rem;align-items:end;margin:.65rem 0}
+.window-custom label {display:block}
+.window-custom input[type=text] {box-sizing:border-box;width:100%;min-height:44px;padding:.4rem .55rem;background:var(--paper);border:1px solid #69839a;color:var(--ink);font:inherit}
+.window-custom button {font:inherit;min-height:48px;padding:.45rem .75rem;border:1px solid #69839a;border-radius:.3rem;background:var(--surface);color:var(--ink);cursor:pointer}
+.window-custom-actions {display:flex;flex-wrap:wrap;gap:.5rem}
+.window-strip .idle{background:transparent;border:1px solid var(--reader-edge,#69839a)}
+.window-strip .unknown{background:repeating-linear-gradient(45deg,transparent 0 2px,#69839a 2px 4px)}
+#window-options {grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+@media print { #window-options {grid-template-columns:repeat(2,1fr)} }

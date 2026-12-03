@@ -96,3 +96,12 @@
   .trail-layout, .trail-panel[hidden] { display: block; }
   .trail-panel { break-inside: avoid; }
 }
+
+.mon-filter-actions,.mon-share {display:flex;align-items:center;gap:.65rem 1rem;flex-wrap:wrap}
+.mon-filter-actions a,.mon-share button,.mon-filter-actions button {min-height:3rem;display:inline-flex;align-items:center;justify-content:center}
+.mon-share button {border:1px solid var(--line);border-radius:.25rem;padding:.5rem .85rem;color:var(--ink);background:var(--surface);font:inherit;cursor:pointer}
+.mon-share label {display:grid;width:100%;gap:.3rem}
+.mon-share input {max-width:45rem;min-width:0;width:100%;font:inherit}
+.mon-record[hidden],.mon-share[hidden],.mon-share [hidden],#ledger-outside[hidden]{display:none!important}
+.mon-gap {font-size:.95rem}
+@media print{.mon-share,.mon-filter-actions,.mon-example{display:none!important}}

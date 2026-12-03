@@ -150,7 +150,7 @@ if statefile.exists():
  for state in states:
   if not isinstance(state,dict) or 'name' not in state:continue
   slug=state.get('id') or state.get('slug') or ('fct' if state['name']=='Federal Capital Territory' else state['name'].lower().replace(' ','-'))
-  catalogue.append(dict(title=state['name']+' electricity profile',topic='State atlas',type='State profile',url='/states/'+slug+'.html',date='2026-12-01',organisation='PowerLens Nigeria',geography=state['name'],description='State-level indicators, infrastructure evidence, comparison and data gaps.'))
+  catalogue.append(dict(title=state['name']+' electricity profile',topic='State atlas',type='State profile',url='/states/'+slug+'.html',date='2026-12-01',organisation='PowerLens Nigeria',geography=state['name'],description='Find the electricity supplier, regulator and complaint route, then explore state indicators and infrastructure evidence.'))
 
 # Index the actual lessons and calculators so titles stay aligned with their pages.
 tool_script = """

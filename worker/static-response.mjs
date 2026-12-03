@@ -1,3 +1,4 @@
+import {filteredMonitorResponse} from './monitor-view.mjs';
 // The build provides a map of public paths to immutable file bytes, sizes and validators.
 export function servePowerLensAsset(request, files) {
   const url = new URL(request.url);
@@ -33,6 +34,10 @@ export function servePowerLensAsset(request, files) {
   }
 
   const file = files[pathname];
+  if (pathname === '/monitor-ledger.html') {
+    const filtered = filteredMonitorResponse(request,url,file);
+    if (filtered) return filtered;
+  }
   const headers = new Headers({
     'Content-Type': file.type,
     'Cache-Control': 'private, max-age=0, must-revalidate',

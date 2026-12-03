@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {checkReceipt,example,julyNonMdRates,providerQuestion,receiptVerdict,shareReceiptVerdict} from '../dist/receipt-check-model.mjs';
+import {checkReceipt,example,julyNonMdRates,providerQuestion,receiptGuidance,receiptVerdict,shareReceiptVerdict} from '../dist/receipt-check-model.mjs';
 
 const check = changes => checkReceipt({...example,...changes});
 
@@ -89,4 +89,38 @@ test('unidentified deductions stay distinct from confirmed zeroes in the result 
   assert.match(question,/Amounts not identified: VAT, other deductions/);
   assert.match(question,/recovery ₦0.00/);
   assert.doesNotMatch(question,/VAT ₦0.00/);
+});
+
+test('receipt guidance identifies the specific missing line while respecting confirmed zero and inclusive VAT',()=>{
+  assert.deepEqual(receiptGuidance(check({})),[]);
+  const items=receiptGuidance(check({vat:'',recovery:'0',other:'',complete:'yes'}));
+  assert.ok(items.some(text=>text.startsWith('Look for VAT')));
+  assert.ok(items.some(text=>text.startsWith('Ask for each other amount')));
+  assert.ok(!items.some(text=>text.includes('previous debt')));
+  assert.ok(items.some(text=>text.includes('₦0')));
+  const inclusive=check({mode:'manual',tax:'included',rate:'225.2125',vat:'',complete:'yes'});
+  assert.deepEqual(receiptGuidance(inclusive),[]);
+  assert.doesNotMatch(providerQuestion(inclusive),/Amounts not identified: VAT/);
+  assert.ok(receiptGuidance(check({complete:'unknown'}))[0].includes('statement accounts for all amounts'));
+});
+
+test('unverified period, conflicting historical Band E and zero units give different next steps',()=>{
+  const late=check({date:'2026-10-23',band:'B'}),conflict=check({date:'2026-08-10',band:'E'});
+  assert.ok(receiptGuidance(late).some(text=>text.includes('no verified Band B table for 2026-10-23')));
+  assert.ok(receiptGuidance(conflict).some(text=>text.includes('conflicting Band E rates')));
+  assert.match(providerQuestion(late),/Band B.*2026-10-23/);
+  assert.match(providerQuestion(check({units:'39.00'})),/short by 1 kWh/);
+  assert.ok(receiptGuidance(check({units:'0',mode:'unknown'})).some(text=>text.includes('zero credited units')));
+  const exhausted=check({units:'0.00',recovery:'10000.00',vat:'0',other:'0'});
+  assert.deepEqual(receiptGuidance(exhausted),[]);
+});
+
+test('fictional receipt annotations agree with the example and both complaint handoffs use a plain reader URL',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const html=await readFile(new URL('../dist/receipt-check.html',import.meta.url),'utf8');
+  const receipt=html.match(/<figure class="receipt-paper"[\s\S]+?<\/figure>/)?.[0];
+  assert.ok(receipt);
+  for(const token of ['Fictional prepaid receipt','₦10,000.00','₦628.50','₦991.50','₦0.00','₦8,380.00','₦209.50/kWh','40.00 kWh'])assert.ok(receipt.includes(token), token);
+  assert.match(html,/<a id="receipt-complaint" href="\/complaint-record\.html">/);
+  assert.match(html,/<noscript>[\s\S]*?<a href="\/complaint-record\.html">/);
 });

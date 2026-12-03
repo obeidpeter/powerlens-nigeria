@@ -249,7 +249,8 @@ class Checks:
                 self.check(not found, 'Live catalogue '+str(row.get('url'))+' uses '+', '.join(found),'reader labels')
         flows = {'index.html':{'/receipt-check.html','/service-window.html','/check.html'},
                  'check.html':{'/monitor-ledger.html','/library.html'},
-                 'tools.html':{'/regulators.html','/receipt-check.html','/shared-meter.html'},
+                 'tools.html':{'/regulators.html','/receipt-check.html','/shared-meter.html','/complaint-record.html'},
+                 'receipt-check.html':{'/complaint-record.html'},
                  'states/fct.html':{'/receipt-check.html'},
                  'corrections.html':{'/corrections/form'},
                  'media.html':{'/media/metering-rollout.html','/media/feed.xml'}}

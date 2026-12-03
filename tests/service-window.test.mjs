@@ -97,7 +97,12 @@ test('any edit hides handoff actions and a valid recomparison creates updated li
   };
   const form = get('window-form');
   form.elements = {namedItem:get};
-  const previousDocument = globalThis.document, previousOption = globalThis.Option;
+  const panel=get('owned-petrol');
+  panel.querySelector=selector=>get('petrol'+selector);
+  const fuel=name=>panel.querySelector('[data-fuel="'+name+'"]');
+  fuel('mode').value='spend';
+  const previousDocument = globalThis.document, previousOption = globalThis.Option, previousLocation=globalThis.location;
+  globalThis.location={origin:'https://example.org',pathname:'/service-window.html'};
   globalThis.document = {querySelector:() => form, getElementById:get, createElement:() => new TestNode()};
   globalThis.Option = class {};
   try {
@@ -119,8 +124,69 @@ test('any edit hides handoff actions and a valid recomparison creates updated li
     assert.equal(results.hidden,false);
     assert.match(gridLink(),/from=20&until=23/);
     assert.match(get('window-quotes').href,/from=20&until=23/);
+    get('window-example').dispatchEvent(new Event('click'));
+    assert.equal(results.hidden,true);
+    form.dispatchEvent(new Event('submit',{cancelable:true}));
+    assert.match(get('window-target').textContent,/8 hours with demand · 1.24 kW peak · 2.52 kWh/);
+    assert.equal(get('window-options').children.length,4);
+    assert.match(decodeURIComponent(get('window-share').href),/Owned petrol generator · coverage unknown · fuel cost pending/);
+    fuel('spend').value=2400;fuel('run').value=4;fuel('kw').value=1;
+    panel.querySelector('form').dispatchEvent(new Event('input'));
+    assert.match(decodeURIComponent(get('window-share').href),/Owned petrol generator · 7\/8 active hours fully supplied · ₦4,800 fuel only/);
+    assert.match(get('window-quotes').href,/custom=/);
   } finally {
+    if(previousLocation===undefined) delete globalThis.location;else globalThis.location=previousLocation;
     if (previousDocument === undefined) delete globalThis.document; else globalThis.document = previousDocument;
     if (previousOption === undefined) delete globalThis.Option; else globalThis.Option = previousOption;
   }
+});
+
+test('tailoring example uses actual overlapping loads and retains its custom solar handoff',async()=>{
+  const {tailoringExample,solarShiftLink,readSolarShift}=await import('../dist/service-window-model.mjs');
+  const p=planWindow(tailoringExample,{start:9,duration:8,tariff:200,upgrade:0,generator:1});
+  assert.deepEqual(p.profile,[.24,.24,.24,.24,1.24,.24,.04,.04]);
+  assert.equal(p.load,1.24);assert.equal(p.energy,2.52);assert.equal(p.active,8);
+  near(p.results.grid.dailyCost,504);
+  assert.equal(p.results.diesel.partial,1);
+  near(p.results.diesel.missing,.24);
+  const result=readSolarShift(new URL(solarShiftLink(tailoringExample),'https://example.org').hash);
+  assert.deepEqual(result.profile,p.profile);
+  assert.equal(result.energy,2.52);
+  assert.equal(result.load,1.24);
+  assert.deepEqual(result.equipment.map(r=>[r.label,r.quantity,r.from,r.hours]),[['Sewing machine',2,9,6],['Iron',1,13,1],['LED light',4,9,8]]);
+});
+
+test('timed loads wrap midnight, distinguish idle from full, and price only the active hours',async()=>{
+  const {petrolPlan} = await import('../dist/trader-fuel.mjs');
+  const {plannerLink,readPlanner}=await import('../dist/cost-per-sale-model.mjs');
+  const target={from:21,until:3,equipment:[],custom:[
+    {label:'Cooler',watts:500,quantity:2,from:23,hours:2},
+    {label:'Lamp',watts:40,quantity:1,from:0,hours:2}
+  ]};
+  const plan=planWindow(target,{start:0,duration:2,upgrade:0,tariff:100});
+  assert.deepEqual(plan.profile,[0,0,1,1.04,.04,0]);
+  assert.deepEqual(plan.results.grid.rows.map(row=>row.condition),['idle','idle','off','full','full','idle']);
+  assert.equal(plan.active,3);assert.equal(plan.results.grid.full,2);near(plan.results.grid.dailyCost,108);
+  const petrol=petrolPlan({mode:'spend',spend:1800,run:3,kw:1},plan.results.grid.rows);
+  assert.equal(petrol.dailyCost,1800);assert.equal(petrol.full,2);assert.equal(petrol.partial,1);near(petrol.missing,.04);
+  const link=readPlanner(new URL(plannerLink('petrol',petrol,target),'https://example.org').hash);
+  assert.match(link.note,/2 of 3 active hours fully supplied during the 6-hour shift/);
+  const noRating=petrolPlan({mode:'spend',spend:1800,run:3},plan.results.grid.rows);
+  assert.equal(noRating.full,null);assert.equal(noRating.dailyCost,1800);
+  const noFuel=petrolPlan({mode:'volume',kw:2},plan.results.grid.rows);
+  assert.equal(noFuel.full,3);assert.equal(noFuel.dailyCost,null);
+});
+
+test('custom labels, wattages and in-shift periods are validated for the form and URL',async()=>{
+  const {solarShiftLink,readSolarShift}=await import('../dist/service-window-model.mjs');
+  const row={label:'Lamp',watts:25,quantity:2,from:22,hours:1};
+  const target={from:21,until:3,equipment:[],custom:[row]};
+  for(const change of [{label:''},{watts:Infinity},{watts:0},{quantity:1.5},{from:5},{hours:6}]){
+    const t={...target,custom:[{...row,...change}]};
+    assert.throws(()=>planWindow(t),RangeError);
+    assert.equal(readSolarShift(new URL(solarShiftLink(t),'https://example.org').hash),null);
+  }
+  assert.throws(()=>planWindow({...target,custom:Array(13).fill(row)}),RangeError);
+  const {profile}=planWindow({...target,equipment:['barber']});
+  assert.deepEqual(profile,[.55,.6,.55,.55,.55,.55]);
 });

@@ -59,8 +59,10 @@ async function collect(directory) {
 
 await collect(dist);
 if (!Object.hasOwn(files, '/index.html')) throw new Error('Missing the PowerLens homepage.');
-const [staticHandler, correctionsHandler, manifest] = await Promise.all([
+const [staticHandler, monitorView, monitorRules, correctionsHandler, manifest] = await Promise.all([
   readFile(path.join(root,'worker/static-response.mjs'),'utf8'),
+  readFile(path.join(root,'worker/monitor-view.mjs'),'utf8'),
+  readFile(path.join(dist,'monitor-filter.mjs'),'utf8'),
   readFile(path.join(root,'worker/corrections.mjs'),'utf8'),
   readFile(path.join(root,'.openai/hosting.json'),'utf8')
 ]);
@@ -69,7 +71,9 @@ const [staticHandler, correctionsHandler, manifest] = await Promise.all([
 // generators in their current locations and create the asset index only for builds.
 const entry = `
 const powerLensPublicFiles = ${JSON.stringify(files)};
-${staticHandler}
+${monitorRules}
+${monitorView.replace(/^import [^\n]+;\n/, '')}
+${staticHandler.replace(/^import [^\n]+;\n/, '')}
 ${correctionsHandler}
 export default {
   async fetch(request, env, ctx) {

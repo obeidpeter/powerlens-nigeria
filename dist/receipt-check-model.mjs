@@ -140,10 +140,40 @@ export function shareReceiptVerdict(r, origin, exampleLabel='') {
   return (exampleLabel ? exampleLabel+' ' : '')+'PowerLens Abuja receipt check. '+receiptVerdict(r)+' '+page.href;
 }
 
+const deductionFields = [
+  {key:'vat',label:'VAT',hint:'Look for VAT charged separately. If the vendor included VAT in a confirmed unit rate, use that rate with “VAT included”.'},
+  {key:'recovery',label:'recovery',hint:'Ask for the amount retained for previous debt or preloaded units on this purchase.'},
+  {key:'other',label:'other deductions',hint:'Ask for each other amount taken from the vend. Keep a fee paid on top of the vend outside this total.'}
+];
+
+export function receiptGuidance(r) {
+  const items=[];
+  if (r.rate===null) {
+    if (r.mode==='order' && r.reference) {
+      items.push('The historical orders give conflicting Band '+r.band+' rates for this month. Ask AEDC for the rate and VAT treatment that applied on '+r.date+'.');
+    } else if (r.mode==='order') {
+      items.push('This checker has no verified Band '+r.band+' table for '+r.date+'. Look for the unit rate on that receipt or ask AEDC to confirm it for the purchase date.');
+    } else {
+      items.push('Look for the price per kWh and whether it includes VAT. A price inferred from the remaining payment cannot establish an approved tariff.');
+    }
+  }
+  const missing=deductionFields.filter(f=>r[f.key]===null && !(f.key==='vat' && r.taxIncluded));
+  items.push(...missing.map(f=>f.hint));
+  if (missing.length) {
+    items.push('Leave an unidentified line blank. Enter ₦0 only when the receipt or vendor confirms that no amount was taken.');
+  } else if (!r.complete) {
+    items.push('The deduction amounts are filled in. Confirm that the statement accounts for all amounts taken out, then select “Yes, all deductions are accounted for”.');
+  }
+  if (r.units===0 && r.remainder>0) {
+    items.push('The receipt shows zero credited units and a positive remaining balance. Ask the vendor how that balance was allocated and whether a separate credit was issued.');
+  }
+  return items;
+}
+
 export function providerQuestion(r) {
   const when = r.date ? ' on '+r.date : '';
   const lines = ['I paid '+naira(r.paid)+when+' for an AEDC prepaid purchase in Abuja and received '+kwh(r.units)+'.'];
-  const deductions = [['VAT',r.vat],['recovery',r.recovery],['other deductions',r.other]];
+  const deductions = deductionFields.filter(f=>!(f.key==='vat' && r.taxIncluded && r.vat===null)).map(f=>[f.label,r[f.key]]);
   const known = deductions.filter(([,value]) => value !== null);
   const missing = deductions.filter(([,value]) => value === null);
   if (known.length) lines.push('Amounts entered: '+known.map(([label,value]) => label+' '+naira(value)).join(', ')+'.');
@@ -154,6 +184,15 @@ export function providerQuestion(r) {
     if (r.status==='difference' || r.status==='partial') {
       lines.push('The amount left after the deductions I entered is '+naira(r.remainder)+'.');
     }
+  }
+  if (r.mode==='order' && r.rate===null) {
+    lines.push('My receipt is marked Band '+r.band+'. Please identify the applicable order and end-user rate for '+r.date+'.');
+  }
+  if (r.status==='difference') {
+    lines.push(receiptVerdict(r));
+    lines.push('Please explain the difference between the units calculated and the units credited on this purchase.');
+  } else if(r.units===0 && r.remainder>0) {
+    lines.push('Please explain where the remaining positive balance went when zero units were credited.');
   }
   lines.push('Please confirm my tariff class, the unit rate and whether it includes VAT, and show how each deduction and the units credited were calculated.');
   return lines.join(' ');

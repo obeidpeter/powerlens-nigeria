@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 from html import escape
+from monitor_filters import filters, gap_note
 from monitor_replies import read_log, reply_rows, reply_html, draft_letters
 from pathlib import Path
 from urllib.parse import urlencode
@@ -229,16 +230,15 @@ def render_record(r):
             + f'<details><summary>Milestones, deadlines and sources</summary><dl class="mon-meta">{metadata}</dl>'
             + '<ol class="mon-events">' + milestones(r) + '</ol></details>'
             + f'<p><strong>Open question</strong> · {h(r["question"])}</p><p><strong>Evidence needed</strong> · {h(r["proofNeeded"])}</p>'
-            + reply_html(r['id'], reply_log) + '<div class="mon-links">' + "".join(actions) + '</div></article>')
+            + gap_note(r) + reply_html(r['id'], reply_log) + '<div class="mon-links">' + "".join(actions) + '</div></article>')
 
 
 page("monitor-ledger.html", "Promise tracker", "Follow programme commitments into awards and site evidence. Download the full dated ledger.",
      f'''<header class="pl-pagehead"><div class="pl-eyebrow">PowerLens Monitor</div><h1>Promise tracker</h1><p class="pl-deck">Follow a commitment through its financing, award and delivery records. Each milestone carries its own place, date and source.</p></header>
      <div class="mon-links">{link("Read the Bayelsa trace", "/bayelsa-grant.html")} <a download href="/data/monitor-ledger.csv">Download all milestones (CSV)</a> <a download href="/data/monitor-ledger.json">Download linked records (JSON)</a> {link("Source register", "/evidence-register.html")}</div>
      <p class="mon-reading-note">Each money figure belongs to one stage. An appropriation authorises a budget. A release makes funds available. A lender disbursement records what the lender transferred. To establish project spending, match a payment to its recipient and purpose. Adding those stages together would count some money twice.</p>
-     <form id="ledger-filters" class="mon-filters" hidden><label>State, place or project<input type="search" name="query" placeholder="e.g. Bayelsa"></label><label>Record type<select name="kind"><option value="">All types</option>{options(r["kind"] for r in records)}</select></label><label>Responsible institution<select name="owner"><option value="">All institutions</option>{options(r["owner"] for r in records)}</select></label><label>Recorded money stage<select name="money"><option value="">All records</option>{options(financial_stages.values())}</select></label><button type="reset">Clear filters</button></form>
-     <p id="ledger-status" role="status">{len(records)} records · Baseline reviewed 1 December 2026 · deadline and bond source checked 3 December 2026</p>'''
-     + "".join(render_record(r) for r in records), '<script defer src="/monitor.js"></script>')
+     {filters(records,sources)}'''
+     + "".join(render_record(r) for r in records), '<script type="module" src="/monitor.js"></script>')
 
 
 def metric(value, label, detail):

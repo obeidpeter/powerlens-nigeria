@@ -26,6 +26,28 @@ export function fuelShift(input, hours) {
   const full = capacity == null ? null : active.filter(row => row.demand <= capacity + 1e-8).length;
   return {hourly, dailyCost:hourly*active.length, full, active:active.length, capacity, working};
 }
+// Fuel cost and available output are independent: either can be known without the other.
+export function petrolPlan(input, hours) {
+  const entered=String(input.kw ?? '').trim();
+  const kw=Number(entered);
+  const capacity=entered && Number.isFinite(kw) && kw>0 && kw<=1000 ? kw : null;
+  const rows=hours.map(({hour,demand})=>{
+    const supplied=demand===0 ? 0 : capacity===null ? null : Math.min(demand,capacity);
+    const condition=demand===0 ? 'idle' : supplied===null ? 'unknown' : supplied+1e-8>=demand ? 'full' : 'partial';
+    return {hour,demand,supplied,condition};
+  });
+  const active=rows.filter(row=>row.condition!=='idle').length;
+  let cost=null, working='', hourly=null, issue='';
+  try {
+    const estimate=fuelShift({...input,kw:''},hours);
+    cost=estimate.dailyCost; working=estimate.working; hourly=estimate.hourly;
+  } catch(error) {issue=error.message;}
+  return {rows,capacity,hourly,dailyCost:cost,working,issue,active,
+    full:capacity===null ? null : rows.filter(row=>row.condition==='full').length,
+    partial:capacity===null ? null : rows.filter(row=>row.condition==='partial').length,
+    off:capacity===null ? null : 0,
+    missing:capacity===null ? null : rows.reduce((sum,row)=>sum+row.demand-row.supplied,0)};
+}
 const referenceOrder = tariffReference(verifiedCoverageEnd);
 export const tariffSource = referenceOrder.source;
 export const referenceMonth = verifiedCoverageEnd.slice(0,7);

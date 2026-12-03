@@ -26,17 +26,30 @@ const normalise = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/
   })
   .replace(/[^\p{L}\p{N}.]+/gu,' ').replace(/(?<!\d)\.|\.(?!\d)/g,' ').replace(/\s+/g,' ').trim();
 const unique = (items) => [...new Set(items.filter(Boolean))].sort((a, b) => a.localeCompare(b, 'en'));
+// Correct common search words only. Preserve names, numbers, units and source identifiers.
+const searchSpellings = new Map(Object.entries({
+  electricty:'electricity', eletricity:'electricity', electrcity:'electricity',
+  reciept:'receipt', recipt:'receipt', recepit:'receipt',
+  generetor:'generator', genrator:'generator', tarrif:'tariff', teriff:'tariff',
+  compaint:'complaint', complant:'complaint', regulater:'regulator'
+}));
+const searchQuery = value => normalise(value).split(' ').map(word=>searchSpellings.get(word) ?? word).join(' ');
 
 const prepaidRoute = {url:'/receipt-check.html', label:'I bought prepaid units', detail:'Check an Abuja (AEDC) vending receipt.'};
 const billedRoute = {url:'/learn.html?lesson=meter', label:'I received a bill', detail:'Check meter readings, charges and estimated bills.'};
+const regulatorRoute = {url:'/regulators.html', label:'Find my complaint route', detail:'Choose your state or the FCT to find the distributor and electricity regulator.'};
+const complaintRecord = {url:'/complaint-record.html',label:'Prepare my electricity complaint',detail:'Keep a record of your disputed bill, complaint reference and replies.'};
+const editorialCorrection = {url:'/corrections.html',label:'Correct a PowerLens publication',detail:'Flag an error in a published chart, article or figure.'};
+const contactRoute = {url:'/contact.html',label:'Contact PowerLens',detail:'Find the right route for an editorial query or an electricity supply issue.'};
 
 const supplyRoutes = [
   ['abuja','AEDC','Abuja'], ['benin','BEDC','Benin'], ['eko','EKEDC','Eko'],
   ['enugu','EEDC','Enugu'], ['ibadan','IBEDC','Ibadan'], ['ikeja','IKEDC','Ikeja'],
-  ['jos','JED','Jos'], ['kaduna','KAEDCO','Kaduna'], ['kano','KEDCO','Kano'],
-  ['port-harcourt','PHED','Port Harcourt'], ['yola','YEDC','Yola']
-].map(([slug,code,place]) => ({
+  ['jos','JED','Jos',['JEDC']], ['kaduna','KAEDCO','Kaduna',['Kaduna Electric']], ['kano','KEDCO','Kano'],
+  ['port-harcourt','PHED','Port Harcourt',['PHEDC']], ['yola','YEDC','Yola']
+].map(([slug,code,place,otherNames=[]]) => ({
   url:'/distributors/'+slug+'.html', label:place+' electricity distribution', code, place,
+  names:[code,...otherNames,...['DisCo','Electric','Electricity Distribution','Distribution Company','Electricity Distribution Company','Electricity Distribution Plc'].map(ending=>place+' '+ending)].map(normalise),
   detail:'Find the service area, complaint route and quarterly figures.'
 }));
 const plannerRoute = {url:'/service-window.html',label:'Plan power for my shop',detail:'Compare the cost of grid supply, generator fuel and solar for your working hours.'};
@@ -45,25 +58,66 @@ function everydayRoutes(q) {
   if (['unit','units','token','tokens'].includes(q)) return [prepaidRoute,billedRoute];
   if (['band','band a','service band'].includes(q)) return [{url:'/learn.html?lesson=tariffs',label:'Check my service band',detail:'Understand service bands and tariff orders.'}];
   if (['gen','generator','petrol generator','i pass my neighbour','i better pass my neighbour','i pass my neighbor'].includes(q)) return [plannerRoute];
-  const distributor = supplyRoutes.find(row => [row.code, row.place+' disco', row.place+' electric',row.place+' electricity distribution',row.place+' distribution company',row.place+' electricity distribution company',row.place+' electricity distribution plc'].map(normalise).includes(q));
+  const distributor = supplyRoutes.find(row => row.names.includes(q));
   return distributor ? [distributor] : [];
 }
-export function billingChoices(value) {
-  const q = normalise(value);
+const hasTerm = (text,term) => (' '+text+' ').includes(' '+term+' ');
+
+export function billingChoices(value, records=[]) {
+  const q = searchQuery(value);
   const everyday = everydayRoutes(q);
   if (everyday.length) return everyday;
+  const publishedError = /\b(chart|article|figure|publication|powerlens|published number)\b/.test(q) && /\b(wrong|incorrect|error|mistake|correct|correction|dispute)\b/.test(q);
+  if (publishedError) return [editorialCorrection];
+  if (q==='contact' || /\bcontact\b/.test(q) && /\b(powerlens|editor|website)\b/.test(q)) return [contactRoute];
   // Institutional and numerical searches keep the ordinary evidence ranking.
-  if (/\b(history|reform|revenue|efficiency|collection[s]?|installation[s]?|rollout|statistics|report[s]?|contract[s]?|act|privatisation)\b/.test(q)) return [];
+  const complaint = /\b(complain|complaint|complaints|escalate|contact|regulator|regulates)\b/.test(q) || /\breport (?:a |my |an )?(?:fault|outage|meter problem)\b/.test(q);
+  if (/\b(history|reform|revenue|efficiency|collections?|installations?|rollout|statistics|contracts?|act|privatisation|dataset|market share|inflation|price index|quarterly|subsidy)\b/.test(q) || (/\breports?\b/.test(q) && !complaint)) return [];
   if (/\b(shared|split|compound|neighbour[s]?|tenant[s]?|landlord)\b/.test(q)) return [];
-  const units = /\b(fewer|less|low|small|only|missing|finish(?:ed)?|eat(?:ing)?|bought|buy|recharge|prepaid|token[s]?)\b/.test(q) && /\bunits?\b/.test(q);
-  const prepaid = units || /\b(?:pre\s?paid|meter|nepa|phcn|aedc|electricity|light)\s+(?:token[s]?|recharge|top\s?up|credit)\b/.test(q) ||
+  if (/\bcomplaint\b/.test(q) && /\b(prepare|draft|write|assemble|track|save|log|record|letter|wording)\b/.test(q)) return [complaintRecord];
+  const prepaid = /\b(fewer|less|short|low|small|only|missing|finish(?:ed)?|eat(?:ing)?|credited|bought|buy|recharge|prepaid|tokens?)\b/.test(q) && /\bunits?\b/.test(q) ||
+    /\b(electricity|prepaid|vending|vend|aedc|meter|light)\s+receipt\b/.test(q) ||
+    /^(?:check|verify) (?:my |this |a )?receipt$/.test(q) || q === 'receipt' ||
+    /\b(?:pre\s?paid|meter|nepa|phcn|aedc|electricity|light)\s+(?:token[s]?|recharge|top\s?up|credit)\b/.test(q) ||
     /\b(?:recharge|load|buy|bought|top up)\b.*\b(?:meter|token[s]?|light|units?)\b/.test(q) ||
     /\b(?:light|nepa|meter)\s+money\b/.test(q) || /^(?:pre\s?paid|pre\s?paid meter|token[s]?|vending receipt)$/.test(q);
   const billed = /^(?:bill[s]?|(?:my )?(?:estimated bill(?:ing)?|post\s?paid))$/.test(q) ||
     /\b(?:nepa|phcn|aedc|light|electricity|power|estimated|post\s?paid)\s+bill(?:s|ing)?\b/.test(q) ||
     /\b(?:my|our|this|the)\s+bill\b/.test(q);
-  if (prepaid) return [prepaidRoute, billedRoute];
+  const tokenFault = /\btoken\b/.test(q) && /\b(rejected|invalid|failed|refused|error|accept|accepting)\b/.test(q);
+  if (complaint || tokenFault || prepaid) {
+    const supplier = supplyRoutes.find(row => row.names.some(name=>hasTerm(q,name)));
+    const state = records.find(row => row.type==='State profile' && [normalise(row.geography),...(row.url==='/states/fct.html'?['abuja','fct']:[])].some(name=>hasTerm(q,name)));
+    const stateRoute = state && {url:state.url,label:state.geography+' electricity services',detail:'Find your distributor, regulator and complaint route.'};
+    if (supplier && (complaint || tokenFault || supplier.code!=='AEDC')) return [supplier];
+    if (stateRoute && (complaint || tokenFault || state.url!=='/states/fct.html')) return [stateRoute];
+    const localSupplier = supplyRoutes.find(row => hasTerm(q,normalise(row.place)));
+    if (localSupplier && (complaint || tokenFault || localSupplier.code!=='AEDC')) return [localSupplier];
+    if (complaint || tokenFault) return [regulatorRoute];
+    if (prepaid) return [prepaidRoute, billedRoute];
+  }
+  const generator = /\b(gen|genset|generators?)\b/.test(q);
+  const fuel = generator || /\b(petrol|fuel)\b/.test(q);
+  const shopOrSpend = /\b(shop|salon|stall|kiosk|shift|spent|spend|spending|refill|running|run)\b/.test(q);
+  if (fuel && shopOrSpend || generator && /\b(cost|hours?)\b/.test(q)) return [plannerRoute];
   return billed ? [billedRoute, prepaidRoute] : [];
+}
+
+// These links help the reader continue, but are never counted as catalogue matches.
+export function relatedPages(value) {
+  const q=searchQuery(value);
+  const suggested=billingChoices(q);
+  if (suggested.length) return suggested;
+  if (/\b(complain\w*|fault|outage|token|rejected|regulator|contact)\b/.test(q)) return [regulatorRoute];
+  if (/\b(generator|gen|fuel|petrol|shop|shift)\b/.test(q)) return [plannerRoute];
+  if (/\b(receipt|units|bill|meter)\b/.test(q)) return [prepaidRoute,billedRoute];
+  if (/\d|\b(figure|statistics|percentage|revenue|collection|generation)\b/.test(q)) return [
+    {url:'/check.html',label:'Browse published numbers',detail:'Check figures, periods and their sources.'}
+  ];
+  return [
+    {url:'/tools.html',label:'Browse electricity tools',detail:'Find calculators and guides by task.'},
+    {url:'/atlas.html',label:'Browse the state atlas',detail:'Look up a state or the FCT.'}
+  ];
 }
 
 // A distributor's territory can cross state lines. Keep that filter distinct from host-state records.
@@ -90,9 +144,19 @@ export function geographicAreas(scope, stateNames, title='') {
 export function prepareRecords(records, figures) {
   const states = unique(records.filter(item => item.type === 'State profile').map(item => item.geography));
   const locations = supplyRoutes.filter(row => !records.some(item => item.url === row.url)).map(row => ({
-    url:row.url,title:row.label,description:row.detail,aliases:[row.code],collection:readerCollection,topic:'Electricity supply',
+    url:row.url,title:row.label,description:row.detail,aliases:row.names,collection:readerCollection,topic:'Electricity supply',
     type:'Distributor profile',date:'2026-12-03',geography:'Distribution service areas',organisation:'PowerLens Nigeria'
   }));
+  for (const [route,title,topic,type,aliases] of [
+    [regulatorRoute,'Who regulates my electricity?','Electricity supply','Directory',['regulator lookup','complaint directory']],
+    [editorialCorrection,'Suggest a correction to PowerLens','Editorial standards','Reader guide',['editorial corrections','report a mistake']],
+    [contactRoute,'Contact PowerLens','Editorial standards','Reader guide',['editorial contact']]
+  ]) {
+    if (!records.some(row=>row.url===route.url)) locations.push({
+      url:route.url,title,description:route.detail,aliases,collection:readerCollection,topic,type,
+      date:'2026-12-03',geography:'Nigeria',organisation:'PowerLens Nigeria'
+    });
+  }
   return [...records, ...locations, ...figureRecords(figures)].map(item => {
     const description = item.url === '/learn.html?lesson=meter'
       ? 'Compare the billing period, units used and price per unit with your last bill or vending receipt. Then check whether the total includes arrears, tax or other deductions.'
@@ -121,12 +185,12 @@ function relevance(record, query, words) {
 }
 
 export function findRecords(records, filters = {}) {
-  const query = normalise(filters.q);
+  const query = searchQuery(filters.q);
   const words = query ? query.split(' ') : [];
   const meaningful = words.filter(term => !filler.has(term));
   const terms = meaningful.length ? meaningful : words;
   const collection = filters.collection ?? readerCollection;
-  const choices = billingChoices(query);
+  const choices = billingChoices(query,records);
   return records.filter(row =>
     (!collection || row.collection === collection) &&
     (!filters.topic || row.topic === filters.topic) &&
@@ -250,10 +314,11 @@ async function mount() {
     const status = element('p','','pl-count');
     status.setAttribute('role','status');status.tabIndex=-1;
     const routes = element('nav', '', 'library-bill-routes');
-    routes.setAttribute('aria-label','Choose the electricity document you have');
+    routes.setAttribute('aria-label','Suggested electricity tasks');
     const grid = element('div','','pl-grid');
+    const recovery = element('div');
     const pages = element('nav','','library-pages'); pages.setAttribute('aria-label','Catalogue pages');
-    results.replaceChildren(routes,status,grid,pages);
+    results.replaceChildren(routes,status,recovery,grid,pages);
     let page = Math.max(1,Number.parseInt(address.searchParams.get('page'),10)||1);
 
     function refresh(moveFocus=false) {
@@ -263,17 +328,36 @@ async function mount() {
       const pageCount = Math.max(1,Math.ceil(matches.length/pageSize));
       page = Math.min(page,pageCount);
       const start = (page-1)*pageSize;
-      const available = billingChoices(filters.q).filter(choice => matches.some(item => item.url === choice.url));
+      const available = billingChoices(filters.q,records).filter(choice => matches.some(item => item.url === choice.url));
       routes.hidden = !available.length || page !== 1;
-      routes.replaceChildren(...available.map(choice => {
+      function taskLink(choice) {
         const link = element('a');
         link.href = choice.url;
         link.append(element('strong', choice.label), element('span', choice.detail));
         return link;
-      }));
+      }
+      routes.replaceChildren(...available.map(taskLink));
       status.textContent = matches.length
         ? (start+1)+'–'+Math.min(start+pageSize,matches.length)+' of '+matches.length+' records · '+fields.collection.value
-        : 'No matching records. Try another term or reset the filters.';
+        : 'No matching records. Try a shorter question or browse a related page.';
+      recovery.replaceChildren();
+      if (!matches.length) {
+        const activeFilters = choices.some(([name]) => name==='collection'
+          ? fields[name].value!==readerCollection : Boolean(fields[name].value));
+        if (activeFilters) {
+          const clearFilters=element('button','Clear filters and keep my search','pl-secondary');
+          clearFilters.type='button';
+          clearFilters.addEventListener('click',()=>{
+            for (const [name] of choices) fields[name].value=name==='collection'?readerCollection:'';
+            page=1;refresh(true);
+          });
+          recovery.append(clearFilters);
+        }
+        const alternatives=element('nav','','library-bill-routes');
+        alternatives.setAttribute('aria-label','Related pages outside the search results');
+        alternatives.append(...relatedPages(filters.q).map(taskLink));
+        recovery.append(alternatives);
+      }
       grid.replaceChildren(...matches.slice(start,start+pageSize).map(makeCard));
       pages.replaceChildren();
       if (pageCount>1) {

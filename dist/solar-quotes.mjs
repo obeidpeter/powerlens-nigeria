@@ -21,13 +21,18 @@ if (plannerShift) {
   get('quote-import').textContent = 'This planner link is incomplete. Enter your hours and running load below.';
   get('quote-import').hidden = false;
 }
+function usingPlannerInputs() {
+  return plannerShift && start.value === clock(plannerShift.from) && end.value === clock(plannerShift.until) &&
+    Number(load.value) === plannerShift.load && fullDay.checked === plannerShift.fullDay;
+}
 function plannerSummary() {
   if (!plannerShift) return '';
   const equipment = plannerShift.equipment.map(item => item.label + ' (' + fmt(item.kw) + ' kW)').join(', ');
-  const changed = start.value !== clock(plannerShift.from) || end.value !== clock(plannerShift.until) ||
-    Number(load.value) !== plannerShift.load || fullDay.checked !== plannerShift.fullDay;
+  const sourceNote = plannerShift.profile
+    ? 'The comparison uses the imported hour-by-hour schedule. Peak load is '+fmt(plannerShift.load)+' kW.'
+    : 'Hours and running load are filled in below.';
   return 'From the working-hours planner · ' + equipment + '. ' +
-    (changed ? 'Using your edited hours or load for this comparison.' : 'Hours and running load are filled in below.');
+    (usingPlannerInputs() ? sourceNote : 'Using the edited hours and a constant running load.');
 }
 function updateShift() {
   end.disabled = fullDay.checked;
@@ -36,6 +41,7 @@ function updateShift() {
     get('quote-import').textContent = plannerSummary();
     get('quote-import').hidden = false;
   }
+  get('target-load-label').textContent = usingPlannerInputs() && plannerShift.profile ? 'Imported peak load (kW)' : 'Running load (kW)';
 }
 updateShift();
 
@@ -103,6 +109,10 @@ function element(tag, value) {
 }
 function coverageText(result, target) {
   if (result.coveredHours === null) return 'Coverage unknown. Ask for ' + result.missing.join(', ') + '.';
+  if (target.profile) {
+    const limits = {power:'The scheduled load then exceeds the quoted output.',energy:'The battery then runs short.',complete:'The model covers the full schedule.'};
+    return fmt(result.coveredHours)+' of '+fmt(target.duration)+' hours continuously from the start of the shift. '+limits[result.coverageLimit];
+  }
   const reason = result.powerPass === false ? 'Continuous output is below the combined running load.' :
     result.delivered === 0 ? 'There is no usable battery energy at the appliances.' :
     result.coveredHours < target.duration ? 'The usable battery energy runs out before the shift ends.' : 'The model covers the whole shift.';
@@ -131,7 +141,7 @@ function quoteResult(letter, result, target) {
     : mark(result.inverter,result.powerPass,'kW');
   row('Continuous power needed · ' + fmt(target.kw) + ' kW', powerResult);
   row('Stored energy needed · ' + fmt(target.energy) + ' kWh AC', mark(result.delivered,result.energyPass,'kWh AC'));
-  if (result.delivered !== null) {
+  if (result.delivered !== null && !target.profile) {
     row('Energy-only duration at this load', fmt(result.delivered / target.kw) + ' h · assumes the system can deliver the load');
   }
   if (result.capacity !== null) {
@@ -154,12 +164,14 @@ function compare(focus = true) {
   current = null; output.hidden = true;
   if (!hasQuotedValues()) { get('quote-status').textContent = 'Enter figures from a quote or try the illustrative pair.'; return; }
   try {
-    const target = eveningTarget({from:start.value,until:end.value,load:load.value,fullDay:fullDay.checked});
+    const target = eveningTarget({from:start.value,until:end.value,load:load.value,fullDay:fullDay.checked,
+      profile:usingPlannerInputs() ? plannerShift.profile ?? null : null});
     const results = letters.map(l => {
       try { return compareQuote(values(l), target); }
       catch (e) { throw Error('Quote ' + l + '. ' + e.message); }
     });
-    const summary = target.label + ' · ' + fmt(target.duration) + ' hours at ' + fmt(target.kw) + ' kW · ' + fmt(target.energy) + ' kWh needed.';
+    const loadText = target.profile ? ' hours with a peak of ' : ' hours at ';
+    const summary = target.label + ' · ' + fmt(target.duration) + loadText + fmt(target.kw) + ' kW · ' + fmt(target.energy) + ' kWh needed.';
     const exampleLabel = isExample ? (sampleEdited ? 'Adapted from illustrative figures. ' : 'Illustrative pair. ') : '';
     current = {summary, target, results, exampleLabel, planner:plannerSummary()};
     get('quote-target').textContent = exampleLabel + summary;
@@ -184,7 +196,7 @@ get('quote-clear').addEventListener('click', () => {
 function questionText() {
   if (!current) return '';
   return ['PowerLens Nigeria · Solar quote questions', current.exampleLabel + current.summary, current.planner,
-    'Battery starts full. Assumes a constant load, adequate discharge power and no recharging during the shift.',
+    (current.target.profile ? 'Uses the planned load for each hour.' : 'Uses a constant running load.')+' Battery starts full. Assumes adequate discharge power and no recharging during the shift.',
     ...current.results.map((result,i) => ['Installer ' + letters[i], coverageText(result,current.target), ...result.questions.map((q,j) => (j+1) + '. ' + q)].join('\n'))].filter(Boolean).join('\n\n');
 }
 get('quote-copy').addEventListener('click', async () => {
