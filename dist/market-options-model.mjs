@@ -2,7 +2,6 @@ import {traders, solar, equipment, priorities} from './market-model.mjs';
 import {crf} from './model-engine.mjs';
 
 import {supplyBands} from './trader-fuel.mjs';
-export {tariffSource} from './trader-fuel.mjs';
 export const options = {grid:'Improved grid', diesel:'Diesel generator', solar:'Solar and storage'};
 export const fields = [
   ['all','load','Market load multiplier',1,0.25,4,0.05],

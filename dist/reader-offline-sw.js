@@ -10,7 +10,9 @@ self.addEventListener('install', event => event.waitUntil((async () => {
   if (!shell.has(page)) throw new Error('No offline edition for this page.');
   const cache = await caches.open(cacheName);
   try {
-    await cache.addAll(edition.assets.map(url => new Request(url,{credentials:'same-origin',cache:'reload',redirect:'error'})));
+    // Revalidate every file with the server. Files shared between tools then download once
+    // when a reader saves several tools together.
+    await cache.addAll(edition.assets.map(url => new Request(url,{credentials:'same-origin',cache:'no-cache',redirect:'error'})));
   } catch (error) {
     await caches.delete(cacheName);
     throw error;

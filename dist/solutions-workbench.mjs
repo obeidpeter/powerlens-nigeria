@@ -1,4 +1,4 @@
-import {periodLabel,referenceNote,setBandControls,supplyBands} from './trader-fuel.mjs';
+import {adoptSupplier,bandsFor,chosenSupplier,matchingBand,referencePhrase,setBandControls} from './trader-fuel.mjs';
 import {mountPetrol} from './trader-fuel-ui.mjs';
 import {compare, fields, fromQuery, toQuery} from './market-options-model.mjs';
 import {clock} from './market-model.mjs';
@@ -51,8 +51,8 @@ export function mountWorkbench(host, {onSettingsChange, onHourChange}) {
   const table = find('#lab-hours');
   const selects = Object.fromEntries(Object.keys(controls).map(key => [key, find('#lab-' + key)]));
   const fuel = find('#lab-fuel'), tariff = find('#lab-tariff'), band = find('#lab-band');
-  find('#lab-band-note').textContent = referenceNote();
-  setBandControls(band,tariff,selects.duration,()=>{});
+  setBandControls({supplier:find('#lab-supplier'), band, rate:tariff, hours:selects.duration, note:find('#lab-band-note'),
+    onSupplier(key) {find('[data-lab-reference]').textContent = referencePhrase(key);}});
   const cards = Array.from(host.querySelectorAll('.lab-card'), node => ({
     key: node.dataset.option,
     time: node.querySelector('.lab-card-time'),
@@ -98,10 +98,10 @@ export function mountWorkbench(host, {onSettingsChange, onHourChange}) {
     petrol.update(results.grid.hours);
     fuel.value=settings.fuel ?? '';
     tariff.value=settings.tariff;
-    band.value=Object.keys(supplyBands).find(key=>supplyBands[key].tariff===settings.tariff && supplyBands[key].duration===settings.duration) || 'custom';
+    band.value=matchingBand(settings.tariff,settings.duration);
     const rate = new Intl.NumberFormat('en-NG',{minimumFractionDigits:2,maximumFractionDigits:4}).format(settings.tariff);
-    const matchesReference = Object.values(supplyBands).some(reference => reference.tariff === settings.tariff);
-    const source = matchesReference ? 'Matches the '+periodLabel+' AEDC benchmark for the FCT and Nasarawa.' : 'Entered for this scenario.';
+    const matchesReference = Object.values(bandsFor(chosenSupplier())).some(reference => reference.tariff === settings.tariff);
+    const source = matchesReference ? 'Matches the '+referencePhrase(chosenSupplier()) : 'Entered for this scenario.';
     find('[data-rate-source]').textContent = '₦'+rate+'/kWh · '+source;
     for (const [key, field] of Object.entries(controls)) makeSelect(selects[key], field, settings[key]);
     for (const card of cards) {
@@ -140,6 +140,7 @@ if (typeof document !== 'undefined' && document.body.dataset.page === 'solutions
   const host = document.querySelector('.lab-workbench');
   const params = new URLSearchParams(location.hash.startsWith('#scenario=') ? location.hash.slice(10) : location.search);
   let settings = fromQuery(params);
+  adoptSupplier(settings.tariff,settings.duration);
   let hour = initialHour(params);
   const bench = mountWorkbench(host, {
     onSettingsChange(next) {settings = next; bench.showScenario(settings, compare(settings), hour);},

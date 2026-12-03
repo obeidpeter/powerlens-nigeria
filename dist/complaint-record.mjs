@@ -1,5 +1,5 @@
 import directory from './data/complaint-routes.mjs';
-import {savedKey, issues, events, blankRecord, localDate, validatedEntry, checkRecord, takeReceiptDraft, saveRecord, chronological, complaintRoute, nextStep, recordText} from './complaint-record-model.mjs';
+import {savedKey, issues, events, blankRecord, localDate, validatedEntry, checkRecord, takeReceiptDraft, draftOrigin, saveRecord, chronological, complaintRoute, nextStep, recordText} from './complaint-record-model.mjs';
 
 const id = key => document.getElementById(key);
 const controls = {state:id('complaint-state'),supplier:id('complaint-supplier'),otherSupplier:id('other-supplier'),
@@ -26,8 +26,9 @@ if (draft) {
   if (saved === null) {
     record = draft;
     draft = null;
-    status('The question from your receipt check is ready. Edit it before contacting customer care.');
+    status('The question from your ' + draftOrigin(record) + ' is ready. Edit it before contacting customer care.');
   } else {
+    id('draft-title').textContent = 'Question from your ' + draftOrigin(draft);
     id('draft-preview').textContent = draft.question;
     id('draft-choice').hidden = false;
   }
@@ -133,7 +134,7 @@ id('use-draft').addEventListener('click',()=>{
   replacing = true;
   id('draft-choice').hidden = true;
   render();
-  status('Receipt question opened in this tab. Your previous device copy is still available.');
+  status('The question from your ' + draftOrigin(record) + ' is open in this tab. Your previous device copy is still available.');
 });
 id('ignore-draft').addEventListener('click',()=>{
   draft = null;

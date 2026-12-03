@@ -60,7 +60,11 @@
 .atlas-asset-register p{margin:.5rem 0;font-size:1rem}
 .atlas-coverage-callout{padding:1rem 1.25rem;border-left:3px solid var(--forest);background:var(--surface-raised);max-width:52rem}
 .atlas-coverage-callout h3{margin:0}
-@media(max-width:600px){.atlas-register-table{min-width:35rem}.atlas-profile-nav{align-items:start}.atlas-coverage-controls input,.atlas-coverage-controls select{max-width:100%}}
+.atlas-tariff-table caption{caption-side:top;text-align:left;color:var(--muted);font-size:.9rem;padding-bottom:.35rem}
+.atlas-tariff-table td,.atlas-tariff-table thead th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.atlas-tariff-table tbody th{font-weight:500;white-space:nowrap}
+.atlas-tariff-table th:last-child,.atlas-tariff-table td:last-child{padding-right:0;font-weight:650}
+@media(max-width:600px){.atlas-register-table{min-width:35rem}.atlas-register-table.atlas-tariff-table{min-width:0;font-size:.94rem}.atlas-tariff-table th,.atlas-tariff-table td{padding:.55rem .6rem .55rem 0}.atlas-tariff-table thead th:not(:first-child){white-space:normal}.atlas-profile-nav{align-items:start}.atlas-coverage-controls input,.atlas-coverage-controls select{max-width:100%}}
 
 .atlas-workspace { background: #0c1726; }
 .atlas-intro h1 { color: var(--ink); font-family: "Barlow Condensed", var(--sans); font-weight: 700; letter-spacing: -.02em; }

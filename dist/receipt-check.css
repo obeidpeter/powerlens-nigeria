@@ -140,3 +140,4 @@
   .receipt-demo-notes>div {break-inside:avoid}
   .receipt-paper :is(dt,dd,span,strong,figcaption) {color:#000!important}
 }
+.receipt-caution {border-inline-start:3px solid var(--accent);padding-inline-start:.85rem}

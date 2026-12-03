@@ -34,9 +34,10 @@ test('interactive graphics need a reader action; standalone and embedded charts 
   assert.ok(read('media.html').includes('preload="none"'));
 });
 
-test('eight offline caches contain local published resources only and the receipt calculation model', () => {
+test('the offline caches contain local published resources only and the models each tool calculates with', () => {
   const tools=manifest.POWERLENS_OFFLINE_TOOLS;
-  assert.equal(Object.keys(tools).length,8);
+  assert.deepEqual(Object.keys(tools).sort(),['/before-you-rent.html','/complaint-record.html','/cost-per-sale.html','/estimated-bill.html',
+    '/market-power-options.html','/receipt-check.html','/service-window.html','/shared-meter.html','/solar-quotes.html','/supply-diary.html','/tools.html']);
   for (const [page,entry] of Object.entries(tools)) {
     assert.ok(entry.assets.includes(page));
     assert.match(entry.revision,/^[a-f0-9]{16}$/);
@@ -48,6 +49,12 @@ test('eight offline caches contain local published resources only and the receip
   }
   assert.ok(tools['/receipt-check.html'].assets.includes('/receipt-check-model.mjs'));
   assert.ok(tools['/complaint-record.html'].assets.includes('/data/complaint-routes.mjs'));
+  // Prices and service rules travel with the tools that quote them.
+  for (const page of ['/receipt-check.html','/service-window.html','/market-power-options.html','/supply-diary.html']) {
+    assert.ok(tools[page].assets.includes('/data/tariffs.mjs'),page);
+    assert.ok(tools[page].assets.includes('/tariff-model.mjs'),page);
+  }
+  assert.ok(tools['/supply-diary.html'].assets.includes('/supply-rules.mjs'));
 });
 
 test('offline fallback requires a network error, and only serves the selected tool shell', async () => {

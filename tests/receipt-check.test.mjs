@@ -12,10 +12,18 @@ test('worked receipt reconciles in kobo with the 2025 July non-MD Band A row',()
 });
 test('verified rate is limited to a valid date and an explicitly supported class',()=>{
   for (const date of ['2025-07-32','']) assert.throws(()=>check({date}),/date/i);
-  for (const date of ['2024-06-30','2026-10-01','2026-12-03']) {
+  for (const date of ['2024-03-31','2027-01-01']) {
     const r=check({date,band:'A'});
     assert.equal(r.status,'unknown');
     assert.equal(r.rate,null);
+    assert.equal(r.reference,null);
+  }
+  // Months outside the orders read one by one come from the nationwide tariff tables.
+  for (const [date,rate] of [['2024-04-30',225],['2024-06-30',206.80],['2026-10-01',209.50],['2026-12-03',209.50]]) {
+    const r=check({date,band:'A'});
+    assert.equal(r.rate,rate,date);
+    assert.match(r.reference.label,/^December 2026 NERC order NERC\/2026\/122, (historical )?Table 3$/);
+    assert.match(r.reference.source,/AEDC_HOLDCO_YSS_December_2026_122\.pdf#page=7$/);
   }
   for (const date of ['2024-07-01','2025-07-01','2025-07-31','2025-11-01','2025-12-31']) assert.equal(check({date,band:'B'}).rate,63.35);
   for (const band of ['','MD1','constructor']) assert.throws(()=>check({band}),/band/);
@@ -132,10 +140,11 @@ test('receipt guidance identifies the specific missing line while respecting con
 });
 
 test('unverified period, conflicting historical Band E and zero units give different next steps',()=>{
-  const late=check({date:'2026-10-23',band:'B'}),conflict=check({date:'2026-08-10',band:'E'});
-  assert.ok(receiptGuidance(late).some(text=>text.includes('no verified Band B table for 2026-10-23')));
+  const late=check({date:'2027-01-23',band:'B'}),conflict=check({date:'2026-08-10',band:'E'});
+  assert.ok(receiptGuidance(late).some(text=>text.includes('no verified Band B table for 2027-01-23')));
   assert.ok(receiptGuidance(conflict).some(text=>text.includes('conflicting Band E rates')));
-  assert.match(providerQuestion(late),/Band B.*2026-10-23/);
+  assert.match(receiptVerdict(conflict),/The published tables disagree for Band E in this month\. Use the price printed on your receipt or ask AEDC to confirm it\./);
+  assert.match(providerQuestion(late),/Band B.*2027-01-23/);
   assert.match(providerQuestion(check({units:'39.00'})),/short by 1 kWh/);
   assert.ok(receiptGuidance(check({units:'0',mode:'unknown'})).some(text=>text.includes('zero credited units')));
   const exhausted=check({units:'0.00',recovery:'10000.00',vat:'0',other:'0'});

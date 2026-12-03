@@ -62,8 +62,8 @@ def library_entries():
         yield dict(title=label,url=url,type='Dataset',topic=topic,description=description,
                    organisation='PowerLens Nigeria',geography='Nigeria',date='2026-12-01')
     for title, url, topic, kind, geography, description, aliases in [
-        ('Check a prepaid electricity receipt', '/receipt-check.html', 'PowerLens Solutions Lab', 'Calculator', 'FCT and Nasarawa, Nigeria',
-         'Compare payment, deductions and credited units. Look up a supported AEDC rate for a meter in the FCT or Nasarawa, or enter a confirmed rate for another supplier.', ['token', 'AEDC', 'prepaid', 'tariff']),
+        ('Check a prepaid electricity receipt', '/receipt-check.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
+         'Compare payment, deductions and credited units. Look up the approved rate for your distribution company where NERC’s tariff order names your state, or enter a confirmed rate.', ['token', 'AEDC', 'prepaid', 'tariff']),
         ('Prepare an electricity complaint', '/complaint-record.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',
          'Keep a printable record of a disputed bill, complaint reference, supplier replies and local escalation route.', ['complaint record', 'complaint letter', 'document a billing dispute', 'complaint reference', 'complaint worksheet']),
         ('Before you rent', '/before-you-rent.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',

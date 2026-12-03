@@ -51,7 +51,12 @@ export function checkRecord(raw) {
   return record;
 }
 
+// The tools that can hand a question to this record, by the issue they set.
+const draftOrigins = {prepaid:'receipt check', band:'supply diary', billing:'bill check'};
+export const draftOrigin = record => draftOrigins[record?.issue] || 'receipt check';
+
 // Remove the temporary question before parsing so even an invalid handoff is consumed.
+// A receipt check sends no issue, so a missing or unknown one stays a prepaid question.
 export function takeReceiptDraft(storage) {
   const raw = storage.getItem(draftKey);
   if (raw === null) return null;
@@ -60,7 +65,8 @@ export function takeReceiptDraft(storage) {
     const draft = JSON.parse(raw);
     if (!draft || !Object.hasOwn(directory.states,draft.state)) return null;
     const question = text(draft.question,2500);
-    return question ? checkRecord({...blankRecord(),state:draft.state,supplier:draft.supplier,issue:'prepaid',question}) : null;
+    const issue = Object.hasOwn(draftOrigins,draft.issue) ? draft.issue : 'prepaid';
+    return question ? checkRecord({...blankRecord(),state:draft.state,supplier:draft.supplier || '',issue,question}) : null;
   } catch {
     return null;
   }

@@ -122,3 +122,10 @@
 }
 :root[data-theme=light] .plm .plm-figure :is(figcaption,label,output) {color:#e5f1f7}
 :root[data-theme=light] .plm .plm-figure :focus-visible {outline-color:#ffcb71}
+.tariff-pick{grid-column:1/-1;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.35rem 1rem;border:1px solid var(--m-line);border-radius:.24rem;padding:.75rem .85rem .85rem;font-size:.91rem}
+.tariff-pick-title{grid-column:1/-1;margin:0 0 .2rem;font-weight:700}
+.tariff-pick label{grid-row:2;font-weight:600}
+.tariff-pick select{grid-row:3;font:inherit;border:1px solid #547086;border-radius:.24rem;width:100%;min-width:0;padding:.56rem .7rem;color:var(--m-ink);background:var(--paper);min-height:2.75rem}
+.tariff-pick-note{grid-column:1/-1;margin:.4rem 0 0;color:var(--m-muted);font-size:.86rem;line-height:1.45}
+.tariff-pick-note a{overflow-wrap:anywhere}
+@media(max-width:460px){.tariff-pick{grid-template-columns:1fr}.tariff-pick label,.tariff-pick select{grid-row:auto}}

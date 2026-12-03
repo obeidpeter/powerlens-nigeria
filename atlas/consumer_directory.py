@@ -6,6 +6,9 @@ from decimal import Decimal
 from html import escape
 from pathlib import Path
 
+import energy_caps
+import tariffs
+
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 REVIEW = json.loads((ROOT / "atlas/regulatory-review.json").read_text())
@@ -16,6 +19,8 @@ LABELS = {item["label"]: name for name, item in COMPANIES.items()}
 FEDERAL = "Nigerian Electricity Regulatory Commission (NERC)"
 Q2 = "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf#page=43"
 REVIEWED = REVIEW["reviewed"]
+TARIFFS = tariffs.load()
+PRICED = {row["key"]: row for row in TARIFFS["distributors"]}
 NEXT_REVIEW = (date.fromisoformat(REVIEWED) + timedelta(days=31)).isoformat()
 
 
@@ -23,8 +28,12 @@ def link(label, url):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
 
+def distro_slug(name):
+    return name.lower().replace(" ", "-")
+
+
 def distro_path(name):
-    return "/distributors/" + name.lower().replace(" ", "-") + ".html"
+    return "/distributors/" + distro_slug(name) + ".html"
 
 
 def place_name(state):
@@ -75,6 +84,18 @@ def date_label(row):
     if value.startswith("by "):
         return "Confirmed by " + pretty_date(value[3:]) + ". Exact handover day unverified"
     return "Oversight transferred " + pretty_date(value)
+
+
+def regulated_since(row):
+    """When the state regulator took over, as far as NERC’s records date it."""
+    value = row["date"]
+    if value.startswith("by "):
+        return "since " + pretty_date(value[3:]) + " or earlier"
+    return "since " + pretty_date(value) if value else ""
+
+
+def scope_of(key, row):
+    return "transition" if in_transition(key) else "federal" if row["name"] == FEDERAL else "state"
 
 
 def operator_links(state, contacts=False):
@@ -159,7 +180,7 @@ def complaint_routes(states):
             regulator=regulator["name"], status=date_label(regulator), source=regulator["source"],
             contact=regulator.get("contact", ""), email=regulator.get("email", ""), phone=regulator.get("phone", ""),
             note=regulator.get("contact_note", ""), forum=regulator.get("forum", ""), licensees=licensees(state),
-            scope="transition" if in_transition(key) else "federal" if regulator["name"] == FEDERAL else "state"
+            scope=scope_of(key, regulator), transferred=regulator["date"]
         )
         if regulator.get("complaint_evidence"):
             jurisdictions[key]["complaint_evidence"] = regulator["complaint_evidence"]
@@ -202,14 +223,42 @@ def complaint_route(state, row):
     return f'{guidance}<p>Supplier customer care · {operator_links(state, contacts=True)}</p>{cautions}<p>{regulator_contact(row)}</p>'
 
 
+def everyday_tools():
+    return [link("Log your supply hours", "/supply-diary.html"), link("Check an estimated bill", "/estimated-bill.html"),
+            link("Split a shared-meter payment", "/shared-meter.html"), link("Compare rental electricity costs", "/before-you-rent.html"),
+            link("Plan a shop’s power", "/service-window.html")]
+
+
 def tools_for_state(key):
+    """The receipt check is offered wherever a NERC tariff order names the state."""
+    codes = [row["code"] for row in TARIFFS["distributors"] if key in row["orders"][-1]["scope"]["states"]]
     entries = []
     if key == "fct":
         entries.append(link("Check an Abuja prepaid receipt", "/receipt-check.html"))
-    elif key == "nasarawa":
-        entries.append(link("Check an AEDC prepaid receipt", "/receipt-check.html"))
-    entries.extend((link("Split a shared-meter payment", "/shared-meter.html"), link("Compare rental electricity costs", "/before-you-rent.html"), link("Plan a shop’s power", "/service-window.html")))
-    return ' · '.join(entries)
+    elif len(codes) == 1:
+        entries.append(link(("Check an " if codes[0][0] in "AEIO" else "Check a ") + codes[0] + " prepaid receipt", "/receipt-check.html"))
+    elif codes:
+        entries.append(link("Check a prepaid receipt", "/receipt-check.html"))
+    return ' · '.join(entries + everyday_tools())
+
+
+def tools_for_distributor(slug):
+    entries = []
+    if slug in PRICED:
+        name = PRICED[slug]["name"]
+        entries.append(link(("Check an " if name[0] in "AEIO" else "Check a ") + name + " prepaid receipt", "/receipt-check.html"))
+    return ' · '.join(entries + everyday_tools())
+
+
+def tariff_block(slug, areas):
+    """Approved prices for a distributor page, with each served state’s regulator for the cautions."""
+    if slug not in PRICED:
+        return ""
+    places = []
+    for state in areas:
+        row = route(state)
+        places.append(dict(key=state["id"], name=place_name(state), regulator=row["name"], since=regulated_since(row), scope=scope_of(state["id"], row)))
+    return tariffs.section(PRICED[slug], places, TARIFFS["reviewed"])
 
 
 def service_block(state, sources):
@@ -256,6 +305,8 @@ def finance_table():
 
 
 def render_directories(states, layout, sources):
+    tariffs.write(TARIFFS)
+    energy_caps.write(energy_caps.load())
     payload = json.dumps(complaint_routes(states), ensure_ascii=False, indent=2)
     (DIST / "data/complaint-routes.mjs").write_text("// Generated from the reviewed Atlas consumer directory.\nexport default " + payload + ";\n")
     state_rows = []
@@ -327,7 +378,8 @@ def render_directories(states, layout, sources):
         caution = f'<p>{escape(company["contact_note"])}</p>' if company.get("contact_note") else ""
         body = f'''<div class="atlas-intro"><div><div class="pl-eyebrow">Electricity distributors</div><h1>{escape(title)}</h1></div></div><h2>Where the network operates</h2><p>{profiles}</p><p>Select your place for your regulator and escalation route. A state can contain several operators. Check the supplier or local subsidiary on your bill. {link("Source for operating areas", sources["distribution"]["url"])}</p>{licensed}
 <h2>Contact customer care</h2><p>Report the billing or supply issue to the operator on your bill and keep the reference for follow-up. {link(title + " customer care", company["contact"])} · {link("Check your regulator", "/regulators.html")} · {link("Keep a complaint record", "/complaint-record.html")}</p>{caution}
-<h2>Tools for customers</h2><p>{tools_for_state("fct" if key == "Abuja" else "")}</p><h2>What the company reported</h2>
+{tariff_block(distro_slug(key), areas)}
+<h2>Tools for customers</h2><p>{tools_for_distributor(distro_slug(key))}</p><h2>What the company reported</h2>
 <p>April–June 2026 · Whole distributor reporting territory. Cash collected includes payments against older bills. Collection efficiency uses total customer bills as its denominator.</p><dl>{stats}</dl>
 <p>{link("NERC Table 7, printed page 36", Q2)} · {link("Compare all 11 distributors", "/intelligence/2026-q2.html#distributors")} · {link("Download the CSV", "/data/disco-performance-2026-q2.csv")}</p><p class="atlas-meta">Checked {pretty_date(REVIEWED)}.</p><p>{link("Distributor directory", "/distributors/")}</p>'''
         (DIST / distro_path(key).lstrip("/")).write_text(layout(title + " customer guide", "Customer care, supply areas, tools and quarterly billings for " + title + ".", body, "distributors", subpage=True))

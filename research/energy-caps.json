@@ -1,0 +1,139 @@
+{
+  "title": "NERC monthly energy caps for unmetered customers",
+  "month": "2026-12",
+  "consumed": "2026-11",
+  "retrieved": "2026-12-03",
+  "index": "https://nerc.gov.ng/resource-category/monthly-energy-caps/",
+  "rows": "research/energy-caps-2026-12.csv",
+  "columns_as_printed": [
+    "STATE",
+    "BUSINESS UNIT",
+    "FEEDER NAME",
+    "CAP (kWh)"
+  ],
+  "order_title": "Methodology for the Determination of Monthly Energy Caps of Unmetered Customers of Successor Distribution Licensees in the Nigerian Electricity Supply Industry",
+  "method": "Each row is one printed row of NERC's file for the distributor, in the order printed. State, business unit and feeder names are as printed, with a feeder name that wraps over two lines joined by one space. NERC's files print some names cut short; they are kept as printed. Rows were read from the text of each PDF with two separate text engines and compared; one page was also checked against its image. A feeder that NERC lists more than once under the same state and business unit keeps every row.",
+  "files": [
+    {
+      "distributor": "abuja",
+      "file": "AEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "a296daa0e2bc4f481030811f1820dbaf55fce446f9e8dec33c7e4324913c93c8",
+      "bytes": 481381,
+      "pages": 15,
+      "rows": 642,
+      "heading": "Abuja Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No: NERC/307/2022"
+    },
+    {
+      "distributor": "benin",
+      "file": "BEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "e5335782d4176aeaa0f406abbf7a216a651b8bd9037f099f33eeb7d26d5ba2cb",
+      "bytes": 276098,
+      "pages": 6,
+      "rows": 243,
+      "heading": "Benin Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No: NERC/307/2022"
+    },
+    {
+      "distributor": "eko",
+      "file": "EKEDP-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "ad91b1fdbf2963f1e7ac6258329cc195ddf81f67b2b975942e0867984717e744",
+      "bytes": 159262,
+      "pages": 1,
+      "rows": 17,
+      "heading": "Eko Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No/NERC/307/2022"
+    },
+    {
+      "distributor": "enugu",
+      "file": "EEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "241322707da432fe9eb5378f30fdaf8cedd44fc72d41edf9cf59694c355d989b",
+      "bytes": 161648,
+      "pages": 1,
+      "rows": 17,
+      "heading": "Enugu Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No/NERC/307/2022"
+    },
+    {
+      "distributor": "ibadan",
+      "file": "IBEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "4db93ff6b40fbd00696c3f712b5ecba1cce00f8945b0bc6cd1a7ffd956d4fbd3",
+      "bytes": 424324,
+      "pages": 11,
+      "rows": 509,
+      "heading": "Ibadan Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No/NERC/307/2022"
+    },
+    {
+      "distributor": "ikeja",
+      "file": "IE-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/IE-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "a2ff636ae94d7b3b3f35b7d788a01b0446710fc98bd4a45be87fffba86e71a02",
+      "bytes": 173237,
+      "pages": 2,
+      "rows": 34,
+      "heading": "Ikeja Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No/NERC/307/2022"
+    },
+    {
+      "distributor": "jos",
+      "file": "JED-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/JED-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "09c72c6264daeea60b5d56fe7025649b5b3eae60afe2a3a85eafa79925189440",
+      "bytes": 203657,
+      "pages": 3,
+      "rows": 98,
+      "heading": "Jos Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No/NERC/307/2022"
+    },
+    {
+      "distributor": "kaduna",
+      "file": "KAEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "a129ed8e27181389f672c7d6649f9bfa795fe63ac128c4425dc46104d4e9a2c8",
+      "bytes": 259790,
+      "pages": 5,
+      "rows": 206,
+      "heading": "Kaduna Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No/NERC/307/2022"
+    },
+    {
+      "distributor": "kano",
+      "file": "KEDCO-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "f620cbbd7a3ff6d5277d3d7163f955d14fd195401860aee46e7d6435f616b98c",
+      "bytes": 234587,
+      "pages": 4,
+      "rows": 158,
+      "heading": "Kano Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No/NERC/307/2022"
+    },
+    {
+      "distributor": "port-harcourt",
+      "file": "PHEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/PHEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "f8c1751822cd4b2054c07f5edb9c80532ef17a351af8c1161bf18cc9f3bb7031",
+      "bytes": 276781,
+      "pages": 6,
+      "rows": 236,
+      "heading": "Port Harcourt Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No/NERC/307/2022"
+    },
+    {
+      "distributor": "yola",
+      "file": "YEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC-Monthly-Energy-Cap-December-2026.pdf",
+      "sha256": "18ce4a3ba2923b1ec21ee1ab23dbee94b9cfaa536c93a74523833e5a919d6be6",
+      "bytes": 227646,
+      "pages": 4,
+      "rows": 149,
+      "heading": "Yola Electricity Distribution Plc - Monthly Energy Cap (December 2026); Energy Consumed in November 2026",
+      "order_line": "Order No/NERC/307/2022"
+    }
+  ]
+}

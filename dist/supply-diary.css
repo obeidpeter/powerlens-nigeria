@@ -1,0 +1,85 @@
+.diary-tool {max-width:980px;color:var(--ink)}
+.diary-tool [hidden] {display:none!important}
+.diary-tool > header p {font-size:1.16rem;line-height:1.55}
+.diary-tool h2 {margin:.1rem 0 .8rem;font-size:clamp(1.45rem,3vw,2rem)}
+.diary-tool label {display:grid;gap:.3rem;align-content:start;margin:.7rem 0;font-weight:600;min-width:0}
+.diary-tool :where(input,select) {width:100%;min-width:0}
+.diary-tool :where(a,button,input,select,summary):focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.diary-tool .reader-note {margin:.6rem 0;line-height:1.5}
+.diary-tool summary {cursor:pointer;min-height:44px;padding:.5rem 0;color:var(--accent)}
+.diary-tool details form {padding-bottom:.6rem}
+.diary-now {font-size:1.12rem;line-height:1.5;margin:.2rem 0 1rem}
+.diary-switch button {flex:1 1 12rem;min-height:64px;font-size:1.12rem}
+.diary-banner {border:1px solid var(--accent);border-radius:8px;padding:.8rem 1rem;background:var(--surface)}
+.diary-banner button {margin-left:.4rem}
+.diary-head {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1rem}
+.diary-verdict {font-size:1.12rem;line-height:1.55;max-width:70ch}
+#diary-status:not(:empty),#diary-share-status:not(:empty) {border-left:3px solid var(--accent);padding:.65rem;background:var(--paper)}
+
+/* Figures use the body face and proportional digits. */
+.diary-figures {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:1rem 0}
+.diary-figures > div {margin:0;padding:.8rem 1rem;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.diary-figures dt {color:var(--muted);font-size:.92rem}
+.diary-figures dd {margin:.3rem 0 0;font:650 clamp(1.15rem,2.6vw,1.5rem)/1.25 var(--sans);overflow-wrap:anywhere}
+.diary-figures dd.diary-figure-note {font:400 .9rem/1.4 var(--sans);color:var(--muted)}
+
+/* One row per day: a bar of hours with light out of 24, and the band minimum as one line down the list. */
+.diary-table {max-width:100%;overflow-x:auto}
+.diary-table table {width:100%;border-collapse:collapse;--meter:minmax(7rem,1fr)}
+.diary-table caption {text-align:left;color:var(--muted);padding:.2rem 0 .6rem}
+.diary-table :where(th,td) {padding:.5rem .6rem .5rem 0;text-align:left;vertical-align:middle;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent);font-weight:400;background:transparent}
+.diary-table thead th {font-size:.88rem;color:var(--muted);font-weight:600;vertical-align:bottom}
+.diary-table tbody th {white-space:nowrap;font-variant-numeric:tabular-nums}
+.diary-table td:nth-child(2) {display:grid;grid-template-columns:var(--meter) 6.2rem;gap:.7rem;align-items:center}
+.diary-table td:nth-child(2) b {font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.diary-table tbody tr:hover :where(th,td) {background:color-mix(in srgb,var(--surface-raised) 60%,transparent)}
+.diary-meter {position:relative;display:block;height:12px}
+.diary-meter::before {content:"";position:absolute;inset:0 auto 0 0;width:var(--recorded,100%);background:var(--surface-raised);border-radius:0 4px 4px 0}
+.diary-meter > span {position:absolute;inset:0 auto 0 0;display:block;width:0;background:var(--chart-mark);border-radius:0 4px 4px 0}
+.diary-meter::after {content:"";position:absolute;top:-.95rem;bottom:-.95rem;left:var(--minimum,-10px);width:1px;background:var(--ink);opacity:.75}
+.diary-table table:not([style*="--minimum"]) .diary-meter::after {display:none}
+.diary-scale {position:relative;display:block;height:1.1rem;margin-top:.25rem;width:calc(100% - 6.9rem);font-weight:400;font-variant-numeric:tabular-nums}
+.diary-scale span {position:absolute;top:0;white-space:nowrap}
+.diary-scale span:first-child {left:0}
+.diary-scale span:last-child {right:0}
+#diary-scale-min {left:var(--minimum,0);transform:translateX(-50%);color:var(--ink);font-weight:650}
+#diary-scale-min:empty {display:none}
+.diary-below {font-weight:650}
+.diary-below::before {content:"▼ ";font-size:.75em}
+
+.diary-link {display:inline-flex;align-items:center;min-height:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);text-decoration:none}
+.diary-link:hover {border-color:var(--accent)}
+.diary-link[aria-disabled] {opacity:.62}
+.diary-file {display:inline-grid;gap:.3rem;margin:0;font-weight:400}
+.diary-tool pre {white-space:pre-wrap;font:inherit;line-height:1.55;margin:.6rem 0;overflow-wrap:anywhere}
+#diary-entries {padding-left:1.4rem}
+#diary-entries li {margin:.45rem 0}
+#diary-entries button {min-height:36px;padding:.25rem .6rem;margin-left:.4rem}
+#diary-rules-body li {margin:.45rem 0;max-width:72ch}
+#diary-rules-body p {max-width:72ch}
+.diary-notes {max-width:82ch;margin:2rem 0}
+.diary-notes nav {display:flex;flex-wrap:wrap;gap:.65rem 1rem;border-top:1px solid var(--line);padding-top:1rem}
+
+@media(max-width:720px) {
+  .diary-figures {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .diary-table td:nth-child(2) {grid-template-columns:var(--meter) 5.4rem;gap:.5rem}
+  .diary-scale {width:calc(100% - 5.9rem)}
+  .diary-table :where(th,td) {font-size:.95rem;padding-right:.45rem}
+}
+@media(max-width:460px) {
+  /* The bar drops under the day so it keeps a readable length on a narrow phone. */
+  .diary-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .diary-table tbody tr {display:grid;grid-template-columns:1fr;padding:.5rem 0;border-bottom:1px solid color-mix(in srgb,var(--line) 45%,transparent)}
+  .diary-table tbody :where(th,td) {border:0;padding:.12rem 0}
+  .diary-table tbody th {font-weight:650}
+  .diary-meter::after {top:-.25rem;bottom:-.25rem}
+}
+@media print {
+  .pl-head,.pl-foot,.diary-tool > header a,.diary-tool .reader-actions,.diary-tool form,.diary-tool details > summary,.diary-notes nav,.diary-banner,#diary-more,#diary-example,
+  .diary-tool section:has(#diary-record-heading),.diary-tool section:has(#diary-keep-heading),#diary-status,#diary-share-status,#diary-complaint-note {display:none!important}
+  .diary-tool,.diary-tool .reader-panel,.diary-figures > div {color:black!important;background:white!important;border-color:#777!important}
+  .diary-tool .reader-panel {border:0;padding:0}
+  .diary-meter::before {background:#ddd!important}
+  .diary-meter > span {background:#333!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .diary-table tbody tr {break-inside:avoid}
+}

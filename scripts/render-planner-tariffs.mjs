@@ -1,6 +1,6 @@
 // Keep the no-script references identical to the signed order used by both calculators.
 import {readFile,writeFile} from 'node:fs/promises';
-import {periodLabel,tariffSource,supplyBands} from '../dist/trader-fuel.mjs';
+import {periodLabel,referencePhrase,tariffSource,supplyBands} from '../dist/trader-fuel.mjs';
 for (const file of ['service-window.html','market-power-options.html']) {
   const path=new URL('../dist/'+file,import.meta.url);
   const html=await readFile(path,'utf8');
@@ -17,7 +17,7 @@ for (const name of ['solutions-workbench.html','../dist/solutions.html','../dist
   const path = new URL(name,import.meta.url);
   const html = await readFile(path,'utf8');
   const updated = html.replace(/(<input id="lab-tariff" value=")[^"]*/,'$1'+startingPrice)
-    .replace(/(<span data-lab-reference>)[^<]*/, '$1'+periodLabel+' AEDC reference for the FCT and Nasarawa.')
-    .replace(/(<dd data-rate-source>)[^<]*/, '$1₦'+startingPrice+'/kWh · '+periodLabel+' AEDC benchmark for the FCT and Nasarawa.');
+    .replace(/(<span data-lab-reference>)[^<]*/, '$1'+referencePhrase())
+    .replace(/(<dd data-rate-source>)[^<]*/, '$1₦'+startingPrice+'/kWh · Matches the '+referencePhrase());
   if (updated!==html) await writeFile(path,updated);
 }

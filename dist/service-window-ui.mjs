@@ -1,5 +1,5 @@
 import {mountAppliances} from './window-appliance-inputs.mjs';
-import {referenceNote, setBandControls,petrolPlan} from './trader-fuel.mjs';
+import {setBandControls,petrolPlan} from './trader-fuel.mjs';
 import {mountPetrol} from './trader-fuel-ui.mjs';
 import {plannerLink} from './cost-per-sale-model.mjs';
 import {clock} from './market-model.mjs';
@@ -138,8 +138,8 @@ for (const [group, name] of Object.entries({all: 'Financing', ...options})) {
   }
   byId('window-settings').append(fieldset);
 }
-setBandControls(byId('window-band'),settingInputs.tariff,settingInputs.duration,invalidateComparison);
-byId('window-band-note').textContent = referenceNote();
+setBandControls({supplier:byId('window-supplier'), band:byId('window-band'), rate:settingInputs.tariff, hours:settingInputs.duration,
+  note:byId('window-band-note'), refresh:invalidateComparison});
 function configSummary(id, assumptions) {
   if (id === 'grid') return assumptions.duration + ' h of supply each day from ' + clock(assumptions.start) + ' at ₦' + num(assumptions.tariff) + '/kWh.';
   if (id === 'diesel') return num(assumptions.generator) + ' kW generator.';

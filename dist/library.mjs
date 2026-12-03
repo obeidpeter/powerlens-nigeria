@@ -49,7 +49,7 @@ const searchSpellings = new Map(Object.entries({
 }));
 const searchQuery = value => normalise(value).split(' ').map(word=>searchSpellings.get(word) ?? word).join(' ');
 
-const prepaidRoute = {url:'/receipt-check.html', label:'I bought prepaid units', detail:'Check an AEDC prepaid receipt for a meter in the FCT or Nasarawa.'};
+const prepaidRoute = {url:'/receipt-check.html', label:'I bought prepaid units', detail:'Check a prepaid receipt against your distribution company’s approved rate.'};
 const billedRoute = {url:'/learn.html?lesson=meter', label:'I received a bill', detail:'Check meter readings, charges and estimated bills.'};
 const regulatorRoute = {url:'/regulators.html', label:'Find my complaint route', detail:'Choose your state or the FCT to find the distributor and electricity regulator.'};
 const complaintRecord = {url:'/complaint-record.html',label:'Prepare my electricity complaint',detail:'Keep a record of your disputed bill, complaint reference and replies.'};

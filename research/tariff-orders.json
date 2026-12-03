@@ -1,0 +1,4371 @@
+{
+ "about": "End-user tariffs transcribed from the tariff orders of the Nigerian Electricity Regulatory Commission. atlas/tariffs.py turns this file into the tables on the distributor pages, dist/data/distributor-tariffs.csv and dist/data/tariffs.mjs. Edit this file, then run python3 atlas/build_profiles.py.",
+ "method": "Each order was downloaded from nerc.gov.ng and its tariff table transcribed from page images by two independent readings, which were then compared cell by cell. Class labels are normalised to an en dash. Prices, period headings and order numbers are as printed.",
+ "reviewed": "2026-12-03",
+ "index": "https://nerc.gov.ng/resources/",
+ "distributors": [
+  {
+   "key": "abuja",
+   "name": "Abuja",
+   "code": "AEDC",
+   "company": "Abuja Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/063",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/AEDC_MYTO_JULY_2026.pdf",
+     "sha256": "b09d4984815035ebee6691ec07ed280559b43cd577c4d2767972eaea4f2aa5d8",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under AEDC franchise areas – the Federal Capital Territory and Nasarawa State.",
+      "states": [
+       "fct",
+       "nasarawa"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under AEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2 Special",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "63.35",
+         "63.35",
+         "63.35"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "76.15",
+         "76.15",
+         "76.15"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "76.15",
+         "76.15",
+         "76.15"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "51.79",
+         "51.79",
+         "51.79"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "63.44",
+         "63.44",
+         "63.44"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "63.44",
+         "63.44",
+         "63.44"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "33.95",
+         "33.95",
+         "33.95"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "55.82",
+         "55.82",
+         "55.82"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "55.82",
+         "55.82",
+         "55.82"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "33.95",
+         "33.95",
+         "33.95"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "55.82",
+         "55.82",
+         "55.82"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "55.82",
+         "55.82",
+         "55.82"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/122",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/AEDC_HOLDCO_YSS_December_2026_122.pdf",
+     "sha256": "fe54e609a2e23032859f7b870ba19b10381ac65e3e913ee3bb7fa1dba6b891dc",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under AEDC franchise areas – the Federal Capital Territory and Nasarawa State.",
+      "states": [
+       "fct",
+       "nasarawa"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under AEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Dec 2026",
+        "printed": "Jul 2024 – Dec 2026",
+        "from": "2024-07",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2 Special",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "63.35",
+         "63.35",
+         "63.35"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "76.15",
+         "76.15",
+         "76.15"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "76.15",
+         "76.15",
+         "76.15"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "51.79",
+         "51.79",
+         "51.79"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "63.44",
+         "63.44",
+         "63.44"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "63.44",
+         "63.44",
+         "63.44"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "33.95",
+         "33.95",
+         "33.95"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "55.82",
+         "55.82",
+         "55.82"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "55.82",
+         "55.82",
+         "55.82"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "33.95",
+         "33.95",
+         "32.88"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "55.82",
+         "55.82",
+         "48.37"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "55.82",
+         "55.82",
+         "48.37"
+        ]
+       ]
+      ]
+     },
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "8",
+       "text": "AEDC shall be held accountable for service deliveries in the YTTS under AEDC, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs in proportion to the service level enjoyed by customer clusters, as measured by the average hours of supply per day over one month. Details of the service level commitments made by AEDC to customers in various tariff Bands for December 2026 are shown in Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "AEDC is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where AEDC fails to deliver on the committed level of service on a Band A feeder for consecutive two days, AEDC shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where AEDC fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "AEDC shall make appropriate compensation to the affected customers in Band A feeders listed in Appendix 2 for failure to deliver up to 20 hours of average supply but more than 18 hours of average supply in line with the provisions of the Order on Migration, while the feeders shall remain as Band A."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "benin",
+   "name": "Benin",
+   "code": "BEDC",
+   "company": "Benin Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/064",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/BEDC_MYTO_JULY_2026.pdf",
+     "sha256": "84c1cece0d64c20f53b0048fdf03a0f2daf5daabd35177074c04655736875a2f",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under the BEDC franchise areas – Edo and Delta states.",
+      "states": [
+       "edo",
+       "delta"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under BEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – July 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "68.56",
+         "68.56",
+         "68.56"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "63.88",
+         "63.88",
+         "63.88"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "63.88",
+         "63.88",
+         "63.88"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "56.91",
+         "56.91",
+         "56.91"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "54.98",
+         "54.98",
+         "54.98"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "54.98",
+         "54.98",
+         "54.98"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "41.20",
+         "41.20",
+         "41.20"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "46.64",
+         "46.64",
+         "46.64"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "46.64",
+         "46.64",
+         "46.64"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "41.21",
+         "41.21",
+         "41.21"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "46.64",
+         "46.64",
+         "46.64"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "46.64",
+         "46.64",
+         "46.64"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/122",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/BEDC_HOLDCO_YSS_December_2026_123.pdf",
+     "sha256": "f3fe9889a5752218067dcf8dd6fb9b98a4dadcb492dcb2deeb1d61f207a69c17",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under the BEDC franchise areas – Edo and Delta states.",
+      "states": [
+       "edo",
+       "delta"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under BEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Dec 2026",
+        "printed": "Jul 2024 – Dec 2026",
+        "from": "2024-07",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "68.56",
+         "68.56",
+         "68.56"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "63.88",
+         "63.88",
+         "63.88"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "63.88",
+         "63.88",
+         "63.88"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "56.91",
+         "56.91",
+         "56.91"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "54.98",
+         "54.98",
+         "54.98"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "54.98",
+         "54.98",
+         "54.98"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "41.20",
+         "41.20",
+         "41.20"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "46.64",
+         "46.64",
+         "46.64"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "46.64",
+         "46.64",
+         "46.64"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "41.21",
+         "41.21",
+         "41.21"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "46.64",
+         "46.64",
+         "46.64"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "46.64",
+         "46.64",
+         "46.64"
+        ]
+       ]
+      ]
+     },
+     "numberNote": "The order prints the number of the Abuja order. NERC’s file name gives 123.",
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "7–8",
+       "text": "BEDC shall be held accountable for service deliveries in the YTTS under BEDC, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs in proportion to the service level enjoyed by customer clusters, as measured by the average hours of supply per day over one month. Details of the service level commitments made by BEDC to customers in various tariff Bands for December 2026 are shown in Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "BEDC is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where BEDC fails to deliver on the committed level of service on a Band A feeder for consecutive two days, BEDC shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where BEDC fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "8–9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "BEDC shall make appropriate compensation to the affected customers in Band A feeders listed in Appendix 2 for failure to deliver up to 20 hours of average supply but more than 18 hours of average supply in line with the provisions of the Order on Migration, while the feeders shall remain as Band A."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "eko",
+   "name": "Eko",
+   "code": "EKEDP",
+   "company": "Eko Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/066",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/EKEDP_MYTO_JULY_2026.pdf",
+     "sha256": "2045f516d060a2e26d5fe2793a87a7c796371cdb6e1e401433043e635faa066a",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 6,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under the EKEDP franchise areas – Ogun state.",
+      "states": [
+       "ogun"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for EKEDP",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "61.00",
+         "61.00",
+         "61.00"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "64.07",
+         "64.07",
+         "64.07"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "64.07",
+         "64.07",
+         "64.07"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "48.53",
+         "48.53",
+         "48.53"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "52.05",
+         "52.05",
+         "52.05"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "52.05",
+         "52.05",
+         "52.05"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "32.48",
+         "32.48",
+         "32.48"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "43.27",
+         "43.27",
+         "43.27"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "43.27",
+         "43.27",
+         "43.27"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "32.44",
+         "32.44",
+         "32.44"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "43.27",
+         "43.27",
+         "43.27"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "43.27",
+         "43.27",
+         "43.27"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/125",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/EKEDP_HOLDCO_YSS_December_2026_125.pdf",
+     "sha256": "335a315ac9575244204044824c1a92d20cf21394e7c04869253f8ad2af16a0e1",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under the EKEDP franchise areas – Ogun state.",
+      "states": [
+       "ogun"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for EKEDP",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Dec 2026",
+        "printed": "Jul 2024 – Dec 2026",
+        "from": "2024-07",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "61.00",
+         "61.00",
+         "61.00"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "64.07",
+         "64.07",
+         "64.07"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "64.07",
+         "64.07",
+         "64.07"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "48.53",
+         "48.53",
+         "48.53"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "52.05",
+         "52.05",
+         "52.05"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "52.05",
+         "52.05",
+         "52.05"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "32.48",
+         "32.48",
+         "32.48"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "43.27",
+         "43.27",
+         "43.27"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "43.27",
+         "43.27",
+         "43.27"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "32.44",
+         "32.44",
+         "32.44"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "43.27",
+         "43.27",
+         "43.27"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "43.27",
+         "43.27",
+         "43.27"
+        ]
+       ]
+      ]
+     },
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "7–8",
+       "text": "EKEDP shall be held accountable for service delivery in accordance with the commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs with the service level enjoyed by customer clusters, as measured by the average number of hours of supply per day over one month. Details of the service level commitments made by EKEDP to customers in various tariff Bands for December 2026 are shown in Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "EKEDP is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where EKEDP fails to deliver on the committed level of service on a Band A feeder for consecutive two days, EKEDP shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where EKEDP fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "8–9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "EKEDP has delivered up to 20 hours of average supply from 8 – 21 November 2026 on the feeders in Appendix 4. Therefore, the EKEDP application to upgrade the feeders to Band A, effective 1st December 2026, is hereby approved."
+        ],
+        [
+         "b",
+         "EKEDP has delivered up to 20 hours of average supply from 8 – 21 November 2026 on the feeders in Appendix 3. Therefore, the PHED application to upgrade the feeders to Band A, effective 1st December 2026, is hereby approved."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 11
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "enugu",
+   "name": "Enugu",
+   "code": "EEDC",
+   "company": "Enugu Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/065",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/EEDC_MYTO_JULY_2026.pdf",
+     "sha256": "8f3133a73d2cf64eb14a9ec3b57227697eee7a45979398457f6cf3914f7ca66c",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under the EEDC franchise areas – Abia, Anambra and Ebonyi states.",
+      "states": [
+       "abia",
+       "anambra",
+       "ebonyi"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under EEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "66.47",
+         "66.47",
+         "66.47"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "62.84",
+         "62.84",
+         "62.84"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "62.84",
+         "62.84",
+         "62.84"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "53.78",
+         "53.78",
+         "53.78"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "50.21",
+         "50.21",
+         "50.21"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "50.21",
+         "50.21",
+         "50.21"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "36.49",
+         "36.49",
+         "36.49"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "47.82",
+         "47.82",
+         "47.82"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "47.60",
+         "47.60",
+         "47.60"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "36.20",
+         "36.20",
+         "36.20"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "47.60",
+         "47.60",
+         "47.60"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "47.54",
+         "47.54",
+         "47.54"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/124",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/EEDC_HOLDCO_YSS_December_2026_124.pdf",
+     "sha256": "6e66d4ccd879c466d65965926638a056a96bc59a609836522c1bdd63daf7d3f1",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under the EEDC franchise areas – Abia, Anambra and Ebonyi states.",
+      "states": [
+       "abia",
+       "anambra",
+       "ebonyi"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under EEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Dec 2026",
+        "printed": "Jul 2024 – Dec 2026",
+        "from": "2024-07",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "66.47",
+         "66.47",
+         "66.47"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "62.84",
+         "62.84",
+         "62.84"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "62.84",
+         "62.84",
+         "62.84"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "53.78",
+         "53.78",
+         "53.78"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "50.21",
+         "50.21",
+         "50.21"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "50.21",
+         "50.21",
+         "50.21"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "36.49",
+         "36.49",
+         "36.49"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "47.82",
+         "47.82",
+         "47.82"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "47.60",
+         "47.60",
+         "47.60"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "36.20",
+         "36.20",
+         "36.20"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "47.60",
+         "47.60",
+         "47.60"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "47.54",
+         "47.54",
+         "47.54"
+        ]
+       ]
+      ]
+     },
+     "fileNote": "Pages 10 to 19 of the file NERC published for this order are the appendices of the Benin order. The file holds no Enugu feeder list.",
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "8",
+       "text": "EEDC shall be held accountable for service deliveries in the YTTS under EEDC, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs in proportion to the service level enjoyed by customer clusters, as measured by the average hours of supply per day over one month. Details of the service level commitments made by EEDC to customers in various tariff Bands for December 2026 are shown in Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "EEDC is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where EEDC fails to deliver on the committed level of service on a Band A feeder for consecutive two days, EEDC shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where EEDC fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "EEDC shall downgrade the Band A feeders listed in Appendix 2 to the commensurate level of supply and make appropriate compensation to the affected customers in line with the provisions of the Order on Migration."
+        ],
+        [
+         "b",
+         "EEDC shall make appropriate compensation to the affected customers in Band A feeders listed in Appendix 3 for failure to deliver up to 20 hours of average supply but more than 18 hours of average supply in line with the provisions of the Order on Migration, while the feeders shall remain as Band A."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "ibadan",
+   "name": "Ibadan",
+   "code": "IBEDC",
+   "company": "Ibadan Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/067",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/IBEDC_MYTO_JULY_2026.pdf",
+     "sha256": "b02b084a22f27ad8e68a973dbc2e88c704fdc1fb3a4b0a0175c1bf1fcf17358c",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under IBEDC franchise areas – Kwara, Ogun, Osun, and Oyo states.",
+      "states": [
+       "kwara",
+       "ogun",
+       "osun",
+       "oyo"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under IBEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "67.25",
+         "67.25",
+         "67.25"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "68.80",
+         "68.80",
+         "68.80"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "70.41",
+         "70.41",
+         "70.41"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "56.40",
+         "56.40",
+         "56.40"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "55.02",
+         "55.02",
+         "55.02"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "53.82",
+         "53.82",
+         "53.82"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "32.44",
+         "32.44",
+         "32.44"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "50.11",
+         "50.11",
+         "50.11"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "50.13",
+         "50.13",
+         "50.13"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "32.26",
+         "32.26",
+         "32.26"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "50.11",
+         "50.11",
+         "50.11"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "50.13",
+         "50.13",
+         "50.13"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/126",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/IBEDC_HOLDCO_YSS_December_2026_126-1.pdf",
+     "sha256": "a784853643df0d6be9b7c2264afe8ea06f451722c10ff7d98cab0e4a07793388",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under IBEDC franchise areas – Kwara, Ogun, Osun, and Oyo states.",
+      "states": [
+       "kwara",
+       "ogun",
+       "osun",
+       "oyo"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under IBEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Aug 2024 – Dec 2026",
+        "printed": "Aug 2024 – Dec 2026",
+        "from": "2024-08",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "67.25",
+         "67.25",
+         "67.25"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "68.80",
+         "68.80",
+         "68.80"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "70.41",
+         "70.41",
+         "70.41"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "56.40",
+         "56.40",
+         "56.40"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "55.02",
+         "55.02",
+         "55.02"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "53.82",
+         "53.82",
+         "53.82"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "32.44",
+         "32.44",
+         "32.44"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "50.11",
+         "50.11",
+         "50.11"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "50.13",
+         "50.13",
+         "50.13"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "32.26",
+         "32.26",
+         "32.26"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "50.11",
+         "50.11",
+         "50.11"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "50.13",
+         "50.13",
+         "50.13"
+        ]
+       ]
+      ]
+     },
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "8",
+       "text": "IBEDC shall be held accountable for service deliveries in the YTTS under IBEDC, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs with the service level enjoyed by customer clusters, as measured by the average number of hours of supply per day over one month. Details of the service level commitments made by IBEDC to customers in various tariff Bands for December 2026 are shown in Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "IBEDC is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where IBEDC fails to deliver on the committed level of service on a Band A feeder for consecutive two days, IBEDC shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where IBEDC fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "IBEDC shall make appropriate compensation to the affected customers in Band A feeders listed in Appendix 2 for failure to deliver up to 20 hours of average supply but more than 18 hours of average supply in line with the provisions of the Order on Migration, while the feeders shall remain as Band A."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 12
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "ikeja",
+   "name": "Ikeja",
+   "code": "IE",
+   "company": "Ikeja Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/068",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/IE_MYTO_JULY_2026.pdf",
+     "sha256": "8ec67e29d21b95bb74231c70fc69cd1aabbfc50051837302cd0a2dbddaab7861",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 6,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under the IE franchise areas in Ogun State.",
+      "states": [
+       "ogun"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under IE",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2 Special",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "62.48",
+         "62.48",
+         "62.48"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "63.17",
+         "63.17",
+         "63.17"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "69.75",
+         "69.75",
+         "69.75"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "45.80",
+         "45.80",
+         "45.80"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "50.03",
+         "50.03",
+         "50.03"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "53.41",
+         "53.41",
+         "53.41"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "31.24",
+         "31.24",
+         "31.24"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "45.29",
+         "45.29",
+         "45.29"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "45.29",
+         "45.29",
+         "45.29"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "31.24",
+         "31.24",
+         "31.24"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "45.29",
+         "45.29",
+         "45.29"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "45.29",
+         "45.29",
+         "45.29"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/127",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/IE_HOLDCO_YSS_December_2026_127.pdf",
+     "sha256": "40cf75c75b6dd79976b08b8ba03c3ce0cbfaf40997c4e107c331f194b725388e",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 6,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under the IE franchise areas in Ogun State.",
+      "states": [
+       "ogun"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under IE",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jul 2024",
+        "printed": "May – Jul 2024",
+        "from": "2024-05",
+        "until": "2024-07"
+       },
+       {
+        "label": "Aug 2024 – Dec 2026",
+        "printed": "Aug 2024 – Dec 2026",
+        "from": "2024-08",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2 Special",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "62.48",
+         "62.48",
+         "62.48"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "63.17",
+         "63.17",
+         "63.17"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "69.75",
+         "69.75",
+         "69.75"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "45.80",
+         "45.80",
+         "45.80"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "50.03",
+         "50.03",
+         "50.03"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "53.41",
+         "53.41",
+         "53.41"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "31.24",
+         "31.24",
+         "31.24"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "45.29",
+         "45.29",
+         "45.29"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "45.29",
+         "45.29",
+         "45.29"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "31.24",
+         "31.24",
+         "31.24"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "45.29",
+         "45.29",
+         "45.29"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "45.29",
+         "45.29",
+         "45.29"
+        ]
+       ]
+      ]
+     },
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "7–8",
+       "text": "IE shall be held accountable for service deliveries in the YTTS under IE, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs in proportion to the service level enjoyed by customer clusters, as measured by the average hours of supply per day over one month. Details of the service level commitments made by IE to customers in various tariff Bands for December 2026 are shown in Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "IE is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where IE fails to deliver on the committed level of service on a Band A feeder for two consecutive days, IE shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where IE fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "8–9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "IE shall make appropriate compensation to the affected customers in Band A feeders listed in Appendix 3 for failure to deliver up to 20 hours of average supply but more than 18 hours of average supply in line with the provisions of the Order on Migration, while the feeders shall remain as Band A."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 11
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "jos",
+   "name": "Jos",
+   "code": "JED",
+   "company": "Jos Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/069",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/JED_MYTO_JULY_2026.pdf",
+     "sha256": "d0d3f29b6a23018f69094fc051d23b409ee1cfa71b35280a451806fae37c81b6",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under JED franchise areas – Bauchi, Benue, Gombe, and Plateau states.",
+      "states": [
+       "bauchi",
+       "benue",
+       "gombe",
+       "plateau"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under JED",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "63.26",
+         "63.26",
+         "63.26"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "68.02",
+         "68.02",
+         "68.02"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "71.97",
+         "71.97",
+         "71.97"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "52.83",
+         "52.83",
+         "52.83"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "58.01",
+         "58.01",
+         "58.01"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "59.45",
+         "59.45",
+         "59.45"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "40.12",
+         "40.12",
+         "40.12"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "54.24",
+         "54.24",
+         "54.24"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "54.24",
+         "54.24",
+         "54.24"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "39.90",
+         "39.90",
+         "39.90"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "52.95",
+         "52.95",
+         "52.95"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "54.24",
+         "54.24",
+         "54.24"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/128",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/JED_HOLDCO_YSS_December_2026_128.pdf",
+     "sha256": "d931f3fa74416af12d7339b4e33f4c6c6e6a13f239488bcc64e510a1c3814ebf",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 6,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under JED franchise areas – Bauchi, Benue, Gombe, and Plateau states.",
+      "states": [
+       "bauchi",
+       "benue",
+       "gombe",
+       "plateau"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under JED",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Dec 2026",
+        "printed": "Jul 2024 – Dec 2026",
+        "from": "2024-07",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "63.26",
+         "63.26",
+         "63.26"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "68.02",
+         "68.02",
+         "68.02"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "71.97",
+         "71.97",
+         "71.97"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "52.83",
+         "52.83",
+         "52.83"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "58.01",
+         "58.01",
+         "58.01"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "59.45",
+         "59.45",
+         "59.45"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "40.12",
+         "40.12",
+         "40.12"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "54.24",
+         "54.24",
+         "54.24"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "54.24",
+         "54.24",
+         "54.24"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "39.90",
+         "39.90",
+         "39.90"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "52.95",
+         "52.95",
+         "52.95"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "54.24",
+         "54.24",
+         "54.24"
+        ]
+       ]
+      ]
+     },
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "7",
+       "text": "JED shall be held accountable for service deliveries in the YTTS under JED, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs with the service level enjoyed by customer clusters, as measured by the average number of hours of supply per day over one month. Details of the service level commitments made by JED to customers in various tariff Bands for December 2026 are shown in Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "JED is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where JED fails to deliver on the committed level of service on a Band A feeder for consecutive two days, JED shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where JED fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "8–9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "JED shall downgrade the Band A feeders listed in Appendix 2 to the commensurate level of supply and make appropriate compensation to the affected customers in line with the provisions of the Order on Migration"
+        ],
+        [
+         "b",
+         "JED shall make appropriate compensation to the affected customers in Band A feeders listed in Appendix 2 for failure to deliver up to 20 hours of average supply but more than 18 hours of average supply in line with the provisions of the Order on Migration, while the feeders shall remain as Band A."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 11
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "kaduna",
+   "name": "Kaduna",
+   "code": "KAEDC",
+   "company": "Kaduna Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/070",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/KAEDC_MYTO_JULY_2026.pdf",
+     "sha256": "094cd15f52348ac1b56de23074ff81212e9fe0a4325bfa4fbe22fe1aba44ff88",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under KAEDC franchise areas – Kaduna, Kebbi, Sokoto, and Zamfara states.",
+      "states": [
+       "kaduna",
+       "kebbi",
+       "sokoto",
+       "zamfara"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under KAEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "62.63",
+         "62.63",
+         "62.63"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "66.34",
+         "66.34",
+         "66.34"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "68.78",
+         "68.78",
+         "68.78"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "51.12",
+         "51.12",
+         "51.12"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "52.88",
+         "52.88",
+         "52.88"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "55.52",
+         "55.52",
+         "55.52"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "35.41",
+         "35.41",
+         "35.41"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "46.40",
+         "46.40",
+         "46.40"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "46.40",
+         "46.40",
+         "46.40"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "35.41",
+         "35.41",
+         "35.41"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "46.40",
+         "46.40",
+         "46.40"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "46.40",
+         "46.40",
+         "46.40"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/129",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/KAEDC_HOLDCO_YSS_December_2026_129.pdf",
+     "sha256": "4c8ab47b81777200034d92274e669ef9ed80bcde7ec2b20e8eb92e92fe912aaf",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 6,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under KAEDC franchise areas – Kaduna, Kebbi, Sokoto, and Zamfara states.",
+      "states": [
+       "kaduna",
+       "kebbi",
+       "sokoto",
+       "zamfara"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under KAEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Dec 2026",
+        "printed": "Jul 2024 – Dec 2026",
+        "from": "2024-07",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "62.63",
+         "62.63",
+         "62.63"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "66.34",
+         "66.34",
+         "66.34"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "68.78",
+         "68.78",
+         "68.78"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "51.12",
+         "51.12",
+         "51.12"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "52.88",
+         "52.88",
+         "52.88"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "55.52",
+         "55.52",
+         "55.52"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "35.41",
+         "35.41",
+         "35.41"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "46.40",
+         "46.40",
+         "46.40"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "46.40",
+         "46.40",
+         "46.40"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "35.41",
+         "35.41",
+         "35.41"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "46.40",
+         "46.40",
+         "46.40"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "46.40",
+         "46.40",
+         "46.40"
+        ]
+       ]
+      ]
+     },
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "7",
+       "text": "KAEDC shall be held accountable for service deliveries in the YTTS under KAEDC, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs with the service level enjoyed by customer clusters, as measured by the average number of hours of supply per day over one month. Details of the service level commitments made by KAEDC to customers in various tariff Bands for December 2026 are shown in Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "KAEDC is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where KAEDC fails to deliver on the committed level of service on a Band A feeder for consecutive two days, KAEDC shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where KAEDC fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 9,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 10
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "kano",
+   "name": "Kano",
+   "code": "KEDCO",
+   "company": "Kano Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/071",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/KEDCO_MYTO_JULY_2026.pdf",
+     "sha256": "169ea97e2254d2675a9813099380a45d986cace00a29c8166ac86e3ed5ac2801",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under KEDCO franchise areas – Jigawa, Kano, and Katsina states.",
+      "states": [
+       "jigawa",
+       "kano",
+       "katsina"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under KEDCO",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "65.29",
+         "65.29",
+         "65.29"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "68.13",
+         "68.13",
+         "68.13"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "71.11",
+         "71.11",
+         "71.11"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "47.57",
+         "47.57",
+         "47.57"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "49.51",
+         "49.51",
+         "49.51"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "54.01",
+         "54.01",
+         "54.01"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "32.02",
+         "32.02",
+         "32.02"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "47.58",
+         "47.58",
+         "47.58"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "47.58",
+         "47.58",
+         "47.58"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "31.88",
+         "31.88",
+         "31.88"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "47.58",
+         "47.58",
+         "47.58"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "47.58",
+         "47.58",
+         "47.58"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/130",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/KEDCO_HOLDCO_YSS_December_2026_130.pdf",
+     "sha256": "8213d273062f1bad4cc20bcc5e9e54697c607962068ad741f61740f7be28d6bd",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under KEDCO franchise areas – Jigawa, Kano, and Katsina states.",
+      "states": [
+       "jigawa",
+       "kano",
+       "katsina"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under KEDCO",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Aug 2024 – Dec 2026",
+        "printed": "Aug 2024 – Dec 2026",
+        "from": "2024-08",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "65.29",
+         "65.29",
+         "65.29"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "68.13",
+         "68.13",
+         "68.13"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "71.11",
+         "71.11",
+         "71.11"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "47.57",
+         "47.57",
+         "47.57"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "49.51",
+         "49.51",
+         "49.51"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "54.01",
+         "54.01",
+         "54.01"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "32.02",
+         "32.02",
+         "32.02"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "47.58",
+         "47.58",
+         "47.58"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "47.58",
+         "47.58",
+         "47.58"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "31.88",
+         "31.88",
+         "31.88"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "47.58",
+         "47.58",
+         "47.58"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "47.58",
+         "47.58",
+         "47.58"
+        ]
+       ]
+      ]
+     },
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "8",
+       "text": "KEDCO shall be held accountable for service deliveries in the YTTS under KEDCO, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs with the service level enjoyed by customer clusters, as measured by the average number of hours of supply per day over one month. Details of the service level commitments made by KEDCO to customers in various tariff Bands for Sep 2026 are shown in Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "KEDCO is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where KEDCO fails to deliver on the committed level of service on a Band A feeder for consecutive two days, KEDCO shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where KEDCO fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "KEDCO shall make appropriate compensation to the affected customers in Band A feeders listed in Appendix 2 for failure to deliver up to 20 hours of average supply but more than 18 hours of average supply in line with the provisions of the Order on Migration, while the feeders shall remain as Band A."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 11
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "port-harcourt",
+   "name": "Port Harcourt",
+   "code": "PHED",
+   "company": "Port Harcourt Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/072",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/PHED_MYTO_JULY_2026.pdf",
+     "sha256": "d62f5f8b1c3d85684b7a32c5963fcff49d7284e2c69f61593ebd11e9ce06bb18",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under PHED franchise areas – Akwa Ibom, Bayelsa, Cross Rivers, and Rivers states.",
+      "states": [
+       "akwa-ibom",
+       "bayelsa",
+       "cross-river",
+       "rivers"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under PHED",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "68.96",
+         "68.96",
+         "68.96"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "67.18",
+         "67.18",
+         "67.18"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "67.12",
+         "67.12",
+         "67.12"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "56.38",
+         "56.38",
+         "56.38"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "54.64",
+         "54.64",
+         "54.64"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "54.64",
+         "54.64",
+         "54.64"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "39.67",
+         "39.67",
+         "39.67"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "55.43",
+         "55.43",
+         "55.43"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "55.43",
+         "55.43",
+         "55.43"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "39.44",
+         "39.44",
+         "39.44"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "55.43",
+         "55.43",
+         "55.43"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "55.43",
+         "55.43",
+         "55.43"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/131",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/PHED_HOLDCO_YSS_December_2026_131.pdf",
+     "sha256": "8e8b02cab2d2503cda09c09e4a6cdc9757b3d95b58b30d7204072ecfcfeea5ef",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 7,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under PHED franchise areas – Akwa Ibom, Bayelsa, Cross Rivers, and Rivers states.",
+      "states": [
+       "akwa-ibom",
+       "bayelsa",
+       "cross-river",
+       "rivers"
+      ]
+     },
+     "table": {
+      "title": "Table – 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under PHED",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Dec 2026",
+        "printed": "Jul 2024 – Dec 2026",
+        "from": "2024-07",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "68.96",
+         "68.96",
+         "68.96"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "67.18",
+         "67.18",
+         "67.18"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "67.12",
+         "67.12",
+         "67.12"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "56.38",
+         "56.38",
+         "56.38"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "54.64",
+         "54.64",
+         "54.64"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "54.64",
+         "54.64",
+         "54.64"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "39.67",
+         "39.67",
+         "39.67"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "55.43",
+         "55.43",
+         "55.43"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "55.43",
+         "55.43",
+         "55.43"
+        ]
+       ],
+       [
+        "E – Non-MD",
+        [
+         "39.44",
+         "39.44",
+         "39.44"
+        ]
+       ],
+       [
+        "E – MD1",
+        [
+         "55.43",
+         "55.43",
+         "55.43"
+        ]
+       ],
+       [
+        "E – MD2",
+        [
+         "55.43",
+         "55.43",
+         "55.43"
+        ]
+       ]
+      ]
+     },
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "7–8",
+       "text": "PHED shall be held accountable for service deliveries in the YTTS under PHED, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs in proportion to the service level enjoyed by customer clusters, as measured by the average hours of supply per day over one month. Details of the service level commitments made by PHED to customers in various tariff Bands for December 2026 are shown in the Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "PHED is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where PHED fails to deliver on the committed level of service on a Band A feeder for consecutive two days, PHED shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where PHED fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "PHED shall make appropriate compensation to the affected customers in Band A feeders listed in Appendix 2 for failure to deliver up to 20 hours of average supply but more than 18 hours of average supply in line with the provisions of the Order on Migration, while the feeders shall remain as Band A."
+        ],
+        [
+         "b",
+         "PHED has delivered up to 20 hours of average supply from 8 – 21 November 2026 on the feeders in Appendix 3. Therefore, the PHED application to upgrade the feeders to Band A, effective 1st December 2026, is hereby approved."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 11
+      }
+     }
+    }
+   ]
+  },
+  {
+   "key": "yola",
+   "name": "Yola",
+   "code": "YEDC",
+   "company": "Yola Electricity Distribution Plc",
+   "orders": [
+    {
+     "month": "2026-07",
+     "number": "ORDER/NERC/2026/073",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/07/YEDC_MYTO_JULY_2026.pdf",
+     "sha256": "9f9ee16cb4df26b370b9727c3f463990bac73c625f3174461b1a75c57326345d",
+     "effective": "2026-07-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 6,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under YEDC franchise areas – Adamawa, Borno, Taraba, and Yobe states.",
+      "states": [
+       "adamawa",
+       "borno",
+       "taraba",
+       "yobe"
+      ]
+     },
+     "table": {
+      "title": "Table 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under YEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Jul 2026",
+        "printed": "Jul 2024 – Jul 2026",
+        "from": "2024-07",
+        "until": "2026-07"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "63.33",
+         "63.33",
+         "63.33"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "66.55",
+         "66.55",
+         "66.55"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "68.89",
+         "68.89",
+         "68.89"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "52.51",
+         "52.51",
+         "52.51"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "56.32",
+         "56.32",
+         "56.32"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "57.45",
+         "57.45",
+         "57.45"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "50.01",
+         "50.01",
+         "50.01"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "54.93",
+         "54.93",
+         "54.93"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "54.93",
+         "54.93",
+         "54.93"
+        ]
+       ]
+      ]
+     }
+    },
+    {
+     "month": "2026-12",
+     "number": "ORDER/NERC/2026/132",
+     "url": "https://nerc.gov.ng/wp-content/uploads/2026/12/YEDC_HOLDCO_YSS_December_2026_132.pdf",
+     "sha256": "acc361450ed27d4d0c119355790d95222af063fa2310c8758aa838f20ff97e05",
+     "effective": "2026-12-01",
+     "scope": {
+      "paragraph": 15,
+      "page": 6,
+      "text": "Accordingly, the Commission is mandated to issue the end-user tariff for customers in the YTSS under YEDC franchise areas – Adamawa, Borno, Taraba, and Yobe states.",
+      "states": [
+       "adamawa",
+       "borno",
+       "taraba",
+       "yobe"
+      ]
+     },
+     "table": {
+      "title": "Table 3: Approved Allowed Tariffs (₦/kWh) for the YTTS under YEDC",
+      "page": 7,
+      "columns": [
+       {
+        "label": "Apr 2024",
+        "printed": "Apr 2024",
+        "from": "2024-04",
+        "until": "2024-04"
+       },
+       {
+        "label": "May – Jun 2024",
+        "printed": "May – Jun 2024",
+        "from": "2024-05",
+        "until": "2024-06"
+       },
+       {
+        "label": "Jul 2024 – Dec 2026",
+        "printed": "Jul 2024 – Dec 2026",
+        "from": "2024-07",
+        "until": "2026-12"
+       }
+      ],
+      "rows": [
+       [
+        "Lifeline",
+        [
+         "4.00",
+         "4.00",
+         "4.00"
+        ]
+       ],
+       [
+        "A – Non-MD",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD1",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "A – MD2",
+        [
+         "225.00",
+         "206.80",
+         "209.50"
+        ]
+       ],
+       [
+        "B – Non-MD",
+        [
+         "63.33",
+         "63.33",
+         "63.33"
+        ]
+       ],
+       [
+        "B – MD1",
+        [
+         "66.55",
+         "66.55",
+         "66.55"
+        ]
+       ],
+       [
+        "B – MD2",
+        [
+         "68.89",
+         "68.89",
+         "68.89"
+        ]
+       ],
+       [
+        "C – Non-MD",
+        [
+         "52.51",
+         "52.51",
+         "52.51"
+        ]
+       ],
+       [
+        "C – MD1",
+        [
+         "56.32",
+         "56.32",
+         "56.32"
+        ]
+       ],
+       [
+        "C – MD2",
+        [
+         "57.45",
+         "57.45",
+         "57.45"
+        ]
+       ],
+       [
+        "D – Non-MD",
+        [
+         "50.01",
+         "50.01",
+         "50.01"
+        ]
+       ],
+       [
+        "D – MD1",
+        [
+         "54.93",
+         "54.93",
+         "54.93"
+        ]
+       ],
+       [
+        "D – MD2",
+        [
+         "54.93",
+         "54.93",
+         "54.93"
+        ]
+       ]
+      ]
+     },
+     "service": {
+      "measure": {
+       "paragraph": "18",
+       "page": "7–8",
+       "text": "YEDC shall be held accountable for service deliveries in the YTTS under YEDC, as per commitments made under its Service-Based Tariff proposals. These SBT proposals aim to align end-user tariffs with the service level enjoyed by customer clusters, as measured by the average number of hours of supply per day over one month. Details of the service level commitments made by YEDC to customers in various tariff Bands for December 2026 are shown in the Appendices."
+      },
+      "publish": {
+       "paragraph": "19(c)",
+       "page": "8",
+       "text": "YEDC is obligated to publish daily on its website a rolling 7–day average daily hours of supply on each Band A feeder no later than 10:00 am of the next day."
+      },
+      "explain": {
+       "paragraph": "19(d)",
+       "page": "8",
+       "text": "Where YEDC fails to deliver on the committed level of service on a Band A feeder for consecutive two days, YEDC shall, on the next day by 10.00 am, publish on its website an explanation of the reasons for the failure and update the affected customers on the timeline for restoration of service to the committed service level."
+      },
+      "downgrade": {
+       "paragraph": "19(e)",
+       "page": "8",
+       "text": "Where YEDC fails to meet the committed service level to a Band A feeder for seven (7) consecutive days, the feeder shall be automatically downgraded to the recorded level of supply pursuant to the provisions of Section 6 of Order No. NERC/2023/003 – “Order on Migration of Customers and Compensation for Service Failure under Service-Based Tariff Framework”."
+      },
+      "directions": {
+       "paragraph": "20",
+       "page": "9",
+       "text": "Pursuant to the provisions of the Order on Migration of Customers and Compensation for Service Failure under the Service-Based Tariff Framework and the Revised Directive to Electricity Distribution Companies on Band A Feeder Performance Monitoring, Upgrade and Downgrade, the Commission, based on the feeder performance report for 1st – 21st of November 2026, hereby orders as follows:",
+       "items": [
+        [
+         "a",
+         "YEDC shall make appropriate compensation to the affected customers in Band A feeders listed in Appendix 2 for failure to deliver up to 20 hours of average supply but more than 18 hours of average supply in line with the provisions of the Order on Migration, while the feeders shall remain as Band A."
+        ]
+       ]
+      },
+      "bandHours": {
+       "appendix": "Appendix 1, customer classifications",
+       "page": 10,
+       "hours": {
+        "A": 20,
+        "B": 16,
+        "C": 12,
+        "D": 8,
+        "E": 4
+       }
+      },
+      "feeders": {
+       "appendix": "Service level commitments for December 2026",
+       "page": 11
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

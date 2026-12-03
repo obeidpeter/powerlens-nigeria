@@ -19,6 +19,7 @@ for (const command of [
   ['scripts/build-history.py', '--zungeru-only'],
   ['scripts/recording_page.py'],
   ['scripts/publish-editorial-pages.py'],
+  ['scripts/reader_feeds.py'],
   ['scripts/build-reader-edition.py'],
   ['scripts/feature-share-cards.py'],
   ['scripts/search_page_text.py'],
@@ -34,7 +35,7 @@ const output = path.join(dist, 'server');
 const types = {
   '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8',
   '.mjs':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8',
-  '.json':'application/json', '.geojson':'application/geo+json', '.csv':'text/csv; charset=utf-8',
+  '.json':'application/json', '.webmanifest':'application/manifest+json', '.geojson':'application/geo+json', '.csv':'text/csv; charset=utf-8',
   '.txt':'text/plain; charset=utf-8', '.md':'text/markdown; charset=utf-8', '.xml':'application/xml',
   '.svg':'image/svg+xml', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png',
   '.webp':'image/webp', '.ico':'image/x-icon', '.woff2':'font/woff2', '.woff':'font/woff',

@@ -72,7 +72,8 @@ export default {
       "licensees": [
         "NewEra Electricity Distribution Company Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2025-12-24"
     },
     "adamawa": {
       "name": "Adamawa",
@@ -88,7 +89,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "akwa-ibom": {
       "name": "Akwa Ibom",
@@ -104,7 +106,8 @@ export default {
       "note": "NERC’s directory does not list this commission yet, and this review found no working public contact for it.",
       "forum": "https://nerc.gov.ng/forum-offices/",
       "licensees": [],
-      "scope": "transition"
+      "scope": "transition",
+      "transferred": ""
     },
     "anambra": {
       "name": "Anambra",
@@ -122,7 +125,8 @@ export default {
       "licensees": [
         "FirstPower Electricity Distribution Company Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2026-01-01"
     },
     "bauchi": {
       "name": "Bauchi",
@@ -138,7 +142,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "bayelsa": {
       "name": "Bayelsa",
@@ -156,7 +161,8 @@ export default {
       "licensees": [
         "Bayelsa Electricity Distribution Company Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2026-02-20"
     },
     "benue": {
       "name": "Benue",
@@ -172,7 +178,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "borno": {
       "name": "Borno",
@@ -188,7 +195,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "cross-river": {
       "name": "Cross River",
@@ -204,7 +212,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "delta": {
       "name": "Delta",
@@ -220,7 +229,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "ebonyi": {
       "name": "Ebonyi",
@@ -236,7 +246,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "edo": {
       "name": "Edo",
@@ -254,7 +265,8 @@ export default {
       "licensees": [
         "BEDC Electricity Edo Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2025-02-20"
     },
     "ekiti": {
       "name": "Ekiti",
@@ -274,7 +286,8 @@ export default {
         "BEDC Electricity Ekiti Limited",
         "Ekiti Electricity Distribution Company"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2024-10-22"
     },
     "enugu": {
       "name": "Enugu",
@@ -292,7 +305,8 @@ export default {
       "licensees": [
         "Main Power Electricity Distribution Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2024-10-22"
     },
     "fct": {
       "name": "Federal Capital Territory (Abuja)",
@@ -308,7 +322,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "gombe": {
       "name": "Gombe",
@@ -324,7 +339,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "by 2026-06-30"
     },
     "imo": {
       "name": "Imo",
@@ -342,7 +358,8 @@ export default {
       "licensees": [
         "Transpower Electricity Distribution Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2024-12-31"
     },
     "jigawa": {
       "name": "Jigawa",
@@ -358,7 +375,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "kaduna": {
       "name": "Kaduna",
@@ -374,7 +392,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "kano": {
       "name": "Kano",
@@ -390,7 +409,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "katsina": {
       "name": "Katsina",
@@ -406,7 +426,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "kebbi": {
       "name": "Kebbi",
@@ -422,7 +443,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "kogi": {
       "name": "Kogi",
@@ -441,7 +463,8 @@ export default {
       "licensees": [
         "Kogi Electricity Distribution Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2025-03-12"
     },
     "kwara": {
       "name": "Kwara",
@@ -457,7 +480,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "lagos": {
       "name": "Lagos",
@@ -477,7 +501,8 @@ export default {
         "Excel Electricity Distribution Limited",
         "IE Energy Lagos Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2025-06-04"
     },
     "nasarawa": {
       "name": "Nasarawa",
@@ -495,7 +520,8 @@ export default {
       "licensees": [
         "Nasarawa Electricity Distribution Company Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2026-02-03"
     },
     "niger": {
       "name": "Niger",
@@ -515,7 +541,8 @@ export default {
         "Niger Electricity Distribution Limited",
         "New Bussa Electricity Distribution Company"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2025-07-09"
     },
     "ogun": {
       "name": "Ogun",
@@ -537,6 +564,7 @@ export default {
         "Agbara Electricity Distribution Limited"
       ],
       "scope": "state",
+      "transferred": "2025-06-23",
       "complaint_evidence": [
         {
           "text": "Ogun’s electricity commission (OGSERC) began operations under an order effective 2 November 2026. Section 9 allows you to refer a complaint to OGSERC if you are dissatisfied with the supplier’s response or the applicable response deadline passes.",
@@ -566,7 +594,8 @@ export default {
       "licensees": [
         "BEDC Ondo Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2024-10-23"
     },
     "osun": {
       "name": "Osun",
@@ -582,7 +611,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "oyo": {
       "name": "Oyo",
@@ -600,7 +630,8 @@ export default {
       "licensees": [
         "Pacesetter Electricity Distribution Company Limited"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2025-02-05"
     },
     "plateau": {
       "name": "Plateau",
@@ -618,7 +649,8 @@ export default {
       "licensees": [
         "Plateau Electricity Distribution Company"
       ],
-      "scope": "state"
+      "scope": "state",
+      "transferred": "2025-09-12"
     },
     "rivers": {
       "name": "Rivers",
@@ -634,7 +666,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "sokoto": {
       "name": "Sokoto",
@@ -650,7 +683,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "taraba": {
       "name": "Taraba",
@@ -666,7 +700,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "yobe": {
       "name": "Yobe",
@@ -682,7 +717,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     },
     "zamfara": {
       "name": "Zamfara",
@@ -698,7 +734,8 @@ export default {
       "note": "",
       "forum": "",
       "licensees": [],
-      "scope": "federal"
+      "scope": "federal",
+      "transferred": ""
     }
   }
 };

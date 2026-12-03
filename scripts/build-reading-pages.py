@@ -13,6 +13,7 @@ import subprocess
 from urllib.parse import urlsplit
 
 from atlas_reader_feature import apply_atlas_feature, apply_comparison_picker, atlas_nav
+from offline_tools import APP_LINKS, OFFLINE_TOOLS
 
 DIST = Path(__file__).resolve().parents[1] / 'dist'
 
@@ -276,7 +277,7 @@ def review_calendar(edition):
            '</tr></thead><tbody>'+''.join(lines)+'</tbody></table></div><p>'+link('See the national indicators','/check.html')+' · '+link('Explore the underlying observations','/data.html')+'</p></main>')
     head=('<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+
           ' | PowerLens Nigeria</title><meta name="description" content="'+deck+'"><meta property="og:title" content="'+title+'"><meta property="og:description" content="'+deck+
-          '"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-edition.css"><script defer src="/shell.js"></script></head><body>')
+          '"><link rel="icon" href="/assets/mark.svg">'+APP_LINKS+'<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-edition.css"><script defer src="/shell.js"></script></head><body>')
     canonical=re.search(r'<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"/?>',shell)
     if canonical:
         base=canonical[1].rsplit('/',1)[0]
@@ -386,7 +387,7 @@ def rebuild():
         elif name=='evidence-register':
             src=edit_element(src,'records',''.join(details(k+' ('+str(len(v))+')',listing(v)) for k,v in sorted(registry_groups.items())))
             src=edit_element(src,'result-count',escaped(str(len(register))+' records in the current edition'))
-        if name in ('complaint-record','receipt-check','shared-meter','before-you-rent','solar-quotes','service-window','market-power-options','cost-per-sale') and 'id="reader-offline"' not in src:
+        if name in OFFLINE_TOOLS and 'id="reader-offline"' not in src:
             src=src.replace('</main>','<p id="reader-offline" class="pl-source" role="status"></p></main>',1)
         if 'src="/reader-display.js"' not in src:
             src=src.replace('</head>','<link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script></head>',1)

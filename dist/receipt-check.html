@@ -2,17 +2,19 @@
 <html lang="en-NG"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f"><title>Prepaid Receipt Check | PowerLens Nigeria</title>
-<meta name="description" content="Trace your prepaid electricity payment and deductions. Check dated AEDC rates in the FCT or Nasarawa, or enter a confirmed price for another supplier.">
+<meta name="description" content="Trace your prepaid electricity payment and deductions. Check the approved rate for your distribution company where NERC’s tariff order names your state, or enter a confirmed price.">
 <link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/receipt-check.html">
 <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css">
 <script defer src="/shell.js"></script><script type="module" src="/receipt-check.mjs"></script>
 <link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script><link rel="stylesheet" href="/feature-edition.css"><link rel="stylesheet" href="/receipt-check.css">
+
+<link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
 <!--feature-share-->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_NG">
 <meta property="og:site_name" content="PowerLens Nigeria">
 <meta property="og:title" content="Prepaid Receipt Check | PowerLens Nigeria">
-<meta property="og:description" content="Trace your prepaid electricity payment and deductions. Check dated AEDC rates in the FCT or Nasarawa, or enter a confirmed price for another supplier.">
+<meta property="og:description" content="Trace your prepaid electricity payment and deductions. Check the approved rate for your distribution company where NERC’s tariff order names your state, or enter a confirmed price.">
 <meta property="og:url" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/receipt-check.html">
 <meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/receipt-check.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -21,7 +23,7 @@
 <meta property="og:image:alt" content="PowerLens Nigeria · Receipt Check. Illustration of a prepaid receipt held beside an electricity meter.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Prepaid Receipt Check | PowerLens Nigeria">
-<meta name="twitter:description" content="Trace your prepaid electricity payment and deductions. Check dated AEDC rates in the FCT or Nasarawa, or enter a confirmed price for another supplier.">
+<meta name="twitter:description" content="Trace your prepaid electricity payment and deductions. Check the approved rate for your distribution company where NERC’s tariff order names your state, or enter a confirmed price.">
 <meta name="twitter:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/receipt-check.jpg">
 <meta name="twitter:image:alt" content="PowerLens Nigeria · Receipt Check. Illustration of a prepaid receipt held beside an electricity meter.">
 <!--/feature-share-->
@@ -56,7 +58,7 @@
 </section>
 <header class="receipt-head" id="receipt-checker" tabindex="-1"><h2>Check your prepaid receipt</h2>
 <p>Choose where the meter is installed and the supplier on your receipt. You can trace any prepaid purchase using its confirmed unit price or the amounts you know.</p>
-<p class="receipt-coverage"><strong>Verified prepaid coverage</strong> · AEDC non-maximum-demand customers in the Federal Capital Territory and Nasarawa State. Bands A–D cover July 2024 through September 2026. Band E covers July 2024 through December 2025, plus January, May and September 2026. For another location, supplier, class or date, use the price confirmed for that purchase or continue without a rate.</p></header>
+<p class="receipt-coverage"><strong>Published rates in this checker</strong> · Non-maximum-demand customers of the 11 distribution companies, wherever the company’s NERC tariff order names the state. The tables run from April 2024 to December 2026. A band or month the orders leave unsettled has no rate here. For another location, supplier, class or date, use the price confirmed for that purchase or continue without a rate. <a href="/distributors/">See each company’s table</a>.</p></header>
 <noscript><p>Enable JavaScript to check a receipt privately on this device. To check by hand, subtract the separate deductions from the vend payment, then divide the remainder by the matching unit rate in naira per kWh. Compare the result to the units printed, using the same number of decimal places. If the rate or deduction breakdown is missing, ask the distributor for it. <a href="/regulators.html">Find the electricity complaint route for your state</a> or <a href="/complaint-record.html">open a blank complaint record</a>.</p></noscript>
 <div id="receipt-app" class="receipt-layout" hidden>
 <form id="receipt-form" autocomplete="off">
@@ -66,7 +68,7 @@
 <label>Amount paid for the vend (₦)<input name="paid" id="receipt-paid" inputmode="decimal" required placeholder="e.g. 10,000.00"></label>
 <label>Units credited (kWh)<input name="units" id="receipt-units" inputmode="decimal" required placeholder="e.g. 40.00"></label>
 <label>Purchase date<input type="date" name="date" id="receipt-date"></label>
-<label>Rate to use<select name="mode" id="receipt-mode"><option value="unknown">I do not know the rate</option><option value="manual">Price on my receipt or confirmed by my supplier</option><option id="receipt-order-option" value="order" disabled>Verified AEDC rate for my location and date</option></select></label>
+<label>Rate to use<select name="mode" id="receipt-mode"><option value="unknown">I do not know the rate</option><option value="manual">Price on my receipt or confirmed by my supplier</option><option id="receipt-order-option" value="order" disabled>Published NERC rate for my supplier and date</option></select></label>
 <div id="receipt-order" hidden><label>Non-maximum-demand band<select name="band" id="receipt-band" disabled><option value="">Choose the band on your receipt</option><option value="A">Band A</option><option value="B">Band B</option><option value="C">Band C</option><option value="D">Band D</option><option value="E">Band E</option></select></label></div>
 <div id="receipt-manual" hidden><label>Confirmed rate (₦/kWh)<input name="rate" id="receipt-rate" inputmode="decimal" disabled></label></div>
 <div id="receipt-tax" hidden><label>VAT in the confirmed rate<select name="tax" id="receipt-tax-choice" disabled><option value="">Choose VAT treatment</option><option value="separate">VAT is charged separately</option><option value="included">The unit rate includes VAT</option></select></label></div>
@@ -86,7 +88,7 @@
 <section class="receipt-result" id="receipt-results" aria-labelledby="receipt-results-title">
 <h2 id="receipt-results-title" tabindex="-1">Your breakdown</h2><p id="receipt-empty">Enter the payment and units from one receipt, or try the example.</p>
 <div id="receipt-values" hidden>
-<p id="receipt-result-status"></p><p><a id="receipt-source" hidden></a></p><dl id="receipt-lines"></dl><p id="receipt-result-note"></p>
+<p id="receipt-result-status"></p><p id="receipt-caution" class="receipt-caution" hidden></p><p><a id="receipt-source" hidden></a></p><dl id="receipt-lines"></dl><p id="receipt-result-note"></p>
 <section id="receipt-guidance" class="receipt-guidance" aria-labelledby="receipt-guidance-title" hidden>
 <h3 id="receipt-guidance-title">What would complete this check?</h3><ul id="receipt-guidance-list"></ul>
 <div id="receipt-rate-actions" class="receipt-buttons" hidden><button id="receipt-use-manual" type="button">Enter the price on my receipt</button><button id="receipt-use-unknown" type="button">Continue without a confirmed rate</button></div>
@@ -100,10 +102,12 @@
 </div>
 
 <section class="receipt-method"><h2>Which tariff matches the receipt?</h2>
-<p>Read the end-user tariff for the purchase date and the non-maximum-demand service band. The December 2025 historical table covers July 2024 through December 2025. The checker cites the July 2025 order directly for that month. In 2026, the January, May and September orders carry the retail tables used by the checker. Each checked result links to the order supporting its applied rate.</p>
+<p>Read the end-user tariff for the purchase date and the non-maximum-demand service band. The checker offers a published rate only where the supplier’s NERC tariff order names the state. Lagos, Enugu and other states the orders leave out have none. Where an order names a state that now has its own regulator, the result says so, because that regulator can approve a different price.</p>
+<p>For every company the checker reads Table 3 of the July 2026 and December 2026 orders. Each order is used for its own month. For any other month a price counts only where both tables print the same figure. <a href="/distributors/">Each company’s table</a> · <a href="/data/distributor-tariffs.csv">Download every table (CSV)</a></p>
+<p>AEDC purchases from July 2024 to September 2026 use orders read one by one. The December 2025 historical table covers July 2024 through December 2025. The checker cites the July 2025 order directly for that month. In 2026, the January, May and September orders carry the retail tables used by the checker. Each checked result links to the order supporting its applied rate.</p>
 <p>The checker subtracts separately identified deductions. When a manually entered price already includes VAT, that VAT stays in the comparable energy amount. A lifeline or maximum-demand account needs its own confirmed rate.</p>
 <p><a href="https://nerc.gov.ng/wp-content/uploads/2026/04/AEDC_MYTO_December_2025.pdf#page=7">December 2025 historical order, Table 3, p. 7</a> · <a href="https://nerc.gov.ng/wp-content/uploads/2025/08/AEDC_July_2025_059.pdf#page=4">July 2025 order, Table 2, p. 4</a> · <a href="https://nerc.gov.ng/wp-content/uploads/2026/04/AEDC_MYTO_JAN_2026.pdf#page=7">January 2026 order, Table 3, p. 7</a> · <a href="https://nerc.gov.ng/wp-content/uploads/2026/05/AEDC_MYTO_MAY_2026.pdf#page=7">May 2026 order, Table 3, p. 7</a> · <a href="https://nerc.gov.ng/wp-content/uploads/2026/09/AEDC_HOLDCO_YSS_September_2026_088.pdf#page=7">September 2026 order, Table 3, p. 7</a>.</p>
 <p>AEDC explains that the value of units loaded when a meter was installed can be recovered on a later purchase. Enter that amount only if you can identify it on this transaction. <a href="https://www.abujaelectricity.com/understanding-preloaded-units-on-your-meter/">AEDC’s explanation of preloaded units</a>.</p>
 <p>For dates outside the verified coverage, use a supplier-confirmed rate as a manual comparison. When that price or its VAT treatment is unclear, choose “I do not know the rate”. <a href="https://nerc.gov.ng/resources/">NERC publication index</a>.</p>
 <p>The example uses constructed figures. Checks against redacted customer receipts are still pending.</p></section>
-<p id="reader-offline" class="pl-source" role="status"></p></main><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 25 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a></nav></div></footer><!--/reader-footer--></body></html>
+<p id="reader-offline" class="pl-source" role="status"></p></main><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 25 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

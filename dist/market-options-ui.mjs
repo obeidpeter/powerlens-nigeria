@@ -1,5 +1,5 @@
-import {referenceNote,setBandControls,supplyBands,periodLabel} from './trader-fuel.mjs';
-import {compare,defaults,fields,fromQuery,toQuery,options,tariffSource,costInputs,solarSource,solarOutputNote} from './market-options-model.mjs';
+import {adoptSupplier,matchingBand,referenceOrder,setBandControls} from './trader-fuel.mjs';
+import {compare,defaults,fields,fromQuery,toQuery,options,costInputs,solarSource,solarOutputNote} from './market-options-model.mjs';
 import {clock,traders} from './market-model.mjs';
 import {initialHour,mountWorkbench} from './solutions-workbench.mjs';
 
@@ -37,9 +37,9 @@ for (const [group,name] of Object.entries({all:'Market and finance',...options})
     if (f.key==='tariff') {
       const note=el('p');
       note.className='opt-label';
-      const link=el('a','Signed AEDC order · ' + periodLabel + ' · Table 3');
-      link.href=tariffSource;
-      note.append('Historical starting tariff. ',link,'. Use the relevant local bill.');section.append(note);
+      const link=el('a');
+      link.id='opt-tariff-order';
+      note.append('Starting tariff. ',link,'. Use the relevant local bill.');section.append(note);
     }
     if (f.key==='kwhPerKw') {
       const note=el('p');
@@ -60,8 +60,12 @@ for (const [group,name] of Object.entries({all:'Market and finance',...options})
   grouper.append(section);
 }
 
-byId('opt-band-note').textContent=referenceNote();
-setBandControls(byId('opt-band'),inputs.tariff,inputs.duration,()=>{});
+adoptSupplier(settings.tariff,settings.duration);
+setBandControls({supplier:byId('opt-supplier'), band:byId('opt-band'), rate:inputs.tariff, hours:inputs.duration, note:byId('opt-band-note'),
+  onSupplier(key) {
+    const order=referenceOrder(key), link=byId('opt-tariff-order');
+    link.textContent=order.label;link.href=order.source;
+  }});
 const view=byId('opt-supply');
 let hour=initialHour(q);
 const workbench=mountWorkbench(document.querySelector('.lab-workbench'), {
@@ -81,7 +85,7 @@ const workbench=mountWorkbench(document.querySelector('.lab-workbench'), {
 if (Object.hasOwn(options,q.get('view'))) view.value=q.get('view');
 function restoreFields() {
   for(const f of fields) inputs[f.key].value=settings[f.key] ?? '';
-  byId('opt-band').value=Object.keys(supplyBands).find(key=>supplyBands[key].tariff===settings.tariff && supplyBands[key].duration===settings.duration) || 'custom';
+  byId('opt-band').value=matchingBand(settings.tariff,settings.duration);
   byId('opt-ice').value=settings.ice;
 }
 function syncLink() {
@@ -176,6 +180,7 @@ window.addEventListener('hashchange',event=>{
   if (!hash.startsWith('#scenario=') && (hash || !new URL(event.oldURL).hash.startsWith('#scenario='))) return;
   const params=new URLSearchParams(hash.startsWith('#scenario=') ? hash.slice(10) : location.search);
   settings=fromQuery(params);
+  adoptSupplier(settings.tariff,settings.duration);
   hour=initialHour(params);
   view.value=Object.hasOwn(options,params.get('view')) ? params.get('view') : 'grid';
   restoreFields();

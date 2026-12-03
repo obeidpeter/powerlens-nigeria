@@ -1,0 +1,56 @@
+.bill-tool {max-width:980px;color:var(--ink)}
+.bill-tool [hidden] {display:none!important}
+.bill-tool > header p {font-size:1.16rem;line-height:1.55}
+.bill-tool h2 {margin:.1rem 0 .8rem;font-size:clamp(1.45rem,3vw,2rem)}
+.bill-tool label {display:grid;gap:.3rem;align-content:start;margin:.7rem 0;font-weight:600;min-width:0}
+.bill-tool :where(input,select) {width:100%;min-width:0}
+.bill-tool :where(a,button,input,select,summary):focus-visible {outline:3px solid var(--accent);outline-offset:3px}
+.bill-tool .reader-note {margin:.6rem 0;line-height:1.5}
+.bill-tool summary {cursor:pointer;min-height:44px;padding:.5rem 0;color:var(--accent)}
+.bill-tool pre {white-space:pre-wrap;font:inherit;line-height:1.55;margin:.6rem 0;overflow-wrap:anywhere}
+.bill-month {margin:0 0 .4rem;line-height:1.5;max-width:70ch}
+.bill-coverage p {margin:.6rem 0;line-height:1.55;max-width:72ch}
+#bill-count {margin:.4rem 0 .6rem;color:var(--muted)}
+#bill-error:not(:empty),#bill-share-status:not(:empty) {border-left:3px solid var(--accent);padding:.65rem;background:var(--paper)}
+
+/* One button per feeder: the name, where NERC lists it, and the cap. */
+.bill-results {list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.5rem}
+.bill-results button {display:grid;gap:.15rem;width:100%;height:100%;text-align:left;align-content:start;line-height:1.35;background:var(--paper)}
+.bill-results button b {font-weight:650;overflow-wrap:anywhere}
+.bill-results button span {color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.bill-results button .bill-cap {color:var(--ink);font-variant-numeric:tabular-nums}
+.bill-results button[aria-pressed="true"] {border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.bill-chosen {line-height:1.55;max-width:72ch;overflow-wrap:anywhere}
+
+.bill-verdict {font:700 clamp(1.35rem,3.4vw,1.9rem)/1.2 var(--display);margin:.2rem 0 .9rem}
+#bill-lines p {margin:.55rem 0;line-height:1.55;max-width:72ch}
+/* Cap and bill on one scale. The cap is a neutral bar, the bill the chart colour, the part above the cap hatched. */
+.bill-bars {display:grid;gap:.55rem;margin:1rem 0 1.1rem;max-width:44rem}
+.bill-bars > div {display:grid;grid-template-columns:6.5rem minmax(0,1fr) 6.4rem;gap:.7rem;align-items:center}
+.bill-bar-label {color:var(--muted);font-size:.95rem}
+.bill-bars b {font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.bill-track {display:flex;gap:2px;height:14px;min-width:0}
+.bill-fill {display:block;height:100%;min-width:2px;background:var(--chart-mark);border-radius:0 4px 4px 0}
+.bill-fill-cap {background:var(--muted)}
+.bill-fill:has(+ .bill-over) {border-radius:0}
+.bill-over {display:block;height:100%;min-width:3px;border-radius:0 4px 4px 0;
+  background:repeating-linear-gradient(135deg,var(--chart-mark) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--chart-mark)}
+.bill-key {margin:0;color:var(--muted);font-size:.92rem}
+
+.bill-link {display:inline-flex;align-items:center;min-height:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);text-decoration:none}
+.bill-link:hover {border-color:var(--accent)}
+.bill-link[aria-disabled] {opacity:.62}
+.bill-rules li {margin:.6rem 0;max-width:74ch;line-height:1.55}
+.bill-rules p {max-width:74ch;line-height:1.55}
+.bill-notes {max-width:82ch;margin:2rem 0}
+.bill-notes p {line-height:1.55}
+.bill-notes nav {display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:1rem}
+@media(max-width:520px) {
+  .bill-bars > div {grid-template-columns:minmax(0,1fr) auto;gap:.2rem .7rem}
+  .bill-track {grid-column:1 / -1;grid-row:2}
+}
+@media print {
+  .bill-tool :where(#bill-find,#bill-form,.reader-actions,#bill-complaint-note,details,.bill-notes nav,#bill-share-status) {display:none!important}
+  .bill-tool .reader-panel {border:0;padding:0;break-inside:avoid}
+  .bill-fill,.bill-over {print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

@@ -1,0 +1,26 @@
+{
+  "id": "/tools.html",
+  "name": "PowerLens Nigeria electricity tools",
+  "short_name": "PowerLens",
+  "description": "Check a prepaid receipt or an estimated bill, keep a supply-hours diary and prepare an electricity complaint. The tools work without a connection once saved.",
+  "lang": "en-NG",
+  "dir": "ltr",
+  "start_url": "/tools.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#091321",
+  "theme_color": "#07111f",
+  "categories": ["utilities", "news"],
+  "icons": [
+    {"src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/assets/app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+    {"src": "/assets/mark.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ],
+  "shortcuts": [
+    {"name": "Check a prepaid receipt", "short_name": "Receipt", "url": "/receipt-check.html", "icons": [{"src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Supply-hours diary", "short_name": "Diary", "url": "/supply-diary.html", "icons": [{"src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Check an estimated bill", "short_name": "Bill check", "url": "/estimated-bill.html", "icons": [{"src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png"}]},
+    {"name": "Prepare a complaint", "short_name": "Complaint", "url": "/complaint-record.html", "icons": [{"src": "/assets/app/icon-192.png", "sizes": "192x192", "type": "image/png"}]}
+  ]
+}

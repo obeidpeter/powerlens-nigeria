@@ -1,0 +1,901 @@
+{
+ "about": "Plain-language descriptions of every CSV download under dist/data. The build publishes them at /data-dictionary.html. tests/test_reuse_pages.py fails when a download or one of its columns is missing here.",
+ "datasets": [
+  {
+   "file": "distributor-tariffs.csv",
+   "title": "Electricity tariffs by distributor",
+   "summary": "The price of a unit of electricity for each customer class at each of the 11 distributors, as printed in the tariff orders of the Nigerian Electricity Regulatory Commission (NERC).",
+   "row": "One row for each distributor, order, customer class and period column printed in the order’s tariff table.",
+   "page": "/distributors/",
+   "coverage": "Table 3 of NERC’s July 2026 and December 2026 orders for each distributor, including the earlier periods those tables restate. Each order names the states it prices. A state with its own regulator can have a different approved price.",
+   "temporalCoverage": "2024-04/2026-12",
+   "sources": [
+    [
+     "NERC publication index",
+     "https://nerc.gov.ng/resources/"
+    ]
+   ],
+   "upstreamTerms": "NERC retains rights in its orders. The figures are facts transcribed with attribution.",
+   "columns": [
+    [
+     "distributor",
+     "Name of the distribution company, as printed in the title of its order."
+    ],
+    [
+     "distributor_slug",
+     "The distributor’s PowerLens page name. /distributors/{distributor_slug}.html opens its page."
+    ],
+    [
+     "tariff_class",
+     "Customer class as printed in the table: the service band (A to E) and the connection type (Non-MD, MD1, MD2 or MD2 Special), or Lifeline."
+    ],
+    [
+     "band",
+     "Service band letter, A to E. Blank for the Lifeline class."
+    ],
+    [
+     "period",
+     "The period heading printed above the price in the order’s table."
+    ],
+    [
+     "period_start",
+     "First day of that period, as YYYY-MM-DD."
+    ],
+    [
+     "period_end",
+     "Last day of that period, as YYYY-MM-DD."
+    ],
+    [
+     "naira_per_kwh",
+     "Price in naira for one kilowatt-hour, as printed."
+    ],
+    [
+     "order_number",
+     "The order number printed on the order."
+    ],
+    [
+     "order_effective",
+     "Date the order took effect, as YYYY-MM-DD."
+    ],
+    [
+     "order_url",
+     "Link to the order on NERC’s website."
+    ],
+    [
+     "table_page",
+     "Page of the PDF file that carries the tariff table."
+    ],
+    [
+     "note",
+     "A caution about the order itself, such as a misprinted order number. Blank for most rows."
+    ],
+    [
+     "reviewed",
+     "Date PowerLens last compared the row with the order, as YYYY-MM-DD."
+    ]
+   ]
+  },
+  {
+   "file": "disco-quarterly.csv",
+   "title": "Distributor performance by quarter",
+   "summary": "Quarterly figures for each of the 11 distributors, from NERC’s quarterly reports: energy received, billing, collections, losses, metering, complaints and appeals.",
+   "row": "One row for each quarter, distributor and measure.",
+   "page": "/distributors/",
+   "coverage": "The quarters and measures NERC published. A measure is missing for a distributor where NERC’s table leaves it out.",
+   "temporalCoverage": null,
+   "sources": [
+    [
+     "NERC quarterly reports",
+     "https://nerc.gov.ng/resource-category/quarterly-reports/"
+    ]
+   ],
+   "upstreamTerms": "NERC retains rights in its reports. The figures are facts transcribed with attribution.",
+   "columns": [
+    [
+     "quarter",
+     "Reporting quarter, as YYYY-Qn."
+    ],
+    [
+     "distributor",
+     "Short name of the distribution company."
+    ],
+    [
+     "distributor_slug",
+     "The distributor’s PowerLens page name."
+    ],
+    [
+     "metric",
+     "Short code for the measure. The dictionary page lists each code."
+    ],
+    [
+     "value",
+     "The figure as printed in the report."
+    ],
+    [
+     "unit",
+     "Unit of the value."
+    ],
+    [
+     "report_quarter",
+     "The quarterly report the figure was read from. A later report can restate an earlier quarter."
+    ],
+    [
+     "table",
+     "Number of the table in that report."
+    ],
+    [
+     "pdf_page",
+     "Page of the PDF file that carries the table."
+    ],
+    [
+     "source_url",
+     "Link to the report on NERC’s website."
+    ],
+    [
+     "note",
+     "Anything a reader needs to interpret the figure, such as a restatement."
+    ]
+   ]
+  },
+  {
+   "file": "disco-performance-2026-q2.csv",
+   "title": "Distributor performance, April to June 2026",
+   "summary": "Energy received, billing, collections, losses and metering for each of the 11 distributors in the second quarter of 2026, from NERC’s quarterly report.",
+   "row": "One row per distribution company.",
+   "page": "/intelligence.html",
+   "coverage": "Each company’s reporting territory. Money and energy cover April to June 2026. Customer accounts are counted on 30 June 2026.",
+   "temporalCoverage": "2026-04-01/2026-06-30",
+   "sources": [
+    [
+     "NERC Second Quarter 2026 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf"
+    ]
+   ],
+   "upstreamTerms": "NERC retains rights in its reports. The figures are facts transcribed with attribution.",
+   "columns": [
+    [
+     "distribution_company",
+     "Short name of the distribution company."
+    ],
+    [
+     "average_offtake_mw",
+     "Average power the company took from the grid over the quarter, in megawatts."
+    ],
+    [
+     "billing_ngn_billion",
+     "Value of electricity billed to customers in the quarter, in billions of naira."
+    ],
+    [
+     "collections_ngn_billion",
+     "Money collected from customers in the quarter, in billions of naira."
+    ],
+    [
+     "collection_efficiency_pct",
+     "Collections as a percentage of billing."
+    ],
+    [
+     "actual_atcc_loss_pct",
+     "Aggregate technical, commercial and collection loss the company recorded, as a percentage of energy received."
+    ],
+    [
+     "allowed_atcc_loss_pct",
+     "The loss NERC allows for in the company’s tariff, as a percentage."
+    ],
+    [
+     "active_customer_accounts",
+     "Active customer accounts on the observation date."
+    ],
+    [
+     "metered_active_accounts",
+     "Active customer accounts with a meter on the observation date."
+    ],
+    [
+     "metering_rate_pct",
+     "Metered active accounts as a percentage of active accounts."
+    ],
+    [
+     "geography_type",
+     "What area the row describes."
+    ],
+    [
+     "financial_period",
+     "The quarter the money and energy figures cover."
+    ],
+    [
+     "accounts_observation_date",
+     "Date the customer accounts were counted, as YYYY-MM-DD."
+    ],
+    [
+     "source_id",
+     "PowerLens identifier for the source."
+    ],
+    [
+     "source_url",
+     "Link to the report."
+    ],
+    [
+     "source_tables",
+     "Numbers of the report tables the row draws on."
+    ]
+   ]
+  },
+  {
+   "file": "state-regulators.csv",
+   "title": "Who regulates electricity in each state",
+   "summary": "For each state and the FCT: the distributor, the regulator that handles customer complaints, the status of any transfer of oversight from NERC to a state regulator, and the evidence for it.",
+   "row": "One row per state and the FCT (37).",
+   "page": "/regulators.html",
+   "coverage": "All 36 states and the FCT, as reviewed on the date in the reviewed column.",
+   "temporalCoverage": null,
+   "sources": [
+    [
+     "NERC orders and state regulator directory",
+     "https://nerc.gov.ng/resources/sercs/"
+    ]
+   ],
+   "upstreamTerms": "Publishers retain rights in their notices. The entries are attributed factual summaries.",
+   "columns": [
+    [
+     "jurisdiction",
+     "State name, or Federal Capital Territory."
+    ],
+    [
+     "distributor",
+     "Distribution company or companies whose network overlaps the state. A bar separates more than one."
+    ],
+    [
+     "regulator",
+     "The regulator with oversight of electricity customers there."
+    ],
+    [
+     "status",
+     "Where the transfer of oversight to the state stands."
+    ],
+    [
+     "transfer_date",
+     "Date oversight passed to the state regulator, as YYYY-MM-DD. Blank where no completed transfer or no exact date is recorded."
+    ],
+    [
+     "confirmed_by",
+     "Where the exact date is not recorded, the date by which NERC had reported the transfer complete."
+    ],
+    [
+     "source",
+     "Link to the order or notice that records the transfer or the federal position."
+    ],
+    [
+     "status_evidence",
+     "Link to the evidence for the status."
+    ],
+    [
+     "contact",
+     "Published contact for the regulator, or a note where none was found."
+    ],
+    [
+     "contact_source",
+     "Link to where the contact was published."
+    ],
+    [
+     "reviewed",
+     "Date PowerLens last reviewed the row."
+    ],
+    [
+     "next_review_due",
+     "Date the row is due for its next review."
+    ],
+    [
+     "complaint_guidance",
+     "Extra guidance for customers where a state regulator has published its own complaint rules."
+    ],
+    [
+     "complaint_guidance_sources",
+     "Links to the rules behind that guidance."
+    ],
+    [
+     "state_licensees",
+     "Companies licensed by the state regulator to distribute electricity there, where recorded."
+    ],
+    [
+     "state_licensees_source",
+     "Link to the source for those licensees."
+    ]
+   ]
+  },
+  {
+   "file": "monitor-ledger.csv",
+   "title": "Promise tracker milestones",
+   "summary": "Dated evidence against electricity commitments, programmes, awards and sites. Each row is one milestone with its source, the question PowerLens is asking and the proof that would settle it.",
+   "row": "One row per recorded milestone. A promise with several milestones has several rows.",
+   "page": "/monitor-ledger.html",
+   "coverage": "The commitments PowerLens tracks, mostly national programmes and a set of Bayelsa sites.",
+   "temporalCoverage": null,
+   "sources": [
+    [
+     "Sources named in each row",
+     "/evidence-register.html"
+    ]
+   ],
+   "upstreamTerms": "Publishers retain rights in their documents. The findings are attributed factual summaries.",
+   "columns": [
+    [
+     "recordId",
+     "PowerLens identifier for the promise, programme, award or site."
+    ],
+    [
+     "parentId",
+     "Identifier of the larger record this one belongs to. Blank at the top level."
+    ],
+    [
+     "kind",
+     "Commitment, Programme, Award, Site or State coverage."
+    ],
+    [
+     "title",
+     "Name of the record."
+    ],
+    [
+     "geography",
+     "Where the record applies."
+    ],
+    [
+     "owner",
+     "Organisation responsible for delivery."
+    ],
+    [
+     "originalDeadline",
+     "The first published deadline and what it refers to."
+    ],
+    [
+     "revisedDeadline",
+     "A later published deadline, where one exists."
+    ],
+    [
+     "deadlineSourceUrl",
+     "Link to the document that gives the deadline."
+    ],
+    [
+     "currentTarget",
+     "The target date in force, in words."
+    ],
+    [
+     "milestoneId",
+     "PowerLens identifier for the milestone."
+    ],
+    [
+     "period",
+     "The date or period the milestone refers to, as the source gives it."
+    ],
+    [
+     "stage",
+     "What happened at this milestone."
+    ],
+    [
+     "basis",
+     "Reported, Target, Estimated or Developer-reported."
+    ],
+    [
+     "financialStage",
+     "For money: which stage the amount represents, such as approval or disbursement."
+    ],
+    [
+     "value",
+     "The number recorded at the milestone, where there is one."
+    ],
+    [
+     "unit",
+     "Unit of the value."
+    ],
+    [
+     "finding",
+     "What the source establishes and what stays unverified."
+    ],
+    [
+     "sourceId",
+     "PowerLens identifier for the source."
+    ],
+    [
+     "publisher",
+     "Organisation that published the source."
+    ],
+    [
+     "published",
+     "Date the source was published or checked."
+    ],
+    [
+     "sourceUrl",
+     "Link to the source."
+    ],
+    [
+     "locator",
+     "Where in the source the evidence sits."
+    ],
+    [
+     "question",
+     "The question PowerLens is asking about the record."
+    ],
+    [
+     "proofNeeded",
+     "The evidence that would answer it."
+    ],
+    [
+     "reviewed",
+     "Date PowerLens last reviewed the record."
+    ],
+    [
+     "deadlineNote",
+     "A note on the deadline, where the source needs explaining."
+    ],
+    [
+     "responses",
+     "Requests for comment and replies, as a JSON list."
+    ]
+   ]
+  },
+  {
+   "file": "atlas-state-indicators.csv",
+   "title": "State atlas indicators",
+   "summary": "Electricity access, population, area and solar resource for each state, from household surveys, the 2006 census and a solar resource model.",
+   "row": "One row per state and the FCT (37).",
+   "page": "/atlas.html",
+   "coverage": "Access figures are from the 2021 MICS survey. Borno’s cover seven local government areas only. The 2024 residential energy survey covers nine states.",
+   "temporalCoverage": null,
+   "sources": [
+    [
+     "Atlas source list",
+     "/data/atlas-sources.csv"
+    ]
+   ],
+   "upstreamTerms": "Terms differ by source and are listed in atlas-sources.csv.",
+   "columns": [
+    [
+     "id",
+     "PowerLens name for the state in page addresses, such as akwa-ibom."
+    ],
+    [
+     "pcode",
+     "Administrative code for the state in the OCHA boundary dataset."
+    ],
+    [
+     "name",
+     "State name."
+    ],
+    [
+     "zone",
+     "Geopolitical zone."
+    ],
+    [
+     "partial",
+     "True where the 2021 survey covered only part of the state."
+    ],
+    [
+     "member_access_pct",
+     "Percentage of household members living in a household with electricity, 2021."
+    ],
+    [
+     "hh_grid_pct",
+     "Percentage of households connected to the national grid, 2021."
+    ],
+    [
+     "hh_offgrid_pct",
+     "Percentage of households with off-grid electricity, 2021."
+    ],
+    [
+     "hh_none_pct",
+     "Percentage of households reporting no electricity, 2021."
+    ],
+    [
+     "hh_missing_pct",
+     "Percentage of households with no recorded answer, 2021."
+    ],
+    [
+     "census_people",
+     "Residents counted in the 2006 census."
+    ],
+    [
+     "area_sqkm",
+     "Area of the state boundary in square kilometres."
+    ],
+    [
+     "census_density",
+     "2006 census residents per square kilometre."
+    ],
+    [
+     "lga_count",
+     "Number of local government areas or area councils."
+    ],
+    [
+     "pilot_grid_pct",
+     "Percentage of surveyed dwellings connected to the national grid, April to May 2024. Blank outside the nine surveyed states."
+    ],
+    [
+     "pilot_supply_pct",
+     "Of grid-connected surveyed dwellings, the percentage that received any supply in the previous 30 days."
+    ],
+    [
+     "pilot_estimated_billing_pct",
+     "Of supplied surveyed dwellings, the percentage billed by estimate."
+    ],
+    [
+     "pvout_year",
+     "Modelled yearly output of a solar installation, in kilowatt-hours for each kilowatt-peak installed, averaged across the state."
+    ]
+   ]
+  },
+  {
+   "file": "atlas-coverage.csv",
+   "title": "State atlas indicator coverage",
+   "summary": "Every atlas indicator for every state in one long table, with its status, the area and period it describes and its source. It shows where a value is reported, calculated, modelled or missing.",
+   "row": "One row for each state and indicator (37 states by 19 indicators).",
+   "page": "/atlas-coverage.html",
+   "coverage": "All 36 states and the FCT. A row with no value records a gap.",
+   "temporalCoverage": null,
+   "sources": [
+    [
+     "Atlas source list",
+     "/data/atlas-sources.csv"
+    ]
+   ],
+   "upstreamTerms": "Terms differ by source and are listed in atlas-sources.csv.",
+   "columns": [
+    [
+     "state_id",
+     "PowerLens name for the state in page addresses."
+    ],
+    [
+     "state",
+     "State name."
+    ],
+    [
+     "indicator",
+     "Name of the measure."
+    ],
+    [
+     "status",
+     "Reported, Calculated, Modelled, Partial sample, Outside sample or Unverified."
+    ],
+    [
+     "value",
+     "The value. Blank where none is verified."
+    ],
+    [
+     "unit",
+     "Unit of the value, including what it is a percentage of."
+    ],
+    [
+     "geographic_scope",
+     "The area the value describes."
+    ],
+    [
+     "period",
+     "The period the value was measured in."
+    ],
+    [
+     "publication",
+     "When the source was published."
+    ],
+    [
+     "source_id",
+     "Identifier of the source in atlas-sources.csv."
+    ],
+    [
+     "source_url",
+     "Link to the source."
+    ],
+    [
+     "reviewed",
+     "Date PowerLens last reviewed the row."
+    ]
+   ]
+  },
+  {
+   "file": "atlas-data-gaps.csv",
+   "title": "State atlas data gaps",
+   "summary": "The state-level measures the atlas cannot give in this edition, with the reason for each.",
+   "row": "One row for each state and missing measure.",
+   "page": "/atlas-coverage.html",
+   "coverage": "All 36 states and the FCT.",
+   "temporalCoverage": null,
+   "sources": [],
+   "upstreamTerms": null,
+   "columns": [
+    [
+     "state",
+     "State name."
+    ],
+    [
+     "field",
+     "The measure that is missing."
+    ],
+    [
+     "status",
+     "Unavailable in this edition, outside survey sample or partial coverage."
+    ],
+    [
+     "reason",
+     "Why the atlas does not give the measure."
+    ]
+   ]
+  },
+  {
+   "file": "atlas-project-register.csv",
+   "title": "State atlas project register",
+   "summary": "Power plants, substations, mini-grids, institutional solar and other projects that public documents place in each state, with the stage each document reports.",
+   "row": "One row for each project and state. A project spanning several states has a row for each.",
+   "page": "/atlas.html",
+   "coverage": "Selected projects with a public source dated 2015 to 2026. A project missing from the file is not evidence that nothing exists.",
+   "temporalCoverage": null,
+   "sources": [
+    [
+     "Atlas source list",
+     "/data/atlas-sources.csv"
+    ]
+   ],
+   "upstreamTerms": "Terms differ by source and are listed in atlas-sources.csv.",
+   "columns": [
+    [
+     "record_id",
+     "PowerLens identifier for the project record. The same project keeps one identifier across states."
+    ],
+    [
+     "state_id",
+     "PowerLens name for the state in page addresses."
+    ],
+    [
+     "state",
+     "State name."
+    ],
+    [
+     "title",
+     "Name of the project, programme or plant."
+    ],
+    [
+     "category",
+     "Type of project, such as Gas generation or Community mini-grid."
+    ],
+    [
+     "stage",
+     "The stage the source reports, such as Grant signed or Commissioning reported."
+    ],
+    [
+     "place",
+     "The named place, institution or list of states."
+    ],
+    [
+     "precision",
+     "How exactly the source locates the project: a named plant, institution or community, one jurisdiction or several."
+    ],
+    [
+     "period",
+     "The date or period of the reported stage."
+    ],
+    [
+     "publication",
+     "When the source was published."
+    ],
+    [
+     "source_id",
+     "Identifier of the source in atlas-sources.csv."
+    ],
+    [
+     "source_url",
+     "Link to the source."
+    ],
+    [
+     "scope_note",
+     "What the record does and does not establish."
+    ],
+    [
+     "reviewed",
+     "Date PowerLens last reviewed the row."
+    ],
+    [
+     "ledger_url",
+     "Link to the matching promise tracker record, where there is one."
+    ]
+   ]
+  },
+  {
+   "file": "atlas-public-assets.csv",
+   "title": "State atlas public assets",
+   "summary": "A shorter listing of the projects in the project register, by state, with the milestone and source identifier.",
+   "row": "One row for each project and state.",
+   "page": "/atlas.html",
+   "coverage": "The same records as the project register. Count each multi-state award once when adding up.",
+   "temporalCoverage": null,
+   "sources": [
+    [
+     "Atlas source list",
+     "/data/atlas-sources.csv"
+    ]
+   ],
+   "upstreamTerms": "Terms differ by source and are listed in atlas-sources.csv.",
+   "columns": [
+    [
+     "state",
+     "State name."
+    ],
+    [
+     "category",
+     "Short code for the type of project: gas, hydro, solar, station, line, pipeline, mini, wind or hub."
+    ],
+    [
+     "item",
+     "Name of the project, programme or plant."
+    ],
+    [
+     "milestone",
+     "The stage the source reports."
+    ],
+    [
+     "period",
+     "The date or period of the reported stage."
+    ],
+    [
+     "source",
+     "Identifier of the source in atlas-sources.csv."
+    ],
+    [
+     "award_scope",
+     "For a multi-state award, the planned total across all its states."
+    ]
+   ]
+  },
+  {
+   "file": "atlas-settlements.csv",
+   "title": "Settlement area by state",
+   "summary": "The area of mapped settlement in each state, split into built-up areas, small settlement areas and hamlets, from the GRID3 Nigeria settlement extents.",
+   "row": "One row for each state and settlement type.",
+   "page": "/atlas.html",
+   "coverage": "Mapped settlement blocks lying wholly inside each simplified state boundary. The figures describe land area and cannot give an urban or rural population share.",
+   "temporalCoverage": null,
+   "sources": [
+    [
+     "GRID3 Nigeria Settlement Extents",
+     "https://data.humdata.org/dataset/debb5cee-855b-433f-acc0-6a8127cd8805"
+    ]
+   ],
+   "upstreamTerms": "CC BY-SA 4.0, adapted from GRID3 Nigeria Settlement Extents. This file carries the same licence.",
+   "columns": [
+    [
+     "state_id",
+     "PowerLens name for the state in page addresses."
+    ],
+    [
+     "extent_type",
+     "Built-up Area, Small Settlement Area or Hamlet."
+    ],
+    [
+     "mapped_blocks",
+     "Number of mapped settlement blocks of that type inside the state."
+    ],
+    [
+     "contained_block_area_km2",
+     "Total area of those blocks, in square kilometres."
+    ],
+    [
+     "release",
+     "The GRID3 data release used."
+    ],
+    [
+     "license",
+     "Licence of the source data and of this file."
+    ]
+   ]
+  },
+  {
+   "file": "atlas-sources.csv",
+   "title": "State atlas sources",
+   "summary": "The publications behind the atlas, with the period, geography, method, limits and reuse terms of each.",
+   "row": "One row per source.",
+   "page": "/atlas-coverage.html",
+   "coverage": "Every source the atlas cites.",
+   "temporalCoverage": null,
+   "sources": [],
+   "upstreamTerms": "Each row states the terms for its own source.",
+   "columns": [
+    [
+     "id",
+     "PowerLens identifier for the source, used in the other atlas files."
+    ],
+    [
+     "title",
+     "Title of the publication, with the table or page used."
+    ],
+    [
+     "organisation",
+     "Publisher."
+    ],
+    [
+     "url",
+     "Link to the publication."
+    ],
+    [
+     "publication",
+     "When it was published."
+    ],
+    [
+     "period",
+     "The period its figures describe."
+    ],
+    [
+     "accessed",
+     "Date PowerLens last opened it."
+    ],
+    [
+     "geography",
+     "The area its figures cover."
+    ],
+    [
+     "units",
+     "Units of the figures taken from it."
+    ],
+    [
+     "method",
+     "How the publisher measured the figures, or how PowerLens derived them."
+    ],
+    [
+     "limitations",
+     "What the figures cannot show."
+    ],
+    [
+     "classification",
+     "Kind of evidence, such as Official publication."
+    ],
+    [
+     "licence",
+     "Reuse terms for the source material."
+    ]
+   ]
+  },
+  {
+   "file": "wdi-access.csv",
+   "title": "Access to electricity in Nigeria, by year",
+   "summary": "The World Bank’s yearly estimate of the share of Nigeria’s population with access to electricity.",
+   "row": "One row per year.",
+   "page": "/data.html",
+   "coverage": "Nigeria, 1990 to 2024. Estimates combine surveys and modelling.",
+   "temporalCoverage": "1990/2024",
+   "sources": [
+    [
+     "World Bank, World Development Indicators",
+     "https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=NG"
+    ]
+   ],
+   "upstreamTerms": "CC BY 4.0, World Bank.",
+   "columns": [
+    [
+     "country",
+     "Three-letter country code. NGA is Nigeria."
+    ],
+    [
+     "indicator",
+     "World Bank indicator code."
+    ],
+    [
+     "year",
+     "Calendar year of the estimate."
+    ],
+    [
+     "value",
+     "Percentage of the population with access to electricity."
+    ],
+    [
+     "unit",
+     "Unit of the value."
+    ],
+    [
+     "upstream_version",
+     "Date of the World Bank data release the figures were taken from."
+    ],
+    [
+     "source_url",
+     "Link to the indicator at the World Bank."
+    ],
+    [
+     "licence",
+     "Licence of the source data."
+    ]
+   ]
+  }
+ ]
+}

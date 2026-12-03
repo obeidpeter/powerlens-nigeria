@@ -1,4 +1,5 @@
 import directory from './data/complaint-routes.mjs';
+import {gapReason, orderNames, regulatorCaution, tariffPeriod} from './tariff-model.mjs';
 
 // Approved end-user prices per kWh. Only extend coverage after reading the
 // applicable non-maximum-demand rows and their printed period in the NERC order.
@@ -41,16 +42,24 @@ export const verifiedCoverageEnd = september.until;
 export function tariffReference(date) {
   if (!isDate(date)) return null;
   const order = periods.find(row => date >= row.from && date <= row.until);
-  return order ? {...order,rates:order.rates ?? julyNonMdRates,verified:'2026-12-03',reviewer:'PowerLens AI source review'} : null;
+  return order ? {...order,rates:order.rates ?? julyNonMdRates,code:'AEDC',verified:'2026-12-03',reviewer:'PowerLens AI source review'} : null;
 }
 
-// The December, January, May and September retail tables name FCT and Nasarawa.
+// A published rate is offered only where the distributor's NERC tariff order names the state.
 export function supportsReceiptOrder(state,supplier) {
-  return (state==='fct' || state==='nasarawa') && supplier==='abuja';
+  return orderNames(state,supplier);
 }
 
+// AEDC purchases inside the months read order by order keep those references.
+// Every other month and distributor is read from the nationwide tariff tables.
 export function receiptTariffReference(date,state,supplier) {
-  return supportsReceiptOrder(state,supplier) ? tariffReference(date) : null;
+  if (!supportsReceiptOrder(state,supplier) || !isDate(date)) return null;
+  return (supplier==='abuja' && tariffReference(date)) || tariffPeriod(supplier,date);
+}
+
+// Why a table that covers the date still gives no price for the band.
+function openBand(reference,band) {
+  return reference.gaps ? gapReason(reference,band) : 'The published historical tables disagree for Band '+band+' in this month';
 }
 
 export const example = Object.freeze({
@@ -99,8 +108,7 @@ export function checkReceipt(input) {
     reference = receiptTariffReference(date,state,supplier);
     if (reference) {
       rate = reference.rates[band];
-      basis = rate === null ? 'The published historical tables disagree for Band '+band+' in this month'
-        : reference.label + ', Band ' + band + ' non-MD';
+      basis = rate === null ? openBand(reference,band) : reference.label + ', Band ' + band + ' non-MD';
     } else {
       basis = 'No verified rate in this checker for this location, supplier and purchase date';
     }
@@ -130,7 +138,8 @@ export function checkReceipt(input) {
     : Math.abs(gap) <= tolerance + 1e-7 ? 'aligned' : 'difference';
   return {
     state, place:place.name, supplier, supplierName:directory.suppliers[supplier]?.label || '',
-    date, mode, band, rate, basis, reference, paid, units, vat, recovery, other, taxIncluded,
+    date, mode, band, rate, basis, reference, caution:reference ? regulatorCaution(state,supplier) : '',
+    paid, units, vat, recovery, other, taxIncluded,
     deductible:deductible/100, remainder, charged, gap, tolerance, status,
     complete:deductionsKnown, expected:rate===null?null:remainder/rate,
     implied:units===0?null:remainder/units
@@ -138,12 +147,16 @@ export function checkReceipt(input) {
 }
 
 export function receiptVerdict(r) {
-  if (r.status === 'unknown' && r.reference) return 'Cannot check the units at an approved rate. The published tables disagree for Band '+r.band+' in this month. Use the price printed on your receipt or ask AEDC to confirm it.';
+  const code = r.reference?.code || 'your supplier';
+  if (r.status === 'unknown' && r.reference) {
+    const reason = r.reference.gaps ? gapReason(r.reference,r.band) : 'The published tables disagree for Band '+r.band+' in this month';
+    return 'Cannot check the units at an approved rate. '+reason+'. Use the price printed on your receipt or ask '+code+' to confirm it.';
+  }
   if (r.status === 'unknown') return r.mode === 'order'
     ? 'Cannot check the units. This location, supplier and date have no verified tariff here. Use the price printed on your receipt or ask your supplier to confirm it.'
     : 'Cannot check the units until you confirm the unit rate for this purchase.';
   if (r.status === 'partial') return 'Cannot check the units until all deductions, including any separately charged VAT, are accounted for.';
-  const basis = r.mode === 'order' ? 'the approved AEDC rate' : 'the rate you entered';
+  const basis = r.mode === 'order' ? 'the approved '+code+' rate' : 'the rate you entered';
   if (r.status === 'aligned') return 'Units match '+basis+' within the precision printed on the receipt.';
   const difference = kwh(Math.abs(r.expected-r.units));
   return r.gap > 0 ? 'The credited units fall short by '+difference+' using '+basis+'.'
@@ -165,7 +178,8 @@ export function receiptGuidance(r) {
   const items=[];
   if (r.rate===null) {
     if (r.mode==='order' && r.reference) {
-      items.push('The historical orders give conflicting Band '+r.band+' rates for this month. Ask AEDC for the rate and VAT treatment that applied on '+r.date+'.');
+      const reason = r.reference.gaps ? gapReason(r.reference,r.band) : 'The historical orders give conflicting Band '+r.band+' rates for this month';
+      items.push(reason+'. Ask '+r.reference.code+' for the rate and VAT treatment that applied on '+r.date+'.');
     } else if (r.mode==='order') {
       items.push('This checker has no verified Band '+r.band+' table for '+r.date+' for this location and supplier. Look for the unit rate on that receipt or ask the supplier to confirm it.');
     } else {
@@ -210,6 +224,7 @@ export function providerQuestion(r) {
   } else if(r.units===0 && r.remainder>0) {
     lines.push('Please explain where the remaining positive balance went when zero units were credited.');
   }
+  if (r.caution) lines.push('Please also confirm which regulator’s tariff order you applied.');
   lines.push('Please confirm my tariff class, the unit rate and whether it includes VAT, and show how each deduction and the units credited were calculated.');
   return lines.join(' ');
 }

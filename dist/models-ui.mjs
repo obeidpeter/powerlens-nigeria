@@ -56,6 +56,12 @@ for(const f of model.inputs) {
  destination.append(label);
  inputs[f.key]=field;
 }
+// The household and business calculators can start from a distribution company's approved band price.
+let tariffPick=null;
+if((id==='household'||id==='sme')&&inputs.grid){
+ tariffPick=(await import('./tariff-picker.mjs')).mountTariffPicker(inputs.grid,'model-grid');
+ inputs.grid.closest('label').after(tariffPick.element);
+}
 const heading=el('h3',{},'Scenario and starting example'), tbl=el('table'),thead=el('thead'),tbody=el('tbody');
 thead.append(append(el('tr'),...['Output','Your scenario','Starting example'].map(c=>el('th',{scope:'col'},c))));tbl.append(thead,tbody);
 other.append(heading,append(el('div',{class:'plm-tablewrap'}),tbl));
@@ -161,7 +167,7 @@ function draw(){
  note.textContent=id==='state'?'Planning jurisdiction: '+result.values.place+'. The starting example is identical in all 37 jurisdictions.':'Computed from the assumptions shown. All starting values are illustrative.';
 }
 form.addEventListener('input',()=>{guide?.syncAdvanced();draw();});
-reset.addEventListener('click',()=>{for(const f of model.inputs) inputs[f.key].value=baseline[f.key];guide?.reset();draw();status.textContent='Starting assumptions restored.'});
+reset.addEventListener('click',()=>{for(const f of model.inputs) inputs[f.key].value=baseline[f.key];tariffPick?.clear();guide?.reset();draw();status.textContent='Starting assumptions restored.'});
 save.addEventListener('click',()=>{const r=evaluate(id,values());if(r.errors.length||guide?.extraError())return;const data={model:id,version:guide?'1.1':'1.0',classification:'Modelled scenario',inputs:r.values,results:r.results,formulas:model.equations,limitations:model.limits};if(guide)data.sensitivity=guide.scenario(r.values);const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);const link=el('a',{href:url,download:'PowerLens-'+id+'-scenario.json'});link.click();setTimeout(()=>URL.revokeObjectURL(url),2000);status.textContent='Scenario file prepared.'});
 share.addEventListener('click',async()=>{const r=evaluate(id,values());if(r.errors.length||guide?.extraError())return;const url=scenarioURL(r.values);try{await navigator.clipboard.writeText(url);status.textContent='Scenario link copied.';}catch{const field=el('input',{type:'text','aria-label':'Shareable scenario URL',readonly:''});field.value=url;status.replaceChildren(field);field.select();}});
 draw();

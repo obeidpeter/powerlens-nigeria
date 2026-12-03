@@ -14,8 +14,10 @@ import hashlib
 import json
 import re
 
+from offline_tools import OFFLINE_TOOLS
+
 ROOT=Path(__file__).resolve().parents[1]/'dist'
-TOOLS={'complaint-record','receipt-check','service-window','check','numbers','shared-meter','before-you-rent','solar-quotes','cost-per-sale','market-power-options','market','models','solutions','regulators','who-regulates'}
+TOOLS={'check','numbers','market','models','solutions','regulators','who-regulates',*OFFLINE_TOOLS}
 
 class Assets(HTMLParser):
     def __init__(self):
@@ -77,7 +79,7 @@ def size(path):
 
 def offline_manifest():
     entries={}
-    for page in ('complaint-record','receipt-check','shared-meter','before-you-rent','solar-quotes','service-window','market-power-options','cost-per-sale'):
+    for page in OFFLINE_TOOLS:
         file=page+'.html';paths=sorted(dependencies(file))
         digest=hashlib.sha256(b''.join((ROOT/p).read_bytes() for p in paths)).hexdigest()[:16]
         entries['/'+file]={'revision':digest,'assets':['/'+p for p in paths]}

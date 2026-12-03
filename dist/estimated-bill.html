@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en-NG"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>Check an estimated bill | PowerLens Nigeria</title>
+<meta name="description" content="No meter? Compare the units on your bill with the monthly cap NERC set for your feeder, and take the result to your supplier.">
+
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/estimated-bill.css">
+<script defer src="/shell.js"></script><script type="module" src="/estimated-bill.mjs"></script>
+<link rel="stylesheet" href="/reader-edition.css"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script>
+<!--publication-preview-->
+<link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/estimated-bill.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="PowerLens Nigeria">
+<meta property="og:title" content="Check an estimated bill | PowerLens Nigeria">
+<meta property="og:description" content="No meter? Compare the units on your bill with the monthly cap NERC set for your feeder, and take the result to your supplier.">
+<meta property="og:url" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/estimated-bill.html">
+<meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-nigeria.jpg">
+<meta property="og:image:alt" content="PowerLens Nigeria. A transmission line crosses the evening skyline.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Check an estimated bill | PowerLens Nigeria">
+<meta name="twitter:description" content="No meter? Compare the units on your bill with the monthly cap NERC set for your feeder, and take the result to your supplier.">
+<meta name="twitter:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-nigeria.jpg">
+<meta name="twitter:image:alt" content="PowerLens Nigeria. A transmission line crosses the evening skyline.">
+<!--/publication-preview-->
+</head><body><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav></details></div></div></header><!--/reader-nav--><main id="content" class="pl-wrap pl-page reader-tool bill-tool">
+<header class="reader-head"><a href="/tools.html">Electricity tools</a><h1>Is my estimated bill above the cap?</h1><p>No meter? Each month NERC publishes the most energy that can be billed to an unmetered customer on each feeder. Find your feeder and compare its cap with the kWh on your bill. What you enter stays on this phone.</p></header>
+<noscript><section class="reader-panel"><h2>Check the cap by hand</h2><p>Open <a href="https://nerc.gov.ng/resource-category/monthly-energy-caps/">NERC’s monthly energy caps</a> and choose the file for your distribution company and the month. Find your business unit and feeder in the table. The last column is the cap in kWh. If the bill charges more kWh for that month than the cap, write to your supplier and ask for a review of the bill.</p><p><a href="/data/energy-caps.csv">Download the caps PowerLens holds (CSV)</a> · <a href="/complaint-record.html">Prepare a complaint record</a> · <a href="/regulators.html">Find your regulator</a>. Enable JavaScript to search the caps on this page.</p></section></noscript>
+<div id="bill-app" hidden>
+<section class="reader-panel" aria-labelledby="bill-place-heading">
+<h2 id="bill-place-heading">Your supplier</h2>
+<p id="bill-month" class="bill-month"></p>
+<div class="reader-grid"><label>State or FCT<select id="bill-state"><option value="">Choose your state</option></select></label>
+<label>Supplier on your bill<select id="bill-supplier" disabled><option value="">Choose your state first</option></select></label></div>
+<div id="bill-coverage" class="bill-coverage" role="status"></div>
+</section>
+<section class="reader-panel" id="bill-find" aria-labelledby="bill-find-heading" hidden>
+<h2 id="bill-find-heading" tabindex="-1">Find your feeder</h2>
+<p class="reader-note">The feeder is the power line that supplies your area. NERC’s regulations list its name among the details a bill must show (<a href="https://nerc.gov.ng/wp-content/uploads/2023/04/Customer%20Protection%20Regulations%202023_web.pdf#page=36">Schedule 2, item 22</a>). If your bill does not show it, ask the supplier’s customer care for your feeder and business unit.</p>
+<div class="reader-grid"><label>Business unit<select id="bill-unit"><option value="">All business units</option></select></label>
+<label>Feeder name on your bill<input type="search" id="bill-query" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label></div>
+<p id="bill-count" role="status" aria-live="polite"></p>
+<ul id="bill-results" class="bill-results"></ul>
+</section>
+<section class="reader-panel" id="bill-check" aria-labelledby="bill-check-heading" hidden>
+<h2 id="bill-check-heading" tabindex="-1">Your bill</h2>
+<p id="bill-chosen" class="bill-chosen"></p>
+<form id="bill-form" autocomplete="off" novalidate>
+<div class="reader-grid"><label>Energy charged on the bill (kWh)<input id="bill-kwh" inputmode="decimal" aria-describedby="bill-kwh-note"></label>
+<label>Rate per kWh on the bill (₦), optional<input id="bill-rate" inputmode="decimal" aria-describedby="bill-rate-note"></label></div>
+<p class="reader-note" id="bill-kwh-note"></p>
+<p class="reader-note" id="bill-rate-note"></p>
+<div class="reader-actions"><button type="submit" class="reader-primary">Check the bill</button><button type="button" id="bill-change">Choose another feeder</button></div>
+<p id="bill-error" role="alert"></p>
+</form>
+</section>
+<section class="reader-panel" id="bill-result" aria-labelledby="bill-result-heading" hidden>
+<h2 id="bill-result-heading" tabindex="-1">Result</h2>
+<p id="bill-verdict" class="bill-verdict"></p>
+<div id="bill-bars" class="bill-bars" role="img"></div>
+<div id="bill-lines"></div>
+<p class="reader-note" id="bill-source"></p>
+<div class="reader-actions"><a id="bill-complaint" class="bill-link" href="/complaint-record.html">Take this to a complaint</a><button type="button" id="bill-copy">Copy the result</button><a id="bill-whatsapp" class="bill-link" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" id="bill-print">Print</button></div>
+<p id="bill-complaint-note" class="reader-note"></p>
+<details><summary>View the text</summary><pre id="bill-summary"></pre></details>
+<p id="bill-share-status" role="status" aria-live="polite"></p>
+</section>
+</div>
+<section class="reader-panel bill-rules" aria-labelledby="bill-rules-heading">
+<h2 id="bill-rules-heading">What NERC’s rules say</h2>
+<ul>
+<li>The monthly cap “sets the maximum amount of energy that may be billed to an unmetered customer for the respective month”. NERC works it out from the energy the distributor received and what metered customers on the same feeder used. <a href="https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf#page=17">NERC second-quarter 2026 report, printed page 10</a></li>
+<li>Where there is no meter, the bill must rest on an estimate “calculated in accordance with a method approved by the Commission”. <a href="https://nerc.gov.ng/wp-content/uploads/2023/04/Customer%20Protection%20Regulations%202023_web.pdf#page=17">Customer Protection Regulations 2023, section 35</a></li>
+<li>Where a distributor has not followed that method, it “shall refund the excess charges to the customer at the next billing cycle”. <a href="https://nerc.gov.ng/wp-content/uploads/2023/04/Customer%20Protection%20Regulations%202023_web.pdf#page=20">Section 42</a></li>
+<li>A distributor must review a bill when the customer asks. While the review runs, the customer pays the average of the bills at that address over the previous twelve months. <a href="https://nerc.gov.ng/wp-content/uploads/2023/04/Customer%20Protection%20Regulations%202023_web.pdf#page=17">Section 36</a></li>
+<li>A complaint about reconciling a bill must be resolved “within a billing cycle of one month”. A customer who is not satisfied with how the supplier handled a complaint may refer it to a NERC Forum Office once the maximum period of 30 days has passed. <a href="https://nerc.gov.ng/wp-content/uploads/2023/04/Customer%20Protection%20Regulations%202023_web.pdf#page=21">Section 43</a></li>
+</ul>
+<p>These are NERC’s rules. A state with its own electricity regulator can replace them with its own rules and caps. <a href="/regulators.html">Find the regulator and complaint route for your state</a>.</p>
+</section>
+<section class="bill-notes"><h2>About the caps</h2>
+<div id="bill-about"><p>NERC publishes a file each month for each distribution company it regulates. Each row gives a state, a business unit, a feeder and a cap in kWh.</p></div>
+<p>NERC’s files give energy in kWh. They give no naira amount. The naira figure in this check multiplies the kWh above the cap by the rate you enter.</p>
+<p>Some feeders appear more than once in a file with different caps. The file does not say why, so the check shows every cap it lists.</p>
+<p>NERC’s report says the caps are issued for states that have not moved to their own regulator. Its files still list feeders in some states that have. The check tells you when that applies to your state.</p>
+<p><a href="https://nerc.gov.ng/resource-category/monthly-energy-caps/">NERC’s monthly energy caps</a> · <a href="/data/energy-caps.csv">Download every cap in this check (CSV)</a> · <a href="/data-dictionary.html">What each column means</a></p>
+<nav aria-label="Related tools"><a href="/complaint-record.html">Prepare an electricity complaint</a><a href="/receipt-check.html">Check a prepaid receipt</a><a href="/supply-diary.html">Log your supply hours</a><a href="/regulators.html">Find your regulator</a></nav>
+</section>
+<p id="reader-offline" class="pl-source" role="status"></p></main><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 25 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

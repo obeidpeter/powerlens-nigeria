@@ -2,7 +2,7 @@
   <header class="lab-intro">
     <div class="lab-kicker"><a href="/solutions.html">Solutions Lab</a><span>Detailed market calculator</span></div>
     <h1 id="lab-title">Power options for a market</h1>
-    <p>Compare grid, diesel and solar for a fictional market day in Yenagoa. The starting grid price comes from an Abuja Electricity Distribution Company (AEDC) order for the FCT and Nasarawa. The solar array starts at 3.5 kWh a day for each kW, close to the long-term modelled average for Bayelsa.</p>
+    <p>Compare grid, diesel and solar for a fictional market day in Yenagoa. The starting grid price comes from an Abuja Electricity Distribution Company (AEDC) order for the FCT and Nasarawa. Choose another distribution company to load its approved band prices. The solar array starts at 3.5 kWh a day for each kW, close to the long-term modelled average for Bayelsa.</p>
     <a class="lab-window-link" href="/service-window.html">Plan power for your own hours and equipment</a>
   </header>
 
@@ -19,12 +19,15 @@
       <input id="lab-fuel" type="number" min="0" max="10000" step="0.01" placeholder="Enter your price">
       </div>
       <div class="lab-field">
-        <label for="lab-band">Grid service band (AEDC reference)</label><select id="lab-band"><option value="custom">Custom tariff and hours</option><option value="A" selected>Band A · 20 h/day</option><option value="B">Band B · 16 h/day</option><option value="C">Band C · 12 h/day</option><option value="D">Band D · 8 h/day</option><option value="E">Band E · 4 h/day</option></select>
+        <label for="lab-supplier">Distribution company</label><select id="lab-supplier"><option value="abuja">Abuja DisCo (AEDC)</option></select>
+      </div>
+      <div class="lab-field">
+        <label for="lab-band">Grid service band</label><select id="lab-band"><option value="custom">Custom tariff and hours</option><option value="A" selected>Band A · 20 h/day</option><option value="B">Band B · 16 h/day</option><option value="C">Band C · 12 h/day</option><option value="D">Band D · 8 h/day</option><option value="E">Band E · 4 h/day</option></select>
       <p id="lab-band-note"></p>
       </div>
       <div class="lab-field">
         <label for="lab-tariff">Grid tariff (₦/kWh)</label><input id="lab-tariff" value="209.50" aria-describedby="lab-tariff-note" type="number" min="0" max="5000" step="any" required>
-        <p id="lab-tariff-note"><span data-lab-reference>September 2026 AEDC reference for the FCT and Nasarawa.</span> For a local estimate, enter the ₦/kWh rate on your bill and your observed supply hours.</p>
+        <p id="lab-tariff-note"><span data-lab-reference>December 2026 AEDC reference for the Federal Capital Territory (Abuja) and Nasarawa.</span> For a local estimate, enter the ₦/kWh rate on your bill and your observed supply hours.</p>
       </div>
       <div class="lab-field">
         <label for="lab-duration">Grid supply window</label>
@@ -50,7 +53,7 @@
             <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Full</dd></div>
             <div><dt>Energy supplied</dt><dd data-result="energy">4.95 kWh</dd></div>
             <div><dt>Market cost / day</dt><dd data-result="cost">₦8,705</dd></div>
-            <div class="lab-rate-source"><dt>Grid price used</dt><dd data-rate-source>₦209.50/kWh · September 2026 AEDC benchmark for the FCT and Nasarawa.</dd></div>
+            <div class="lab-rate-source"><dt>Grid price used</dt><dd data-rate-source>₦209.50/kWh · Matches the December 2026 AEDC reference for the Federal Capital Territory (Abuja) and Nasarawa.</dd></div>
           </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 20 of 24 hours</p></div>
         </article>
         <article class="lab-card" data-option="diesel">

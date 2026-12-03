@@ -139,7 +139,7 @@ class Checks:
             return
         pathname = unquote(url.path).lstrip('/')
         pathname=self.redirects.get('/'+pathname,'/'+pathname).lstrip('/')
-        if pathname in ('corrections/review','corrections/form','corrections/amendments','data/correction-channel.json'):
+        if pathname in ('corrections/review','corrections/form','corrections/amendments','corrections/amendments.xml','data/correction-channel.json'):
             handler=self.root.parent/'worker/corrections.mjs'
             if handler.is_file():
                 self.check('/'+pathname in handler.read_text(), 'Unregistered Worker route /'+pathname, 'worker routes')

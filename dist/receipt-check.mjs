@@ -1,6 +1,9 @@
 import {checkReceipt, example, receiptTariffReference, supportsReceiptOrder, kwh, naira, price, providerQuestion, receiptGuidance, receiptVerdict, shareReceiptVerdict} from './receipt-check-model.mjs';
 
 import directory from './data/complaint-routes.mjs';
+import {tariffDistributors} from './tariff-model.mjs';
+
+const priced = new Map(tariffDistributors().map(row => [row.key,row]));
 
 const el = id => document.getElementById('receipt-'+id);
 const form = el('form');
@@ -18,7 +21,9 @@ function setSupplierChoices(state,selected='') {
   select.disabled=!place;
   if (place) {
     for (const slug of place.suppliers) {
-      select.add(new Option(slug==='abuja' ? 'Abuja Electricity Distribution Plc (AEDC)' : directory.suppliers[slug].label,slug));
+      const label = slug==='abuja' ? 'Abuja Electricity Distribution Plc (AEDC)'
+        : directory.suppliers[slug].label + (priced.has(slug) ? ' ('+priced.get(slug).code+')' : '');
+      select.add(new Option(label,slug));
     }
     select.add(new Option('Another supplier on my receipt','other'));
   }
@@ -56,8 +61,10 @@ function updateMode() {
   }
   if (!eligible) {
     const scope = !state || !supplier
-      ? 'Select AEDC in the FCT or Nasarawa to look up a published rate.'
-      : 'This location and supplier have no tariff table in the checker. Choose your confirmed price or continue without a rate.';
+      ? 'Choose the meter location and the supplier to see whether a published NERC rate covers them.'
+      : priced.has(supplier)
+        ? 'NERC’s tariff order for '+priced.get(supplier).code+' does not name '+directory.states[state].name+'. Choose your confirmed price or continue without a rate.'
+        : 'This location and supplier have no tariff table in the checker. Choose your confirmed price or continue without a rate.';
     help = scope + ' ' + help;
   }
   el('rate-help').textContent = help;
@@ -69,6 +76,8 @@ function clearResult(prompt) {
   el('whatsapp').removeAttribute('href');
   el('source').hidden = true;
   el('source').removeAttribute('href');
+  el('caution').hidden = true;
+  el('caution').textContent = '';
   el('question').textContent = '';
   el('lines').replaceChildren();
   el('guidance').hidden = true;
@@ -118,6 +127,8 @@ function render(r) {
     citation.textContent = r.reference.label+' · period '+r.reference.from+' to '+r.reference.until+
       ' · verified '+r.reference.verified+' by '+r.reference.reviewer;
   } else { citation.removeAttribute('href'); citation.textContent=''; }
+  el('caution').textContent=r.caution;
+  el('caution').hidden=!r.caution;
   el('result-note').textContent=explanation;
   const guidance=receiptGuidance(r);
   el('guidance-list').replaceChildren(...guidance.map(text=>{

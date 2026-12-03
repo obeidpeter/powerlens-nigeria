@@ -226,6 +226,27 @@ async function publishedAmendments(db,url,files) {
   const next=rows.length>25?'<p><a href="?offset='+(offset+25)+'">Earlier amendments</a></p>':'';
   return readerPage('Published corrections',changes.length?'<ol>'+changes.join('')+'</ol>'+next:'<p>No published amendments are recorded on this page of the log.</p>',200,files);
 }
+function pageTitle(files,page) {
+  const path=decodeURIComponent(new URL(page,'https://powerlens.invalid').pathname);
+  const asset=files[path.endsWith('/') ? path+'index.html' : path];
+  if (!asset?.data) return path;
+  const html=new TextDecoder().decode(Uint8Array.from(atob(asset.data),c=>c.charCodeAt(0)));
+  const title=html.match(/<title>([^<]*)<\/title>/i)?.[1].replace(/\s*\|\s*PowerLens Nigeria\s*$/,'').trim();
+  // The title comes from stored HTML, where &amp; and similar are already encoded.
+  return title ? title.replace(/&(amp|lt|gt|quot|#39);/g,(_,name)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"}[name])) : path;
+}
+// The same public rows as the amendments page, as an Atom feed for feed readers.
+async function amendmentsFeed(db,url,files) {
+  const rows=(await db.prepare("SELECT closed_at,published_page,public_note FROM reader_corrections WHERE decision='amended' AND status='closed' ORDER BY closed_at DESC,published_page LIMIT 25").all()).results;
+  const titles=new Map();
+  const entries=rows.map(row=>{
+    const link=url.origin+row.published_page;
+    if (!titles.has(row.published_page)) titles.set(row.published_page,pageTitle(files,row.published_page));
+    return '<entry><id>'+htmlValue(link+(link.includes('#')?'&':'#')+'amended='+row.closed_at)+'</id><title>Correction: '+htmlValue(titles.get(row.published_page))+'</title><updated>'+htmlValue(row.closed_at)+'</updated><link rel="alternate" type="text/html" href="'+htmlValue(link)+'"/><summary>'+htmlValue(row.public_note)+'</summary></entry>';
+  });
+  const feed='<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en-NG"><id>'+url.origin+'/corrections/amendments.xml</id><title>PowerLens Nigeria: published corrections</title><subtitle>Amendments made to PowerLens pages after a reader’s correction was reviewed.</subtitle><updated>'+htmlValue(rows[0]?.closed_at||new Date().toISOString())+'</updated><author><name>PowerLens Nigeria</name></author><link rel="self" type="application/atom+xml" href="'+url.origin+'/corrections/amendments.xml"/><link rel="alternate" type="text/html" href="'+url.origin+'/corrections/amendments"/>'+entries.join('')+'</feed>';
+  return new Response(feed,{headers:{'Content-Type':'application/atom+xml; charset=utf-8','Cache-Control':'public, max-age=900','X-Content-Type-Options':'nosniff'}});
+}
 export async function handleCorrections(request,env,publicFiles={}) {
   const path=new URL(request.url).pathname;
   if (path!=='/data/correction-channel.json' && path!=='/mcp' && !path.startsWith('/corrections/')) return null;
@@ -239,6 +260,7 @@ export async function handleCorrections(request,env,publicFiles={}) {
     }
     if (!env.DB || !env.POWERLENS_REVIEW_OWNER_EMAIL) throw new QueueError('Online intake is unavailable.',503);
     if (path==='/corrections/amendments' && request.method==='GET') return await publishedAmendments(env.DB,new URL(request.url),publicFiles);
+    if (path==='/corrections/amendments.xml' && request.method==='GET') return await amendmentsFeed(env.DB,new URL(request.url),publicFiles);
     if (path==='/corrections/form') {
       if (!viewer(request)) throw new QueueError('Submitting requires a signed-in PowerLens session.',401);
       if (request.method==='GET') return plainForm(publicFiles);
