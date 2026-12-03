@@ -88,7 +88,12 @@
     }
   }
   readJSON('/data/correction-channel.json').then(info => {
-    if (info.enabled !== true) return;
+    if (info.enabled !== true || info.canSubmit === false) {
+      document.querySelector('#channel-info').textContent = info.canSubmit === false
+        ? 'Sending requires a signed-in session. You can copy or download a draft to keep on this device.'
+        : 'Online intake is currently unavailable. Copy or download a draft to keep for later.';
+      return;
+    }
     online = true; send.hidden = false; copy.classList.add('secondary');
     document.querySelector('#channel-info').textContent = info.mode === 'interim-ai'
       ? 'Send a correction for preliminary AI-assisted evidence review. Keep your private receipt link to see the site owner’s final decision and any amended page.'
@@ -126,7 +131,7 @@
       } catch {
         noteBox.focus();
         noteBox.select();
-        status.textContent = 'Copy the selected note and share it with your editorial contact.';
+        status.textContent = 'Copy the selected note and keep it on this device.';
       }
       return;
     }
@@ -134,7 +139,7 @@
       const url = URL.createObjectURL(new Blob([JSON.stringify(item,null,2)+'\n'], {type:'application/json'}));
       const a = document.createElement('a'); a.href = url; a.download = 'powerlens-correction.json';
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
-      status.textContent = 'File prepared on your device. To deliver this copy, share it with your editorial contact.';
+      status.textContent = 'File prepared on your device. To save this draft, keep it on this device.';
       return;
     }
     send.disabled = true; status.textContent = 'Sending to the editorial queue…';
@@ -147,7 +152,7 @@
       const link = document.createElement('a'); link.href = '/corrections.html#receipt=' + result.receipt;
       link.textContent = 'Open and save your private status link';
       status.replaceChildren('The editorial queue received your correction. ', link);
-    } catch { status.textContent = 'Receipt unconfirmed. Retry the submission or download a copy for your editorial contact.'; }
+    } catch { status.textContent = 'Receipt unconfirmed. Retry the submission or download a copy to keep.'; }
     finally { send.disabled = false; }
   });
 })();

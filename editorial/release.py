@@ -35,7 +35,7 @@ def rss(items, origin, editions=()):
     for key, val in (
         ("title", "PowerLens Nigeria"),
         ("link", origin + "/media.html"),
-        ("description", "Published PowerLens Nigeria recordings and transcripts."),
+        ("description", "Published PowerLens Nigeria recordings and transcripts. The metering edition uses synthetic narration."),
         ("language", "en-NG"),
     ):
         ET.SubElement(channel, key).text = val

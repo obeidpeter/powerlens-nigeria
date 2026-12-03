@@ -21,13 +21,14 @@
  const table=(headers,rows)=>'<div class="pl-tablebox"><table class="pl-table"><thead><tr>'+headers.map(h=>'<th scope="col">'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  const bars=(items,unit)=>{const max=Math.max(1,...items.map(p=>+p.value||0));return '<div class="pl-bars" aria-label="'+esc(unit)+'">'+items.map(v=>'<div class="pl-bar"><span>'+esc(v.period)+'</span><i style="width:'+Math.max(0,Math.min(100,100*(+v.value||0)/max))+'%"></i><strong>'+esc(v.value)+'</strong></div>').join('')+'</div>'};
  const load=async file=>{const r=await fetch('/data/'+file+'.json');if(!r.ok)throw Error('Edition unavailable');return r.json()};
+ const textEdition=out.innerHTML;
  try{
  if(page==='media'){
   const plans=document.getElementById('programme-plans');
   if(plans && location.hash==='#programme-plans')plans.open=true;
   if(plans && !plans.open)await new Promise(resolve=>plans.addEventListener('toggle',resolve,{once:true}));
  }
- const file=['blueprint','solutions','future'].includes(page)?'blueprint':page==='media'?'media':'global';
+ const file=['blueprint','solutions','future'].includes(page)?'blueprint':page==='media'?'media':'reading/'+page;
  const d=await load(file), sm=new Map((d.sources||[]).map(s=>[s.id,s]));
  const src=s=>sourceLinks(s,sm);
  if(page==='data'){
@@ -80,5 +81,5 @@
 
  }
  out.setAttribute('aria-busy','false');
- }catch(err){out.setAttribute('aria-busy','false');out.innerHTML='<p class="pl-note">This edition could not be loaded. <a href="/reports/">Open the lightweight research editions</a> or reload this page.</p>'}
+ }catch(err){out.setAttribute('aria-busy','false');out.innerHTML=textEdition; controls.innerHTML='<p class="pl-note">Interactive filters are unavailable. Read the published records below.</p>'}
 })();

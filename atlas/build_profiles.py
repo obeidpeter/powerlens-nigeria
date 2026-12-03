@@ -2,6 +2,7 @@
 from html import escape
 from pathlib import Path
 import json
+from consumer_directory import render_directories, service_block
 from profile_evidence import coverage_rows, project_rows, inventory_section, evidence_table, directory as coverage_directory, write_rows
 ROOT=Path(__file__).resolve().parents[1]
 DIST=ROOT/'dist'
@@ -26,6 +27,8 @@ for s in data['states']:
  registers[s['id']] = projects
  n=s['name']; title='FCT (Abuja)' if s['id']=='fct' else n
  content=f'<div class="atlas-intro"><div><div class="pl-eyebrow">{tag(s["zone"])}</div><h1>{tag(title)}</h1></div></div><p><a href="/atlas.html?state={tag(s["id"])}">Open {tag(title)} on the interactive map</a> · <a href="/atlas-compare.html?state={tag(s["id"])}">Compare with another state</a></p>'
+ content+=service_block(s, sources)
+ content+='<h2>What we know about this place</h2>'
  content+='<nav class="atlas-profile-nav" aria-label="Profile sections"><a href="#coverage">Check indicator coverage</a><a href="#projects">Read project evidence</a><a href="/atlas-coverage.html">Compare survey coverage</a></nav>'
  content+=evidence_table(records,sources)+'<script defer src="/atlas-coverage.js"></script>'
  content+='<h2>Electricity at home</h2>'
@@ -41,8 +44,7 @@ for s in data['states']:
  content+='<h2>Distribution and the state market</h2>'+p('The reviewed operating-area records identify '+', '.join(s['distributors'])+'. A named company can cover only part of the state. State subsidiaries may manage local customer service.','distribution')
  if s['id']=='abia':content+=p('Aba Power occupies a separately licensed ring-fenced franchise within Abia.','aba')
  if s['id'] in ('ogun','lagos'):content+=p('Eko identifies southern Lagos and the Agbara area of Ogun in its service territory.','eko')
- if s['transfer']: content+=p(s['transfer']['status']+' · '+s['transfer']['date']+'. A transfer changes intrastate oversight. It does not in itself measure improved service.',s['transfer']['source'])
- else: content+=p('A dated completed transfer was unavailable in the records reviewed for this profile. Use the current regulator’s orders to check an individual market decision.','transfer')
+
  content+='<h2>Generation and infrastructure</h2>'
  if s['selected_plants']:
   content+=p('The following grid plants appear in the selected December 2024 register. The ratings refer to installed nameplate capacity. Power injected into the interconnected grid can serve customers in other states.','generation')
@@ -67,13 +69,15 @@ for s in data['states']:
  if any(x['layer']=='mini' for x in s['projects']):content+=p('For the documented mini-grid work, obtain customer connections, metered sales, tariff history, uptime and maintenance finance before using the project as a replication benchmark.')
  if s['selected_plants']:content+=p('Audit distribution service independently of the presence of local generation. A power station in the state does not establish that residents receive its output.')
  content+=p('These are planning proposals. Local demand surveys, land rights, engineering studies, finance and customer affordability must be established before procurement.')
+ content+='<h2>What is missing</h2>'
  content+='<details><summary>Indicators awaiting verification</summary><ul>'+''.join(f'<li><b>{tag(k)}</b>. {tag(v)}</li>' for k,v in data['gaps'].items())+'</ul></details>'
  content+=f'<div class="atlas-downloads"><a href="/data/atlas-state-indicators.csv">Download state comparisons</a><a href="/data/atlas-lga/{s["id"]}.geojson">Download local boundaries</a><a href="/corrections.html">Suggest a correction</a></div><p class="atlas-meta">Evidence reviewed 1 December 2026. Each indicator retains its own reporting period.</p>'
  (out/(s['id']+'.html')).write_text(layout(title+' electricity profile','Electricity access, distribution, modelled solar potential and documented project milestones in '+n+'.',content))
 write_rows(DIST/'data'/'atlas-coverage.csv', all_coverage)
 write_rows(DIST/'data'/'atlas-project-register.csv', all_projects)
 (DIST/'atlas-coverage.html').write_text(layout('Atlas coverage directory', 'Compare survey coverage and project evidence across all 36 states and the FCT.', coverage_directory(data['states'], registers)))
-directory='<div class="atlas-intro"><div><div class="pl-eyebrow">State atlas</div><h1>State directory</h1></div></div><p>Select a state to read its electricity profile, <a href="/atlas.html">explore the map</a> or <a href="/atlas-compare.html">compare states side by side</a>. <a href="/atlas-coverage.html">Check evidence coverage across all jurisdictions</a>.</p>'
+render_directories(data['states'], layout, sources)
+directory='<div class="atlas-intro"><div><div class="pl-eyebrow">State atlas</div><h1>State directory</h1></div></div><p><a href="/regulators.html">Find your regulator and complaint route</a> · <a href="/distributors/">Find a distributor</a>.</p><p>Select a state to read its electricity profile, <a href="/atlas.html">explore the map</a> or <a href="/atlas-compare.html">compare states side by side</a>. <a href="/atlas-coverage.html">Check evidence coverage across all jurisdictions</a>.</p>'
 for zone in sorted({s['zone'] for s in data['states']}):
  directory+='<h2>'+tag(zone)+'</h2><div class="atlas-downloads">'+''.join(f'<a href="/states/{tag(s["id"])}.html">{tag("Federal Capital Territory (Abuja)" if s["id"]=="fct" else s["name"])}</a>' for s in data['states'] if s['zone']==zone)+'</div>'
 (out/'index.html').write_text(layout('State electricity directory','Browse electricity profiles for every Nigerian state and the FCT.',directory))

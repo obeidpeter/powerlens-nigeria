@@ -84,7 +84,7 @@ function renderReplay(){
   by('day-rail').hidden=noReport;pane.hidden=noReport;
   if(noReport){
     by('replay-title').textContent='Reported field week';
-    by('source-note').textContent=reportError?'The reviewed field edition is unavailable. Reconnect to check it.':'Recruitment and observations are pending. The field replay will show anonymous diary entries and interviews once consenting traders and the editorial team have reviewed them.';
+    by('source-note').textContent=reportError?'The reviewed field report is unavailable. Reconnect to check it.':'Recruitment and observations are pending. The field replay will show anonymous diary entries and interviews once consenting traders and the editorial team have reviewed them.';
     return;
   }
   const w=replayExample()?demo:replayReport()?publicReport:week, days=dates(w.start),code=business();
@@ -208,7 +208,7 @@ async function init(){
   by('diary-app').hidden=false;
   // Fetch only the editorial edition. Recorded entries and voices have no outbound request path.
   fetch('/data/gudu-field-week.json',{cache:'no-store'}).then(async response=>{
-    if(!response.ok) throw Error('Field edition unavailable.');
+    if(!response.ok) throw Error('Fieldwork plan unavailable.');
     publicReport=readFieldReport(await response.json());
   }).catch(()=>{reportError=true;}).finally(()=>{if(replayReport())render();});
   if ('serviceWorker' in navigator) {

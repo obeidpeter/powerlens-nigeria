@@ -24,9 +24,7 @@ async function mount(){
   const mod=await scene.load();
   const story=mod[scene.id];
   await story.prepare?.();
-  let savedView;
-  try{savedView=localStorage.getItem('powerlens-story-view')}catch{}
-  const defaultMode=savedView==='light'||navigator.connection?.saveData?'light':'3d';
+  const defaultMode='light';
   const restored=restoreExperiment(scene.id,story,location.search,defaultMode);
   const {state,camera}=restored;
   const form=byId('story-controls'),mode=byId('view-mode'),canvas=byId('world'),poster=byId('poster');
@@ -44,7 +42,18 @@ async function mount(){
   let focusControl;
   const fields=new Map();
   let draw, result, frame=0, graphicsFailed=false;
-  if(mode)mode.value=restored.mode;
+  if(mode) {
+    mode.value='light';
+    if(restored.mode==='3d') {
+      const open=el('button',{type:'button',className:'scene-action'},'Open shared 3D view');
+      mode.parentElement.after(open);
+      open.addEventListener('click',()=>{
+        mode.value='3d';
+        mode.dispatchEvent(new Event('change'));
+        open.remove();
+      });
+    }
+  }
   function noteView(){
     if(!mode)return;
     const three=mode.value==='3d'&&!graphicsFailed;

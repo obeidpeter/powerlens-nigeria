@@ -25,5 +25,9 @@ test('the public dossier dates both commissioning sources, shares scoped evidenc
   for(const fragment of ['2020-06-02','2020-12-02','13 April 2020','13 October','364 households','Oloibiri','Rural','2026-04-20']) assert.ok(html.includes(fragment),fragment);
   assert.ok(kit.includes(fieldSheet({role:'operator'})));
   assert.ok(kit.includes(fieldSheet({role:'user'})));
-  assert.match(html,/<details id="ribbon-private" hidden>/);
+  assert.ok(html.includes('href="/about/oloibiri-worksheet.html"'));
+  assert.ok(!html.includes('id="ribbon-form"'));
+  const worksheet=await readFile(new URL('../dist/about/oloibiri-worksheet.html',import.meta.url),'utf8');
+  assert.match(worksheet,/<details id="ribbon-private" hidden>/);
+  assert.ok(worksheet.includes('src="/after-the-ribbon.mjs"'));
 });

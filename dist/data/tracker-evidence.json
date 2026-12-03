@@ -18,7 +18,7 @@
     ],
     "federal-legacy-power-debt-settlement": [
       {"date":"6 April 2026 announcement","stage":"Settlement plan approved","detail":"Government reported agreement on ₦3.3 trillion of historical claims.","source":"debt-apr"},
-      {"date":"31 October 2026 statement","stage":"Series 2 issuance reported","detail":"Government reported ₦728.979 billion issued in Series 2 bonds. The date and amount of each creditor’s final cash receipt remain unverified.","source":"debt-oct"}
+      {"date":"29 October 2026 listing","stage":"Series 2 exchange listing","detail":"NGX lists ₦402 billion in Tranche A and ₦326.979 billion in Tranche B, both issued on 28 August 2026. The date and amount of each creditor’s final cash receipt remain unverified.","source":"debt-oct"}
     ],
     "national-compact-universal-electricity-access": [
       {"date":"2024 observation","stage":"Estimated baseline","detail":"The World Bank estimated that 62.5% of Nigeria’s population had access to electricity.","source":"wdi-access"},

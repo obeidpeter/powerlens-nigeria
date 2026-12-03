@@ -80,10 +80,10 @@
     },
     {
       "id": "debt-oct",
-      "title": "Presidential statement recording Series 2 power-sector bond issuance",
-      "publisher": "State House, Abuja",
-      "published": "2026-10-31",
-      "url": "https://statehouse.gov.ng/president-tinubu-felicitates-akin-odeyemi-md-nbet-on-his-birthday/"
+      "title": "Weekly market report, 30 October 2026, pp. 5–6 (Series 2 bond listing)",
+      "publisher": "Nigerian Exchange Limited",
+      "published": "2026-10-30",
+      "url": "https://mondovisione.com/_assets/files/NGX_Weekly-Report-20261030.pdf#page=6"
     },
     {
       "id": "netap",
@@ -158,7 +158,7 @@
       "owner": "Rural Electrification Agency",
       "parentId": null,
       "originalDeadline": "31 December 2028 · IDA credit closure",
-      "revisedDeadline": "31 December 2028 · same credit closure in the September 2026 report",
+      "revisedDeadline": null,
       "deadlineSourceId": "dares",
       "question": "How much of the national disbursement reached named awards?",
       "proofNeeded": "A grant payment register with developer, amount, date and award reference.",
@@ -210,7 +210,26 @@
       ],
       "url": "/monitor-ledger.html#dares-distributed-renewable-access",
       "currentTarget": "December 2029 result horizon",
-      "trackerUrl": "/tracker.html?item=dares-distributed-renewable-access"
+      "trackerUrl": "/tracker.html?item=dares-distributed-renewable-access",
+      "responses": [
+        {
+          "organisation": "Rural Electrification Agency",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "World Bank",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ],
+      "deadlineNote": "31 December 2028 in both closing-date columns of the World Bank report dated 21 September 2026, section 7.3."
     },
     {
       "id": "distribution-sector-recovery-program",
@@ -272,7 +291,33 @@
       ],
       "url": "/monitor-ledger.html#distribution-sector-recovery-program",
       "currentTarget": "30 May 2028 revised closing",
-      "trackerUrl": "/tracker.html?item=distribution-sector-recovery-program"
+      "trackerUrl": "/tracker.html?item=distribution-sector-recovery-program",
+      "responses": [
+        {
+          "organisation": "Federal Ministry of Power",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Bureau of Public Enterprises",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "World Bank",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "federal-legacy-power-debt-settlement",
@@ -300,11 +345,11 @@
           "financialStage": "Agreed liability"
         },
         {
-          "stage": "Series 2 issuance reported",
-          "date": "31 October 2026 statement",
+          "stage": "Series 2 exchange listing",
+          "date": "29 October 2026 listing",
           "sourceId": "debt-oct",
-          "detail": "Government reported ₦728.979 billion issued in Series 2 bonds. The date and amount of each creditor’s final cash receipt remain unverified.",
-          "locator": "Series 2 statement",
+          "detail": "NGX lists ₦402 billion in Tranche A and ₦326.979 billion in Tranche B, both issued on 28 August 2026. The date and amount of each creditor’s final cash receipt remain unverified.",
+          "locator": "Weekly report, pp. 5–6; Tranches A and B",
           "basis": "Reported",
           "value": 728979000000,
           "unit": "NGN bonds issued",
@@ -314,7 +359,25 @@
       ],
       "url": "/monitor-ledger.html#federal-legacy-power-debt-settlement",
       "currentTarget": "Settlement end date unavailable",
-      "trackerUrl": "/tracker.html?item=federal-legacy-power-debt-settlement"
+      "trackerUrl": "/tracker.html?item=federal-legacy-power-debt-settlement",
+      "responses": [
+        {
+          "organisation": "Nigerian Bulk Electricity Trading Plc",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Nigerian Exchange Limited",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "national-compact-universal-electricity-access",
@@ -352,7 +415,25 @@
       ],
       "url": "/monitor-ledger.html#national-compact-universal-electricity-access",
       "currentTarget": "2030",
-      "trackerUrl": "/tracker.html?item=national-compact-universal-electricity-access"
+      "trackerUrl": "/tracker.html?item=national-compact-universal-electricity-access",
+      "responses": [
+        {
+          "organisation": "Federal Ministry of Power",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "African Development Bank",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "transmission-project-transformer-capacity-target",
@@ -390,7 +471,25 @@
       ],
       "url": "/monitor-ledger.html#transmission-project-transformer-capacity-target",
       "currentTarget": "June 2026 target in December 2025 ISR",
-      "trackerUrl": "/tracker.html?item=transmission-project-transformer-capacity-target"
+      "trackerUrl": "/tracker.html?item=transmission-project-transformer-capacity-target",
+      "responses": [
+        {
+          "organisation": "Transmission Company of Nigeria",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "World Bank",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "enugu-intrastate-regulatory-transfer",
@@ -426,7 +525,25 @@
       ],
       "url": "/monitor-ledger.html#enugu-intrastate-regulatory-transfer",
       "currentTarget": "2024 transfer milestones",
-      "trackerUrl": "/tracker.html?item=enugu-intrastate-regulatory-transfer"
+      "trackerUrl": "/tracker.html?item=enugu-intrastate-regulatory-transfer",
+      "responses": [
+        {
+          "organisation": "Nigerian Electricity Regulatory Commission",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Enugu State Electricity Regulatory Commission",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "independent-system-and-market-operation",
@@ -471,7 +588,33 @@
       ],
       "url": "/monitor-ledger.html#independent-system-and-market-operation",
       "currentTarget": "Original order effective 1 May 2024",
-      "trackerUrl": "/tracker.html?item=independent-system-and-market-operation"
+      "trackerUrl": "/tracker.html?item=independent-system-and-market-operation",
+      "responses": [
+        {
+          "organisation": "Nigerian Electricity Regulatory Commission",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Transmission Company of Nigeria",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Nigerian Independent System Operator",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "national-metering-coverage",
@@ -544,7 +687,17 @@
       ],
       "url": "/monitor-ledger.html#national-metering-coverage",
       "currentTarget": "No market-wide deadline verified here",
-      "trackerUrl": "/tracker.html?item=national-metering-coverage"
+      "trackerUrl": "/tracker.html?item=national-metering-coverage",
+      "responses": [
+        {
+          "organisation": "Nigerian Electricity Regulatory Commission",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "darway-six-state-award",
@@ -602,7 +755,25 @@
           "id": "darway-six-state-award-m4"
         }
       ],
-      "url": "/monitor-ledger.html#darway-six-state-award"
+      "url": "/monitor-ledger.html#darway-six-state-award",
+      "responses": [
+        {
+          "organisation": "Rural Electrification Agency",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Darway Coast Nigeria",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "bayelsa-dares-allocation",
@@ -627,7 +798,25 @@
           "id": "bayelsa-dares-allocation-m1"
         }
       ],
-      "url": "/monitor-ledger.html#bayelsa-dares-allocation"
+      "url": "/monitor-ledger.html#bayelsa-dares-allocation",
+      "responses": [
+        {
+          "organisation": "Rural Electrification Agency",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Darway Coast Nigeria",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "all-on-niger-delta",
@@ -652,7 +841,17 @@
           "id": "all-on-niger-delta-m1"
         }
       ],
-      "url": "/monitor-ledger.html#all-on-niger-delta"
+      "url": "/monitor-ledger.html#all-on-niger-delta",
+      "responses": [
+        {
+          "organisation": "All On",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "akeddei-all-on-grant",
@@ -680,7 +879,25 @@
           "financialStage": "Grant award"
         }
       ],
-      "url": "/monitor-ledger.html#akeddei-all-on-grant"
+      "url": "/monitor-ledger.html#akeddei-all-on-grant",
+      "responses": [
+        {
+          "organisation": "All On",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Darway Coast Nigeria",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "akeddei",
@@ -716,7 +933,25 @@
           "id": "akeddei-m2"
         }
       ],
-      "url": "/monitor-ledger.html#akeddei"
+      "url": "/monitor-ledger.html#akeddei",
+      "responses": [
+        {
+          "organisation": "Darway Coast Nigeria",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "All On",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "ekowe-registration",
@@ -741,7 +976,25 @@
           "id": "ekowe-registration-m1"
         }
       ],
-      "url": "/monitor-ledger.html#ekowe-registration"
+      "url": "/monitor-ledger.html#ekowe-registration",
+      "responses": [
+        {
+          "organisation": "Nigerian Electricity Regulatory Commission",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Darway Coast Nigeria",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "okumbiri-registration",
@@ -766,7 +1019,25 @@
           "id": "okumbiri-registration-m1"
         }
       ],
-      "url": "/monitor-ledger.html#okumbiri-registration"
+      "url": "/monitor-ledger.html#okumbiri-registration",
+      "responses": [
+        {
+          "organisation": "Nigerian Electricity Regulatory Commission",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        },
+        {
+          "organisation": "Darway Coast Nigeria",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     },
     {
       "id": "toruebeni",
@@ -793,7 +1064,17 @@
           "id": "toruebeni-m1"
         }
       ],
-      "url": "/monitor-ledger.html#toruebeni"
+      "url": "/monitor-ledger.html#toruebeni",
+      "responses": [
+        {
+          "organisation": "Darway Coast Nigeria",
+          "dateAsked": null,
+          "channel": null,
+          "deadline": null,
+          "status": "No invitation recorded",
+          "reply": null
+        }
+      ]
     }
   ]
 }

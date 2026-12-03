@@ -2,18 +2,31 @@
 <html lang="en-NG"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f"><title>Plan power for your working hours | PowerLens Solutions Lab</title>
-<meta name="description" content="Choose your hours and equipment, then compare the service gaps and daily cost of grid, diesel and solar with storage.">
+<meta name="description" content="Choose your hours and equipment, then compare the service gaps and daily cost of grid, petrol, diesel and solar with storage.">
 <link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/service-window.html">
 <link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/service-window.css">
 <script defer src="/shell.js"></script><script type="module" src="/service-window-ui.mjs"></script>
-</head><body>
+<link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script></head><body><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/">Home</a><a href="/tools.html">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/">Home</a><a href="/tools.html">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav></details></div></div></header><!--/reader-nav-->
 <main id="content" class="pl-wrap pl-page window-planner">
 <header class="window-head"><a href="/solutions.html">Solutions Lab</a>
 <h1>Power for your working hours</h1>
 <p>Which supply can run your equipment from the moment you open until you close? Set a shift and compare its coverage and cost.</p>
 </header>
-<noscript><section><h2>The evening shift</h2><p>Cold storage and shared stall lighting draw 1.95 kW from 18:00 to 22:00, or 7.8 kWh over four hours. Each starting configuration supplies the whole shift. The modelled cost per shift is ₦2,052 for grid supply, ₦4,093 for diesel and ₦2,420 for solar with storage.</p><p>Enable JavaScript to choose your own hours and equipment. <a href="/market-power-options.html">Read the worked market example</a>.</p></section></noscript>
+<noscript><section><h2>Work out a shift without scripts</h2><p>A cold store and stall lights need 1.95 kW for four hours, or 7.8 kWh. With full grid coverage, 7.8 × ₦209.50 = ₦1,634.10 (₦1,634 rounded) at the historical AEDC rate. For an owned petrol generator, divide yesterday’s fuel spending by its actual running hours. If ₦4,800 bought six hours at the same load, four hours would cost ₦3,200 in fuel. Enter your own bills and quotes with JavaScript enabled.</p></section></noscript>
 <div id="window-app" hidden>
+<section hidden id="owned-petrol" class="petrol-panel" aria-labelledby="owned-petrol-title">
+<h2 id="owned-petrol-title">Your petrol generator</h2>
+<p>What do you spend on fuel a day, and for how many hours? Use a day with a similar load. The estimate repeats that hourly cost across the working hours above.</p>
+<form>
+<label>How will you enter fuel costs? <select data-fuel="mode"><option value="spend">Daily spending and running hours</option><option value="volume">Pump price and measured litres per hour</option></select></label>
+<fieldset data-mode="spend"><legend>Recorded spending</legend><label>Petrol spending that day (₦) <input data-fuel="spend" type="number" min="0.01" max="100000000" step="any" inputmode="decimal"></label><label>Hours the generator ran that day <input data-fuel="run" type="number" min="0.01" max="24" step="any" inputmode="decimal"></label></fieldset>
+<fieldset data-mode="volume" hidden disabled><legend>Measured fuel use</legend><label>Price on your latest fuel receipt (₦/litre) <input data-fuel="price" type="number" min="0.01" max="100000" step="any" inputmode="decimal"></label><label>Litres per running hour at this load <input data-fuel="litres" type="number" min="0.001" max="1000" step="any" inputmode="decimal"></label></fieldset>
+<label>Continuous generator output (kW, optional) <input data-fuel="kw" type="number" min="0.01" max="1000" step="any" inputmode="decimal"></label></form>
+<p data-fuel="result" role="status">Enter your fuel figures to calculate the cost.</p>
+<p>Fuel for an already-owned generator. The estimate excludes repairs and purchase costs. The running rating checks sustained load only. Motor starting surges need a separate check.</p>
+<p class="petrol-actions"><a data-fuel="share" target="_blank" rel="noopener" hidden>Share result on WhatsApp</a> <button type="button" data-fuel="print">Print results</button> <a data-fuel="sale" hidden>Use this fuel cost per sale</a> <a href="/solar-quotes.html">Check an alternative solar quote</a></p>
+</section>
+
 <form id="window-form">
 <div class="window-inputs">
 <fieldset><legend>Working hours</legend>
@@ -22,7 +35,7 @@
 <fieldset><legend>Equipment running together</legend><div id="window-equipment"></div>
 <p>Each selection draws the stated power for every hour of the shift. Demand is zero outside it.</p></fieldset>
 </div>
-<details class="window-assumptions"><summary>Change supply sizes, hours and prices</summary><div id="window-settings"></div></details>
+<details class="window-assumptions"><summary>Change supply sizes, hours and prices</summary><label for="window-band">Grid service band (AEDC reference)</label><select id="window-band"><option value="custom">Custom tariff and hours</option><option value="A" selected>Band A · 20 h/day</option><option value="B">Band B · 16 h/day</option><option value="C">Band C · 12 h/day</option><option value="D">Band D · 8 h/day</option><option value="E">Band E · 4 h/day</option></select><p id="window-band-note"></p><div id="window-settings"></div></details>
 <button class="window-submit" type="submit">Compare my shift</button>
 <p id="window-status" role="status"></p>
 </form>
@@ -30,7 +43,7 @@
 <p id="window-target"></p>
 <p><a id="window-quotes" href="/solar-quotes.html">Compare two solar quotes for this shift</a></p>
 <div id="window-options"></div>
-<p id="window-outcome"></p>
+<p id="window-outcome"></p><p class="petrol-actions"><a id="window-share" target="_blank" rel="noopener">Share shift results on WhatsApp</a> <button type="button" id="window-print">Print results</button></p>
 <details class="window-table"><summary>Inspect each hour</summary>
 <div class="window-scroll" tabindex="0" role="region" aria-label="Hourly service comparison"><table><caption>Energy available to your equipment in each requested hour (kWh)</caption><thead><tr><th scope="col">Hour starting</th><th scope="col">Required</th><th scope="col">Grid</th><th scope="col">Diesel</th><th scope="col">Solar + storage</th></tr></thead><tbody id="window-rows"></tbody></table></div>
 </details></section>
@@ -38,8 +51,8 @@
 <section class="window-method"><h2>How to read the comparison</h2>
 <p>A fully supplied hour covers every selected load for that hour. A partial hour has an energy shortfall. An off hour supplies none. The daily cost covers annualised equipment, maintenance and energy or fuel for the same shift repeated 365 days a year.</p>
 <p>The grid follows the supply hours you enter. Its cost includes your energy bill and your share of the network upgrade. Diesel runs up to the generator limit. Solar serves the load first and can charge the battery outside your shift. The battery starts each repeating day at the previous day’s ending charge. The example excludes motor starting surges, weather changes and other site loads. For 24-hour refrigeration, select a 24-hour window.</p>
-<p>The starting grid price of ₦209.50/kWh comes from the July 2025 AEDC Band A non-maximum-demand tariff. Enter the rate on your own bill. Fuel and equipment prices are illustrative. <a href="https://nerc.gov.ng/wp-content/uploads/2025/08/AEDC_July_2025_059.pdf#page=4">NERC tariff order, Table 2</a>.</p>
+<p>The starting grid price uses the signed <span data-planner-order-month>September 2026</span> AEDC Band A non-maximum-demand reference for the FCT and Nasarawa. Check the rate and hours on your own bill. The opening calculation assumes an existing connection with no additional upgrade. Diesel, generator purchase, solar and battery prices come from the reader’s receipts or quotes. Blank prices leave the cost open. <a data-planner-order-source href="https://nerc.gov.ng/wp-content/uploads/2026/09/AEDC_HOLDCO_YSS_September_2026_088.pdf#page=7">NERC rate table</a>.</p>
 <p><a href="/cost-per-sale.html">Calculate electricity cost per haircut or product</a> using your shift’s output.</p>
 <p><a href="/market-power-options.html#opt-assumptions">See the full market model and financing assumptions</a>.</p>
 </section>
-</main></body></html>
+<p id="reader-offline" class="pl-source" role="status"></p></main><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 19 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a></nav></div><button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button></footer><!--/reader-footer--></body></html>

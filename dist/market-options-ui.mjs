@@ -1,4 +1,5 @@
-import {compare,defaults,fields,fromQuery,toQuery,options,tariffSource} from './market-options-model.mjs';
+import {referenceNote,setBandControls,supplyBands,periodLabel} from './trader-fuel.mjs';
+import {compare,defaults,fields,fromQuery,toQuery,options,tariffSource,costInputs} from './market-options-model.mjs';
 import {clock,traders} from './market-model.mjs';
 import {initialHour,mountWorkbench} from './solutions-workbench.mjs';
 
@@ -10,8 +11,8 @@ const el = (tag,value) => {
 };
 const num = new Intl.NumberFormat('en-NG',{maximumFractionDigits:2});
 const naira = new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:0});
-const money = n=> naira.format(n);
-const q = new URLSearchParams(location.search);
+const money = n=> n == null ? 'Enter your prices' : naira.format(n);
+const q = new URLSearchParams(location.hash.startsWith('#scenario=') ? location.hash.slice(10) : location.search);
 let settings = fromQuery(q);
 let results;
 const form = byId('opt-form');
@@ -28,14 +29,15 @@ for (const [group,name] of Object.entries({all:'Market and finance',...options})
     input.min=f.min;
     input.max=f.max;
     input.step=f.step===1?'1':'any';
-    input.required=true;
+    input.required=f.value !== null;
+    if (f.value === null) input.placeholder='Your dated quote';
     label.htmlFor=input.id;
     inputs[f.key] = input;
     section.append(label,input);
     if (f.key==='tariff') {
       const note=el('p');
       note.className='opt-label';
-      const link=el('a','AEDC July 2025 order, Table 2');
+      const link=el('a','Signed AEDC order · ' + periodLabel + ' · Table 3');
       link.href=tariffSource;
       note.append('Historical starting tariff. ',link,'. Use the relevant local bill.');section.append(note);
     }
@@ -51,6 +53,8 @@ for (const [group,name] of Object.entries({all:'Market and finance',...options})
   grouper.append(section);
 }
 
+byId('opt-band-note').textContent=referenceNote();
+setBandControls(byId('opt-band'),inputs.tariff,inputs.duration,()=>{});
 const view=byId('opt-supply');
 let hour=initialHour(q);
 const workbench=mountWorkbench(document.querySelector('.lab-workbench'), {
@@ -58,7 +62,7 @@ const workbench=mountWorkbench(document.querySelector('.lab-workbench'), {
     settings=next;
     restoreFields();
     render();
-    byId('opt-feedback').textContent='All three options now use your assumptions.';
+    byId('opt-feedback').textContent='Comparison updated with your assumptions.';
   },
   onHourChange(next) {
     hour=next;
@@ -69,15 +73,15 @@ const workbench=mountWorkbench(document.querySelector('.lab-workbench'), {
 });
 if (Object.hasOwn(options,q.get('view'))) view.value=q.get('view');
 function restoreFields() {
-  for(const f of fields) inputs[f.key].value=settings[f.key];
+  for(const f of fields) inputs[f.key].value=settings[f.key] ?? '';
+  byId('opt-band').value=Object.keys(supplyBands).find(key=>supplyBands[key].tariff===settings.tariff && supplyBands[key].duration===settings.duration) || 'custom';
   byId('opt-ice').value=settings.ice;
 }
 function syncLink() {
   const params=toQuery(settings);
   if (view.value!=='grid') params.set('view',view.value);
   if (hour!==18) params.set('hour',String(hour));
-  const url=new URL(location.href);url.search=params.toString();
-  history.replaceState(null,'',url);
+  const url=new URL(location.href);url.search='';url.hash=params.size ? 'scenario='+params : '';
   byId('opt-url').value=url.href;
   byId('opt-url').hidden=true;
 }
@@ -101,7 +105,9 @@ function updateCards(){
       ['Annualised equipment',money(result.capital)],['Running costs/year',money(result.running)],
       ['Market pays/year',money(result.market)],['External funder/year',money(result.other)],['Combined cost/year',money(result.annual)]];
     for(const [item,value] of lines) dl.append(el('dt',item),el('dd',value));
-    details.append(el('summary','Energy and cost breakdown'),dl);
+    const arithmetic = result.market === null ? 'Enter current prices to calculate the annual and daily costs.' :
+      '(' + money(result.capital) + ' equipment + ' + money(result.running) + ' operating − ' + money(result.other) + ' external) ÷ 365 = ' + money(result.market/365) + ' per day.';
+    details.append(el('summary','Energy and cost breakdown'),dl,el('p',costInputs(key,settings,result.energy)),el('p',arithmetic));
     card.append(el('h3',name),subtitle,cost,track,scale,coverage,details);cards.push(card);
   }
   byId('opt-results').replaceChildren(...cards);
@@ -121,17 +127,19 @@ function render() {
   results=compare(settings);
   workbench.showScenario(settings,results,hour);
   updateCards();visit();syncLink();
+  const lines = Object.entries(results).map(([id,r])=>options[id]+' · '+r.full+'/24 full hours · '+(r.market===null?'cost pending':money(r.market/365)+'/day'));
+  byId('opt-whatsapp').href='https://wa.me/?text='+encodeURIComponent('PowerLens market comparison\n'+lines.join('\n')+'\n'+location.origin+location.pathname);
 }
 function apply() {
   if (!form.reportValidity()) return false;
-  settings=Object.fromEntries(fields.map(f=>[f.key,inputs[f.key].valueAsNumber]));
+  settings=Object.fromEntries(fields.map(f=>[f.key,inputs[f.key].value.trim() === '' ? null : inputs[f.key].valueAsNumber]));
   settings.ice=byId('opt-ice').value;
   render();
   return true;
 }
 form.addEventListener('submit',event=>{
   event.preventDefault();
-  if (apply()) byId('opt-feedback').textContent='All three options now use your assumptions.';
+  if (apply()) byId('opt-feedback').textContent='Comparison updated with your assumptions.';
 });
 form.addEventListener('input',()=>{byId('opt-feedback').textContent='Apply the edited assumptions to update the comparison.';});
 byId('opt-reset').addEventListener('click',()=>{
@@ -150,6 +158,7 @@ byId('opt-share').addEventListener('click',async()=>{
     byId('opt-feedback').textContent='Copy the selected scenario link.';
   }
 });
+byId('opt-print').addEventListener('click',()=>window.print());
 restoreFields();
 byId('opt-app').hidden=false;
 render();

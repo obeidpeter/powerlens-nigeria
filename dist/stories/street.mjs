@@ -171,7 +171,7 @@ export const street = {
     source(references.market),
     {label:'NERC Q2 2026 report, market remittance and subsidy tables',url:'https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf'},
     {label:'State House settlement announcement, 6 April 2026',url:'https://statehouse.gov.ng/power-sector-reform-president-tinubu-approves-n3-3-trillion-payment-plan-to-restore-reliable-electricity/'},
-    {label:'PowerLens financial investigation',url:'/reports/research-financial-flows.html'}
+    {label:'PowerLens financial research',url:'/reports/research-financial-flows.html'}
   ],
   note:'The houses are illustrative. Ledger amounts refer to the national market and each card’s stated period. Tracing an individual payment all the way to a supplier requires matched invoices and receipts.'
 };

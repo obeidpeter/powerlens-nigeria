@@ -25,7 +25,7 @@ function anchor(text, href) {
   return el;
 }
 function permalink(params) { return '/evidence-register.html?' + new URLSearchParams(params); }
-function card(r, edition) {
+function card(r, edition, archives) {
   const result = element('article');
   result.append(element('p', [r.product,r.status].filter(Boolean).join(' · '), 'record-meta'));
   result.append(element('h2', r.value !== '' ? r.title + ' · ' + [r.value,r.unit].filter(Boolean).join(' ') : r.title));
@@ -34,6 +34,12 @@ function card(r, edition) {
   result.append(element('p', attribution.filter(Boolean).join(' · '),'record-meta'));
   const nav = element('div',undefined,'record-links');
   if (r.source_url) nav.append(anchor('Open source',r.source_url));
+  const copy = archives[documentURL(r.source_url)];
+  if (copy?.archive_status === 'reachable') {
+    const pageFragment = r.source_url.match(/#page=\d+$/)?.[0] || '';
+    const target = copy.url.endsWith('.pdf') ? copy.url + pageFragment : copy.url;
+    nav.append(anchor(copy.label + (copy.capture_date ? ' · ' + copy.capture_date : ''),target));
+  } else if (r.source_url) nav.append(anchor('Archive availability','/source-archive-coverage.html'));
   nav.append(anchor('Read in PowerLens',r.view),anchor('Link to this record',permalink({edition,record:r.id})));
   if (r.source_url) nav.append(anchor('Other uses of this document',permalink({edition,source:documentURL(r.source_url)})));
   const page = permalink({edition,record:r.id});
@@ -51,7 +57,10 @@ async function getJSON(path) {
 async function start() {
   const filters = document.querySelector('#filters'), output = document.querySelector('#records');
   const total = document.querySelector('#result-count'), pages = document.querySelector('#pages');
-  const manifest = await getJSON(editionRoot + 'current.json');
+  const [manifest, archiveIndex] = await Promise.all([
+    getJSON(editionRoot + 'current.json'),
+    getJSON('/data/source-archives/index.json').catch(() => ({sources:{}}))
+  ]);
   const editions = new Set(manifest.editions);
   const selection = Object.fromEntries(new URLSearchParams(location.search));
   if (selection.edition && !editions.has(selection.edition)) {
@@ -76,7 +85,7 @@ async function start() {
     const slice = matches.slice((page-1)*pageSize,page*pageSize);
     total.textContent = matches.length ? 'Showing ' + ((page-1)*pageSize+1) + '–' + ((page-1)*pageSize+slice.length) + ' of ' + matches.length + ' records.' : 'No records match these filters.';
     if (selection.record || selection.source) total.append(' ',anchor('Browse the edition',permalink({edition:current})));
-    output.replaceChildren(...slice.map(r=>card(r,current)));
+    output.replaceChildren(...slice.map(r=>card(r,current,archiveIndex.sources)));
     pages.hidden = matches.length <= pageSize;
     pages.querySelector('span').textContent = 'Page ' + page + ' of ' + last;
     pages.firstElementChild.disabled = page === 1;

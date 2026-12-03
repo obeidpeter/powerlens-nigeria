@@ -4,6 +4,7 @@ import json
 import subprocess
 import sys
 from html import escape
+from monitor_replies import read_log, reply_rows, reply_html, draft_letters
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -49,7 +50,7 @@ def record(key, kind, title, geography, owner, question, proof, milestones, pare
 
 # Each deadline names what is due. Credit closure and the results horizon are different fields.
 questions = {
-    NATIONAL: ("How much of the national disbursement reached named awards?", "A grant payment register with developer, amount, date and award reference.", "31 December 2028 · IDA credit closure", "31 December 2028 · same credit closure in the September 2026 report", "dares"),
+    NATIONAL: ("How much of the national disbursement reached named awards?", "A grant payment register with developer, amount, date and award reference.", "31 December 2028 · IDA credit closure", None, "dares"),
     "distribution-sector-recovery-program": ("Which installed meters stayed active and reached the correct accounts?", "Installation schedules and dated customer activation or consumption records.", "30 June 2026 · original loan closing", "30 May 2028 · revised loan closing", "disrep-isr"),
     "federal-legacy-power-debt-settlement": ("When did individual creditors receive final payment?", "Redemption records, settlements and dated confirmations from named creditors.", None, None, None),
     "national-compact-universal-electricity-access": ("How many additional people gained qualifying access?", "Population and access observations using a consistent national denominator.", "2030 · universal access objective", None, "compact"),
@@ -62,7 +63,7 @@ locations = {
     "dares-approval":"Financing approval announcement", "dares-awards":"Breakdown of developer agreements",
     "dares":"Sections 6.1 and 7.2, results and loan disbursements", "disrep":"Programme approval announcement",
     "disrep-isr":"Section 4, loan disbursements and key dates", "nerc-q2":"Quarterly report, section for this indicator",
-    "debt-apr":"Settlement announcement", "debt-oct":"Series 2 statement", "wdi-access":"Nigeria, 2024 observation",
+    "debt-apr":"Settlement announcement", "debt-oct":"Weekly report, pp. 5–6; Tranches A and B", "wdi-access":"Nigeria, 2024 observation",
     "compact":"National compact, 2030 access target", "netap":"Results table, transformer capacity added",
     "enugu":"Order transferring regulatory oversight", "iso":"Order establishing the system operator",
 }
@@ -138,8 +139,13 @@ financial_stages = {
     "NGN historical claims agreed": "Agreed liability",
     "NGN bonds issued": "Bond issuance",
 }
+reply_log = read_log()
+draft_letters(records)
 by_id = {r["id"]: r for r in records}
 for r in records:
+    r["responses"] = reply_rows(r["id"], reply_log)
+    if r["id"] == NATIONAL:
+        r["deadlineNote"] = "31 December 2028 in both closing-date columns of the World Bank report dated 21 September 2026, section 7.3."
     assert r["parentId"] is None or r["parentId"] in by_id
     for i, m in enumerate(r["milestones"], 1):
         assert m["sourceId"] in sources
@@ -149,7 +155,7 @@ for r in records:
 used = {m["sourceId"] for r in records for m in r["milestones"]} | {r["deadlineSourceId"] for r in records if r["deadlineSourceId"]} | {"dares-pim"}
 ledger = dict(reviewed=REVIEWED, sources=[s for k, s in sources.items() if k in used], records=records)
 (DATA / "monitor-ledger.json").write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n")
-csv_fields = "recordId parentId kind title geography owner originalDeadline revisedDeadline deadlineSourceUrl currentTarget milestoneId period stage basis financialStage value unit finding sourceId publisher published sourceUrl locator question proofNeeded reviewed".split()
+csv_fields = "recordId parentId kind title geography owner originalDeadline revisedDeadline deadlineSourceUrl currentTarget milestoneId period stage basis financialStage value unit finding sourceId publisher published sourceUrl locator question proofNeeded reviewed deadlineNote responses".split()
 with (DATA / "monitor-ledger.csv").open("w", newline="", encoding="utf-8-sig") as dest:
     writer = csv.DictWriter(dest, fieldnames=csv_fields)
     writer.writeheader()
@@ -159,7 +165,7 @@ with (DATA / "monitor-ledger.csv").open("w", newline="", encoding="utf-8-sig") a
             writer.writerow({**{k: r.get(k) for k in "parentId kind title geography owner originalDeadline revisedDeadline currentTarget question proofNeeded".split()},
                              "recordId":r["id"], "deadlineSourceUrl":sources.get(r["deadlineSourceId"], {}).get("url"), "milestoneId":m["id"], "period":m["date"], "finding":m["detail"],
                              **{k:m.get(k) for k in "stage basis financialStage value unit sourceId locator".split()}, "sourceUrl":s["url"],
-                             "publisher":s["publisher"], "published":s["published"], "reviewed":REVIEWED})
+                             "publisher":s["publisher"], "published":s["published"], "reviewed":("2026-12-03" if m["sourceId"]=="debt-oct" else REVIEWED), "deadlineNote":r.get("deadlineNote",""), "responses":json.dumps(r["responses"],ensure_ascii=False,separators=(",",":"))})
 
 
 def h(text):
@@ -206,7 +212,7 @@ def render_record(r):
     if r.get("currentTarget"):
         details.append(("Published target or timing",r["currentTarget"]))
     details.extend([("Original deadline", r["originalDeadline"] or "Unverified in this edition"),
-                    ("Revised deadline", r["revisedDeadline"] or "No documented revision in this edition")])
+                    ("Deadline change", r.get("deadlineNote") or r["revisedDeadline"] or "No documented revision in this edition")])
     metadata = "".join(f"<dt>{h(label)}</dt><dd>{h(content)}</dd>" for label, content in details)
     if r["deadlineSourceId"]:
         metadata += "<dt>Deadline evidence</dt><dd>" + citation(r["deadlineSourceId"]) + "</dd>"
@@ -223,15 +229,15 @@ def render_record(r):
             + f'<details><summary>Milestones, deadlines and sources</summary><dl class="mon-meta">{metadata}</dl>'
             + '<ol class="mon-events">' + milestones(r) + '</ol></details>'
             + f'<p><strong>Open question</strong> · {h(r["question"])}</p><p><strong>Evidence needed</strong> · {h(r["proofNeeded"])}</p>'
-            + '<div class="mon-links">' + "".join(actions) + '</div></article>')
+            + reply_html(r['id'], reply_log) + '<div class="mon-links">' + "".join(actions) + '</div></article>')
 
 
-page("monitor-ledger.html", "Electricity evidence ledger", "Follow programme commitments into awards and site evidence. Download the full dated ledger.",
-     f'''<header class="pl-pagehead"><div class="pl-eyebrow">PowerLens Monitor</div><h1>Electricity evidence ledger</h1><p class="pl-deck">Follow a commitment through its financing, award and delivery records. Each milestone carries its own place, date and source.</p></header>
-     <div class="mon-links">{link("Read the Bayelsa investigation", "/bayelsa-grant.html")} <a download href="/data/monitor-ledger.csv">Download all milestones (CSV)</a> <a download href="/data/monitor-ledger.json">Download linked records (JSON)</a> {link("Evidence register", "/evidence-register.html")}</div>
+page("monitor-ledger.html", "Promise tracker", "Follow programme commitments into awards and site evidence. Download the full dated ledger.",
+     f'''<header class="pl-pagehead"><div class="pl-eyebrow">PowerLens Monitor</div><h1>Promise tracker</h1><p class="pl-deck">Follow a commitment through its financing, award and delivery records. Each milestone carries its own place, date and source.</p></header>
+     <div class="mon-links">{link("Read the Bayelsa trace", "/bayelsa-grant.html")} <a download href="/data/monitor-ledger.csv">Download all milestones (CSV)</a> <a download href="/data/monitor-ledger.json">Download linked records (JSON)</a> {link("Source register", "/evidence-register.html")}</div>
      <p class="mon-reading-note">Each money figure belongs to one stage. An appropriation authorises a budget. A release makes funds available. A lender disbursement records what the lender transferred. To establish project spending, match a payment to its recipient and purpose. Adding those stages together would count some money twice.</p>
      <form id="ledger-filters" class="mon-filters" hidden><label>State, place or project<input type="search" name="query" placeholder="e.g. Bayelsa"></label><label>Record type<select name="kind"><option value="">All types</option>{options(r["kind"] for r in records)}</select></label><label>Responsible institution<select name="owner"><option value="">All institutions</option>{options(r["owner"] for r in records)}</select></label><label>Recorded money stage<select name="money"><option value="">All records</option>{options(financial_stages.values())}</select></label><button type="reset">Clear filters</button></form>
-     <p id="ledger-status" role="status">{len(records)} records · Reviewed 1 December 2026</p>'''
+     <p id="ledger-status" role="status">{len(records)} records · Baseline reviewed 1 December 2026 · deadline and bond source checked 3 December 2026</p>'''
      + "".join(render_record(r) for r in records), '<script defer src="/monitor.js"></script>')
 
 
@@ -284,13 +290,13 @@ def evidence_trail(landing):
         art, width, height = "monitor-lead", 960, 540
         alt = "Illustration of a field engineer checking an electricity connection."
     if landing:
-        actions = (link("Read the full investigation", "/bayelsa-grant.html")
-                   + link("Browse the evidence ledger", "/monitor-ledger.html")
+        actions = (link("Read the full trace", "/bayelsa-grant.html")
+                   + link("Browse the promise tracker", "/monitor-ledger.html")
                    + '<a download href="/data/monitor-ledger.csv">Download all milestones (CSV)</a>'
                    + link("All electricity commitments", "#tracker-commitments"))
     else:
-        actions = link("State evidence profile", "/states/bayelsa.html") + link("Explore the 3D grant story", "/stories/grant.html") + link("Browse the evidence ledger", "/monitor-ledger.html")
-    return (f'<section class="mon-workbench" aria-labelledby="monitor-case-heading"><header class="trail-head"><p class="trail-kicker"><a href="/tracker.html">PowerLens Monitor</a><span>Bayelsa investigation</span></p>'
+        actions = link("State evidence profile", "/states/bayelsa.html") + link("Explore the 3D grant story", "/stories/grant.html") + link("Browse the promise tracker", "/monitor-ledger.html")
+    return (f'<section class="mon-workbench" aria-labelledby="monitor-case-heading"><header class="trail-head"><p class="trail-kicker"><a href="/tracker.html">PowerLens Monitor</a><span>Bayelsa trace</span></p>'
             f'<h1 id="monitor-case-heading">Which mini-grid grant reached Bayelsa?</h1></header>'
             f'<div class="trail-layout" data-evidence-trail><nav class="trail-choices" aria-label="Inspect evidence by scope">{"".join(choices)}</nav>'
             f'<div class="trail-card"><figure class="trail-image"><img src="/assets/grid-dark/{art}.webp" alt="{h(alt)}" width="{width}" height="{height}" decoding="async"><figcaption>Illustration</figcaption></figure>'
@@ -313,6 +319,7 @@ case += evidence_block("Bayelsa share", "How a local payment could be matched",
 case += '<section id="local-records" class="mon-intro"><p class="mon-caption">Named local records</p><h2>Akeddei follows a different funding trail</h2>'
 case += f'''<p>On 11 December 2025, All On announced a <strong>US$532,828 grant</strong> for a Darway solar hybrid mini-grid at Akeddei under its Niger Delta Electrification Project. The funder expected completion by the end of March 2026. On 7 April, The Guardian reported that installation was under way and commissioning was scheduled for Q2. These documents establish the award and reported installation progress. A receipt, dated commissioning certificate and customer records would answer the payment and service questions.</p><div class="mon-links">{citation("all-on-akeddei", "All On · named Akeddei grant")}{citation("guardian-akeddei", "The Guardian · April site report")}{link("Follow the Akeddei site", by_id["akeddei"]["url"])}</div>
 <h3>Other Darway names in Bayelsa</h3><p>NERC recorded isolated mini-grid registrations for Ekowe in Southern Ijaw and Okumbiri in Sagbama on 31 March 2022. Darway’s own undated portfolio also lists a solar mini-grid at Toruebeni. Matching a company and state alone cannot connect these records to the June 2025 DARES award.</p><div class="mon-links">{citation("nerc-mini-register", "NERC · register rows 31 and 34")}{citation("darway-footprint", "Darway · Bayelsa portfolio")}</div></section>
-<section class="mon-next"><h2>What would settle the local question?</h2><ol><li>A signed schedule or project reference that names a Bayelsa community under the Darway DARES award.</li><li>A payment record carrying that reference, its amount, currency, date and recipient.</li><li>A dated commissioning document and observed operating or customer supply records for the period claimed.</li></ol><div class="mon-links">{link("Submit documentary evidence", "/corrections.html?" + urlencode(dict(page="/bayelsa-grant.html",claim="Bayelsa site allocation and service under the Darway DARES award",source=sources["dares-awards"]["url"])))}{link("Browse all monitor records", "/monitor-ledger.html")}{link("Read the separate Oloibiri service follow-up", "/after-the-ribbon.html")}</div></section>'''
+<section class="mon-next"><h2>What would settle the local question?</h2><ol><li>A signed schedule or project reference that names a Bayelsa community under the Darway DARES award.</li><li>A payment record carrying that reference, its amount, currency, date and recipient.</li><li>A dated commissioning document and observed operating or customer supply records for the period claimed.</li></ol><div class="mon-links">{link("Submit documentary evidence", "/corrections.html?" + urlencode(dict(page="/bayelsa-grant.html",claim="Bayelsa site allocation and service under the Darway DARES award",source=sources["dares-awards"]["url"])))}{link("Browse all monitor records", "/monitor-ledger.html")}{link("Read the separate Oloibiri service follow-up", "/after-the-ribbon.html")}{link("Why start these project traces in Bayelsa?", "/about/working-on.html#bayelsa-method")}</div></section>'''
+case += reply_html("bayelsa-grant",reply_log)
 page("bayelsa-grant.html", "Which mini-grid grant reached Bayelsa?", "Trace Darway’s six-state award, the separately funded Akeddei site and the records needed to establish local service.", case, '<script defer src="/monitor-trail.js"></script>')
 subprocess.run([sys.executable, str(ROOT / "scripts" / "pages.py"), "--only", "tracker"], check=True)

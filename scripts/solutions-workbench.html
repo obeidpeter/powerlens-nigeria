@@ -1,17 +1,32 @@
 <section class="lab-workbench" aria-labelledby="lab-title">
   <header class="lab-intro">
     <div class="lab-kicker"><a href="/solutions.html">Solutions Lab</a><span>Power supply comparison</span></div>
-    <h1 id="lab-title">Three ways to power a market</h1>
+    <h1 id="lab-title">Power options for a market</h1>
     <p>Compare the cost and hours of supply for one illustrative working day in Yenagoa.</p>
     <a class="lab-window-link" href="/service-window.html">Plan power for your own hours and equipment <span aria-hidden="true">→</span></a>
   </header>
+  <section hidden id="owned-petrol" class="petrol-panel" aria-labelledby="owned-petrol-title">
+<h2 id="owned-petrol-title">Your petrol generator</h2>
+<p>What do you spend on fuel a day, and for how many hours? Use a day with a similar load. The estimate repeats that hourly cost across the working hours above.</p>
+<form>
+<label>How will you enter fuel costs? <select data-fuel="mode"><option value="spend">Daily spending and running hours</option><option value="volume">Pump price and measured litres per hour</option></select></label>
+<fieldset data-mode="spend"><legend>Recorded spending</legend><label>Petrol spending that day (₦) <input data-fuel="spend" type="number" min="0.01" max="100000000" step="any" inputmode="decimal"></label><label>Hours the generator ran that day <input data-fuel="run" type="number" min="0.01" max="24" step="any" inputmode="decimal"></label></fieldset>
+<fieldset data-mode="volume" hidden disabled><legend>Measured fuel use</legend><label>Price on your latest fuel receipt (₦/litre) <input data-fuel="price" type="number" min="0.01" max="100000" step="any" inputmode="decimal"></label><label>Litres per running hour at this load <input data-fuel="litres" type="number" min="0.001" max="1000" step="any" inputmode="decimal"></label></fieldset>
+<label>Continuous generator output (kW, optional) <input data-fuel="kw" type="number" min="0.01" max="1000" step="any" inputmode="decimal"></label></form>
+<p data-fuel="result" role="status">Enter your fuel figures to calculate the cost.</p>
+<p>Fuel for an already-owned generator. The estimate excludes repairs and purchase costs. The running rating checks sustained load only. Motor starting surges need a separate check.</p>
+<p class="petrol-actions"><a data-fuel="share" target="_blank" rel="noopener" hidden>Share result on WhatsApp</a> <button type="button" data-fuel="print">Print results</button> <a data-fuel="sale" hidden>Use this fuel cost per sale</a> <a href="/solar-quotes.html">Check an alternative solar quote</a></p>
+</section>
+
   <div class="lab-layout">
     <form id="lab-assumptions" class="lab-panel lab-inputs" hidden>
       <h2>Change assumptions</h2>
       <label for="lab-load">Daily electricity demand</label>
       <select id="lab-load"></select>
       <label for="lab-fuel">Diesel price</label>
-      <select id="lab-fuel"></select>
+      <input id="lab-fuel" type="number" min="0" max="10000" step="1" placeholder="Enter your ₦/litre">
+      <label for="lab-band">Grid service band (AEDC reference)</label><select id="lab-band"><option value="custom">Custom tariff and hours</option><option value="A" selected>Band A · 20 h/day</option><option value="B">Band B · 16 h/day</option><option value="C">Band C · 12 h/day</option><option value="D">Band D · 8 h/day</option><option value="E">Band E · 4 h/day</option></select>
+      <p id="lab-band-note"></p><label for="lab-tariff">Grid tariff (₦/kWh)</label><input id="lab-tariff" type="number" min="0" max="5000" step="any" required>
       <label for="lab-duration">Grid supply window</label>
       <select id="lab-duration"></select>
       <button type="submit">Update comparison</button>
@@ -33,15 +48,15 @@
           <div class="lab-card-body"><h3>Grid</h3><dl>
             <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Full</dd></div>
             <div><dt>Energy supplied</dt><dd data-result="energy">4.95 kWh</dd></div>
-            <div><dt>Market cost / day</dt><dd data-result="cost">₦8,243</dd></div>
-          </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 16 of 24 hours</p></div>
+            <div><dt>Market cost / day</dt><dd data-result="cost">₦8,705</dd></div>
+          </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 20 of 24 hours</p></div>
         </article>
         <article class="lab-card" data-option="diesel">
           <img src="/assets/grid-dark/lab-generator.webp" width="357" height="219" alt="" decoding="async">
           <div class="lab-card-body"><h3>Diesel</h3><dl>
             <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Partial</dd></div>
             <div><dt>Energy supplied</dt><dd data-result="energy">4 kWh</dd></div>
-            <div><dt>Market cost / day</dt><dd data-result="cost">₦19,779</dd></div>
+            <div><dt>Market cost / day</dt><dd data-result="cost">Enter diesel and generator prices</dd></div>
           </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 22 of 24 hours</p></div>
         </article>
         <article class="lab-card" data-option="solar">
@@ -49,7 +64,7 @@
           <div class="lab-card-body"><h3>Solar + storage</h3><dl>
             <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Partial</dd></div>
             <div><dt>Energy supplied</dt><dd data-result="energy">3.4 kWh</dd></div>
-            <div><dt>Market cost / day</dt><dd data-result="cost">₦2,420</dd></div>
+            <div><dt>Market cost / day</dt><dd data-result="cost">Enter solar and battery quotes</dd></div>
           </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 11 of 24 hours</p></div>
         </article>
       </div>

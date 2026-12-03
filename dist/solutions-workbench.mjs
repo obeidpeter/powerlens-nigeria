@@ -1,3 +1,5 @@
+import {referenceNote,setBandControls,supplyBands} from './trader-fuel.mjs';
+import {mountPetrol} from './trader-fuel-ui.mjs';
 import {compare, fields, fromQuery, toQuery} from './market-options-model.mjs';
 import {clock} from './market-model.mjs';
 
@@ -7,7 +9,6 @@ const conditions = {full: 'Full', partial: 'Partial', off: 'Off'};
 const baseEnergy = compare().grid.demand;
 const controls = {
   load: {values: [0.5,1,1.5,2,3,4], label: value => number.format(baseEnergy * value) + ' kWh/day'},
-  fuel: {values: [750,1100,1500,2000,2500], label: value => '₦' + number.format(value) + ' / litre'},
   duration: {values: [0,4,8,12,16,20,24], label: value => value + ' hours/day'},
 };
 
@@ -43,11 +44,15 @@ function renderTable(body, results) {
 
 export function mountWorkbench(host, {onSettingsChange, onHourChange}) {
   const find = selector => host.querySelector(selector);
+  const petrol = mountPetrol(find('#owned-petrol'));
   const form = find('#lab-assumptions');
   const slider = find('#lab-hour');
   const details = find('#lab-table');
   const table = find('#lab-hours');
   const selects = Object.fromEntries(Object.keys(controls).map(key => [key, find('#lab-' + key)]));
+  const fuel = find('#lab-fuel'), tariff = find('#lab-tariff'), band = find('#lab-band');
+  find('#lab-band-note').textContent = referenceNote();
+  setBandControls(band,tariff,selects.duration,()=>{});
   const cards = Array.from(host.querySelectorAll('.lab-card'), node => ({
     key: node.dataset.option,
     time: node.querySelector('.lab-card-time'),
@@ -84,16 +89,20 @@ export function mountWorkbench(host, {onSettingsChange, onHourChange}) {
     } else {
       const query = toQuery(currentSettings);
       if (hour !== 18) query.set('hour', String(hour));
-      modelLink.href = '/market-power-options.html' + (query.size ? '?' + query : '');
+      modelLink.href = '/market-power-options.html' + (query.size ? '#scenario=' + query : '');
     }
   }
   function showScenario(settings, results, hour) {
     currentSettings = settings;
     currentResults = results;
+    petrol.update(results.grid.hours);
+    fuel.value=settings.fuel ?? '';
+    tariff.value=settings.tariff;
+    band.value=Object.keys(supplyBands).find(key=>supplyBands[key].tariff===settings.tariff && supplyBands[key].duration===settings.duration) || 'custom';
     for (const [key, field] of Object.entries(controls)) makeSelect(selects[key], field, settings[key]);
     for (const card of cards) {
       const result = results[card.key];
-      card.output.cost.textContent = currency.format(result.market / 365);
+      card.output.cost.textContent = (result.market === null ? (card.key === 'diesel' ? 'Enter diesel and generator prices' : 'Enter solar and battery quotes') : currency.format(result.market / 365));
       card.output.full.textContent = 'Full supply for ' + result.full + ' of 24 hours';
       card.track.replaceChildren(...result.hours.map(slot => {
         const mark = document.createElement('i');
@@ -112,7 +121,7 @@ export function mountWorkbench(host, {onSettingsChange, onHourChange}) {
   form.addEventListener('submit', event => {
     event.preventDefault();
     const changes = Object.fromEntries(Object.entries(selects).map(([key,node]) => [key,Number(node.value)]));
-    onSettingsChange({...currentSettings, ...changes});
+    onSettingsChange({...currentSettings, ...changes, fuel:fuel.value.trim() ? fuel.valueAsNumber : null, tariff:tariff.valueAsNumber});
     find('#lab-feedback').textContent = 'Comparison updated.';
   });
   find('#lab-view-all').addEventListener('click', () => {
@@ -125,19 +134,12 @@ export function mountWorkbench(host, {onSettingsChange, onHourChange}) {
 
 if (typeof document !== 'undefined' && document.body.dataset.page === 'solutions') {
   const host = document.querySelector('.lab-workbench');
-  const params = new URLSearchParams(location.search);
+  const params = new URLSearchParams(location.hash.startsWith('#scenario=') ? location.hash.slice(10) : location.search);
   let settings = fromQuery(params);
   let hour = initialHour(params);
-  function syncUrl() {
-    const url = new URL(location.href);
-    for (const key of [...fields.map(field => field.key), 'ice', 'hour']) url.searchParams.delete(key);
-    for (const [key, value] of toQuery(settings)) url.searchParams.set(key, value);
-    if (hour !== 18) url.searchParams.set('hour', String(hour));
-    history.replaceState(null, '', url);
-  }
   const bench = mountWorkbench(host, {
-    onSettingsChange(next) {settings = next; bench.showScenario(settings, compare(settings), hour); syncUrl();},
-    onHourChange(next) {hour = next; bench.showHour(hour); syncUrl();},
+    onSettingsChange(next) {settings = next; bench.showScenario(settings, compare(settings), hour);},
+    onHourChange(next) {hour = next; bench.showHour(hour);},
   });
   bench.showScenario(settings, compare(settings), hour);
 }

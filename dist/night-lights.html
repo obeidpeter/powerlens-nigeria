@@ -12,24 +12,24 @@
   <link rel="stylesheet" href="/atlas.css">
   <link rel="stylesheet" href="/night-lights.css">
   <script defer src="/shell.js"></script>
-  <script type="module" src="/night-lights.mjs"></script>
-</head>
-<body>
+
+<link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script></head>
+<body><!--reader-nav--><a class="pl-skip" href="#night-lights">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/">Home</a><a href="/tools.html">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/">Home</a><a href="/tools.html">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/atlas.html">Atlas</a><a href="/about.html">About</a></nav></details></div></div></header><!--/reader-nav-->
 <main class="pl-wrap nl-wrap" id="night-lights">
   <nav class="atlas-view-nav" aria-label="PowerLens Atlas views"><a href="/atlas.html">Explore map</a><a href="/atlas-compare.html">Compare states</a><span aria-current="page">Night lights</span></nav>
   <header class="nl-intro">
-    <div><div class="pl-eyebrow">Satellite atlas · 2012 and 2016</div><h1>Nigeria after dark</h1></div>
+    <div><div class="pl-eyebrow">Satellite atlas · 2012 and 2016</div><h1>Nigeria after dark</h1><!--editorial-method--><p class="pl-metadata"><strong>Explainer</strong> · Compares NASA night-light observations from 2012 and 2016. Lighting is an indirect signal of activity.</p><!--/editorial-method--></div>
     <p>What changed in four years of night skies? Slide between two NASA views, then follow the lights from Lagos to the Niger Delta.</p>
   </header>
-  <div class="nl-workspace">
+  <div class="reader-interaction"><button type="button" hidden data-reader-module="/night-lights.mjs" data-reader-target="night-workspace">Compare the satellite images</button><span role="status"></span></div><figure id="night-image-preview"><img src="/data/atlas-night-2016.png" width="487" height="375" alt="NASA night lights over Nigeria in 2016"><figcaption>NASA Black Marble composite, 2016. Open the viewer to compare the same crop in 2012.</figcaption></figure><div class="nl-workspace" id="night-workspace" hidden data-reader-deferred>
     <figure class="nl-figure">
       <div class="nl-stage" id="nl-stage">
         <svg id="nl-map" viewBox="0 0 487 375" tabindex="0" role="img" aria-labelledby="nl-map-title nl-map-description">
           <title id="nl-map-title">Nigeria at night, 2012 and 2016</title>
           <desc id="nl-map-description">Night lights appear as bright points on a dark background. The 2012 image is on the left and the 2016 image on the right. Use the slider to compare or focus the map and press the arrow keys to pan after zooming.</desc>
           <defs><clipPath id="nl-wipe" clipPathUnits="userSpaceOnUse"><rect id="nl-clip" x="0" y="0" width="243.5" height="375"/></clipPath></defs>
-          <image href="/data/atlas-night-2016.png" x="0" y="0" width="487" height="375" preserveAspectRatio="none"/>
-          <image href="/data/atlas-night-2012.png" x="0" y="0" width="487" height="375" preserveAspectRatio="none" clip-path="url(#nl-wipe)"/>
+          <image data-reader-src="/data/atlas-night-2016.png" x="0" y="0" width="487" height="375" preserveAspectRatio="none"/>
+          <image data-reader-src="/data/atlas-night-2012.png" x="0" y="0" width="487" height="375" preserveAspectRatio="none" clip-path="url(#nl-wipe)"/>
           <path id="nl-outlines" fill="none" stroke="rgb(138 191 201)" stroke-opacity=".52" stroke-width=".65" vector-effect="non-scaling-stroke"/>
         </svg>
         <span class="nl-year nl-before" id="nl-before">2012</span>
@@ -67,5 +67,5 @@
   </section>
   <p class="nl-credit">Imagery from NASA Earth Observatory using NASA/NOAA Suomi NPP VIIRS. <a href="/data/atlas-night-2012.png" download>2012 crop</a> · <a href="/data/atlas-night-2016.png" download>2016 crop</a>. State boundaries from <a href="https://data.humdata.org/dataset/cod-ab-nga">OSGOF / OCHA / HDX</a> under <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>.</p>
 </main>
-</body>
+<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 19 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a></nav></div><button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button></footer><!--/reader-footer--></body>
 </html>

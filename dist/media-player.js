@@ -128,6 +128,6 @@
     render();
     const id = location.hash.slice(1);
     if (id.startsWith('episode-')) document.getElementById(id)?.scrollIntoView();
-  }).catch(() => target.replaceChildren(node('p', 'Published recordings could not be loaded. Reload the page or check the podcast feed.'), link('Podcast RSS feed', '/media/feed.xml')))
+  }).catch(() => { /* Keep the published, script-free recording index. */ })
     .finally(() => target.setAttribute('aria-busy', 'false'));
 })();

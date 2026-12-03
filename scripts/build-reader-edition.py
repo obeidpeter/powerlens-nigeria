@@ -1,0 +1,86 @@
+"""Build the task pages and common, script-independent navigation for PowerLens."""
+from html import escape
+from pathlib import Path
+import json
+import re
+ROOT = Path(__file__).resolve().parents[1]
+DIST = ROOT / 'dist'
+MAIN = [('Home','/'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Atlas','/atlas.html'),('About','/about.html')]
+FOOT = [('About','/about.html'),('Contact','/contact.html'),('Corrections','/corrections.html'),('Privacy','/privacy.html'),('Licence and credits','/licence.html'),('How we use AI','/how-we-use-ai.html'),('Funding','/funding.html'),('What changed','/changes.html')]
+TOOLS = [('Check my prepaid receipt','/receipt-check.html','Check credited units against a supported Abuja rate.'),
+         ('Plan power for my shop','/service-window.html','Compare supply options for your equipment and working hours.'),
+         ('Split a shared-meter bill','/shared-meter.html','Show each household its share and explain any unassigned amount.'),
+         ('Before you rent','/before-you-rent.html','Compare meter access and backup charges at two properties.'),
+         ('Compare solar quotes','/solar-quotes.html','Check usable storage and continuous output against a working shift.'),
+         ('Find my electricity regulator','/regulators.html','Find the supplier and complaints route for your location.')]
+def links(pairs, path=''):
+    return ''.join('<a href="'+url+'"'+(' aria-current="page"' if url==path else '')+'>'+escape(name)+'</a>' for name,url in pairs)
+def page(file, title, lead, body):
+    text=f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | PowerLens Nigeria</title><meta name="description" content="{escape(lead,quote=True)}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/shell.js"></script></head><body><main id="content" class="pl-wrap pl-page"><div class="pl-pagehead"><h1>{escape(title)}</h1><p class="pl-deck">{escape(lead)}</p></div>{body}</main></body></html>'''
+    (DIST/file).write_text(text)
+def article(file,title,lead,body):
+    page(file,title,lead,'<div class="pl-story">'+body+'</div>')
+def section(title,body):
+    return '<section><h2>'+escape(title)+'</h2>'+body+'</section>'
+def cards(options):
+    return '<div class="reader-task-grid">'+''.join(f'<article><h3><a href="{url}">{escape(label)}</a></h3><p>{escape(detail)}</p></article>' for label,url,detail in options)+'</div>'
+def home():
+    path=DIST/'index.html';text=path.read_text()
+    hero='<div class="pl-actions reader-actions">'+links([('Check my receipt','/receipt-check.html'),('Plan power for my shop','/service-window.html'),('Check a number or a promise','/check.html')])+'</div>'
+    text=re.sub(r'(<div class="grid-lead-copy">.*?)<div class="pl-actions[^"]*">.*?</div>',lambda m:m[1]+hero,text,count=1,flags=re.S)
+    extras='<section class="pl-section" aria-label="Household and business tools"><h2>Tools for your electricity</h2>'+cards([TOOLS[2],TOOLS[3],TOOLS[4]])+'<p><a href="/investigation.html">Read the explainer on why the lights go out</a></p></section>'
+    text=re.sub(r'<section class="market-discovery".*?</section>',lambda _:extras,text,flags=re.S)
+    text=text.replace('/models.html?model=sme','/cost-per-sale.html')
+    if 'reader-image-credit' not in text:
+        text=text.replace('<nav class="grid-shortcuts"', '<p class="reader-image-credit">Editorial illustration of the transmission network at dusk.</p><nav class="grid-shortcuts"',1)
+    if 'reader-card-credit' not in text:
+        text=re.sub(r'(<img class="flagship-cover"[^>]*>)',lambda m:m[1]+'<small class="reader-card-credit">'+('Cartographic illustration · OCHA / OSGOF' if 'atlas-card' in m[1] else 'Editorial illustration')+'</small>',text)
+    path.write_text(text)
+    return re.search(r'<section class="pl-strip" aria-label="National indicators">.*?</section>',text,flags=re.S)[0]
+def catalogue(indicators):
+    page('tools.html','Electricity tools','Choose the task you need to complete.',cards(TOOLS))
+    records=json.loads((DIST/'data/monitor-ledger.json').read_text())['records']
+    promise_list='<ul class="reader-records">'+''.join(f'<li><a href="/monitor-ledger.html#{escape(r["id"])}">{escape(r["title"])}</a> · {escape(r["geography"])}</li>' for r in records)+'</ul>'
+    search='<form action="/library.html" class="reader-search"><label for="research-query">Find a figure, source or promise</label><div><input id="research-query" name="q" type="search" placeholder="Try metering or Abuja"><button type="submit">Search</button></div></form>'
+    page('check.html','Check a number or a promise','See the reporting period, follow the original source and check what has happened since a commitment was made.',search+indicators+section('Promise tracker','<p><a href="/monitor-ledger.html">Open the tracker and its evidence</a></p>'+promise_list))
+def information():
+    article('privacy.html','Privacy','What happens to information you enter into PowerLens.',section('Calculators and diaries','<p>The bill and shift calculations run in your browser. A shared result includes the text you choose to copy, print or send. The rental checklist saves on this device when you select Save. Your light or dark theme choice also stays on this device. On supported browsers, the offline cache stores tool pages and their calculation code. The field diary stores entries locally and provides export and deletion controls. A link between tools can include the selected load or shift. Check a link before sharing it.</p>')+section('Editorial corrections','<p>Sending a correction sends the page, disputed claim, proposed change, evidence link and any reporting period to the editorial queue. Online intake requires a signed-in session. The queue stores its account identifier, submission reference, timestamps and review history. The form has no name, email or meter number field. Anyone with a private receipt link can check its status. Keep the link private.</p>')+section('Audience measurement','<p>This edition includes no added audience analytics or tracking pixels. Selecting an external source or a sharing service opens that service under its own privacy terms.</p>'))
+    article('contact.html','Contact PowerLens','Choose a route according to what needs to be checked.',section('A claim on the site','<p><a href="/corrections.html">Send an editorial correction</a> for a claim, number or source. Keep the private status link returned by the form.</p>')+section('A bill, meter or outage','<p><a href="/regulators.html">Find the supplier and complaints route for your location</a>. The PowerLens editorial queue handles corrections to this publication. A general editorial inbox and WhatsApp number have yet to be published.</p>'))
+    article('licence.html','Licence and credits','Check the permission and attribution for each item before reusing it.',section('PowerLens material','<p>A general open licence for PowerLens text, graphics and downloads has yet to be published. Keep the original source and edition with any citation. Where a figure comes from another publisher, use the terms supplied by that publisher.</p>')+section('Third-party material','<ul><li>The state boundaries credit OCHA and OSGOF under <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>.</li><li>The lead explainer credits Meneoma’s Lagos generator photograph under CC BY-SA 4.0. See the <a href="/investigation.html">original credit</a>.</li><li>The <a href="/night-lights.html">night-lights viewer</a> identifies NASA Earth Observatory and NASA/NOAA imagery, its years and its processing.</li><li>Inter, Barlow Condensed and Baskervville use the SIL Open Font License. '+links([('Inter licence','/assets/Inter-LICENSE.txt'),('Barlow Condensed licence','/assets/Barlow-Condensed-LICENSE.txt'),('Baskervville licence','/assets/Baskervville-LICENSE.txt')])+'</li></ul>'))
+    article('how-we-use-ai.html','How we use AI','PowerLens uses AI assistance in site development, drafting and preliminary evidence review.',section('Words, images and audio','<p>AI assists with code, visual development and drafts. Editorial illustrations depict a subject. Documentary photographs, measured observations and satellite imagery carry their own credits. The metering film and podcast use a synthetic voice reading the published script. The chart uses the cited metering figures.</p><p><a href="/media/metering-rollout.html">Read the script and source</a>.</p>')+section('Evidence and decisions','<p>The interim reviewer checks disputed claims against independently located originals, including period, units and denominator. Preliminary assessments remain private. The site owner makes the final publication decision. A field report needs interviews or firsthand observations with a documented method. AI-generated scenes or voices cannot establish that anyone was interviewed or visited.</p>'))
+    article('funding.html','Funding','The published budget describes a proposed operating model.', '<p>The figures are planning assumptions. Actual contributions, funding sources and amounts have yet to be disclosed in the published record. The draft charter sets out how support and conflicts would be declared.</p><p><a href="/reports/institution-ownership-and-editorial-charter.html">Read the draft charter</a>.</p>')
+    history=json.loads((ROOT/'release/edition-history.json').read_text())['editions']
+    entries=''.join('<li><strong>Edition '+str(row['edition'])+'</strong> · <time>'+escape(row['sourceRevisionDate'])+'</time><p>'+escape(row['summary'])+'</p></li>' for row in history)
+    article('changes.html','What changed','The dates below identify the saved source revisions.',section('3 December 2026 · Changes under review','<p>Reader tasks moved to the homepage. This source adds editorial disclosures, petrol-generator costs and local supply and complaint routes. In Monitor, the DARES credit closure is identified as unchanged and the Series 2 transaction has a replacement citation.</p>')+section('Edition history','<p><a href="/corrections-log.html">Public corrections log</a>.</p><ol reversed>'+entries+'</ol>'))
+    article('corrections-log.html','Public corrections log','Published article amendments authorised through the corrections desk.', '<p><a href="/corrections/amendments">Read the current list of published amendments</a>. Each entry shows the decision date, amended page and public reason. Private submissions and preliminary assessments remain in the review queue.</p><p><a href="/changes.html">Read the edition change history</a>.</p>')
+def consistent_names(text):
+    terms=[('Programme, award and site ledger','Promise tracker'),('programme, award and site ledger','promise tracker'),('Evidence register','Source register'),('evidence register','source register'),('Evidence ledger','Promise tracker'),('evidence ledger','promise tracker'),('Reform tracker','Monitor'),('reform tracker','promise tracker'),('Research editions','Research'),('Research reports','Research'),('Lead investigation','Lead explainer'),('lead investigation','lead explainer'),('Read the investigation','Read the explainer'),('Bayelsa grant investigation','Bayelsa grant trace'),('Gudu field edition','Gudu fieldwork plan')]
+    terms.extend([('Read the full investigation', 'Read the quarterly data brief'), ('quarterly finance investigation', 'quarterly finance brief'), ('Longer investigation into financial flows', 'Read the research on financial flows'), ('PowerLens financial investigation', 'PowerLens financial research'), ('five-trader field edition', 'five-trader fieldwork plan'), ('reviewed field edition', 'reviewed field report'), ('evidence ledger', 'promise tracker'), ('Electricity reform tracker', 'Electricity promises'), ('machine-readable reform tracker', 'machine-readable promise tracker'), ('Compare grid, diesel and solar with storage', 'Compare grid, petrol, diesel and solar with storage'), ('Work out what electricity costs your business', 'Work out the electricity cost per sale'), ('Change the assumptions and compare grid power, generators, solar and batteries.', 'Use a shift cost and the number of goods or services sold.')])
+    pieces=re.split(r'(<script\b[^>]*>.*?</script>|<style\b[^>]*>.*?</style>|<[^>]+>)',text,flags=re.S|re.I)
+    for i in range(0,len(pieces),2):
+        for old,new in terms: pieces[i]=pieces[i].replace(old,new)
+    return ''.join(pieces)
+def chrome(path):
+    text=path.read_text()
+    text=re.sub(r'<!--reader-nav-->.*?<!--/reader-nav-->|<!--reader-footer-->.*?<!--/reader-footer-->','',text,flags=re.S)
+    text=re.sub(r'<noscript><nav><a href="/">Overview</a> · <a href="/library.html">Library</a> · <a href="/reports/">[^<]*</a></nav></noscript>','',text)
+    if path.name=='tracker.html' and 'id="bayelsa-pilot"' not in text:
+        note='<section id="bayelsa-pilot" class="pl-story"><h2>Why start in Bayelsa?</h2><p>Six tracker records concern Bayelsa and another award spans six states, including Bayelsa. This gives readers a documented trail from a programme to named sites. These sites cannot establish how projects performed across Nigeria.</p><p><a href="/about/working-on.html">Read the fieldwork plan and its limits</a>.</p></section>'
+        text=text.replace('</main>',note+'</main>',1)
+    match=re.search(r'<main\b[^>]*>',text)
+    if not match:return
+    main=match[0]
+    found=re.search(r'\bid="([^"]+)"',main)
+    target=found[1] if found else 'content'
+    if not found:text=text.replace(main,main[:-1]+' id="content">',1)
+    route='/'+path.relative_to(DIST).as_posix();route=route.replace('/index.html','/') if route.endswith('/index.html') else route
+    nav=links(MAIN,route)
+    banner=f'''<!--reader-nav--><a class="pl-skip" href="#{target}">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav">{nav}</nav><div class="pl-utilities"><a href="/library.html">Search</a><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu">{nav}</nav></details></div></div></header><!--/reader-nav-->'''
+    foot=f'''<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 19 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information">{links(FOOT)}</nav></div></footer><!--/reader-footer-->'''
+    text=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+banner,text,count=1,flags=re.I).replace('</body>',foot+'</body>')
+    if '/reader-edition.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="/reader-edition.css"></head>')
+    path.write_text(consistent_names(text))
+if __name__=='__main__':
+    catalogue(home())
+    information()
+    for path in sorted(DIST.rglob('*.html')): chrome(path)

@@ -54,7 +54,7 @@ export function planWindow({from, until, equipment}, assumptions = {}) {
     const partial = rows.filter(row => row.condition === 'partial').length;
     results[option] = {
       rows, full, partial, off: rows.length - full - partial,
-      missing: day.missing, supplied: day.energy, dailyCost: day.market / 365
+      missing: day.missing, supplied: day.energy, capital:day.capital, running:day.running, external:day.other, dailyCost: day.market === null ? null : day.market / 365
     };
   }
   return {hours, load, energy: hours.length * load, results};

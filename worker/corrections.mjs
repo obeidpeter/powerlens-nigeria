@@ -25,8 +25,7 @@ function normalizeCorrection(body) {
   if (body.period) result.period=requiredText(body.period,140,'the reporting period');
   return result;
 }
-async function requestBody(request,maxBytes=24576) {
-  if (request.headers.get('Content-Type')?.split(';')[0].trim()!=='application/json') throw new QueueError('Use application/json.',415);
+async function boundedText(request,maxBytes) {
   if (Number(request.headers.get('Content-Length') || 0)>maxBytes) throw new QueueError('Request too large.',413);
   if (!request.body) throw new QueueError('Enter a JSON object.');
   const reader=request.body.getReader(),decoder=new TextDecoder();
@@ -38,8 +37,13 @@ async function requestBody(request,maxBytes=24576) {
     if (bytes>maxBytes) {await reader.cancel();throw new QueueError('Request too large.',413);}
     text+=decoder.decode(value,{stream:true});
   }
+  return text+decoder.decode();
+}
+async function requestBody(request,maxBytes=24576) {
+  if (request.headers.get('Content-Type')?.split(';')[0].trim()!=='application/json') throw new QueueError('Use application/json.',415);
+  const text=await boundedText(request,maxBytes);
   let body;
-  try {body=JSON.parse(text+decoder.decode());} catch {throw new QueueError('Enter valid JSON.');}
+  try {body=JSON.parse(text);} catch {throw new QueueError('Enter valid JSON.');}
   if (!body || typeof body!=='object' || Array.isArray(body)) throw new QueueError('Enter a JSON object.');
   return body;
 }
@@ -54,13 +58,20 @@ function requireReviewer(request,env) {
 function sameOrigin(request) {
   if (request.headers.get('Origin')!==new URL(request.url).origin) throw new QueueError('Use the form on this site.',403);
 }
-async function receive(request,env) {
+async function receive(request,env,formMode=false) {
   const actor=viewer(request);
-  if (!actor) throw new QueueError('Sign in to the private site to submit a correction.',401);
+  if (!actor) throw new QueueError('Submitting requires a signed-in PowerLens session.',401);
   sameOrigin(request);
-  const key=request.headers.get('Idempotency-Key') || '';
+  let key=request.headers.get('Idempotency-Key') || '';
+  let item;
+  if (formMode) {
+    if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/x-www-form-urlencoded') throw new QueueError('Use the correction form.',415);
+    const fields=new URLSearchParams(await boundedText(request,24576));
+    key=fields.get('reference') || '';
+    item={...Object.fromEntries(fields),format:'powerlens-correction-v1'};
+  } else item=await requestBody(request);
   if (!/^[a-f0-9]{32}$/.test(key)) throw new QueueError('A submission reference is required.');
-  const payload=JSON.stringify(normalizeCorrection(await requestBody(request)));
+  const payload=JSON.stringify(normalizeCorrection(item));
   const receipt=Array.from(crypto.getRandomValues(new Uint8Array(24)), byte=>byte.toString(16).padStart(2,'0')).join('');
   const timestamp=new Date().toISOString();
   await env.DB.prepare('INSERT INTO reader_corrections(receipt,actor,request_key,payload,received_at) VALUES(?,?,?,?,?) ON CONFLICT(actor,request_key) DO NOTHING')
@@ -68,6 +79,7 @@ async function receive(request,env) {
   const stored=await env.DB.prepare('SELECT receipt,payload FROM reader_corrections WHERE actor=? AND request_key=?').bind(actor,key).first();
   if (!stored) throw new QueueError('Receipt could not be confirmed.',503);
   if (stored.payload!==payload) throw new QueueError('The correction changed. Start a new submission.',409);
+  if (formMode) return new Response(null,{status:303,headers:{Location:'/corrections/status/'+stored.receipt,'Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
   return json({receipt:stored.receipt},stored.receipt===receipt?201:200);
 }
 async function status(db,receipt) {
@@ -172,6 +184,29 @@ async function mcp(request,env) {
 }
 const reviewPage='<!doctype html><html lang="en-NG"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Correction review | PowerLens Nigeria</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/correction-review.css"><script src="/shell.js" defer></script><script src="/correction-review.js" defer></script></head><body><main class="pl-wrap pl-page"><h1>Correction review</h1><p>Check each submission against its sources. After preliminary assessment, the site owner can record the final decision for the reader.</p><label>Show <select id="queue-status"><option value="pending">Awaiting triage</option><option value="triaged">Triaged</option><option value="closed">Closed</option></select></label> <button type="button" id="queue-refresh">Refresh</button><p id="queue-notice" role="status"></p><section id="review-records" aria-label="Correction submissions"></section><button type="button" id="queue-next" hidden>Show more</button></main></body></html>';
 
+function htmlValue(value) {
+  return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function readerPage(title,body,code=200,files={}) {
+  const template=files['/corrections.html'];
+  const frame=template ? new TextDecoder().decode(Uint8Array.from(atob(template.data),c=>c.charCodeAt(0))) : '';
+  const header=frame.match(/<!--reader-nav-->[\s\S]*?<!--\/reader-nav-->/)?.[0] || '';
+  const footer=frame.match(/<!--reader-footer-->[\s\S]*?<!--\/reader-footer-->/)?.[0] || '';
+  const html='<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'+htmlValue(title)+' | PowerLens Nigeria</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css"><script defer src="/reader-display.js"></script></head><body>'+header+'<main id="content" class="pl-wrap pl-page"><h1>'+htmlValue(title)+'</h1>'+body+'<p><a href="/corrections.html">Back to corrections</a> · <a href="/">PowerLens home</a></p></main>'+footer+'</body></html>';
+  return new Response(html,{status:code,headers:{...jsonHeaders,'Content-Type':'text/html; charset=utf-8','Referrer-Policy':'no-referrer'}});
+}
+function plainForm(files) {
+  const key=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  return readerPage('Send a correction','<p>Omit personal details, meter numbers and tokens. Keep the private status link returned after submission.</p><form class="reader-plain-form" method="post" action="/corrections/form"><input type="hidden" name="reference" value="'+key+'"><label>Page path<input name="page" required maxlength="320" placeholder="/atlas.html"></label><label>Disputed passage or number<textarea name="claim" required maxlength="1800"></textarea></label><label>Reporting period (optional)<input name="period" maxlength="140"></label><label>Supporting HTTPS source<input type="url" name="source" required maxlength="2048"></label><label>Proposed correction<textarea name="change" required maxlength="1800"></textarea></label><button type="submit">Send correction</button></form>',200,files);
+}
+async function publishedAmendments(db,url,files) {
+  const offset=Number(url.searchParams.get('offset')||0);
+  if (!Number.isSafeInteger(offset)||offset<0) throw new QueueError('Invalid page.');
+  const rows=(await db.prepare("SELECT closed_at,published_page,public_note FROM reader_corrections WHERE decision='amended' AND status='closed' ORDER BY closed_at DESC,published_page LIMIT 26 OFFSET ?").bind(offset).all()).results;
+  const changes=rows.slice(0,25).map(row=>'<li>'+htmlValue(row.closed_at?.slice(0,10))+' · <a href="'+htmlValue(row.published_page)+'">Amended page</a><p>'+htmlValue(row.public_note)+'</p></li>');
+  const next=rows.length>25?'<p><a href="?offset='+(offset+25)+'">Earlier amendments</a></p>':'';
+  return readerPage('Published corrections',changes.length?'<ol>'+changes.join('')+'</ol>'+next:'<p>No published amendments are recorded on this page of the log.</p>',200,files);
+}
 export async function handleCorrections(request,env,publicFiles={}) {
   const path=new URL(request.url).pathname;
   if (path!=='/data/correction-channel.json' && path!=='/mcp' && !path.startsWith('/corrections/')) return null;
@@ -181,9 +216,22 @@ export async function handleCorrections(request,env,publicFiles={}) {
       if (!env.DB || !env.POWERLENS_REVIEW_OWNER_EMAIL) return json({enabled:false});
       // The capability route also confirms the production migration was applied.
       await env.DB.prepare('SELECT receipt,closed_at FROM reader_corrections LIMIT 1').first();
-      return json({enabled:true,mode:'interim-ai',reviewer:isReviewer(request,env)});
+      return json({enabled:true,mode:'interim-ai',canSubmit:Boolean(viewer(request)),reviewer:isReviewer(request,env)});
     }
     if (!env.DB || !env.POWERLENS_REVIEW_OWNER_EMAIL) throw new QueueError('Online intake is unavailable.',503);
+    if (path==='/corrections/amendments' && request.method==='GET') return await publishedAmendments(env.DB,new URL(request.url),publicFiles);
+    if (path==='/corrections/form') {
+      if (!viewer(request)) throw new QueueError('Submitting requires a signed-in PowerLens session.',401);
+      if (request.method==='GET') return plainForm(publicFiles);
+      if (request.method==='POST') return await receive(request,env,true);
+    }
+    if (path.startsWith('/corrections/status/') && request.method==='GET') {
+      const token=path.slice('/corrections/status/'.length);
+      if (!receiptPattern.test(token)) throw new QueueError('Receipt unavailable.',404);
+      const record=await status(env.DB,token);
+      const stage=record.closedAt?'Review closed':record.triagedAt?'Preliminary review recorded':'Received for review';
+      return readerPage('Correction status','<p>'+stage+' · Submitted '+htmlValue(record.receivedAt.slice(0,10))+'</p><p>Save this private page address to check progress.</p>'+(record.publicNote?'<p>'+htmlValue(record.publicNote)+'</p>':''),200,publicFiles);
+    }
     if (path==='/corrections/intake' && request.method==='POST') return await receive(request,env);
     const receipt=path.slice('/corrections/receipt/'.length);
     if (request.method==='GET' && path.startsWith('/corrections/receipt/') && receiptPattern.test(receipt)) return json(await status(env.DB,receipt));
@@ -206,6 +254,7 @@ export async function handleCorrections(request,env,publicFiles={}) {
     }
     return json({error:'Route unavailable.'},404);
   } catch(e) {
+    if (path==='/corrections/form'||path==='/corrections/amendments'||path.startsWith('/corrections/status/')) return readerPage('Corrections','<p>'+htmlValue(e instanceof QueueError?e.message:'The editorial queue is temporarily unavailable.')+'</p>',e instanceof QueueError?e.status:503,publicFiles);
     return json({error:e instanceof QueueError?e.message:'Queue temporarily unavailable.'},e instanceof QueueError?e.status:503);
   }
 }

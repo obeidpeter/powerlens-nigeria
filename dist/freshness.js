@@ -42,7 +42,7 @@
     if (!data) {
       if (started) return;
       started = true;
-      Promise.all([getJSON('/data/global.json').catch(() => ({})), getJSON('/data/editorial.json').catch(() => null), import('/review-calendar.mjs')])
+      Promise.all([getJSON('/data/reading/review.json').catch(() => ({})), getJSON('/data/editorial.json').catch(() => null), import('/review-calendar.mjs')])
         .then(([edition, desk, module]) => {
           data = {edition, desk, note:module.reviewNote, reviewDetails:module.reviewDetails, displayDate:module.displayDate};
           render();

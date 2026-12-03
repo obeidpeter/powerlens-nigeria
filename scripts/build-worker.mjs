@@ -1,12 +1,26 @@
 import {createHash} from 'node:crypto';
+import {execFileSync} from 'node:child_process';
 import {cp, mkdir, readFile, readdir, rename, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
 await import('./build-stories.mjs');
 await import('./build-headlines.mjs');
+await import('./render-planner-tariffs.mjs');
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+// Regenerated stories and editorial pages must receive the same reading controls
+// as the existing pages before the Worker captures the edition.
+for (const command of [
+  ['scripts/build-evidence-register.py'],
+  ['scripts/source_archives.py','build','--strict-links'],
+  ['scripts/publish-editorial-pages.py'],
+  ['scripts/build-reader-edition.py'],
+  ['scripts/build-reading-pages.py'],
+  ['scripts/build-reader-sitemap.py']
+]) {
+  execFileSync('python3',command,{cwd:root,stdio:'inherit'});
+}
 const dist = path.join(root, 'dist');
 const output = path.join(dist, 'server');
 const types = {

@@ -1,7 +1,7 @@
 # PowerLens Nigeria December 2026 edition
-**Research cutoff 1 December 2026. Private review release.**
+**Public edition 19, 3 December 2026. National indicators reviewed 1 December 2026. Independent reader and device validation remains open.**
 
-The website connects three questions. How much electricity is generated and paid for? Who receives service, and how do we know? Which improvements could change the bill and the hours of supply for users? A secondary school reader can begin with the lead investigation. A policymaker or investor can follow its evidence into the data, source registers and audit.
+The website connects three questions. How much electricity is generated and paid for? Who receives service, and how do we know? Which improvements could change the bill and the hours of supply for users? A secondary school reader can begin with the lead explainer. A policymaker or investor can follow its evidence into the data, source registers and audit.
 
 ## Available in this edition
 
@@ -11,17 +11,17 @@ The website connects three questions. How much electricity is generated and paid
 - Independent review of 31 groups of claims in the attached proposal, 13 solution portfolios, six implementation phases and 18 horizon/scenario combinations. The model retains its cost perimeter and uncertainty assumptions in CSV.
 - Seven sector calculators and a shared-market comparison let readers test hourly service, annual cost and who pays under three supply options. Eight education lessons accompany the models. The first metering film and narrated podcast are released with captions, transcript and data. Twenty commissioning briefs and five scripts remain available for future production.
 - A shared evidence register connects the six products with original documents, observation dates, geographic scope and permanent links to the cited edition.
-- A locally runnable editorial service with role checks, independent review, versioning, a real World Bank intake and source-failure handling. The private public-facing Site and the restricted newsroom have separate deployment instructions.
+- A locally runnable editorial service with role checks, independent review, versioning, a real World Bank intake and source-failure handling. The public reader site and the restricted newsroom have separate deployment instructions.
 
 ## What the founding team still needs
 
 The naming review found an electricity service already using PowerLens. The working site keeps the familiar project title. LightCount Nigeria is the recommended alternative to submit for formal clearance. The domain check is a dated lookup. The founder has not bought a domain, incorporated an entity or appointed an oversight body in this project.
 
-The proposed low-cost operating case needs ₦17.92 million in year one. The model includes ₦2.82 million of possible income, leaving ₦15.10 million to finance if that income materialises. With no receipts the full cash cost needs financing. The three-year workbook has editable inputs, uncommitted income and a reserve calculation. The operation needs a funded editor, independent reviewer and named technical owner before public launch.
+The proposed low-cost operating case needs ₦17.92 million in year one. The model includes ₦2.82 million of possible income, leaving ₦15.10 million to finance if that income materialises. With no receipts the full cash cost needs financing. The three-year workbook has editable inputs, uncommitted income and a reserve calculation. The operation needs a funded editor, independent reviewer and named technical owner for independent editorial operation.
 
 No consistent audited federal-plus-state electricity spending series was located across five administrations. The historical report gives specific appropriation, disbursement, spending and project examples and distinguishes them. Private-, captive- and off-grid generation are outside multiple national series. State-wide reliability, outage duration and retail tariffs cannot be inferred from a distribution territory. The site uses source-defined coverage or records the gap.
 
-Public rollout also depends on rights clearance, provisioned staff identities and hosting, operational backups, a public correction address, and independent review of permissions, security, accessibility and mobile performance. For recordings it needs real participants, consent, audio files and checked transcripts. Infrastructure mapping remains regional or state-scale. Local street-level operational detail is outside the published atlas.
+The earlier readiness assessment listed dependencies including on rights clearance, provisioned staff identities and hosting, operational backups, a public correction address, and independent review of permissions, security, accessibility and mobile performance. For recordings it needs real participants, consent, audio files and checked transcripts. Infrastructure mapping remains regional or state-scale. Local street-level operational detail is outside the published atlas.
 
 ## Using the release package
 

@@ -35,6 +35,13 @@ class Page(HTMLParser):
         self.mains = 0
         self.language = ''
         self.viewport = False
+        self.indexable = True
+        self.navlinks = {}
+        self.footers = []
+        self.edition_dates = []
+        self.anchors = []
+        self.reader_text = []
+        self.theme_switches = 0
 
     def handle_starttag(self, tag, attributes):
         a = dict(attributes)
@@ -44,6 +51,18 @@ class Page(HTMLParser):
         if tag == 'html': self.language = a.get('lang','')
         if tag == 'meta' and a.get('name','').lower() == 'viewport': self.viewport = True
         if tag == 'main': self.mains += 1
+        if tag == 'nav' and a.get('aria-label'):
+            self.navlinks.setdefault(a['aria-label'], [])
+        if tag == 'footer' and 'reader-footer' in a.get('class','').split(): self.footers.append(node)
+        if tag == 'time' and any(i in self.footers for i in self.stack): self.edition_dates.append(a.get('datetime',''))
+        if tag == 'button' and 'data-theme-switch' in a: self.theme_switches += 1
+        if tag == 'a':
+            self.anchors.append(node)
+            nav = next((i for i in reversed(self.stack) if i['tag']=='nav' and i['attrs'].get('aria-label')),None)
+            if nav: self.navlinks[nav['attrs']['aria-label']].append(node)
+        if tag == 'meta' and (a.get('http-equiv','').lower()=='refresh' or
+            a.get('name','').lower() in ('robots','googlebot') and 'noindex' in a.get('content','').lower()):
+            self.indexable = False
         if tag == 'title' and any(i['tag']=='head' for i in self.stack): self.titles.append(node)
         if tag == 'h1': self.h1.append(node)
         if tag == 'label' and a.get('for'): self.labels.append(node)
@@ -75,8 +94,12 @@ class Page(HTMLParser):
                 break
 
     def handle_data(self, text):
+        tags = {n['tag'] for n in self.stack}
+        if 'main' in tags or 'title' in tags:
+            if tags.isdisjoint({'style','script','template'}):
+                self.reader_text.append(text)
         for n in self.stack:
-            if n['tag'] in ('button','label','title','h1'): n['text'] += text
+            if n['tag'] in ('button','label','title','h1','a','footer'): n['text'] += text
 
 class Checks:
     def __init__(self, root):
@@ -85,6 +108,10 @@ class Checks:
         self.pages = {}
         self.checks = Counter()
         self.internal_hosts = set()
+        routes_file = self.root.parent/'worker/static-response.mjs'
+        source = routes_file.read_text() if routes_file.is_file() else ''
+        pairs = re.search(r'const shortcuts\s*=\s*\{([^}]+)\}',source)
+        self.redirects = dict(re.findall(r"'(/[^']*)'\s*:\s*'(/[^']*)'",pairs[1])) if pairs else {}
 
     def check(self, condition, message, category):
         self.checks[category] += 1
@@ -111,7 +138,11 @@ class Checks:
             self.check(bool(url.hostname),f'{source} invalid external URL {raw}','external syntax')
             return
         pathname = unquote(url.path).lstrip('/')
-        if pathname == 'corrections/review':
+        pathname=self.redirects.get('/'+pathname,'/'+pathname).lstrip('/')
+        if pathname in ('corrections/review','corrections/form','corrections/amendments','data/correction-channel.json'):
+            handler=self.root.parent/'worker/corrections.mjs'
+            if handler.is_file():
+                self.check('/'+pathname in handler.read_text(), 'Unregistered Worker route /'+pathname, 'worker routes')
             self.check((self.root.parent/'worker/corrections.mjs').is_file() or (self.root/'server/index.js').is_file(),
                        'Missing server for the corrections review route', 'worker routes')
             return
@@ -162,7 +193,11 @@ class Checks:
             for raw,context in p.links:self.check_url(rel,raw,context)
         for u in urls:self.check_url('sitemap.xml',u,'sitemap')
         linked={urlsplit(u).path.rstrip('/')+'/index.html' if urlsplit(u).path.endswith('/') else urlsplit(u).path for u in urls}
-        for rel in self.pages:self.check('/'+rel in linked,rel+' missing from sitemap','SEO')
+        for rel,page in self.pages.items():
+            expected=page.indexable and '/'+rel not in self.redirects and not rel.startswith(('private/','admin/','server/'))
+            self.check(('/'+rel in linked)==expected,rel+' unexpected sitemap inclusion or omission','SEO')
+        self.reader_edition()
+        self.theme_palette()
         for f in self.root.rglob('*.css'):
             for m in re.finditer(r'url\(\s*([\x22\x27]?)(.*?)\1\s*\)',f.read_text(),flags=re.S):
                 self.check_url(f.relative_to(self.root).as_posix(),m[2],'CSS URL')
@@ -175,6 +210,79 @@ class Checks:
                     self.check_url(f.relative_to(self.root).as_posix(),raw,'JS module/fetch')
         self.datasets()
         return not self.errors
+
+    def reader_edition(self):
+        primary = [('Home','/'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Atlas','/atlas.html'),('About','/about.html')]
+        footer_links = {'/about.html','/contact.html','/corrections.html','/privacy.html','/licence.html','/how-we-use-ai.html','/funding.html','/changes.html'}
+        retired = re.compile(r'\b(?:reform tracker|programme, award and site ledger|evidence ledger|evidence register|lead investigation|research (?:reports|editions)|field edition)\b',re.I)
+        chart = self.pages.get('changes.html')
+        latest = re.search(r'\bEdition\s+(\d+)\s*·\s*(\d{4}-\d{2}-\d{2})', ' '.join(chart.reader_text),re.I) if chart else None
+        baseline = self.pages.get('index.html')
+        for rel,page in self.pages.items():
+            if not page.indexable: continue
+            for name in ['Main','Main menu']:
+                found = [(a['text'].strip(),a['attrs'].get('href')) for a in page.navlinks.get(name,[])]
+                self.check(found==primary,rel+' incorrect '+name+' navigation','reader navigation')
+            foot_urls = {a['attrs'].get('href') for a in page.navlinks.get('Publication information',[])}
+            self.check(footer_links<=foot_urls,rel+' footer lacks '+', '.join(sorted(footer_links-foot_urls)), 'reader footer')
+            self.check(len(page.footers)==1 and len(page.edition_dates)==1 and baseline and page.edition_dates==baseline.edition_dates and latest
+                       and page.edition_dates==[latest[2]] and 'Public edition '+latest[1] in page.footers[0]['text'],rel+' inconsistent shared edition/date', 'reader footer')
+            self.check(page.theme_switches==1 and ('/reader-display.js','script.src') in page.links and ('/reader-display.css','link.href') in page.links,
+                       rel+' missing theme switch, script or styles','reader theme')
+            # Preserved original report text can use older terminology. Its navigation is checked above.
+            if not (rel.startswith('reports/') and rel!='reports/index.html'):
+                active = ' '.join(page.reader_text)
+                found = sorted({m[0].lower() for m in retired.finditer(active)})
+                if rel in ('intelligence.html','figure-revisions.html','stories/street.html','investigation.html','bayelsa-grant.html','after-the-ribbon.html') and re.search(r'\binvestigation\b',active,re.I):
+                    found.append('investigation')
+                self.check(not found,rel+' outdated reader labels: '+', '.join(found),'reader labels')
+        for file in sorted([*self.root.rglob('*.mjs'),*self.root.rglob('*.js')]):
+            rel=file.relative_to(self.root).as_posix()
+            if rel.startswith(('server/','data/','vendor/')): continue
+            found=sorted({m[0].lower() for m in retired.finditer(file.read_text())})
+            self.check(not found,rel+' outdated interactive labels: '+', '.join(found),'reader labels')
+        catalogue=self.root/'data/catalogue.json'
+        if catalogue.is_file():
+            for row in json.loads(catalogue.read_text()).get('records',[]):
+                text=' '.join(str(row.get(key) or '') for key in ('title','description','summary','type'))
+                found=sorted({m[0].lower() for m in retired.finditer(text)})
+                self.check(not found, 'Live catalogue '+str(row.get('url'))+' uses '+', '.join(found),'reader labels')
+        flows = {'index.html':{'/receipt-check.html','/service-window.html','/check.html'},
+                 'check.html':{'/monitor-ledger.html','/library.html'},
+                 'tools.html':{'/regulators.html','/receipt-check.html','/shared-meter.html'},
+                 'states/fct.html':{'/receipt-check.html'},
+                 'corrections.html':{'/corrections/form'},
+                 'media.html':{'/media/metering-rollout.html','/media/feed.xml'}}
+        for rel,expected in flows.items():
+            page=self.pages.get(rel)
+            paths={urlsplit(url).path for url,kind in page.links if kind in ('a.href','form.action')} if page else set()
+            self.check(expected<=paths,rel+' missing reader path '+', '.join(sorted(expected-paths)),'reader tasks')
+
+    def theme_palette(self):
+        """Measure the shared screen palette. Page-specific overrides need visual/device testing."""
+        base=(self.root/'style.css').read_text()
+        display=(self.root/'reader-display.css').read_text()
+        def colours(block):
+            return dict(re.findall(r'(--[a-z-]+)\s*:\s*(#[0-9a-fA-F]{3,6})\b',block))
+        dark=next((colours(m[1]) for m in re.finditer(r':root\s*\{([^}]+)\}',base)
+                   if re.search(r'color-scheme\s*:\s*dark',m[1])),{})
+        common=re.search(r':root\s*\{([^}]+)\}',display)
+        light=re.search(r':root\[data-theme=light\]\s*\{([^}]+)\}',display)
+        if common: dark.update(colours(common[1]))
+        def luminance(hex_value):
+            rgb=hex_value.lstrip('#')
+            if len(rgb)==3: rgb=''.join(c+c for c in rgb)
+            values=[int(rgb[i:i+2],16)/255 for i in (0,2,4)]
+            linear=[c/12.92 if c<=0.04045 else ((c+0.055)/1.055)**2.4 for c in values]
+            return sum(c*w for c,w in zip(linear,(0.2126,0.7152,0.0722)))
+        for name,palette in [('dark',dark),('light',colours(light[1]) if light else {})]:
+            for foreground,threshold in [('--ink',4.5),('--muted',4.5),('--forest',4.5),('--reader-edge',3)]:
+                for background in ('--paper','--surface'):
+                    ratio=0
+                    if foreground in palette and background in palette:
+                        low,high=sorted([luminance(palette[foreground]),luminance(palette[background])])
+                        ratio=(high+0.05)/(low+0.05)
+                    self.check(ratio>=threshold, f'{name} {foreground} on {background} contrast {ratio:.2f}, expected {threshold}','palette contrast')
 
     def registry(self, dataset, collection):
         ids=[]

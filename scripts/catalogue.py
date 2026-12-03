@@ -1,5 +1,5 @@
 """Publish original reports and authorised data extracts to readable static HTML."""
-import csv, json, re, shutil, subprocess
+import csv, json, re, shutil, subprocess, sys
 from html import escape as e, unescape
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -104,7 +104,7 @@ for folder in ('research','blueprint','institution','models'):
   name=folder+'-'+path.name;shutil.copyfile(path,downloads/name)
   public_copy=d/'data'/path.name
   if public_copy.is_file() and path.read_bytes()==public_copy.read_bytes(): continue
-  title=path.stem.replace('_',' ').replace('-',' ').title()
+  title='Promise tracker' if name=='research-reform-tracker.csv' else path.stem.replace('_',' ').replace('-',' ').title()
   catalogue.append(dict(title=title,topic=topics[folder],type='Dataset',url='/reports/downloads/'+name,date='2026-12-01',organisation='PowerLens Nigeria',geography='Nigeria',description='Machine-readable '+title.lower()+'. See associated report for scope and definitions.'))
 for path in sorted((d/'data').glob('*.csv')):
  catalogue.append(dict(title=path.stem.replace('-',' ').title(),topic='State atlas' if 'atlas' in path.name else 'Sector research',type='Dataset',url='/data/'+path.name,date='2026-12-01',organisation='PowerLens Nigeria',geography='Nigeria',description='Machine-readable source observations, classifications or coverage notes.'))
@@ -182,7 +182,7 @@ for tool in json.loads(subprocess.check_output(['node','--input-type=module','-e
 if (d/'data/global.json').exists():
  for item in json.loads((d/'data/global.json').read_text()).get('tracker',[]):
   slug=item.get('id') or re.sub(r'[^a-z0-9]+','-',item['title'].lower()).strip('-')
-  catalogue.append(dict(title=item['title'],topic='Reform tracker',type='Commitment',url='/tracker.html?item='+slug,date=item.get('latest',''),organisation='PowerLens Nigeria',geography='Nigeria',description=item['summary'],aliases=[item['owner']]))
+  catalogue.append(dict(title=item['title'],topic='Monitor',type='Commitment',url='/tracker.html?item='+slug,date=item.get('latest',''),organisation='PowerLens Nigeria',geography='Nigeria',description=item['summary'],aliases=[item['owner']]))
 
 def standard_publisher(item):
  name=(item.get('organisation') or '').strip()
@@ -198,7 +198,7 @@ seen=set();final=[]
 for item in catalogue:
  if item['url'] in seen: continue
  item['organisation']=standard_publisher(item)
- item['collection']='Project materials' if item['topic'] in ('Product and design','Edition and delivery','Data methods','Governance and media') else 'Electricity evidence'
+ item['collection']='Project materials' if item['topic'] in ('Product and design','Edition and delivery','Data methods','Governance and media','Reporting plans') else 'Electricity evidence'
  if item['url'].endswith('/institution-ownership-and-editorial-charter.html'):
   item['collection']='Electricity evidence'
   item['topic']='Editorial standards'
@@ -208,23 +208,7 @@ for item in catalogue:
    item['aliases']+=['Abuja','FCT','Abuja electricity','Federal Capital Territory']
  seen.add(item['url']);final.append(item)
 (d/'data/catalogue.json').write_text(json.dumps({'records':final,'figures':figure_index(d,chart_revision)},ensure_ascii=False,separators=(',',':')))
-body='<h1>Research editions</h1><p>Readable reports and methods from the December 2026 edition. The accompanying project archive contains the editable source files, datasets and software.</p>'
-by_url={item['url']:item for item in final}
-for collection in ('Electricity evidence','Project materials'):
- groups={}
- for title,url,_ in index:
-  item=by_url[url]
-  if item['collection']==collection:groups.setdefault(item['topic'],[]).append((title,url))
- if collection=='Project materials':body+='<details><summary>Project materials</summary>'
- for topic,entries in groups.items():
-  body+='<h2>'+e(topic)+'</h2><ul>'+''.join('<li><a href="'+e(url)+'">'+e(title)+'</a></li>' for title,url in entries)+'</ul>'
- if collection=='Project materials':body+='</details>'
-(r/'index.html').write_text(shell('Research editions',body,''))
-ns='http://www.sitemaps.org/schemas/sitemap/0.9';ET.register_namespace('',ns);sitemap=ET.Element('{'+ns+'}urlset')
-for path in sorted(d.rglob('*.html')):
- route='/'+path.relative_to(d).as_posix()
- if route.endswith('/index.html'):route=route[:-10]
- node=ET.SubElement(sitemap,'{'+ns+'}url');ET.SubElement(node,'{'+ns+'}loc').text=origin+route
-ET.ElementTree(sitemap).write(d/'sitemap.xml',encoding='utf-8',xml_declaration=True)
+subprocess.run([sys.executable, str(root/'scripts/publish-editorial-pages.py')],check=True)
+subprocess.run([sys.executable, str(root/'scripts/build-reader-sitemap.py')],check=True)
 (d/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n')
 print('Catalogued',len(final),'records and',len(index),'readable editions.')

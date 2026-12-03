@@ -21,7 +21,7 @@ test('hosted correction intake, private owner review, compatibility and retry',a
   const mcp=(name,args,identity=staff)=>call('/mcp',identity,{body:{jsonrpc:'2.0',id:4,method:'tools/call',params:{name,arguments:args}}});
   try {
     assert.equal(await call('/unrelated-page.html'),null);
-    assert.deepEqual(await (await call('/data/correction-channel.json',reader)).json(),{enabled:true,reviewer:false,mode:'interim-ai'});
+    assert.deepEqual(await (await call('/data/correction-channel.json',reader)).json(),{enabled:true,canSubmit:true,reviewer:false,mode:'interim-ai'});
     assert.deepEqual(await (await call('/data/correction-channel.json',reader,{},{})).json(),{enabled:false});
     assert.equal((await submit(draft,{},{})).status,401);
     assert.equal((await submit(draft,{Origin:'https://other.example'})).status,403);

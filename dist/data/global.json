@@ -1166,8 +1166,8 @@
       "status": "In progress",
       "owner": "Federal government / NBET",
       "deadline": "Settlement end date unavailable",
-      "latest": "2026-10-31",
-      "summary": "Government agreed ₦3.3tn of historical claims in April. In October it confirmed ₦728.979bn of Series 2 bonds. A bond liability and final cash received by creditors have different dates.",
+      "latest": "2026-10-30",
+      "summary": "The April settlement announcement covered ₦3.3tn in historical claims. NGX reports that Series 2 bonds with a combined face value of ₦728.979bn were issued on 28 August and listed on 29 October 2026. Redemptions and cash received by creditors require separate records.",
       "sourceIds": [
         "debt-apr",
         "debt-oct"
@@ -1778,18 +1778,18 @@
     },
     {
       "id": "debt-oct",
-      "title": "Presidential statement recording Series 2 power-sector bond issuance",
-      "organisation": "State House, Abuja",
-      "url": "https://statehouse.gov.ng/president-tinubu-felicitates-akin-odeyemi-md-nbet-on-his-birthday/",
-      "date": "2026-10-31",
-      "period": "October 2026 update",
+      "title": "Weekly market report, 30 October 2026, pp. 5–6 (Series 2 bond listing)",
+      "organisation": "Nigerian Exchange Limited",
+      "url": "https://mondovisione.com/_assets/files/NGX_Weekly-Report-20261030.pdf#page=6",
+      "date": "2026-10-30",
+      "period": "August issue and October listing, 2026",
       "geography": "Nigeria",
       "units": "₦ billion",
-      "method": "Official confirmation of issue and signing of Series 2.",
+      "method": "Add the face values of NBET Finance Company Series 2 tranches A and B in the exchange listing table.",
       "limitations": "Face value includes cash and non-cash settlement. Separate bank receipts and redemptions needed.",
       "status": "Verified official data",
       "licence": "Link to original. Source-specific reuse terms apply. Source document and graphics are not redistributed.",
-      "accessed": "2026-12-01"
+      "accessed": "2026-12-03"
     },
     {
       "id": "budget-q2",

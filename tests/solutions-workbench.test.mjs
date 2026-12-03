@@ -28,6 +28,10 @@ test('server-rendered starting hour, hourly conditions and daily market costs us
     assert.equal(card.match(/data-result="supply">([^<]+)/)[1].toLowerCase(),start.condition);
     const energy = Number.parseFloat(card.match(/data-result="energy">([^<]+)/)[1]);
     assert.ok(Math.abs(energy-start.supplied) < 0.001);
+    if (model[key].market === null) {
+      assert.match(card,/data-result="cost">Enter /);
+      continue;
+    }
     const unitCost = Number(card.match(/data-result="cost">₦([^<]+)/)[1].replaceAll(',',''));
     assert.equal(unitCost,Math.round(model[key].market/365));
     assert.ok(card.includes('Full supply for ' + model[key].full + ' of 24 hours'));

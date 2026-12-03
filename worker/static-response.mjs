@@ -8,6 +8,15 @@ export function servePowerLensAsset(request, files) {
     return new Response('Invalid path', {status: 400});
   }
 
+  const shortcuts = {
+    '/receipt':'/receipt-check.html', '/plan':'/service-window.html', '/check':'/check.html',
+    '/atlas':'/atlas.html','/numbers':'/check.html','/promises':'/monitor-ledger.html',
+    '/corrections':'/corrections.html','/about':'/about.html','/gudu-report.html':'/about/gudu-study.html'
+  };
+  if (Object.hasOwn(shortcuts,pathname) && Object.hasOwn(files,shortcuts[pathname]) && ['GET','HEAD'].includes(request.method)) {
+    url.pathname=shortcuts[pathname];
+    return Response.redirect(url.toString(),308);
+  }
   if (!pathname.endsWith('/') && Object.hasOwn(files, pathname + '/index.html')) {
     url.pathname += '/';
     return Response.redirect(url.toString(), 308);

@@ -108,7 +108,7 @@ def chapter_body(ch, data, access, project):
              "yaradua":("/history/obasanjo.html#initial-funding","Read the original NIPP funding decision"),
              "tinubu":("/bayelsa-grant.html","Follow the Bayelsa mini-grid grant")}.get(ch["id"])
     cross_link = f'<p>{anchor(*cross)}</p>' if cross else ""
-    chapter_sources = f'<a href="/data/history-records.json" download>Download the history evidence register (JSON)</a>'
+    chapter_sources = f'<a href="/data/history-records.json" download>Download the history source register (JSON)</a>'
     correction = "/corrections.html?" + urlencode({"page":ch["url"],"claim":ch["name"] + " electricity history","period":ch["period"]})
     return f'''<p class="hy-crumb">{anchor("/history.html","PowerLens History")} / Administration chapter</p>
 <header><p class="pl-eyebrow">{escape(ch["name"])} · {escape(ch["period"])}</p><h1>{escape(ch["title"])}</h1><p class="pl-deck">{escape(ch["intro"])}</p></header>

@@ -231,7 +231,9 @@ test('market stories keep their calculations and reading material without a 3D s
     assert.match(page, /id="story-controls"/);
     assert.match(page, /id="metrics"/);
     assert.match(page, /Read the worked example/);
-    assert.doesNotMatch(page, /<canvas|<img|id="camera-tools"|id="view-mode"/);
+    const activity = page.match(/<main\b[^>]*>[\s\S]*?<\/main>/i)?.[0];
+    assert.ok(activity);
+    assert.doesNotMatch(activity, /<canvas|<img|id="camera-tools"|id="view-mode"/);
     assert.equal(makeScenes[id], undefined);
     assert.deepEqual(readingFrames(id), []);
     assert.ok(!renderRecipes().some(recipe => recipe.id === id));

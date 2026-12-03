@@ -30,8 +30,28 @@ const unique = (items) => [...new Set(items.filter(Boolean))].sort((a, b) => a.l
 const prepaidRoute = {url:'/receipt-check.html', label:'I bought prepaid units', detail:'Check an Abuja (AEDC) vending receipt.'};
 const billedRoute = {url:'/learn.html?lesson=meter', label:'I received a bill', detail:'Check meter readings, charges and estimated bills.'};
 
+const supplyRoutes = [
+  ['abuja','AEDC','Abuja'], ['benin','BEDC','Benin'], ['eko','EKEDC','Eko'],
+  ['enugu','EEDC','Enugu'], ['ibadan','IBEDC','Ibadan'], ['ikeja','IKEDC','Ikeja'],
+  ['jos','JED','Jos'], ['kaduna','KAEDCO','Kaduna'], ['kano','KEDCO','Kano'],
+  ['port-harcourt','PHED','Port Harcourt'], ['yola','YEDC','Yola']
+].map(([slug,code,place]) => ({
+  url:'/distributors/'+slug+'.html', label:place+' electricity distribution', code, place,
+  detail:'Find the service area, complaint route and quarterly figures.'
+}));
+const plannerRoute = {url:'/service-window.html',label:'Plan power for my shop',detail:'Compare the cost of grid supply, generator fuel and solar for your working hours.'};
+function everydayRoutes(q) {
+  if (['nepa','phcn','light','crazy bill'].includes(q)) return [billedRoute,prepaidRoute];
+  if (['unit','units','token','tokens'].includes(q)) return [prepaidRoute,billedRoute];
+  if (['band','band a','service band'].includes(q)) return [{url:'/learn.html?lesson=tariffs',label:'Check my service band',detail:'Understand service bands and tariff orders.'}];
+  if (['gen','generator','petrol generator','i pass my neighbour','i better pass my neighbour','i pass my neighbor'].includes(q)) return [plannerRoute];
+  const distributor = supplyRoutes.find(row => [row.code, row.place+' disco', row.place+' electric',row.place+' electricity distribution',row.place+' distribution company',row.place+' electricity distribution company',row.place+' electricity distribution plc'].map(normalise).includes(q));
+  return distributor ? [distributor] : [];
+}
 export function billingChoices(value) {
   const q = normalise(value);
+  const everyday = everydayRoutes(q);
+  if (everyday.length) return everyday;
   // Institutional and numerical searches keep the ordinary evidence ranking.
   if (/\b(history|reform|revenue|efficiency|collection[s]?|installation[s]?|rollout|statistics|report[s]?|contract[s]?|act|privatisation)\b/.test(q)) return [];
   if (/\b(shared|split|compound|neighbour[s]?|tenant[s]?|landlord)\b/.test(q)) return [];
@@ -69,7 +89,11 @@ export function geographicAreas(scope, stateNames, title='') {
 
 export function prepareRecords(records, figures) {
   const states = unique(records.filter(item => item.type === 'State profile').map(item => item.geography));
-  return [...records, ...figureRecords(figures)].map(item => {
+  const locations = supplyRoutes.filter(row => !records.some(item => item.url === row.url)).map(row => ({
+    url:row.url,title:row.label,description:row.detail,aliases:[row.code],collection:readerCollection,topic:'Electricity supply',
+    type:'Distributor profile',date:'2026-12-03',geography:'Distribution service areas',organisation:'PowerLens Nigeria'
+  }));
+  return [...records, ...locations, ...figureRecords(figures)].map(item => {
     const description = item.url === '/learn.html?lesson=meter'
       ? 'Compare the billing period, units used and price per unit with your last bill or vending receipt. Then check whether the total includes arrears, tax or other deductions.'
       : item.description;
@@ -184,6 +208,7 @@ function makeCard(record) {
 async function mount() {
   const controls = document.getElementById('controls');
   const results = document.getElementById('results');
+  const textIndex = results.innerHTML;
   try {
     const response = await fetch('/data/catalogue.json');
     if (!response.ok) throw Error('Catalogue unavailable');
@@ -274,8 +299,8 @@ async function mount() {
       fields.collection.value=readerCollection;page=1;refresh();search.focus();});
     refresh();
   } catch {
-    const link=element('a','Open the research editions');link.href='/reports/';
-    results.replaceChildren(element('p','The catalogue could not be loaded.'),link);
+    results.innerHTML=textIndex;
+    controls.replaceChildren(element('p','Search could not open. Browse the published catalogue below.'));
   } finally {
     results.setAttribute('aria-busy','false');
   }

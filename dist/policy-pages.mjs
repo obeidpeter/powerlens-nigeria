@@ -18,7 +18,7 @@ export async function renderTracker(d, ui) {
       out.innerHTML = '<p class="pl-count" role="status">' + rows.length + ' commitments</p>' + grid(rows.map(i =>
         '<article class="pl-entry"><div class="pl-cap">' + esc(i.status) + '</div><h3><a href="' +
         esc(itemHref(i)) + '">' + esc(i.title) + '</a></h3>' + p(i.summary) +
-        dl([['Owner',i.owner],['Latest evidence',i.latest]]) + '<p><a href="/monitor-ledger.html#' + esc(i.id) + '">Open the evidence ledger</a></p></article>'));
+        dl([['Owner',i.owner],['Latest evidence',i.latest]]) + '<p><a href="/monitor-ledger.html#' + esc(i.id) + '">Open the promise tracker</a></p></article>'));
     });
     return;
   }
@@ -28,7 +28,7 @@ export async function renderTracker(d, ui) {
   const detailHead = document.getElementById('tracker-commitments');
   const title = document.createElement('h1');
   title.id = 'tracker-commitments-title';
-  title.textContent = record?.title || 'Electricity reform tracker';
+  title.textContent = record?.title || 'Electricity promises';
   detailHead.querySelector('h2').replaceWith(title);
   if (record) detailHead.querySelector('.pl-deck').textContent = record.summary;
   if (!record) {

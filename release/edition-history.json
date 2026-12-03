@@ -1,0 +1,248 @@
+{
+  "dateBasis": "Dates are source revision dates from the repository, in UTC.",
+  "editions": [
+    {
+      "edition": 19,
+      "sourceRevisionDate": "2026-12-03",
+      "sourceRevisionAt": "2026-12-03T03:04:57Z",
+      "commit": "615040bcaf1d92626f02af8d6944911759eb4879",
+      "summary": "Added the shared-meter bill splitter, everyday billing searches and the handoff from shop shifts to solar quotes, including shifts across midnight.",
+      "evidenceFiles": [
+        "dist/shared-meter.html",
+        "dist/library.mjs",
+        "dist/service-window-model.mjs",
+        "dist/solar-quotes-model.mjs"
+      ]
+    },
+    {
+      "edition": 18,
+      "sourceRevisionDate": "2026-12-02",
+      "sourceRevisionAt": "2026-12-02T22:44:58Z",
+      "commit": "ccc46cec0bd5c566385a60da13d7e65747cb00d7",
+      "summary": "Added the Abuja receipt checker, rental checklist, solar quote comparison, cost-per-sale calculator, Oloibiri follow-up and official figure revision register.",
+      "evidenceFiles": [
+        "dist/receipt-check.html",
+        "dist/before-you-rent.html",
+        "dist/solar-quotes.html",
+        "dist/cost-per-sale.html",
+        "dist/after-the-ribbon.html",
+        "dist/figure-revisions.html"
+      ]
+    },
+    {
+      "edition": 17,
+      "sourceRevisionDate": "2026-12-02",
+      "sourceRevisionAt": "2026-12-02T22:24:43Z",
+      "commit": "e9b94d31a28d3399642b76cd1810b855e51c74ba",
+      "summary": "Added state comparison sharing, the hydro station cutaway, a night-lights comparison and the trading-hours planner.",
+      "evidenceFiles": [
+        "dist/atlas-finding.mjs",
+        "dist/hydropower.html",
+        "dist/night-lights.html",
+        "dist/service-window.html"
+      ]
+    },
+    {
+      "edition": 16,
+      "sourceRevisionDate": "2026-12-02",
+      "sourceRevisionAt": "2026-12-02T21:15:44Z",
+      "commit": "65e7f2a4c7fd8b143cc4f8a0427a702649c586bb",
+      "summary": "Separated the geographic Atlas and state comparison into two pages and linked them from state profiles.",
+      "evidenceFiles": [
+        "dist/atlas.html",
+        "dist/atlas-compare.html",
+        "atlas/build_profiles.py"
+      ]
+    },
+    {
+      "edition": 15,
+      "sourceRevisionDate": "2026-12-02",
+      "sourceRevisionAt": "2026-12-02T20:58:59Z",
+      "commit": "fb5e86753bf4db412ef67a719ac6a077b2bfe809",
+      "summary": "Added illustrated Zungeru milestones, an interactive Bayelsa evidence trail and a Solutions Lab workbench.",
+      "evidenceFiles": [
+        "dist/history/milestones.js",
+        "dist/history/zungeru-construction.webp",
+        "dist/monitor-trail.js",
+        "dist/solutions-workbench.mjs"
+      ]
+    },
+    {
+      "edition": 14,
+      "sourceRevisionDate": "2026-12-02",
+      "sourceRevisionAt": "2026-12-02T18:13:37Z",
+      "commit": "319dc54d7e2391e5cbc187e0f3ac924146dc5ccb",
+      "summary": "Replaced repeated imagery with distinct artwork for product pages, the grant map and editorial links.",
+      "evidenceFiles": [
+        "dist/assets/grid-dark/history-lead.webp",
+        "dist/assets/grid-dark/media-lead.webp",
+        "dist/assets/grid-dark/bayelsa-award-map.webp"
+      ]
+    },
+    {
+      "edition": 13,
+      "sourceRevisionDate": "2026-12-02",
+      "sourceRevisionAt": "2026-12-02T18:06:03Z",
+      "commit": "f90862b9ce78d68c8e1af325feb74f45a100f1ef",
+      "summary": "Added the Nigeria boundary illustration to Explore PowerLens and updated the homepage card layout.",
+      "evidenceFiles": [
+        "dist/assets/grid-dark/atlas-card.svg",
+        "dist/discovery.css",
+        "scripts/flagships.py"
+      ]
+    },
+    {
+      "edition": 12,
+      "sourceRevisionDate": "2026-12-02",
+      "sourceRevisionAt": "2026-12-02T18:01:23Z",
+      "commit": "8d25c24c65e51bd552ce5824d886a5ac1365beb1",
+      "summary": "Introduced the Grid After Dark visual design, with a dusk transmission-line homepage and electricity-themed imagery.",
+      "evidenceFiles": [
+        "dist/assets/grid-dark/hero.webp",
+        "dist/assets/grid-dark/solar.webp",
+        "dist/style.css",
+        "dist/index.html"
+      ]
+    },
+    {
+      "edition": 11,
+      "sourceRevisionDate": "2026-12-02",
+      "sourceRevisionAt": "2026-12-02T17:48:56Z",
+      "commit": "9c88a724d99415e3c9a9086f479909523becbab9",
+      "summary": "Removed shop and market 3D scene illustrations and updated the corresponding reader controls.",
+      "evidenceFiles": [
+        "dist/assets/gudu-off.webp",
+        "dist/assets/market-layout.webp",
+        "dist/stories/player.mjs"
+      ]
+    },
+    {
+      "edition": 10,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T21:16:25Z",
+      "commit": "62331e19866fa5ab7526e34ac3250544364655dd",
+      "summary": "Switched the lead headline to upright Barlow Condensed Bold.",
+      "evidenceFiles": [
+        "dist/assets/barlow-condensed-bold.woff2",
+        "dist/style.css",
+        "dist/investigation.html"
+      ]
+    },
+    {
+      "edition": 9,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T21:00:43Z",
+      "commit": "732f27587f7d1b019eaffe93850dfdd5655d9912",
+      "summary": "Restyled the homepage and lead article headline with Bricolage Grotesque.",
+      "evidenceFiles": [
+        "dist/assets/bricolage-grotesque-display.woff2",
+        "dist/index.html",
+        "dist/investigation.html"
+      ]
+    },
+    {
+      "edition": 8,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T20:46:48Z",
+      "commit": "a198dc4fbffa5bdde5b684092d0042071c8503e6",
+      "summary": "Added the cross-product source register, five presidential chapters, quarterly finance brief, Bayelsa grant trace and metering film and podcast.",
+      "evidenceFiles": [
+        "dist/evidence-register.html",
+        "dist/history/zungeru.html",
+        "dist/intelligence/2026-q2.html",
+        "dist/bayelsa-grant.html",
+        "dist/media/metering-rollout.html"
+      ]
+    },
+    {
+      "edition": 7,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T19:47:18Z",
+      "commit": "1b25ffdd255eb6ca59dc020cb1e1e096b334fbff",
+      "summary": "Added the market power planner, Gudu weekly diary, headline comparison exercise and neighbourhood supply mystery.",
+      "evidenceFiles": [
+        "dist/market.html",
+        "dist/gudu-week.html",
+        "dist/headlines.html",
+        "dist/street-mystery.html"
+      ]
+    },
+    {
+      "edition": 6,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T19:34:20Z",
+      "commit": "129a9bf0f73c8b01c8ad36c761466bae41b6d1ce",
+      "summary": "Added an editorial decision stage to the corrections queue and revised interactions in the visual stories.",
+      "evidenceFiles": [
+        "drizzle/0001_correction_decisions.sql",
+        "dist/correction-review.js",
+        "dist/stories/player.mjs"
+      ]
+    },
+    {
+      "edition": 5,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T19:02:48Z",
+      "commit": "b8ce71c021f7b407ef84db37e28efa67955f6a9f",
+      "summary": "Added interactive electricity stories covering markets, cold storage, shared meters, project grants and reform scenarios.",
+      "evidenceFiles": [
+        "dist/stories/fish.html",
+        "dist/stories/meter.html",
+        "dist/stories/grant.html",
+        "dist/stories/futures.html"
+      ]
+    },
+    {
+      "edition": 4,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T15:25:01Z",
+      "commit": "c0a594e8653d739308ba53514c0eb32b20c79c86",
+      "summary": "Added an online correction intake and review queue, a numerical evidence search and printable Gudu Market diary sheets.",
+      "evidenceFiles": [
+        "worker/corrections.mjs",
+        "dist/figure-search.mjs",
+        "dist/gudu-diary.html",
+        "dist/field/gudu-diary.pdf"
+      ]
+    },
+    {
+      "edition": 3,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T15:08:45Z",
+      "commit": "d8f40791cf507edf11813a270246df29abf6b9c8",
+      "summary": "Reworked the long-read layout, chart controls and Atlas presentation.",
+      "evidenceFiles": [
+        "dist/reading.css",
+        "dist/chart-view.mjs",
+        "dist/atlas.css"
+      ]
+    },
+    {
+      "edition": 2,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T14:53:24Z",
+      "commit": "f8c09c1e573a33be3ab13aa39a33dca5c41e07f8",
+      "summary": "Added searchable research, versioned national charts and new tools for reading reform and business-cost figures.",
+      "evidenceFiles": [
+        "dist/library.mjs",
+        "dist/chart-view.mjs",
+        "dist/sme-guide.mjs",
+        "scripts/publish_chart_editions.py"
+      ]
+    },
+    {
+      "edition": 1,
+      "sourceRevisionDate": "2026-12-01",
+      "sourceRevisionAt": "2026-12-01T14:20:48Z",
+      "commit": "e1c3b34380c7aaa7d6bfe0d301bb76e4a82a0dcd",
+      "summary": "Created the state atlas, national charts, electricity history, sector models and research library.",
+      "evidenceFiles": [
+        "dist/atlas.html",
+        "dist/data.html",
+        "dist/history.html",
+        "dist/models.html",
+        "dist/library.html"
+      ]
+    }
+  ]
+}

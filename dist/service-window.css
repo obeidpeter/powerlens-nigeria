@@ -42,3 +42,17 @@
 @media (max-width:640px) { .window-inputs,#window-settings { grid-template-columns:1fr; } }
 
 .window-card > a { display:inline-block; padding:.65rem 0 .25rem; color:var(--window-accent); font-weight:600; }
+
+.petrol-panel {border:1px solid #7290a2;border-radius:.5rem;padding:1rem;margin:1rem 0;background:var(--surface);}
+.petrol-panel [hidden],.petrol-panel[hidden] {display:none!important}
+.petrol-panel h2 {margin:.25rem 0 .65rem}
+.petrol-panel :is(input,select) {min-height:48px;font:inherit;padding:.45rem;color:var(--ink);background:var(--paper);border:1px solid #69839a;border-radius:4px;max-width:100%;box-sizing:border-box}
+.petrol-panel label {display:grid;gap:.3rem;font-weight:600}
+.petrol-panel form {display:grid;gap:.55rem;max-width:45rem}
+.petrol-panel fieldset {display:flex;gap:.75rem;flex-wrap:wrap;border:1px solid #69839a;padding:.6rem;min-width:0}
+.petrol-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+.petrol-actions :is(a,button) {display:inline-flex;align-items:center;min-height:48px;font:inherit}
+@media print {
+.window-head,.window-method,.petrol-panel form,.petrol-panel p:not([data-fuel=result]),#window-form,.petrol-actions,#window-results>a,#window-results p:has(a),.window-table,.window-card>a,.window-strip {display:none!important}
+#window-options {display:grid;grid-template-columns:repeat(3,1fr);gap:.3rem} .window-card,.petrol-panel {background:white!important;color:black!important;border:1px solid black;padding:.3rem} .window-planner p,.window-planner h3{color:black!important} .window-planner{font-size:10pt}.window-planner h2{margin:.5rem 0}.window-card dl div{display:block}
+}

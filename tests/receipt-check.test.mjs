@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {checkReceipt,example,julyNonMdRates,providerQuestion} from '../dist/receipt-check-model.mjs';
+import {checkReceipt,example,julyNonMdRates,providerQuestion,receiptVerdict,shareReceiptVerdict} from '../dist/receipt-check-model.mjs';
 
 const check = changes => checkReceipt({...example,...changes});
 
@@ -11,9 +11,43 @@ test('worked receipt reconciles in kobo with the 2025 July non-MD Band A row',()
   assert.deepEqual(julyNonMdRates,{A:209.50,B:63.35,C:51.79,D:33.95,E:33.95});
 });
 test('verified rate is limited to a valid date and an explicitly supported class',()=>{
-  for (const date of ['2024-06-30','2026-01-01','2025-07-32','']) assert.throws(()=>check({date}),/date|July/i);
+  for (const date of ['2025-07-32','']) assert.throws(()=>check({date}),/date/i);
+  for (const date of ['2024-06-30','2026-10-01','2026-12-03']) {
+    const r=check({date,band:'A'});
+    assert.equal(r.status,'unknown');
+    assert.equal(r.rate,null);
+  }
   for (const date of ['2024-07-01','2025-07-01','2025-07-31','2025-11-01','2025-12-31']) assert.equal(check({date,band:'B'}).rate,63.35);
   for (const band of ['','MD1','constructor']) assert.throws(()=>check({band}),/band/);
+});
+
+test('dated NERC orders support A–D through September but Band E depends on the dated evidence',()=>{
+  for (const date of ['2026-01-01','2026-03-15','2026-05-31','2026-08-20','2026-09-30']) {
+    for (const [band,rate] of Object.entries({A:209.50,B:63.35,C:51.79,D:33.95})) {
+      const result=check({date,band});
+      assert.equal(result.rate,rate,date+' Band '+band);
+      assert.match(result.reference.source,/^https:\/\/nerc\.gov\.ng\/.+\.pdf#page=/i);
+      assert.equal(result.reference.verified,'2026-12-03');
+    }
+  }
+  for (const [date,rate] of [['2026-01-31',33.95],['2026-05-01',33.95],['2026-09-01',32.88]]) {
+    assert.equal(check({date,band:'E'}).rate,rate);
+  }
+  const august=check({date:'2026-08-20',band:'E'});
+  assert.equal(august.status,'unknown');
+  assert.equal(august.rate,null);
+});
+
+test('a later receipt can be checked at its entered price without claiming an approved tariff',()=>{
+  const result=check({mode:'manual',date:'2026-12-03',rate:'209.50',tax:'separate'});
+  assert.equal(result.status,'aligned');
+  assert.match(receiptVerdict(result),/entered/);
+  assert.doesNotMatch(receiptVerdict(result),/approved/);
+  const short=check({units:'39.00'});
+  assert.match(receiptVerdict(short),/short by 1 kWh/);
+  const text=shareReceiptVerdict(short,'https://powerlens.example','Illustrative receipt.');
+  assert.match(text,/Illustrative receipt/);
+  assert.doesNotMatch(text,/10,?000|2025-07-15|recovery|VAT|991\.50/);
 });
 test('a VAT-inclusive manually confirmed price counts displayed VAT only once',()=>{
   const r=check({mode:'manual',tax:'included',rate:'225.2125',date:'2026-11-01'});

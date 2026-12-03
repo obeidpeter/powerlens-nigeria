@@ -25,11 +25,11 @@
 })();
 (async()=>{
  try{
- const [national, charts] = await Promise.all([fetch('/data/global.json'), fetch('/data/chart-editions/current.json')]);
+ const [national, charts] = await Promise.all([fetch('/data/reading/home.json'), fetch('/data/chart-editions/current.json')]);
  if (!national.ok || !charts.ok) return;
  const [data, release] = await Promise.all([national.json(), charts.json()]);
  const current=[...data.tracker].filter(t=>/^\d{4}-\d{2}-\d{2}$/.test(t.latest)).sort((a,b)=>b.latest.localeCompare(a.latest))[0];
- if(current){document.getElementById('latest-period').textContent='Reform tracker · '+current.latest;const link=document.getElementById('latest-title');link.textContent=current.title;const item=current.id||current.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');link.href='/tracker.html?item='+encodeURIComponent(item);link.closest('article').querySelector('p').textContent=current.status+'. '+current.summary;}
+ if(current){document.getElementById('latest-period').textContent='Monitor · '+current.latest;const link=document.getElementById('latest-title');link.textContent=current.title;const item=current.id||current.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');link.href='/tracker.html?item='+encodeURIComponent(item);link.closest('article').querySelector('p').textContent=current.status+'. '+current.summary;}
  for (const card of document.querySelectorAll('.pl-stat')) {
   const id = card.querySelector('[data-review-indicator]')?.dataset.reviewIndicator;
   const record = data.indicators.find(item => item.id === id);

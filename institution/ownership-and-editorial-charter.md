@@ -49,3 +49,7 @@ Collect the minimum needed for an explicitly stated purpose. The general reader 
 ## The Nigerian market for independent media
 
 Premium Times publicly combines free editorial access with optional contributions. A 2026 peer-reviewed study of two Nigerian newsrooms finds limits to reader-funded membership and describes the use of advertising and partnerships. MDIF’s NAMIP initiative explicitly worked on audience and revenue diversification. These are comparative institutional precedents. A specialist electricity publication will need evidence of recurring use and partner introductions before assuming any cash proceeds. [Premium Times membership](https://members.premiumtimesng.com/subscriptions) · [Abubakar, 2026](https://doi.org/10.1080/23743670.2026.2698687) · [MDIF Nigeria Media Innovation Program](https://namip.mdif.org/)
+
+## AI assistance in the draft charter
+
+AI may assist drafting, code, illustration and preliminary source review. The editor checks dates, units and definitions against original documents before publication. Synthetic narration and editorial illustrations are labelled where they appear. A model cannot provide a witness account, proof of a site visit or an independent meter reading.

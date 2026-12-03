@@ -6,7 +6,7 @@ PRODUCTS = [
     ('Atlas', '/atlas.html', 'Explore the electricity map for your state', '/atlas-compare.html', 'Compare states side by side', 'Nigeria'),
     ('History', '/history.html', 'Follow a reform across presidencies', '/history/zungeru.html', 'Trace Zungeru from construction to grid supply', 'Niger State'),
     ('Intelligence', '/intelligence.html', 'Check an electricity statistic', '/intelligence/2026-q2.html', 'Reproduce the quarterly billing and collections figures', 'Nigeria'),
-    ('Solutions Lab', '/solutions.html', 'Compare ways to power a working day', '/market-power-options.html', 'Compare grid, diesel and solar with storage', 'Nigeria'),
+    ('Solutions Lab', '/solutions.html', 'Compare ways to power a working day', '/market-power-options.html', 'Compare grid, petrol, diesel and solar with storage', 'Nigeria'),
     ('Monitor', '/tracker.html', 'Track a promise to its evidence', '/bayelsa-grant.html', 'Follow the money behind a Bayelsa mini-grid grant', 'Bayelsa'),
     ('Media', '/media.html', 'Watch and listen to the reporting', '/media/metering-rollout.html', 'Watch the metering film or play the podcast', 'Nigeria'),
 ]
@@ -36,7 +36,7 @@ def home_navigation():
         )
     return ('<section class="flagship-section" aria-labelledby="products"><div class="pl-sechead">'
             '<h2 id="products">Explore PowerLens</h2><a class="pl-textlink" href="/evidence-register.html">'
-            'Open the evidence register</a></div><div class="flagship-entries">' + ''.join(entries) + '</div></section>')
+            'Open the source register</a></div><div class="flagship-entries">' + ''.join(entries) + '</div></section>')
 
 
 def library_entries():
@@ -44,15 +44,15 @@ def library_entries():
         title = 'PowerLens ' + name
         yield dict(title=title, url=url, type='Product', topic=title, description=question + '.',
                    organisation='PowerLens Nigeria', geography='Nigeria', date='2026-12-01')
-        yield dict(title=action, url=feature, type='Investigation' if name in ('Monitor','History','Intelligence') else
+        yield dict(title=action, url=feature, type='Trace' if name in ('Monitor','History') else 'Data brief' if name=='Intelligence' else
                    {'Atlas':'Interactive comparison','Solutions Lab':'Calculator','Media':'Podcast and film'}[name],
                    topic=title, description=('Compare electricity access, survey coverage and project evidence for Nigerian states and the FCT.'
                                              if name=='Atlas' else question + '.'), aliases=[title], organisation='PowerLens Nigeria',
                    geography=geography, date='2026-12-01')
     for label, url, topic, description in [
         ('Compare coverage across all 37 jurisdictions', '/atlas-coverage.html', 'PowerLens Atlas', 'See which states each survey covered and where the project inventory has records.'),
-        ('Evidence register', '/evidence-register.html', 'Evidence and methods', 'Look up a dated observation, compare its scope with a claim, or download the edition.'),
-        ('Programme, award and site ledger', '/monitor-ledger.html', 'PowerLens Monitor', 'Follow dated milestones, project records and evidence gaps.'),
+        ('Source register', '/evidence-register.html', 'Evidence and methods', 'Look up a dated observation, compare its scope with a claim, or download the edition.'),
+        ('Promise tracker', '/monitor-ledger.html', 'PowerLens Monitor', 'Follow dated milestones, project records and evidence gaps.'),
     ]:
         yield dict(title=label,url=url,type='Dataset',topic=topic,description=description,
                    organisation='PowerLens Nigeria',geography='Nigeria',date='2026-12-01')
@@ -69,7 +69,7 @@ def library_entries():
          'Carry your equipment and shift into a battery comparison. See how many working hours each quote could cover and which ratings are missing.', ['inverter', 'battery capacity', 'solar quotations', 'warranty']),
         ('What changed in the official figures?', '/figure-revisions.html', 'PowerLens Intelligence', 'Dataset', 'Nigeria',
          'Inspect the original and later values for the same reporting period and open the NERC tables that printed each one.', ['revisions', 'restatement', 'meter deployment', 'NERC']),
-        ('Six Months After the Ribbon', '/after-the-ribbon.html', 'PowerLens Monitor', 'Investigation', 'Oloibiri, Bayelsa, Nigeria',
+        ('Six Months After the Ribbon', '/after-the-ribbon.html', 'PowerLens Monitor', 'Trace', 'Oloibiri, Bayelsa, Nigeria',
          'Revisit the Oloibiri solar mini-grid’s commissioning promise, documented follow-up and questions for operators and users.', ['clinic', 'Ogbia', 'six-month follow-up', 'mini-grid']),
         ('Share a state comparison', '/atlas-compare.html#share-finding', 'PowerLens Atlas', 'Interactive comparison', 'Nigeria',
          'Save a picture or copy a finding with survey values, their denominators and the coverage of each state.', ['Share this finding', 'WhatsApp', 'MICS']),
@@ -79,7 +79,7 @@ def library_entries():
          'Turn a turbine cutaway, change water flow and compare modeled output with the record for Zungeru.', ['Zungeru', 'dam', 'turbine', '3D']),
         ('Plan power for the hours you need', '/service-window.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
          'Choose when equipment needs to run and compare hours supplied and costs for grid power, diesel and solar with storage.', ['evening power', '6 to 10 p.m.', 'service window']),
-        ('What did it cost to stay open in Gudu?', '/gudu-report.html', 'PowerLens Media', 'Reporting pilot', 'Gudu, Abuja, Federal Capital Territory, Nigeria',
+        ('What did it cost to stay open in Gudu?', '/about/working-on.html#gudu', 'Reporting plans', 'Proposed study', 'Gudu, Abuja, Federal Capital Territory, Nigeria',
          'Follow the reporting plan for five traders over seven days and see which observations still need to be collected.', ['Gudu Market', 'trader diary', 'field reporting']),
     ]:
         yield dict(title=title, url=url, topic=topic, type=kind, geography=geography,

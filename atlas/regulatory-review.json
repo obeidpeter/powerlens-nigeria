@@ -1,0 +1,46 @@
+{
+  "reviewed": "2026-12-03",
+  "sources": {
+    "state_directory": "https://nerc.gov.ng/resources/sercs/",
+    "transitions": "https://nerc.gov.ng/media/15-states-have-transitioned-to-regulating-their-state-electricity-markets/",
+    "quarterly": "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf#page=66",
+    "december": "https://nerc.gov.ng/media/nerc-holds-q4-2026-nesi-stakeholders-meeting/",
+    "orders": "https://nerc.gov.ng/resource-category/orders/",
+    "federal_complaints": "https://nerc.gov.ng/need-help/services/how-to-file-a-complaint/",
+    "nerc_forums": "https://nerc.gov.ng/forum-offices/",
+    "state_complaints": "https://nerc.gov.ng/media/the-transition-to-state-electricity-regulation-key-takeaways-the-new-serc-directory/"
+  },
+  "state_regulators": {
+    "abia": {"name": "Abia State Electricity Regulatory Authority", "email": "info.asera@abiastate.gov.ng", "order": "https://nerc.gov.ng/media/transfer-of-regulatory-oversight-of-the-electricity-market-in-abia-state-to-asera/"},
+    "akwa-ibom": {"name": "Akwa Ibom State Electricity Regulatory Commission", "contact": "https://akserc.reglerservices.com/contact-us/", "order": "https://nerc.gov.ng/wp-content/uploads/2026/08/Transfer-Order-of-Regulatory-Oversight-AKSERC.pdf#page=6", "status": "order"},
+    "anambra": {"name": "Anambra State Electricity Regulatory Commission", "email": "info@aserc.anambrastate.gov.ng", "order": "https://nerc.gov.ng/resources/transfer-of-regulatory-oversight-of-the-electricity-market-to-the-anambra-state-electricity-regulatory-commission-aserc/"},
+    "bayelsa": {"name": "Bayelsa State Electricity Regulatory Authority", "email": "office@byera.energy", "order": "https://nerc.gov.ng/media/order-on-transition-to-bayelsa-state-electricity-regulatory-agency/"},
+    "edo": {"name": "Edo State Electricity Regulatory Commission", "contact_note": "NERC’s directory gives no public contact for this office. Ask the supplier for its current escalation channel.", "order": "https://nerc.gov.ng/resources/edo-state-transfer-of-regulatory-oversight/"},
+    "ekiti": {"name": "Ekiti State Electricity Regulatory Bureau", "email": "ekserbconsumercomplaints@ekitistate.gov.ng", "order": "https://nerc.gov.ng/wp-content/uploads/2024/12/Order-Ekiti-State-Electricity-Bureau-BEDC.pdf"},
+    "enugu": {"name": "Enugu State Electricity Regulatory Commission", "email": "info@eerc.en.gov.ng", "order": "https://nerc.gov.ng/wp-content/uploads/2024/04/Order-on-the-Transfer-of-Regulatory-Oversight-of-the-Electricity-Market-in-Enugu-State-from-NERC-to-EERC.pdf"},
+    "gombe": {"name": "Gombe State Electricity Regulatory Commission", "email": "info@goserc.gm.gov.ng", "order": "https://nerc.gov.ng/resources/order-transferring-regulatory-oversight-to-gombe-state-electricity-regulatory-commission-goserc/"},
+    "imo": {"name": "Imo State Electricity Regulatory Commission", "contact": "https://www.iserc.com.ng/", "phone": "0803 343 7594", "order": "https://nerc.gov.ng/resources/order-on-transfer-of-regulatory-oversight-to-imo-state-electricity-regulatory-commission/"},
+    "kogi": {"name": "Kogi State Electricity Regulatory Commission", "email": "info@kerc.kg.gov.ng", "order": "https://nerc.gov.ng/wp-content/uploads/2024/09/Kogi-Order.pdf"},
+    "lagos": {"name": "Lagos State Electricity Regulatory Commission", "email": "info@laserc.com.ng", "order": "https://nerc.gov.ng/wp-content/uploads/2024/12/Transition-Order-for-Ikeja-Electric_18122024154325.pdf"},
+    "nasarawa": {"name": "Nasarawa State Electricity Regulatory Commission", "contact": "https://www.naserc.na.gov.ng/", "contact_note": "NERC lists the office opposite the Federal Secretariat on Jos Road, Lafia.", "order": "https://nerc.gov.ng/resources/transfer-of-regulatory-oversight-to-nasarawa-state-electricity-regulatory-commission/"},
+    "niger": {"name": "Niger State Electricity Regulatory Commission", "email": "info@nserc.ni.gov.ng", "order": "https://nerc.gov.ng/resources/transfer-of-regulatory-oversight-from-nerc-to-nserc-ibedc/"},
+    "ogun": {"name": "Ogun State Electricity Regulatory Commission", "email": "ccu@ogserc.org.ng", "contact": "https://ogserc.org.ng/consumer-complaint", "order": "https://nerc.gov.ng/resources/transfer-of-regulatory-oversight-from-nerc-to-ogerc-ie/"},
+    "ondo": {"name": "Ondo State Electricity Regulatory Bureau", "email": "ondoserb@gmail.com", "order": "https://nerc.gov.ng/wp-content/uploads/2025/07/2024-Annual-Report.pdf#page=78"},
+    "oyo": {"name": "Oyo State Electricity Regulatory Commission", "contact": "https://oyserc.oyostate.gov.ng/contact-us/", "order": "https://nerc.gov.ng/resources/oyo-state-transfer-of-regulatory-oversight/"},
+    "plateau": {"name": "Plateau State Electricity Regulatory Commission", "contact_note": "NERC lists the office at the former Tati Hotel, Gada Biu, Jos. Its entry gives no phone or email.", "order": "https://nerc.gov.ng/wp-content/uploads/2025/03/Transfer-Order-PSERC.pdf"}
+  },
+  "distributors": {
+    "Abuja": {"label": "Abuja DisCo", "contact": "https://www.abujaelectricity.com/contact-us/"},
+    "Benin": {"label": "Benin DisCo", "contact": "https://beninelectric.com/customer-care/"},
+    "Eko": {"label": "Eko DisCo", "contact": "https://ekedp.com/experience-center"},
+    "Enugu": {"label": "Enugu DisCo", "contact": "https://enugudisco.com/index.php/eedc-careers/11-faqs"},
+    "Ibadan": {"label": "Ibadan DisCo", "contact": "https://www.ibedc.com/make-complaints"},
+    "Ikeja": {"label": "Ikeja Electric", "contact": "https://www.ikejaelectric.com/customer-complaint-form/"},
+    "Jos": {"label": "Jos DisCo", "contact": "https://jedplc.com/faqs.php"},
+    "Kaduna": {"label": "Kaduna DisCo", "contact": "https://www.kadunaelectric.com/customer/contact"},
+    "Kano": {"label": "Kano DisCo", "contact": "https://kedco.ng/public/contact/"},
+    "Port Harcourt": {"label": "Port Harcourt DisCo", "contact": "https://www.phed.com.ng/contact/"},
+    "Yola": {"label": "Yola DisCo", "contact": "https://yedc.com.ng/pages/complaint"}
+  },
+  "aba_contact": "https://abapowerelectric.com/"
+}

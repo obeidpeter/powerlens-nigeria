@@ -4,6 +4,8 @@ import hashlib
 import io
 import json
 import re
+from html import escape
+from source_archives import render as build_archive_coverage
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -114,7 +116,14 @@ def publish():
                 'editions': sorted(p.stem for p in OUTPUT.glob('*.json') if p.stem != 'current')}
     (OUTPUT / 'current.json').write_text(json.dumps(manifest, separators=(',',':')))
     html = (ROOT / 'scripts/evidence-register.template.html').read_text()
-    (ROOT / 'dist/evidence-register.html').write_text(html.replace('EDITION_ID', tag))
+    build_archive_coverage(rows, tag)
+    initial = []
+    for item in rows[:10]:
+        where = ' · '.join(x for x in (item['geography'], item['period'], item['status']) if x)
+        original = (' · <a href="' + escape(item['source_url'], quote=True) + '">Open source</a>') if item['source_url'] else ''
+        initial.append('<article><h2>' + escape(item['title']) + '</h2><p>' + escape(where) + '</p><p>' + escape(item['detail']) + '</p><a href="' + escape(item['view'], quote=True) + '">Read in PowerLens</a>' + original + '</article>')
+    html = html.replace('EDITION_ID', tag).replace('REGISTER_COUNT', str(len(rows))).replace('REGISTER_INITIAL', ''.join(initial))
+    (ROOT / 'dist/evidence-register.html').write_text(html)
     print(f'Published shared evidence register with {len(rows)} records in revision {tag}.')
 
 

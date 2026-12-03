@@ -81,7 +81,7 @@ def render_page():
 <p>A confirmed revision needs an explicit note from NERC. An unchanged pair repeats a figure at the same precision. For a rounding entry, the later publication shows fewer digits with matching underlying amounts. Figures for different quarters belong in a trend analysis.</p>
 <p>This register covers selected observations in three quarterly reports and one highlights edition. Each source link opens the cited PDF page. NERC lists its publication dates in the <a href="https://nerc.gov.ng/resource-category/nerc-reports/">official reports index</a>.</p>
 <p>Reviewed <time datetime="{register["reviewed"]}">2 December 2026</time>. <a href="/data/intelligence/figure-revisions.csv" download>Download the register (CSV)</a> · <a href="/data/intelligence/figure-revisions.json" download>Download source records (JSON)</a></p>
-<p><a href="/intelligence/2026-q2.html">Read the quarterly finance investigation</a> · <a href="/evidence-register.html">Explore the evidence register</a></p></section>
+<p><a href="/intelligence/2026-q2.html">Read the quarterly finance brief</a> · <a href="/evidence-register.html">Explore the source register</a></p></section>
 </main></body></html>'''
 
 def write_csv():

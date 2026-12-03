@@ -131,3 +131,14 @@
 .opt > .lab-workbench { margin: 0 0 2rem; }
 
 .lab-window-link { display: inline-flex; align-items: center; gap: .6em; min-height: 44px; font-weight: 700; }
+
+.petrol-panel {border:1px solid #7290a2;border-radius:.5rem;padding:1rem;margin:1rem 0;background:var(--surface);}
+.petrol-panel [hidden],.petrol-panel[hidden] {display:none!important}
+.petrol-panel h2 {margin:.25rem 0 .65rem}
+.petrol-panel :is(input,select) {min-height:48px;font:inherit;padding:.45rem;color:var(--ink);background:var(--paper);border:1px solid #69839a;border-radius:4px;max-width:100%;box-sizing:border-box}
+.petrol-panel label {display:grid;gap:.3rem;font-weight:600}
+.petrol-panel form {display:grid;gap:.55rem;max-width:45rem}
+.petrol-panel fieldset {display:flex;gap:.75rem;flex-wrap:wrap;border:1px solid #69839a;padding:.6rem;min-width:0}
+.petrol-actions {display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+.petrol-actions :is(a,button) {display:inline-flex;align-items:center;min-height:48px;font:inherit}
+@media print { .lab-inputs,.lab-time,.lab-table,.lab-notes,.lab-intro,.lab-cards,.lab-caption,.opt-method,.opt-visit,.opt-sectionhead button,.opt form,.opt-actions,.petrol-actions,.petrol-panel form,.petrol-panel p:not([data-fuel=result]),#opt-feedback,#opt-app>section:last-child,#opt-band-note {display:none!important} .petrol-panel,.opt-results article {background:white!important;color:black!important;padding:.3rem!important;border:1px solid black!important} .opt section {margin:.5rem 0} .opt-results{display:block} }

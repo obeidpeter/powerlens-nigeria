@@ -19,7 +19,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   try {
     const [flag,path,...extra] = process.argv.slice(2);
     if (!path || extra.length) throw Error('Usage: node scripts/publish-gudu-report.mjs --approve review.json');
-    await publish(path,fileURLToPath(new URL('../dist/gudu-report.html',import.meta.url)),flag==='--approve');
+    await publish(path,fileURLToPath(new URL('../dist/about/gudu-study.html',import.meta.url)),flag==='--approve');
     console.log('Owner-reviewed edition prepared. Inspect the public page before releasing the site.');
   } catch (err) { console.error(err.message); process.exitCode = 1; }
 }

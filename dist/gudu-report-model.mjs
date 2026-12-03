@@ -121,7 +121,7 @@ export function reportMarkup(packet) {
     const display = days === 0 ? 'No observations' : unit === '₦' ? unit + n(total) : n(total) + ' h';
     return '<tr><th scope="row">'+label+'</th><td>'+display+'</td><td>'+days+' / '+expected+'</td></tr>';
   }).join('');
-  return '<h2>Reported week</h2><p class="g-status">Owner-reviewed field edition</p><p>'+date(packet.start)+' to '+date(dates(packet.start)[6])+
+  return '<h2>Reported week</h2><p class="g-status">Field report · reviewed for publication</p><p>'+date(packet.start)+' to '+date(dates(packet.start)[6])+
     '. Five traders enrolled. '+packet.contributors+' approved anonymous figures. Across their '+expected+' possible trader-days, '+
     packet.complete+' have all four measures, '+(packet.observed-packet.complete)+' have partial figures and '+(expected-packet.observed)+' have no recorded figures.</p>'+
     '<table><caption>Totals for the consenting traders over the field week</caption><thead><tr><th scope="col">Measure</th><th scope="col">Total</th><th scope="col">Recorded trader-days</th></tr></thead><tbody>'+rows+'</tbody></table>'+

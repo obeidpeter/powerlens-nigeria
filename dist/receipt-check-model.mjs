@@ -1,15 +1,45 @@
-// NERC, July 2025 AEDC Supplementary Order, Table 2, p. 4.
-// Preset coverage is restricted to the month and the five non-MD classes reviewed.
+// Approved end-user prices per kWh. Only extend coverage after reading the
+// applicable non-maximum-demand rows and their printed period in the NERC order.
 export const julyNonMdRates = Object.freeze({ A:209.50, B:63.35, C:51.79, D:33.95, E:33.95 });
-// The December 2025 order, Table 2, reports these same non-MD rates
-// for July 2024–December 2025. Never extend the retrospective period.
+const orderRoot = 'https://nerc.gov.ng/wp-content/uploads/';
+const historical = {
+  from:'2024-07-01', until:'2025-12-31', label:'December 2025 NERC order, historical Table 3',
+  source:orderRoot+'2026/04/AEDC_MYTO_December_2025.pdf#page=7'
+};
+const july = {
+  from:'2025-07-01', until:'2025-07-31', label:'July 2025 NERC order',
+  source:orderRoot+'2025/08/AEDC_July_2025_059.pdf#page=4'
+};
+const january = {
+  from:'2026-01-01', until:'2026-01-31', label:'January 2026 NERC order NERC/2025/143, Table 3',
+  source:orderRoot+'2026/04/AEDC_MYTO_JAN_2026.pdf#page=7'
+};
+const may = {
+  from:'2026-05-01', until:'2026-05-31', label:'May 2026 NERC order NERC/2026/039, Table 3',
+  source:orderRoot+'2026/05/AEDC_MYTO_MAY_2026.pdf#page=7'
+};
+const september = {
+  from:'2026-09-01', until:'2026-09-30', label:'September 2026 NERC order NERC/2026/088, Table 3',
+  source:orderRoot+'2026/09/AEDC_HOLDCO_YSS_September_2026_088.pdf#page=7',
+  rates:Object.freeze({...julyNonMdRates,E:32.88})
+};
+// The May and September historical columns agree for A–D. They differ for E
+// and do not establish its change date. Use a contemporaneous row for E.
+const uncontestedRates = Object.freeze({...julyNonMdRates,E:null});
+const periods = [
+  july, historical, january,
+  {...may, from:'2026-02-01', until:'2026-04-30', rates:uncontestedRates,
+    label:'May 2026 NERC order NERC/2026/039, historical Table 3'},
+  may,
+  {...september, from:'2026-06-01', until:'2026-08-31', rates:uncontestedRates,
+    label:'September 2026 NERC order NERC/2026/088, historical Table 3'},
+  september
+];
+export const verifiedCoverageEnd = september.until;
 export function tariffReference(date) {
   if (!isDate(date)) return null;
-  const month = date.slice(0, 7);
-  if (month < '2024-07' || month > '2025-12') return null;
-  return { rates: julyNonMdRates, label: month === '2025-07'
-    ? 'July 2025 NERC order'
-    : 'December 2025 NERC order, historical Table 2' };
+  const order = periods.find(row => date >= row.from && date <= row.until);
+  return order ? {...order,rates:order.rates ?? julyNonMdRates,verified:'2026-12-03',reviewer:'PowerLens AI source review'} : null;
 }
 
 export const example = Object.freeze({
@@ -48,13 +78,18 @@ export function checkReceipt(input) {
   const paid = numeric(input.paid,'the payment',2);
   const units = numeric(input.units,'the units credited',6);
   if (!paid) throw new Error('Enter the positive amount paid for this purchase.');
-  let rate = null, basis = 'Rate unavailable';
+  let rate = null, basis = 'Rate unavailable', reference = null;
   if (mode === 'order') {
-    const reference = tariffReference(date);
-    if (!reference) throw new Error('The verified table covers July 2024 through December 2025. For another date, enter the rate on your receipt or choose “I do not know the rate”.');
-    if (!Object.hasOwn(reference.rates,band)) throw new Error('Select the non-maximum-demand band shown on the receipt.');
-    rate = reference.rates[band];
-    basis = reference.label + ', Band ' + band + ' non-MD';
+    if (!isDate(date)) throw new Error('Enter the purchase date to look up the matching order.');
+    if (!Object.hasOwn(julyNonMdRates,band)) throw new Error('Select the non-maximum-demand band shown on the receipt.');
+    reference = tariffReference(date);
+    if (reference) {
+      rate = reference.rates[band];
+      basis = rate === null ? 'The published historical tables disagree for Band '+band+' in this month'
+        : reference.label + ', Band ' + band + ' non-MD';
+    } else {
+      basis = 'No verified AEDC non-MD rate in this checker for the purchase date';
+    }
   } else if (mode === 'manual') {
     rate = numeric(input.rate,'the rate in naira per kWh',6);
     if (!rate) throw new Error('Enter a positive unit rate or choose “I do not know the rate”.');
@@ -80,11 +115,29 @@ export function checkReceipt(input) {
     : !deductionsKnown ? 'partial'
     : Math.abs(gap) <= tolerance + 1e-7 ? 'aligned' : 'difference';
   return {
-    date, mode, band, rate, basis, paid, units, vat, recovery, other, taxIncluded,
+    date, mode, band, rate, basis, reference, paid, units, vat, recovery, other, taxIncluded,
     deductible:deductible/100, remainder, charged, gap, tolerance, status,
     complete:deductionsKnown, expected:rate===null?null:remainder/rate,
     implied:units===0?null:remainder/units
   };
+}
+
+export function receiptVerdict(r) {
+  if (r.status === 'unknown' && r.reference) return 'Cannot check the units at an approved rate. The published tables disagree for Band '+r.band+' in this month. Use the price printed on your receipt or ask AEDC to confirm it.';
+  if (r.status === 'unknown') return r.mode === 'order'
+    ? 'Cannot check the units. The AEDC tariff table for this purchase date has not been verified here. Use the price printed on your receipt or ask AEDC to confirm it.'
+    : 'Cannot check the units until you confirm the unit rate for this purchase.';
+  if (r.status === 'partial') return 'Cannot check the units until all deductions, including any separately charged VAT, are accounted for.';
+  const basis = r.mode === 'order' ? 'the approved AEDC rate' : 'the rate you entered';
+  if (r.status === 'aligned') return 'Units match '+basis+' within the precision printed on the receipt.';
+  const difference = kwh(Math.abs(r.expected-r.units));
+  return r.gap > 0 ? 'The credited units fall short by '+difference+' using '+basis+'.'
+    : 'The receipt credits '+difference+' more than the amount would buy using '+basis+'. Ask AEDC to explain the difference.';
+}
+
+export function shareReceiptVerdict(r, origin, exampleLabel='') {
+  const page = new URL('/receipt-check.html', origin);
+  return (exampleLabel ? exampleLabel+' ' : '')+'PowerLens Abuja receipt check. '+receiptVerdict(r)+' '+page.href;
 }
 
 export function providerQuestion(r) {

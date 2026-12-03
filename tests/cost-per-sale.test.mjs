@@ -44,7 +44,7 @@ test('rejects missing costs, invalid counts, unsupported categories and contradi
 
 test('live planner handoff preserves option, modelled cost, overnight coverage and business choice', () => {
   const target = {from:23,until:2,equipment:['ice']};
-  const plan = planWindow(target,{start:0,duration:1,upgrade:0});
+  const plan = planWindow(target,{start:0,duration:1,upgrade:0,genPrice:0,fuel:1200});
   const uri = plannerLink('grid',plan.results.grid,target);
   assert.match(uri,/^\/cost-per-sale\.html#/);
   const handoff = readPlanner(new URL(uri,'https://example.com').hash);

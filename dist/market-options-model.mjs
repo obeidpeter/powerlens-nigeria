@@ -1,25 +1,26 @@
 import {traders, solar, equipment, priorities} from './market-model.mjs';
 import {crf} from './model-engine.mjs';
 
-export const tariffSource = 'https://nerc.gov.ng/wp-content/uploads/2025/08/AEDC_July_2025_059.pdf#page=4';
+import {supplyBands} from './trader-fuel.mjs';
+export {tariffSource} from './trader-fuel.mjs';
 export const options = {grid:'Improved grid', diesel:'Diesel generator', solar:'Solar and storage'};
 export const fields = [
   ['all','load','Market load multiplier',1,0.25,4,0.05],
   ['all','rate','Financing rate (% per year)',12,0,60,0.1],
   ['grid','start','First grid hour (0–23)',6,0,23,1],
-  ['grid','duration','Grid supply window (hours/day)',16,0,24,1],
-  ['grid','tariff','Energy tariff (₦/kWh)',209.5,0,5000,0.01],
-  ['grid','upgrade','One-off network improvement (₦)',2600000,0,1e9,1],
+  ['grid','duration','Grid supply window (hours/day)',supplyBands.A.duration,0,24,1],
+  ['grid','tariff','Energy tariff (₦/kWh)',supplyBands.A.tariff,0,5000,0.01],
+  ['grid','upgrade','One-off network improvement (₦)',0,0,1e9,0.01],
   ['grid','share','Market share of upgrade (%)',40,0,100,1],
   ['diesel','generator','Generator output limit (kW)',4,0,50,0.05],
-  ['diesel','fuel','Diesel price (₦/litre)',1100,0,10000,1],
-  ['diesel','genPrice','Generator purchase (₦/kW)',240000,0,1e7,1],
+  ['diesel','fuel','Diesel price (₦/litre)',null,0,10000,0.01],
+  ['diesel','genPrice','Generator purchase (₦/kW)',null,0,1e7,0.01],
   ['solar','panels','Solar array peak (kW)',6,0,50,0.05],
   ['solar','sun','Solar yield (% of example day)',100,0,120,0.1],
   ['solar','storage','Usable battery capacity (kWh)',8,0,200,0.05],
   ['solar','power','Battery charge/discharge limit (kW)',3,0,50,0.05],
-  ['solar','pvPrice','Array and inverter cost (₦/kW)',430000,0,1e7,1],
-  ['solar','cellPrice','Battery cost (₦/usable kWh)',230000,0,1e7,1],
+  ['solar','pvPrice','Array and inverter cost (₦/kW)',null,0,1e7,0.01],
+  ['solar','cellPrice','Battery cost (₦/usable kWh)',null,0,1e7,0.01],
   ['solar','life','Battery replacement interval (years)',6,1,25,1],
 ].map(([group,key,label,value,min,max,step]) => ({group,key,label,value,min,max,step}));
 export const defaults = Object.fromEntries(fields.map(f => [f.key,f.value]));
@@ -28,6 +29,7 @@ const epsilon = 1e-8;
 const efficiency = 0.95;
 
 function validNumber(f,value) {
+  if (value === null && f.value === null) return true;
   return typeof value === 'number' && Number.isFinite(value) && value >= f.min && value <= f.max
     && (f.step !== 1 || Number.isInteger(value));
 }
@@ -42,7 +44,7 @@ export function fromQuery(params) {
 }
 export function toQuery(values) {
   const q = new URLSearchParams();
-  for (const f of fields) if (values[f.key] !== f.value) q.set(f.key, String(values[f.key]));
+  for (const f of fields) if (values[f.key] != null && values[f.key] !== f.value) q.set(f.key, String(values[f.key]));
   if (values.ice === 'midday') q.set('ice','midday');
   return q;
 }
@@ -129,12 +131,36 @@ export function compare(input={}, schedule) {
       row.condition = row.missing < epsilon ? 'full' : row.supplied > epsilon ? 'partial' : 'off';
       row.status = allocate(row,row.supplied);
     }
-    const {capital,running,other} = costs[id];
-    const annual = capital+running;
+    const cost = costs[id];
+    const purchaseKnown = id === 'grid' || (id === 'diesel' ? v.genPrice !== null : v.pvPrice !== null && v.cellPrice !== null);
+    const runningKnown = purchaseKnown && (id !== 'diesel' || v.fuel !== null);
+    const capital = purchaseKnown ? cost.capital : null;
+    const running = runningKnown ? cost.running : null;
+    const other = cost.other;
+    const annual = runningKnown ? capital+running : null;
     results[id] = {hours, full:hours.filter(h=>h.condition==='full').length,
       partial:hours.filter(h=>h.condition==='partial').length,off:hours.filter(h=>h.condition==='off').length,
       energy:total(hours,'supplied'), missing:total(hours,'missing'), demand,
-      capital, running, other, annual, market:annual-other};
+      capital, running, other, annual, market:annual === null ? null : annual-other};
   }
   return results;
+}
+
+// Human-readable inputs for each priced scenario; the annual reconciliation appears beside it.
+export function costInputs(id, values, energy) {
+  const n = value => new Intl.NumberFormat('en-NG',{maximumFractionDigits:3}).format(value);
+  if (id === 'grid') {
+    return n(energy) + ' kWh/day × ₦' + n(values.tariff) + '/kWh = ₦' + n(energy*values.tariff) +
+      ' energy/day. Upgrade: ₦' + n(values.upgrade) + ' × ' + n(values.share) + '% market share, financed over 15 years.';
+  }
+  if (id === 'diesel') {
+    if (values.fuel===null || values.genPrice===null) return 'Diesel cost needs a pump price and generator purchase quote. For an owned generator, entering zero purchase cost compares fuel spending alone.';
+    const litres=energy*equipment.litresPerKWh;
+    return n(energy) + ' kWh/day × ' + n(equipment.litresPerKWh) + ' L/kWh × ₦' + n(values.fuel) +
+      '/L = ₦' + n(litres*values.fuel) + ' fuel/day. Generator: ' + n(values.generator) + ' kW × ₦' + n(values.genPrice) + '/kW, financed over 8 years; annual upkeep is 5% of its purchase price.';
+  }
+  if (values.pvPrice===null || values.cellPrice===null) return 'Solar cost needs unit prices for the array with inverter and the usable battery capacity.';
+  return 'Array: ' + n(values.panels) + ' kW × ₦' + n(values.pvPrice) + '/kW over 15 years. Battery: ' +
+    n(values.storage) + ' usable kWh × ₦' + n(values.cellPrice) + '/kWh over ' + n(values.life) +
+    ' years. Annual upkeep: 1.5% of the array and 1% of the battery purchase price.';
 }

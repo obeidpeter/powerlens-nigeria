@@ -1,6 +1,8 @@
+import {referenceNote, setBandControls} from './trader-fuel.mjs';
+import {mountPetrol} from './trader-fuel-ui.mjs';
 import {plannerLink} from './cost-per-sale-model.mjs';
 import {clock} from './market-model.mjs';
-import {fields, options} from './market-options-model.mjs';
+import {fields, options, costInputs} from './market-options-model.mjs';
 import {appliances, initialTarget, planWindow, solarShiftLink} from './service-window-model.mjs';
 
 const form = document.querySelector('#window-form');
@@ -20,6 +22,7 @@ for (const name of ['from', 'until']) {
   for (let hour = 0; hour < 24; hour++) select.add(new Option(clock(hour), String(hour)));
   select.value = String(initialTarget[name]);
 }
+const petrol = mountPetrol(byId('owned-petrol'));
 const equipmentInputs = appliances.map(appliance => {
   const input = node('input');
   input.type = 'checkbox';
@@ -41,8 +44,9 @@ for (const [group, name] of Object.entries({all: 'Financing', ...options})) {
     input.min = field.min;
     input.max = field.max;
     input.step = field.step === 1 ? '1' : 'any';
-    input.value = field.value;
-    input.required = true;
+    input.value = field.value ?? '';
+    input.required = field.value !== null;
+    if (field.value === null) input.placeholder = 'Enter your dated price';
     input.name = field.key;
     const label = node('label', field.label);
     label.append(input);
@@ -51,9 +55,11 @@ for (const [group, name] of Object.entries({all: 'Financing', ...options})) {
   }
   byId('window-settings').append(fieldset);
 }
+setBandControls(byId('window-band'),settingInputs.tariff,settingInputs.duration,invalidateComparison);
+byId('window-band-note').textContent = referenceNote();
 function configSummary(id, assumptions) {
   if (id === 'grid') return assumptions.duration + ' h of supply each day from ' + clock(assumptions.start) + ' at ₦' + num(assumptions.tariff) + '/kWh.';
-  if (id === 'diesel') return num(assumptions.generator) + ' kW generator with diesel at ₦' + num(assumptions.fuel) + '/litre.';
+  if (id === 'diesel') return num(assumptions.generator) + ' kW generator.';
   return num(assumptions.panels) + ' kW array and ' + num(assumptions.storage) + ' usable kWh of storage with a ' + num(assumptions.power) + ' kW battery limit.';
 }
 function resultCard(id, result, hours, assumptions, target) {
@@ -68,16 +74,21 @@ function resultCard(id, result, hours, assumptions, target) {
   for (const [label, value] of [
     ['Hours short of target', hours.length - result.full],
     ['Energy shortfall', num(result.missing) + ' kWh'],
-    ['Cost per shift', money.format(result.dailyCost)]
+    ['Cost per shift', (result.dailyCost === null ? 'Enter your prices' : money.format(result.dailyCost))]
   ]) {
     const pair = node('div');
     pair.append(node('dt', label), node('dd', value));
     list.append(pair);
   }
+  const working = node('details');
+  working.append(node('summary','See the calculation'),node('p',costInputs(id,assumptions,result.supplied)));
+  if (result.dailyCost !== null) working.append(node('p','(' + money.format(result.capital) + ' equipment + ' + money.format(result.running) + ' running − ' + money.format(result.external) + ' external contribution) ÷ 365 = ' + money.format(result.dailyCost) + ' per shift.'));
+  card.append(list,working);
+  if (result.dailyCost === null) return card;
   const unitLink = node('a', 'Use this shift cost per sale');
   unitLink.href = plannerLink(id, result, target);
   unitLink.setAttribute('aria-label', 'Calculate cost per sale with the ' + options[id].toLowerCase() + ' shift cost');
-  card.append(list, unitLink);
+  card.append(unitLink);
   return card;
 }
 function render() {
@@ -86,19 +97,20 @@ function render() {
     from: Number(form.elements.namedItem('from').value), until: Number(form.elements.namedItem('until').value),
     equipment: equipmentInputs.filter(input => input.checked).map(input => input.value)
   };
-  const settings = Object.fromEntries(Object.entries(settingInputs).map(([key, input]) => [key, input.valueAsNumber]));
+  const settings = Object.fromEntries(Object.entries(settingInputs).map(([key, input]) => [key, String(input.value).trim() === '' ? null : input.valueAsNumber]));
   const {hours, load, energy, results} = planWindow(target, settings);
   const span = clock(target.from) + ' to ' + clock(target.until) + (target.until <= target.from ? ' next day' : '');
+  petrol.update(results.grid.rows, target);
   byId('window-target').textContent = span + ' · ' + hours.length + ' hours · ' + num(load) + ' kW running together · ' + num(energy) + ' kWh required.';
   byId('window-quotes').href = solarShiftLink(target);
   byId('window-options').replaceChildren(...Object.entries(results).map(([id, result]) => resultCard(id, result, hours, settings, target)));
-  const fullOptions = Object.keys(results).filter(id => results[id].full === hours.length);
+  const fullOptions = Object.keys(results).filter(id => results[id].full === hours.length && results[id].dailyCost !== null);
   if (fullOptions.length) {
     const minimum = Math.min(...fullOptions.map(id => results[id].dailyCost));
     const cheapest = fullOptions.filter(id => Math.abs(results[id].dailyCost - minimum) < 0.005);
-    byId('window-outcome').textContent = 'Lowest modelled cost for full coverage of this shift is ' + money.format(minimum) + ' (' + cheapest.map(id => options[id]).join(' and ') + ').';
+    byId('window-outcome').textContent = 'Lowest available cost among fully priced grid, diesel and solar scenarios covering the shift is ' + money.format(minimum) + ' (' + cheapest.map(id => options[id]).join(' and ') + ').';
   } else {
-    byId('window-outcome').textContent = 'Each option falls short of this shift. Try changing the grid hours, increasing the generator or storage size, or choosing fewer loads.';
+    byId('window-outcome').textContent = 'No fully priced grid, diesel or solar scenario covers every selected hour. Inspect the shortfalls and enter missing quotes.';
   }
   byId('window-rows').replaceChildren(...hours.map((hour, index) => {
     const tr = node('tr');
@@ -111,9 +123,12 @@ function render() {
     }
     return tr;
   }));
+  const lines = Object.entries(results).map(([id,r]) => options[id] + ' · ' + r.full + '/' + hours.length + ' full hours · ' + (r.dailyCost === null ? 'cost pending' : money.format(r.dailyCost)));
+  byId('window-share').href = 'https://wa.me/?text=' + encodeURIComponent('PowerLens · ' + span + '\n' + lines.join('\n') + '\n' + (globalThis.location?.origin || '') + '/service-window.html');
   byId('window-results').hidden = false;
 }
 function invalidateComparison() {
+  petrol.clear?.();
   byId('window-results').hidden = true;
   equipmentInputs[0].setCustomValidity(equipmentInputs.some(input => input.checked) ? '' : 'Select at least one equipment load.');
   byId('window-status').textContent = 'Inputs changed. Select Compare my shift to update the results.';
@@ -130,5 +145,6 @@ form.addEventListener('submit', event => {
   render();
   byId('window-status').textContent = 'Comparison updated. ' + byId('window-outcome').textContent;
 });
+byId('window-print').addEventListener('click',()=>window.print());
 render();
 byId('window-app').hidden = false;

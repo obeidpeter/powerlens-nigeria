@@ -1,7 +1,7 @@
 const currency = new Intl.NumberFormat('en-NG', {style:'currency', currency:'NGN', minimumFractionDigits:0, maximumFractionDigits:2});
 const count = new Intl.NumberFormat('en-NG');
 export const money = value => currency.format(value);
-export const supplies = {grid:'Improved grid', diesel:'Diesel generator', solar:'Solar and storage'};
+export const supplies = {petrol:'Owned petrol generator (fuel only)', grid:'Improved grid', diesel:'Diesel generator', solar:'Solar and storage'};
 export const trades = {
   barber:{business:'Barber', single:'haircut', plural:'haircuts', output:'Paid haircuts completed'},
   ice:{business:'Ice seller', single:'bag', plural:'bags', output:'Bags of ice produced'},
@@ -47,7 +47,7 @@ export function plannerLink(supply, result, target) {
   const trade = target.equipment.includes('ice') && !target.equipment.includes('barber') ? 'ice' :
     target.equipment.includes('barber') && !target.equipment.includes('ice') ? 'barber' : 'custom';
   const params = new URLSearchParams({supply, cost:result.dailyCost.toFixed(2), from:String(target.from), until:String(target.until),
-    full:String(result.full), trade});
+    full:result.full === null && supply === 'petrol' ? 'unknown' : String(result.full), trade});
   return '/cost-per-sale.html#' + params.toString();
 }
 
@@ -56,12 +56,13 @@ export function readPlanner(hash) {
   const values = ['cost','from','until','full'].map(key => p.get(key));
   if (!Object.hasOwn(supplies,p.get('supply')) || !Object.hasOwn(trades,p.get('trade')) || values.some(empty)) return null;
   const [cost,from,until,full] = values.map(Number);
+  const unknownOutput = values[3] === 'unknown' && p.get('supply') === 'petrol';
   const hours = (until-from+24)%24 || 24;
   if (!Number.isFinite(cost) || cost < 0 || cost > Number.MAX_SAFE_INTEGER ||
-      ![from,until].every(n => Number.isInteger(n) && n >= 0 && n <= 23) || !Number.isInteger(full) || full < 0 || full > hours) return null;
+      ![from,until].every(n => Number.isInteger(n) && n >= 0 && n <= 23) || (!unknownOutput && (!Number.isInteger(full) || full < 0 || full > hours))) return null;
   const clock = h => String(h).padStart(2,'0') + ':00';
   return {trade:p.get('trade'), cost, note:supplies[p.get('supply')] + ' from ' + clock(from) + ' to ' + clock(until) +
-    (until <= from ? ' next day' : '') + ' · ' + full + ' of ' + hours + ' hours fully supplied.'};
+    (until <= from ? ' next day' : '') + ' · ' + (unknownOutput ? 'equipment coverage unverified.' : full + ' of ' + hours + ' hours fully supplied.')};
 }
 
 export function resultLines(r, plannerNote = '') {

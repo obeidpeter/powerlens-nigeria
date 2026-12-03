@@ -75,7 +75,7 @@ test('both Solutions entry points expose the planner and its script exists', () 
   const money = new Intl.NumberFormat('en-NG', {style: 'currency', currency: 'NGN', maximumFractionDigits: 0});
   const {energy, results} = planWindow(initialTarget);
   assert.ok(fallback.includes(energy + ' kWh'));
-  for (const result of Object.values(results)) assert.ok(fallback.includes(money.format(result.dailyCost)));
+  for (const result of Object.values(results).filter(r=>r.dailyCost !== null)) assert.ok(fallback.includes(money.format(result.dailyCost)));
 });
 
 test('any edit hides handoff actions and a valid recomparison creates updated links', async () => {

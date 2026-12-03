@@ -72,3 +72,26 @@ test('the tracker and investigation expose the same three evidence scopes with w
     assert.ok(!site.includes('US$'));
   }
 });
+
+test('documented credit closure and bond listing retain their original meaning', () => {
+  const dares=records.get('dares-distributed-renewable-access');
+  assert.equal(dares.revisedDeadline,null);
+  assert.match(dares.deadlineNote,/both closing-date columns/);
+  const bond=records.get('federal-legacy-power-debt-settlement').milestones.find(m=>m.financialStage==='Bond issuance');
+  assert.equal(bond.value,402000000000+326979000000);
+  assert.match(bond.date,/29 October 2026 listing/);
+  assert.equal(sources.get(bond.sourceId).publisher,'Nigerian Exchange Limited');
+});
+
+test('all sixteen records carry named response information in HTML and JSON', () => {
+  assert.equal(records.size,16);
+  for (const record of records.values()) {
+    assert.ok(record.responses.length);
+    for(const response of record.responses){
+      assert.ok(response.organisation && response.status);
+      if(response.status==='No invitation recorded') assert.equal(response.dateAsked,null);
+    }
+  }
+  assert.equal((ledgerPage.match(/class="mon-replies"/g)||[]).length,records.size);
+  assert.ok(casePage.includes('Organisation responses'));
+});

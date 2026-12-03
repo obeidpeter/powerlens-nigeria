@@ -85,6 +85,6 @@ test('only an approved, elapsed week replaces the public edition; markup remains
     await publish(file,page,true,'2026-01-19');
     const saved=await readFile(page,'utf8');
     assert.match(saved,/opening<!-- GUDU_EDITION_START -->/); assert.match(saved,/GUDU_EDITION_END -->ending/);
-    assert.match(saved,/Owner-reviewed field edition/); assert.doesNotMatch(saved,/Awaiting fieldwork/);
+    assert.match(saved,/Field report · reviewed for publication/); assert.doesNotMatch(saved,/Awaiting fieldwork/);
   } finally { await rm(dir,{recursive:true,force:true}); }
 });

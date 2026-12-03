@@ -1,8 +1,9 @@
-import {checkReceipt, example, tariffReference, kwh, naira, price, providerQuestion} from './receipt-check-model.mjs';
+import {checkReceipt, example, tariffReference, kwh, naira, price, providerQuestion, receiptVerdict, shareReceiptVerdict} from './receipt-check-model.mjs';
 
 const el = id => document.getElementById('receipt-'+id);
 const form = el('form');
 let exampleState = '';
+let latestResult = null;
 
 function updateMode() {
   const mode = form.elements.mode.value;
@@ -16,16 +17,26 @@ function updateMode() {
   form.elements.date.required = mode==='order';
   const band = form.elements.band.value;
   const reference = tariffReference(form.elements.date.value);
-  el('rate-help').textContent = mode==='order'
-    ? (reference ? reference.label+'. Choose the non-MD class printed on your receipt.' + (reference.rates[band] ? ' The verified table gives '+price(reference.rates[band])+'.' : '')
-      : 'Enter a purchase date from July 2024 through December 2025 for a verified historical rate. For a later receipt use its printed rate or ask AEDC.')
-    : mode==='manual'
-      ? 'Use a price confirmed for the date and class of this purchase. If its VAT treatment is unclear, choose “I do not know the rate”.'
-      : 'The date is optional when the rate is unknown. Enter the exact number of decimal places printed for the units.';
+  let help = 'The date is optional when the rate is unknown. Enter the exact number of decimal places printed for the units.';
+  if (mode === 'manual') {
+    help = 'Use a price confirmed for the date and class of this purchase. If its VAT treatment is unclear, choose “I do not know the rate”.';
+  } else if (mode === 'order') {
+    help = 'Enter the purchase date and choose the non-maximum-demand band printed on your receipt.';
+    if (form.elements.date.value && (!reference || (band && !Number.isFinite(reference.rates[band])))) {
+      help = 'There is no verified rate here for this date'+(band ? ' and Band '+band : '')+'. Use the rate confirmed for this purchase, or choose “I do not know the rate”.';
+    } else if (reference && band) {
+      help = reference.label+' gives '+price(reference.rates[band])+' for Band '+band+' non-MD.';
+    }
+  }
+  el('rate-help').textContent = help;
 }
 
 function clearResult(prompt) {
+  latestResult = null;
   el('values').hidden = true;
+  el('whatsapp').removeAttribute('href');
+  el('source').hidden = true;
+  el('source').removeAttribute('href');
   el('question').textContent = '';
   el('lines').replaceChildren();
   el('empty').hidden = false;
@@ -57,24 +68,29 @@ function render(r) {
   } else if (r.implied!==null) {
     rows.push(row('Balance divided by credited units',price(r.implied)));
   }
-  const status = {
-    aligned:'The amounts agree within the precision of the units entered.',
-    difference:'The entered amounts leave a difference to check with AEDC.',
-    partial:'The balance is provisional because deduction lines may be missing.',
-    unknown:'A confirmed unit rate is needed to check the credited units.'
-  };
   let explanation = r.rate===null
     ? 'Dividing the remaining payment by the credited kWh gives an implied price for this transaction. Missing deductions can change it.'
     : 'Energy amount = payment less separate deductions. Expected kWh = energy amount ÷ unit rate. '+r.basis+'.';
   if (r.rate===null && r.units===0) explanation = 'The receipt shows zero credited units, so an implied unit price cannot be calculated. Ask how the payment was allocated.';
   if (r.rate!==null && r.complete) explanation += ' The rounding allowance is '+naira(r.tolerance)+' on either side, assuming the credited units were rounded to the last decimal place you entered.';
   if (r.gap!==null && r.status==='difference') explanation += r.gap>0 ? ' The remaining payment exceeds the value of the credited units.' : ' The value of the credited units exceeds the remaining payment.';
-  el('result-status').textContent=(exampleState?exampleState+' ':'')+status[r.status];
+  latestResult=r;
+  el('result-status').textContent=(exampleState?exampleState+' ':'')+receiptVerdict(r);
+  const citation=el('source');
+  citation.hidden=!r.reference || !Number.isFinite(r.rate);
+  if (!citation.hidden) {
+    citation.href=r.reference.source;
+    citation.textContent = r.reference.label+' · period '+r.reference.from+' to '+r.reference.until+
+      ' · verified '+r.reference.verified+' by '+r.reference.reviewer;
+  } else { citation.removeAttribute('href'); citation.textContent=''; }
   el('result-note').textContent=explanation;
   el('lines').replaceChildren(...rows);
   el('question').textContent=(exampleState?exampleState+' ':'')+providerQuestion(r);
   el('empty').hidden=true;
   el('values').hidden=false;
+  const whatsapp=new URL('https://wa.me/');
+  whatsapp.searchParams.set('text',shareReceiptVerdict(r,location.origin,exampleState));
+  el('whatsapp').href=whatsapp.href;
   el('share-status').textContent='';
 }
 
@@ -127,6 +143,7 @@ el('download').addEventListener('click',() => {
   document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   el('share-status').textContent='Question prepared for download.';
 });
+el('print').addEventListener('click',() => { if (latestResult) window.print(); });
 form.reset();
 updateMode();
 el('app').hidden=false;

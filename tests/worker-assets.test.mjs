@@ -19,7 +19,7 @@ test('the Worker delivers exact public edition bytes and content types',async()=
       if(item.isDirectory()){await checkDirectory(full);continue;}
       const pathname='/'+path.relative(directory,full).split(path.sep).join('/');
       // This queue-status endpoint is provided by the API when bound to its database.
-      if(pathname==='/data/correction-channel.json')continue;
+      if(pathname==='/data/correction-channel.json' || pathname==='/gudu-report.html')continue;
       const response=await request(pathname);
       assert.equal(response.status,200,pathname);
       assert.ok(response.headers.get('Content-Type'),pathname);
@@ -76,4 +76,13 @@ test('directory links, byte ranges, validators, and reserved deployment paths',a
   const assets={'/clip.mp4':{data:Buffer.from('media sample').toString('base64'),size:12,type:'video/mp4',etag:'"clip"'}};
   const clip=servePowerLensAsset(new Request(origin+'/clip.mp4',{headers:{Range:'bytes=1-5'}}),assets);
   assert.equal(clip.status,206);assert.equal(clip.headers.get('content-type'),'video/mp4');assert.equal(await clip.text(),'edia ');
+});
+
+test('reader shortcuts and the moved Gudu plan retain incoming query parameters',async()=>{
+  for(const [alias,destination] of Object.entries({'/receipt':'/receipt-check.html','/plan':'/service-window.html','/check':'/check.html','/atlas':'/atlas.html','/numbers':'/check.html','/promises':'/monitor-ledger.html','/corrections':'/corrections.html','/about':'/about.html','/gudu-report.html':'/about/gudu-study.html'})){
+    const moved=await request(alias+'?ref=reader');
+    assert.equal(moved.status,308,alias);
+    assert.equal(moved.headers.get('Location'),origin+destination+'?ref=reader');
+    assert.equal((await request(destination)).status,200);
+  }
 });
