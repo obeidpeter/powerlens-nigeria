@@ -43,10 +43,26 @@ test('national reform honours network ceiling and uses separate arrears appropri
 });
 test('zero-rate CRF and discounted future battery replacement match independent arithmetic',()=>{
  assert.equal(crf(0,10),.1);approx(crf(10,2),1.21/2.1);
- const d={use:100,grid:100,solar:100000,batt:20000,bLife:4,sLife:10,smaint:1000,interest:0,hybrid:0};
+ const d={use:100,sized:100,grid:100,solar:100000,batt:20000,bLife:4,sLife:10,smaint:1000,interest:0,hybrid:0};
  assert.equal(output('household',d,'Solar with battery'),15000);assert.equal(output('household',d,'Grid–solar hybrid'),120000);
  assert.equal(output('household',{...d,hybrid:100},'Grid–solar hybrid'),15000);
  const y={...d,sLife:8};assert.equal(output('household',y,'Solar with battery'),16000);
+});
+test('household solar cost follows the monthly use entered, from the use its priced installation serves',()=>{
+ const start=defaults('household');
+ assert.equal(start.sized,start.use);
+ const d={use:100,sized:100,grid:100,solar:100000,batt:20000,bLife:4,sLife:10,smaint:1000,interest:0,hybrid:0};
+ assert.equal(output('household',{...d,use:300},'Solar with battery'),45000);
+ assert.equal(output('household',{...d,use:50},'Solar with battery'),7500);
+ assert.equal(output('household',{...d,sized:200},'Solar with battery'),7500);
+ assert.equal(output('household',{...d,use:300,hybrid:50},'Grid–solar hybrid'),.5*45000+.5*360000);
+ const base=output('household',{},'Solar with battery');
+ for(const use of [60,600,2000]){
+  approx(output('household',{use},'Solar with battery'),base*use/start.use);
+  approx(output('household',{use,sized:use},'Solar with battery'),base);
+ }
+ assert(output('household',{use:600},'Solar with battery')>output('household',{use:600},'Grid only'));
+ assert(fixture('household',{sized:0}).errors.length);
 });
 test('petrol and diesel consumption are compared for the same annual energy',()=>{
  const d={use:100,petrol:1000,pf:.4,pcap:0,pmaint:0,diesel:1200,df:.3,dcap:0,dmaint:0};
@@ -94,6 +110,14 @@ test('solar without storage has zero battery cost and closed-form payback',()=>{
 test('battery charge and discharge losses increase PV size and physically usable capacity',()=>{
  const d={daily:8,sun:4,pr:100,used:100,night:100,dod:50,charge:80,eff:80};
  approx(output('solar',d,'Battery nameplate capacity'),20);approx(output('solar',d,'Estimated PV capacity'),3.125);
+});
+test('starting solar price states its basis and is no lower than the published utility-scale benchmark',()=>{
+ // IRENA 2024 global utility-scale average, US$691/kW, at the ₦1,392.01/US$ reference rate used in the blueprint.
+ const price=defaults('solar').pvCost;
+ assert(price>=691*1392.01,price+' is below the utility-scale benchmark');
+ assert(price>=900*1392.01*.99&&price<=2000*1392.01,price+' is outside the blueprint installation range');
+ assert(models.solar.limits.includes('₦'+price.toLocaleString('en-NG')+'/kWp'));
+ assert(models.solar.sources.some(([name])=>name.includes('IRENA')));
 });
 test('state caps delivered energy, correctly converts GWh to naira and handles zero cash denominator',()=>{
  const d={homes:0,anchor:100,mw:100,factor:100,line:50,loss:20,cap:1,grant:0,life:10,interest:0,fixed:0,variable:100,price:100,pay:100};

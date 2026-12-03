@@ -79,27 +79,39 @@ export function chronological(entries) {
 
 export function complaintRoute(record) {
   const place = directory.states[record.state];
-  if (!place) return {first:'Choose your state, then match the supplier name to your bill.', next:'Find a local escalation route in the state directory.', contacts:[],links:[['State and regulator directory','/regulators.html']]};
+  if (!place) return {first:'Choose your state, then match the supplier name to your bill.', notes:[], next:'Find a local escalation route in the state directory.', contacts:[],links:[['State and regulator directory','/regulators.html']]};
   const supplier = place.suppliers.includes(record.supplier) ? directory.suppliers[record.supplier] : null;
   let first = 'Choose the supplier on your bill before contacting customer care.';
   if (supplier) first = 'Report the issue to ' + supplier.label + ' customer care. Ask for a dated acknowledgment and a reference.';
   if (record.supplier === 'other') first = 'Use the contact printed on your bill for this supplier. Ask which office handles escalations for this supply arrangement.';
+  // Cautions about who the supplier is and how to reach it. They belong with the first step.
+  const notes = [];
+  const licensed = place.licensees;
+  if (licensed.length) {
+    const several = licensed.length > 1;
+    notes.push('NERC lists ' + (several ? licensed.slice(0,-1).join(', ') + ' and ' + licensed.at(-1) : licensed[0]) + ' as the state-licensed ' +
+      (several ? 'distributors' : 'distributor') + ' in ' + place.name + '. If your bill carries ' + (several ? 'one of these names' : 'this name') +
+      ' and gives another contact, use the contact on your bill.');
+  }
+  if (supplier?.contact_note) notes.push(supplier.contact_note);
   let next;
-  if (place.scope === 'transition') next = 'The transfer order has an unresolved completion date. Ask the supplier and ' + place.regulator + ' which office handles your account during transition.';
+  if (place.scope === 'transition') next = 'The transfer to ' + place.regulator + ' is still in progress. Ask the supplier which office handles escalation until it is complete. NERC’s forum offices are the federal route.';
   else if (place.scope === 'federal') next = 'If your complaint remains unresolved under federal oversight, take the dated record and reference to the relevant NERC forum office.';
   else next = 'If your complaint remains unresolved under state oversight, take the dated record and reference to ' + place.regulator + '.';
   const links = [];
   if (supplier) links.push([supplier.label + ' customer care',supplier.contact]);
   if (place.contact) links.push([place.scope === 'federal' ? 'Find a NERC forum office' : 'Regulator contact',place.contact]);
+  if (place.forum) links.push(['Find a NERC forum office',place.forum]);
   if (place.email) links.push(['Regulator email: ' + place.email,'mailto:' + place.email]);
   if (!place.contact && !place.email && !place.phone) links.push(['NERC state regulator directory',directory.directory]);
   links.push(['Jurisdiction source',place.source]);
+  if (licensed.length) links.push(['Source for state-licensed companies',directory.licensees_source]);
   const contacts = [place.status,place.phone ? 'Regulator phone: ' + place.phone : '',place.note].filter(Boolean);
   for (const note of place.complaint_evidence || []) {
     contacts.push(note.text);
     links.push([note.label, note.url]);
   }
-  return {first,next,contacts,links};
+  return {first,notes,next,contacts,links};
 }
 
 export function nextStep(record) {
@@ -123,7 +135,7 @@ export function recordText(record, prepared = localDate()) {
   for (const {entry} of chronological(record.entries)) {
     lines.push(entry.date + ' · ' + events[entry.kind] + (entry.channel ? ' · ' + entry.channel : ''),entry.note,'');
   }
-  lines.push('Next step',nextStep(record),'',route.first,route.next,...route.contacts);
+  lines.push('Next step',nextStep(record),'',route.first,...route.notes,route.next,...route.contacts);
   for (const [label,url] of route.links) lines.push(url.startsWith('mailto:') || url.startsWith('/') ? label : label + ' — ' + url);
   lines.push('Complaint routes reviewed ' + directory.reviewed + '.');
   return lines.join('\n');

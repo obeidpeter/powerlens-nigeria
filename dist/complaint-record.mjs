@@ -56,6 +56,7 @@ function renderRoute() {
   const route = complaintRoute(record);
   const box = id('complaint-route');
   box.replaceChildren(element('p',route.first));
+  for (const note of route.notes) box.append(element('p',note));
   if (record.state) {
     box.append(element('h3','Unresolved complaint'),element('p',route.next));
     for (const contact of route.contacts) box.append(element('p',contact));

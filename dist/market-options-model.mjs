@@ -16,7 +16,7 @@ export const fields = [
   ['diesel','fuel','Diesel price (₦/litre)',null,0,10000,0.01],
   ['diesel','genPrice','Generator purchase (₦/kW)',null,0,1e7,0.01],
   ['solar','panels','Solar array peak (kW)',6,0,50,0.05],
-  ['solar','sun','Solar yield (% of example day)',100,0,120,0.1],
+  ['solar','kwhPerKw','Solar yield (kWh per kW of array per day)',3.5,0,7,0.05],
   ['solar','storage','Usable battery capacity (kWh)',8,0,200,0.05],
   ['solar','power','Battery charge/discharge limit (kW)',3,0,50,0.05],
   ['solar','pvPrice','Array and inverter cost (₦/kW)',null,0,1e7,0.01],
@@ -27,6 +27,11 @@ export const defaults = Object.fromEntries(fields.map(f => [f.key,f.value]));
 export const periods = ['evening','midday'];
 const epsilon = 1e-8;
 const efficiency = 0.95;
+// Share of a day's solar energy produced in each clock hour. The curve comes from the
+// market example; the amount of energy comes from the daily yield the reader enters.
+const solarDayTotal = solar.reduce((sum,watts) => sum + watts,0);
+export const solarShape = solar.map(watts => watts / solarDayTotal);
+export const solarSource = 'https://globalsolaratlas.info/downloads/nigeria';
 
 function validNumber(f,value) {
   if (value === null && f.value === null) return true;
@@ -69,7 +74,7 @@ function allocate(row,supply) {
 function solarDay(profile,values,opening) {
   let charge = opening;
   return profile.map(row => {
-    const sun = (solar[row.hour] / 6000) * values.panels * values.sun / 100;
+    const sun = solarShape[row.hour] * values.kwhPerKw * values.panels;
     const direct = Math.min(row.demand,sun);
     const discharge = Math.min(row.demand - direct,values.power,charge*efficiency);
     const recharge = Math.min(sun - direct,values.power,(values.storage-charge)/efficiency);
@@ -82,7 +87,7 @@ function periodicSolar(profile,v) {
   // Daily storage changes form a sum of increments clipped to [0, C]. Its
   // fixed point is the lower endpoint for a deficit day, the upper for a surplus.
   const unconstrained = profile.reduce((net,row) => {
-    const spare = solar[row.hour]/6000*v.panels*v.sun/100 - row.demand;
+    const spare = solarShape[row.hour]*v.kwhPerKw*v.panels - row.demand;
     return net + (spare>=0 ? Math.min(v.power,spare)*efficiency : -Math.min(v.power,-spare)/efficiency);
   },0);
   const first = solarDay(profile,v,unconstrained>epsilon ? v.storage : 0);
@@ -144,6 +149,13 @@ export function compare(input={}, schedule) {
       capital, running, other, annual, market:annual === null ? null : annual-other};
   }
   return results;
+}
+
+// The solar resource behind a result, in the units a reader can check against a state figure.
+export function solarOutputNote(values) {
+  const n = value => new Intl.NumberFormat('en-NG',{maximumFractionDigits:2}).format(value);
+  return n(values.panels) + ' kW array × ' + n(values.kwhPerKw) + ' kWh per kW a day = ' +
+    n(values.panels*values.kwhPerKw) + ' kWh of solar output a day, before battery losses.';
 }
 
 // Human-readable inputs for each priced scenario; the annual reconciliation appears beside it.

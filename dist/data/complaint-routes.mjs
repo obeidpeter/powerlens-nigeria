@@ -2,6 +2,7 @@
 export default {
   "reviewed": "2026-12-03",
   "directory": "https://nerc.gov.ng/resources/sercs/",
+  "licensees_source": "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf#page=86",
   "suppliers": {
     "abuja": {
       "label": "Abuja DisCo",
@@ -17,7 +18,7 @@ export default {
     },
     "enugu": {
       "label": "Enugu DisCo",
-      "contact": "https://enugudisco.com/index.php/eedc-careers/11-faqs"
+      "contact": "https://enugudisco.com/index.php/contact-us/eedc-customer-complaint"
     },
     "ibadan": {
       "label": "Ibadan DisCo",
@@ -29,7 +30,7 @@ export default {
     },
     "jos": {
       "label": "Jos DisCo",
-      "contact": "https://jedplc.com/faqs.php"
+      "contact": "https://jedplc.com/contact-us.php"
     },
     "kaduna": {
       "label": "Kaduna DisCo",
@@ -41,7 +42,8 @@ export default {
     },
     "port-harcourt": {
       "label": "Port Harcourt DisCo",
-      "contact": "https://www.phed.com.ng/contact/"
+      "contact": "https://phed.com.ng/contact/",
+      "contact_note": "Port Harcourt DisCo’s contact page lists 0700 2255 7433 and info@phed.com.ng. Its online form may not deliver your message, so call or email and keep a record."
     },
     "yola": {
       "label": "Yola DisCo",
@@ -66,6 +68,10 @@ export default {
       "email": "info.asera@abiastate.gov.ng",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "NewEra Electricity Distribution Company Limited"
+      ],
       "scope": "state"
     },
     "adamawa": {
@@ -80,6 +86,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "akwa-ibom": {
@@ -88,12 +96,14 @@ export default {
         "port-harcourt"
       ],
       "regulator": "Akwa Ibom State Electricity Regulatory Commission",
-      "status": "Transfer order issued; completion date unresolved",
-      "source": "https://nerc.gov.ng/wp-content/uploads/2026/08/Transfer-Order-of-Regulatory-Oversight-AKSERC.pdf#page=6",
-      "contact": "https://akserc.reglerservices.com/contact-us/",
+      "status": "Transfer order in effect; completion due by 17 February 2027",
+      "source": "https://nerc.gov.ng/wp-content/uploads/2026/08/Transfer-Order-of-Regulatory-Oversight-AKSERC.pdf#page=7",
+      "contact": "",
       "email": "",
       "phone": "",
-      "note": "",
+      "note": "NERC’s directory does not list this commission yet, and this review found no working public contact for it.",
+      "forum": "https://nerc.gov.ng/forum-offices/",
+      "licensees": [],
       "scope": "transition"
     },
     "anambra": {
@@ -108,6 +118,10 @@ export default {
       "email": "info@aserc.anambrastate.gov.ng",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "FirstPower Electricity Distribution Company Limited"
+      ],
       "scope": "state"
     },
     "bauchi": {
@@ -122,6 +136,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "bayelsa": {
@@ -136,6 +152,10 @@ export default {
       "email": "office@byera.energy",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "Bayelsa Electricity Distribution Company Limited"
+      ],
       "scope": "state"
     },
     "benue": {
@@ -150,6 +170,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "borno": {
@@ -164,6 +186,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "cross-river": {
@@ -178,6 +202,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "delta": {
@@ -192,6 +218,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "ebonyi": {
@@ -206,6 +234,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "edo": {
@@ -220,6 +250,10 @@ export default {
       "email": "",
       "phone": "",
       "note": "NERC’s directory gives no public contact for this office. Ask the supplier for its current escalation channel.",
+      "forum": "",
+      "licensees": [
+        "BEDC Electricity Edo Limited"
+      ],
       "scope": "state"
     },
     "ekiti": {
@@ -235,6 +269,11 @@ export default {
       "email": "ekserbconsumercomplaints@ekitistate.gov.ng",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "BEDC Electricity Ekiti Limited",
+        "Ekiti Electricity Distribution Company"
+      ],
       "scope": "state"
     },
     "enugu": {
@@ -249,6 +288,10 @@ export default {
       "email": "info@eerc.en.gov.ng",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "Main Power Electricity Distribution Limited"
+      ],
       "scope": "state"
     },
     "fct": {
@@ -263,6 +306,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "gombe": {
@@ -277,6 +322,8 @@ export default {
       "email": "info@goserc.gm.gov.ng",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "state"
     },
     "imo": {
@@ -291,6 +338,10 @@ export default {
       "email": "",
       "phone": "0803 343 7594",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "Transpower Electricity Distribution Limited"
+      ],
       "scope": "state"
     },
     "jigawa": {
@@ -305,6 +356,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "kaduna": {
@@ -319,6 +372,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "kano": {
@@ -333,6 +388,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "katsina": {
@@ -347,6 +404,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "kebbi": {
@@ -361,6 +420,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "kogi": {
@@ -376,6 +437,10 @@ export default {
       "email": "info@kerc.kg.gov.ng",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "Kogi Electricity Distribution Limited"
+      ],
       "scope": "state"
     },
     "kwara": {
@@ -390,6 +455,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "lagos": {
@@ -405,6 +472,11 @@ export default {
       "email": "info@laserc.com.ng",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "Excel Electricity Distribution Limited",
+        "IE Energy Lagos Limited"
+      ],
       "scope": "state"
     },
     "nasarawa": {
@@ -419,6 +491,10 @@ export default {
       "email": "",
       "phone": "",
       "note": "NERC lists the office opposite the Federal Secretariat on Jos Road, Lafia.",
+      "forum": "",
+      "licensees": [
+        "Nasarawa Electricity Distribution Company Limited"
+      ],
       "scope": "state"
     },
     "niger": {
@@ -434,6 +510,11 @@ export default {
       "email": "info@nserc.ni.gov.ng",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "Niger Electricity Distribution Limited",
+        "New Bussa Electricity Distribution Company"
+      ],
       "scope": "state"
     },
     "ogun": {
@@ -450,6 +531,11 @@ export default {
       "email": "ccu@ogserc.org.ng",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "Olumo Electricity Distribution Company Limited",
+        "Agbara Electricity Distribution Limited"
+      ],
       "scope": "state",
       "complaint_evidence": [
         {
@@ -476,6 +562,10 @@ export default {
       "email": "ondoserb@gmail.com",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "BEDC Ondo Limited"
+      ],
       "scope": "state"
     },
     "osun": {
@@ -490,6 +580,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "oyo": {
@@ -504,6 +596,10 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [
+        "Pacesetter Electricity Distribution Company Limited"
+      ],
       "scope": "state"
     },
     "plateau": {
@@ -518,6 +614,10 @@ export default {
       "email": "",
       "phone": "",
       "note": "NERC lists the office at the former Tati Hotel, Gada Biu, Jos. Its entry gives no phone or email.",
+      "forum": "",
+      "licensees": [
+        "Plateau Electricity Distribution Company"
+      ],
       "scope": "state"
     },
     "rivers": {
@@ -532,6 +632,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "sokoto": {
@@ -546,6 +648,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "taraba": {
@@ -560,6 +664,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "yobe": {
@@ -574,6 +680,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     },
     "zamfara": {
@@ -588,6 +696,8 @@ export default {
       "email": "",
       "phone": "",
       "note": "",
+      "forum": "",
+      "licensees": [],
       "scope": "federal"
     }
   }

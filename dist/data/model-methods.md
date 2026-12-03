@@ -1,6 +1,6 @@
 # PowerLens Nigeria · Model handbook
 
-Revision 1.1 · Editorial date 1 December 2026.
+Revision 1.2 · Editorial date 3 December 2026.
 
 ## How to use the seven models
 
@@ -223,6 +223,7 @@ Compare grid, petrol, diesel, solar with storage, and a grid–solar hybrid. Eve
 | Diesel generator annual maintenance | ₦ | 50000 | 0–1000000000000 |
 | Generator cost-recovery life | years | 6 | 1–60 (whole years) |
 | Solar and initial battery installed cost | ₦ | 3000000 | 0–1000000000000 |
+| Monthly use the solar installation is sized for | kWh | 180 | 1–10000000 |
 | Solar annual maintenance | ₦ | 35000 | 0–1000000000000 |
 | Battery replacement | ₦ | 650000 | 0–1000000000000 |
 | Battery replacement interval | years | 7 | 1–60 (whole years) |
@@ -238,7 +239,7 @@ Compare grid, petrol, diesel, solar with storage, and a grid–solar hybrid. Eve
 
 - Annual generator cost = fuel + maintenance + purchase × capital recovery factor (CRF). CRF = r / [1 − (1 + r)^−years], or 1 / years when r = 0.
 
-- Solar annual cost = (initial cost + discounted future battery replacements) × CRF + maintenance. Replace only before project end.
+- Solar annual cost = [(initial cost + discounted future battery replacements) × CRF + maintenance] × (monthly use ÷ monthly use the installation is sized for). Replace only before project end.
 
 - Hybrid cost = solar share × full solar annual cost + grid share × grid annual cost. This estimates a proportionally resized solar installation.
 
@@ -259,7 +260,7 @@ Compare grid, petrol, diesel, solar with storage, and a grid–solar hybrid. Eve
 
 ### Interpretation
 
-This is an annual cost comparison assuming every scenario meets demand. Solar adequacy, generator sizing, fuel use at partial load, grid availability and financing fees need separate checks. Hybrid equipment costs rarely scale exactly in proportion to energy. All unit prices are illustrative inputs. Inflation, taxes, export income, salvage and extraordinary repairs are excluded.
+This is an annual cost comparison assuming every scenario meets demand. The solar cost, battery replacement and solar maintenance entered describe an installation sized for a stated monthly use. They are scaled in proportion to the monthly use being compared. Quotes include fixed costs, so enter a quote sized for your own use where you have one. Generator purchase and maintenance stay as entered. Solar adequacy, generator sizing, fuel use at partial load, grid availability and financing fees need separate checks. Solar and hybrid equipment costs rarely scale exactly in proportion to energy. All unit prices are illustrative inputs. Inflation, taxes, export income, salvage and extraordinary repairs are excluded.
 
 
 
@@ -363,7 +364,7 @@ Size a first-pass solar and battery system around an energy target. Change the r
 | Usable battery depth of discharge | % | 80 | 1–100 |
 | Battery-to-load discharge efficiency | % | 90 | 1–100 |
 | Battery charging efficiency | % | 95 | 1–100 |
-| Fully installed PV cost excluding battery | ₦/kWp | 450000 | 0–1000000000 |
+| Fully installed PV cost excluding battery | ₦/kWp | 1250000 | 0–1000000000 |
 | Installed battery cost per nameplate kWh | ₦/kWh | 220000 | 0–1000000000 |
 | Marginal cost of displaced power | ₦/kWh | 320 | 0–100000 |
 | Annual operating cost | ₦ | 32000 | 0–1000000000000 |
@@ -391,17 +392,17 @@ Size a first-pass solar and battery system around an energy target. Change the r
 |---|---:|---|
 | Estimated PV capacity | 2.3 | kWp |
 | Battery nameplate capacity | 3.75 | kWh |
-| Estimated installed cost | 1,859,919.028 | ₦ |
+| Estimated installed cost | 3,699,775.079 | ₦ |
 | Displaced electricity | 2,190 | kWh/year |
 | Net annual cash saving | 668,800 | ₦/year |
-| Simple payback | 2.781 | years |
-| Net present value | 2,593,645.42 | ₦ |
+| Simple payback | 5.532 | years |
+| Net present value | 753,789.369 | ₦ |
 
 
 
 ### Interpretation
 
-One representative day repeated for 365 days. Enter measured demand and site-specific solar yield. The performance ratio is upstream of battery losses and the matching share addresses timing or curtailment. Seasonal yield, peak inverter power, cloudy-day autonomy, degradation, taxes, export sales and roof surveys require separate analysis. Simple payback excludes battery replacements. NPV includes them.
+One representative day repeated for 365 days. Enter measured demand and site-specific solar yield. The performance ratio is upstream of battery losses and the matching share addresses timing or curtailment. Seasonal yield, peak inverter power, cloudy-day autonomy, degradation, taxes, export sales and roof surveys require separate analysis. Simple payback excludes battery replacements. NPV includes them. The starting PV price of ₦1,250,000/kWp is about US$900/kW at ₦1,392/US$. That is the low end of the US$900–2,000/kW installation range assumed in the PowerLens electricity futures report. IRENA’s 2024 global average for utility-scale projects was US$691/kW, and small installations usually cost more per kW. The starting battery price and price of displaced power are illustrative. Replace all three with dated quotes and your own bills.
 
 
 
@@ -410,6 +411,8 @@ One representative day repeated for 365 days. Enter measured demand and site-spe
 - [DOE solar photovoltaic system design](https://www.energy.gov/cmei/systems/solar-photovoltaic-system-design-basics)
 
 - [DOE electricity storage basics](https://www.energy.gov/cmei/systems/solar-integration-solar-energy-and-storage-basics)
+
+- [IRENA renewable power generation costs in 2024](https://www.irena.org/-/media/Files/IRENA/Agency/Publication/2025/Jul/IRENA_TEC_RPGC_in_2024_Summary_2025.pdf)
 
 
 

@@ -8,8 +8,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "atlas"))
-from consumer_directory import (FEDERAL, REVIEWED, SOURCES, complaint_route, date_label, link,
-                                operator_links, pretty_date, route)
+from consumer_directory import (FEDERAL, REVIEWED, SOURCES, complaint_route, date_label, in_transition, link,
+                                pretty_date, route, supplier_html)
 from navigation import atlas_nav
 DIST = ROOT / "dist"
 START = '<!--atlas-reader-feature-->'
@@ -39,10 +39,10 @@ def reader_panel(state):
     key = state["id"]
     row = route(state)
     title = 'Electricity in the FCT' if key == 'fct' else 'Electricity in ' + state['name']
-    supplier = '<p>' + operator_links(state) + '</p><p>Match the supplier or subsidiary to the name printed on your bill.</p>'
+    supplier = supplier_html(state)
     regulator = ('<p><strong>' + escape(row['name']) + '</strong></p><p>' + escape(date_label(row))
                  + '. ' + link('Jurisdiction source', row['source']) + '</p>')
-    procedure = SOURCES['federal_complaints'] if row['name'] == FEDERAL or key == 'akwa-ibom' else SOURCES['state_complaints']
+    procedure = SOURCES['federal_complaints'] if row['name'] == FEDERAL or in_transition(key) else SOURCES['state_complaints']
     complaint = (complaint_route(state, row) + '<p>' + link('Prepare a complaint record', '/complaint-record.html')
                  + ' · ' + link('Official complaint procedure', procedure) + '</p>')
     disclosures = ''.join('<details><summary>' + question + '</summary><div>' + body + '</div></details>'

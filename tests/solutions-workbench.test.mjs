@@ -5,6 +5,7 @@ import {compare} from '../dist/market-options-model.mjs';
 import {initialHour} from '../dist/solutions-workbench.mjs';
 
 const read = path => readFileSync(new URL(path,import.meta.url),'utf8');
+const number = new Intl.NumberFormat('en-NG', {maximumFractionDigits: 2});
 const template = read('../scripts/solutions-workbench.html');
 const pages = ['solutions','market-power-options'].map(slug => read('../dist/' + slug + '.html'));
 
@@ -28,15 +29,15 @@ test('server-rendered starting hour, hourly conditions and daily market costs us
   for (const [,key,card] of template.matchAll(/<article class="lab-card" data-option="(\w+)">([\s\S]*?)<\/article>/g)) {
     const start = model[key].hours[18];
     assert.equal(card.match(/data-result="supply">([^<]+)/)[1].toLowerCase(),start.condition);
-    const energy = Number.parseFloat(card.match(/data-result="energy">([^<]+)/)[1]);
-    assert.ok(Math.abs(energy-start.supplied) < 0.001);
+    // The card shows what the script will render: energy to two decimal places.
+    assert.equal(card.match(/data-result="energy">([^<]+)/)[1],number.format(start.supplied) + ' kWh');
+    assert.ok(card.includes('Full supply for ' + model[key].full + ' of 24 hours'));
     if (model[key].market === null) {
       assert.match(card,/data-result="cost">Enter /);
       continue;
     }
     const unitCost = Number(card.match(/data-result="cost">₦([^<]+)/)[1].replaceAll(',',''));
     assert.equal(unitCost,Math.round(model[key].market/365));
-    assert.ok(card.includes('Full supply for ' + model[key].full + ' of 24 hours'));
   }
 });
 test('shared scenarios retain midnight and the final hour and reject invalid hour values', () => {

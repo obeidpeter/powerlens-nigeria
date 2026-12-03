@@ -36,7 +36,7 @@ test('night shift uses energy charged in daylight and meets settled battery cont
   assert.equal(solar.full, 2);
   near(solar.rows[0].charge, solar.rows[1].opening);
   near(solar.rows[0].sun + solar.rows[1].sun, 0);
-  for (const settings of [{panels: 0}, {storage: 0}, {power: 0}, {sun: 0}]) {
+  for (const settings of [{panels: 0}, {storage: 0}, {power: 0}, {kwhPerKw: 0}]) {
     assert.equal(planWindow(target, settings).results.solar.off, 2);
   }
 });
@@ -114,6 +114,7 @@ test('any edit hides handoff actions and a valid recomparison creates updated li
     await import('../dist/service-window-ui.mjs');
     const results = get('window-results'), gridLink = () => get('window-options').children[0].children.at(-1).href;
     assert.equal(results.hidden,false);
+    assert.equal(get('window-options').children[3].children[1].textContent,'6 kW array yielding 3.5 kWh per kW a day, 8 usable kWh of storage and a 3 kW battery limit.');
     assert.equal(get('window-energy').textContent,'2.52 kWh');
     assert.equal(get('window-peak').textContent,'1.24 kW peak');
     assert.equal(get('window-shift-kind').textContent,'Illustrative shift');

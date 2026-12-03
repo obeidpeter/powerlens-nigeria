@@ -3,7 +3,7 @@ import {models,defaults,evaluate} from '../dist/model-engine.mjs';
 import {lessons,references,flowSteps} from '../dist/lesson-data.mjs';
 const to=(rel,s)=>writeFileSync(new URL(rel,import.meta.url),s);
 mkdirSync(new URL('../dist/data/',import.meta.url),{recursive:true});
-const out=['# PowerLens Nigeria · Model handbook','Revision 1.1 · Editorial date 1 December 2026.','## How to use the seven models',
+const out=['# PowerLens Nigeria · Model handbook','Revision 1.2 · Editorial date 3 December 2026.','## How to use the seven models',
 'Choose a model on the simulators page. Replace the starting assumptions with measured consumption, dated prices, a project quote, a budget or a documented policy assumption. Read the result beside its starting example. Download a scenario to preserve the exact inputs and formulas. A copied scenario URL includes the input values explicitly.',
 'All starting prices, equipment capacities, discounts, fuel-use rates, project costs and operating assumptions are illustrative. They do not represent observed Nigerian tariffs or market averages. Values in this handbook are reproduced from the versioned calculation engine. Fixed-price cash flows assume no inflation. Money, capacity, annual energy and measurement intervals are kept distinct.',
 '## Scope and verification','These models estimate bills, annual energy balance or financial consequences for specified assumptions. Network stability, infrastructure siting, appliance safety, affordability for real households, actual market remittance and engineering-grade adequacy need separate evidence. Missing payback or cost-recovery denominators display an explanation. Values are computed in-browser and downloaded on request. No user inputs leave the browser during calculation.',''];

@@ -37,11 +37,47 @@ test('only a selected operator gets a contact link, including within shared serv
 
 test('uncertain handovers and missing regulator channels retain the source and fallback',()=>{
   const record = blankRecord();
-  assert.ok(complaintRoute({...record,state:'akwa-ibom'}).next.includes('unresolved completion date'));
+  const akwa = complaintRoute({...record,state:'akwa-ibom'});
+  assert.equal(directory.states['akwa-ibom'].scope,'transition');
+  assert.match(akwa.next,/still in progress.*until it is complete/);
+  assert.ok(akwa.contacts.includes('Transfer order in effect; completion due by 17 February 2027'));
+  assert.ok(akwa.links.some(([name,url])=>name==='Find a NERC forum office' && url===directory.states.fct.contact));
+  assert.ok(!akwa.links.some(([name])=>name==='Regulator contact'));
+  assert.ok(!/8\(f\)|February 2026|unresolved completion|reglerservices/.test(JSON.stringify(akwa)));
   const edo = complaintRoute({...record,state:'edo'});
   assert.ok(edo.links.some(([name])=>name==='NERC state regulator directory'));
   assert.ok(edo.contacts.some(note=>note.includes('no public contact')));
   assert.ok(complaintRoute({...record,state:'fct'}).next.includes('NERC forum'));
+});
+
+test('state-licensed companies and supplier cautions sit with the first step, on screen and in print',()=>{
+  const record = blankRecord();
+  const licensed = Object.values(directory.states).filter(place=>place.licensees.length);
+  assert.equal(licensed.length,15);
+  assert.ok(Object.values(directory.states).every(place=>Array.isArray(place.licensees)));
+  const lagos = complaintRoute({...record,state:'lagos'});
+  assert.deepEqual(lagos.notes,['NERC lists Excel Electricity Distribution Limited and IE Energy Lagos Limited as the state-licensed distributors in Lagos. If your bill carries one of these names and gives another contact, use the contact on your bill.']);
+  assert.ok(lagos.links.some(([name,url])=>name==='Source for state-licensed companies' && url===directory.licensees_source));
+  assert.match(complaintRoute({...record,state:'enugu'}).notes[0],/^NERC lists Main Power Electricity Distribution Limited as the state-licensed distributor in Enugu\. If your bill carries this name /);
+  const kano = complaintRoute({...record,state:'kano',supplier:'kano'});
+  assert.deepEqual(kano.notes,[]);
+  assert.ok(!kano.links.some(([name])=>name.includes('state-licensed')));
+  assert.deepEqual(complaintRoute(record).notes,[]);
+
+  const caution = directory.suppliers['port-harcourt'].contact_note;
+  assert.match(caution,/0700 2255 7433/);
+  assert.deepEqual(complaintRoute({...record,state:'rivers',supplier:'port-harcourt'}).notes,[caution]);
+  assert.deepEqual(complaintRoute({...record,state:'rivers'}).notes,[]);
+  const bayelsa = complaintRoute({...record,state:'bayelsa',supplier:'port-harcourt'});
+  assert.equal(bayelsa.notes.length,2);
+  assert.equal(bayelsa.notes[1],caution);
+  assert.deepEqual(bayelsa.links[0],['Port Harcourt DisCo customer care','https://phed.com.ng/contact/']);
+  for (const supplier of Object.values(directory.suppliers)) assert.ok(!/career|faq/i.test(supplier.contact),supplier.label);
+
+  const print = recordText({...record,state:'bayelsa',supplier:'port-harcourt'},'2026-12-03');
+  const lines = print.split('\n');
+  assert.deepEqual(lines.slice(lines.indexOf(bayelsa.first),lines.indexOf(bayelsa.first)+4),[bayelsa.first,...bayelsa.notes,bayelsa.next]);
+  assert.ok(print.includes('Source for state-licensed companies — ' + directory.licensees_source));
 });
 
 test('temporary receipt draft is consumed once, including when it is malformed; local save is untouched',()=>{

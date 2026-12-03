@@ -1,5 +1,5 @@
 import {referenceNote,setBandControls,supplyBands,periodLabel} from './trader-fuel.mjs';
-import {compare,defaults,fields,fromQuery,toQuery,options,tariffSource,costInputs} from './market-options-model.mjs';
+import {compare,defaults,fields,fromQuery,toQuery,options,tariffSource,costInputs,solarSource,solarOutputNote} from './market-options-model.mjs';
 import {clock,traders} from './market-model.mjs';
 import {initialHour,mountWorkbench} from './solutions-workbench.mjs';
 
@@ -40,6 +40,13 @@ for (const [group,name] of Object.entries({all:'Market and finance',...options})
       const link=el('a','Signed AEDC order · ' + periodLabel + ' · Table 3');
       link.href=tariffSource;
       note.append('Historical starting tariff. ',link,'. Use the relevant local bill.');section.append(note);
+    }
+    if (f.key==='kwhPerKw') {
+      const note=el('p');
+      note.className='opt-label';
+      const link=el('a','Global Solar Atlas'),atlas=el('a','State atlas');
+      link.href=solarSource;atlas.href='/atlas.html';
+      note.append('Starting value is close to the long-term modelled average for Bayelsa. ',link,'. For another state, divide its yearly yield in the ',atlas,' by 365.');section.append(note);
     }
   }
   if (group==='all') {
@@ -111,7 +118,9 @@ function updateCards(){
     for(const [item,value] of lines) dl.append(el('dt',item),el('dd',value));
     const arithmetic = result.market === null ? 'Enter current prices to calculate the annual and daily costs.' :
       '(' + money(result.capital) + ' equipment + ' + money(result.running) + ' operating − ' + money(result.other) + ' external) ÷ 365 = ' + money(result.market/365) + ' per day.';
-    details.append(el('summary','Energy and cost breakdown'),dl,el('p',costInputs(key,settings,result.energy)),el('p',arithmetic));
+    details.append(el('summary','Energy and cost breakdown'),dl);
+    if (key==='solar') details.append(el('p',solarOutputNote(settings)));
+    details.append(el('p',costInputs(key,settings,result.energy)),el('p',arithmetic));
     card.append(el('h3',name),subtitle,cost,track,scale,coverage,details);cards.push(card);
   }
   byId('opt-results').replaceChildren(...cards);

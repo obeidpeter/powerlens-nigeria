@@ -2,7 +2,7 @@
 from html import escape
 from pathlib import Path
 import json
-from consumer_directory import render_directories, service_block
+from consumer_directory import licensee_paragraph, render_directories, service_block
 from navigation import atlas_nav
 from profile_evidence import coverage_rows, project_rows, inventory_section, evidence_table, directory as coverage_directory, write_rows
 ROOT=Path(__file__).resolve().parents[1]
@@ -42,7 +42,7 @@ for s in data['states']:
  content+='<h2>Population and geography</h2>'+p(f'The 2006 census counted {s["census_people"]:,} residents. The historical density is approximately {s["census_density"]:,.1f} residents per square kilometre, using the published administrative area.','census')+p(f'The reference boundary contains {s["lga_count"]} '+('area councils.' if s['id']=='fct' else 'local government areas.'),'boundary')
  classes=settlements[s['id']];total=sum(v['area_km2'] for v in classes.values())
  content+=p('Among mapped settlement blocks wholly inside the generalised state boundary, '+', '.join(f'{100*v["area_km2"]/total:.1f}% of their combined area is classified as {k.lower()}' for k,v in classes.items())+'. These proportions describe the shape of settlement land. Adapted under CC BY-SA 4.0.','settlements')
- content+='<h2>Distribution and the state market</h2>'+p('The reviewed operating-area records identify '+', '.join(s['distributors'])+'. A named company can cover only part of the state. State subsidiaries may manage local customer service.','distribution')
+ content+='<h2>Distribution and the state market</h2>'+p('The reviewed operating-area records identify '+', '.join(s['distributors'])+'. A named company can cover only part of the state. State subsidiaries may manage local customer service.','distribution')+licensee_paragraph(s)
  if s['id']=='abia':content+=p('Aba Power occupies a separately licensed ring-fenced franchise within Abia.','aba')
  if s['id'] in ('ogun','lagos'):content+=p('Eko identifies southern Lagos and the Agbara area of Ogun in its service territory.','eko')
 

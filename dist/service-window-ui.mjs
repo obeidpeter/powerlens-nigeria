@@ -3,7 +3,7 @@ import {referenceNote, setBandControls,petrolPlan} from './trader-fuel.mjs';
 import {mountPetrol} from './trader-fuel-ui.mjs';
 import {plannerLink} from './cost-per-sale-model.mjs';
 import {clock} from './market-model.mjs';
-import {fields, options, costInputs} from './market-options-model.mjs';
+import {fields, options, costInputs, solarOutputNote} from './market-options-model.mjs';
 import {appliances, initialTarget, tailoringExample, planWindow, solarShiftLink} from './service-window-model.mjs';
 
 const form = document.querySelector('#window-form');
@@ -143,7 +143,7 @@ byId('window-band-note').textContent = referenceNote();
 function configSummary(id, assumptions) {
   if (id === 'grid') return assumptions.duration + ' h of supply each day from ' + clock(assumptions.start) + ' at ₦' + num(assumptions.tariff) + '/kWh.';
   if (id === 'diesel') return num(assumptions.generator) + ' kW generator.';
-  return num(assumptions.panels) + ' kW array and ' + num(assumptions.storage) + ' usable kWh of storage with a ' + num(assumptions.power) + ' kW battery limit.';
+  return num(assumptions.panels) + ' kW array yielding ' + num(assumptions.kwhPerKw) + ' kWh per kW a day, ' + num(assumptions.storage) + ' usable kWh of storage and a ' + num(assumptions.power) + ' kW battery limit.';
 }
 function resultCard(id, result, hours, assumptions, target) {
   const card = node('article', undefined, 'window-card');
@@ -164,7 +164,9 @@ function resultCard(id, result, hours, assumptions, target) {
     list.append(pair);
   }
   const working = node('details');
-  working.append(node('summary','See the calculation'),node('p',costInputs(id,assumptions,result.supplied)));
+  working.append(node('summary','See the calculation'));
+  if (id === 'solar') working.append(node('p',solarOutputNote(assumptions)));
+  working.append(node('p',costInputs(id,assumptions,result.supplied)));
   if (result.dailyCost !== null) working.append(node('p','(' + money.format(result.capital) + ' equipment + ' + money.format(result.running) + ' running − ' + money.format(result.external) + ' external contribution) ÷ 365 = ' + money.format(result.dailyCost) + ' per shift.'));
   card.append(list,working);
   if (result.dailyCost === null) return card;

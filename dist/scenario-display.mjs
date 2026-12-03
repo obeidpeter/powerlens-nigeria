@@ -31,7 +31,7 @@ export const guidance = {
   tariff: 'The customer bill is what this example household pays for one month. The public contribution is the amount needed to cover the gap to the modelled supply cost.',
   generation: 'Gross generation is what the plants produce. Delivered energy is what remains after network losses. A gigawatt-hour (GWh) is one million kilowatt-hours.',
   reform: 'The cash gap is the cost of supplying electricity that customer and public payments do not cover during this year. Arrears include unpaid amounts from earlier years.',
-  household: 'Each amount is the estimated yearly cost of supplying the same household. Generator and solar totals include equipment costs spread over their useful lives. Open the comparison table to see how your figures differ from the starting example.',
+  household: 'Each amount is the estimated yearly cost of supplying the same household. Generator and solar totals include equipment costs spread over their useful lives. The solar installation is resized in proportion to the monthly use you enter. Open the comparison table to see how your figures differ from the starting example.',
   solar: 'Panel capacity and battery storage estimate the equipment needed. The installed cost combines both. Actual savings depend on the power replaced and how much solar output you use.',
   state: 'Energy delivered is what the proposed project can supply in a year. Unserved demand is the shortfall. Every location starts with the same example figures.',
 };
