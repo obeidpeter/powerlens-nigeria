@@ -40,8 +40,30 @@ function missingAsset(request, pathname) {
   return new Response(request.method === 'HEAD' ? null : (wantsPage ? missingPageHTML : 'Page not found'), {status:404,headers});
 }
 
-// The build provides a map of public paths to immutable file bytes, sizes and validators.
-export function servePowerLensAsset(request, files) {
+async function serveR2Asset(request, file, env, status, headers, first, last, coding) {
+  const bucket = env?.R2;
+  if (!bucket || typeof bucket.get !== 'function') {
+    return new Response('Object storage is unavailable for this asset.', {
+      status: 503,
+      headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store'}
+    });
+  }
+  const options = status === 206 ? {range: {offset: first, length: last - first + 1}} : undefined;
+  const object = await bucket.get(file.key, options);
+  if (!object || !object.body) {
+    return new Response('Asset missing from object storage.', {
+      status: 404,
+      headers: {'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store'}
+    });
+  }
+  if (coding === 'gzip') {
+    return new Response(object.body.pipeThrough(new CompressionStream('gzip')), {status, headers, encodeBody: 'manual'});
+  }
+  return new Response(object.body, {status, headers});
+}
+
+// The build provides a map of public paths to immutable file bytes (or R2 keys), sizes and validators.
+export function servePowerLensAsset(request, files, env = {}) {
   const url = new URL(request.url);
   let pathname;
   try {
@@ -53,7 +75,9 @@ export function servePowerLensAsset(request, files) {
   const shortcuts = {
     '/receipt':'/receipt-check.html', '/plan':'/service-window.html', '/check':'/check.html',
     '/atlas':'/atlas.html','/numbers':'/check.html','/promises':'/monitor-ledger.html',
-    '/corrections':'/corrections.html','/about':'/about.html','/gudu-report.html':'/about/gudu-study.html'
+    '/corrections':'/corrections.html','/about':'/about.html','/gudu-report.html':'/about/gudu-study.html',
+    '/feeder':'/feeder-finder.html','/meter':'/get-a-meter.html','/surge':'/household-power.html',
+    '/grid':'/grid-disturbances.html','/replies':'/right-of-reply.html'
   };
   if (Object.hasOwn(shortcuts,pathname) && Object.hasOwn(files,shortcuts[pathname]) && ['GET','HEAD'].includes(request.method)) {
     url.pathname=shortcuts[pathname];
@@ -120,6 +144,7 @@ export function servePowerLensAsset(request, files) {
   }
   if (coding === 'identity') headers.set('Content-Length', String(last - first + 1));
   if (request.method === 'HEAD') return new Response(null, {status, headers, encodeBody: 'manual'});
+  if (file.storage === 'r2') return serveR2Asset(request, file, env, status, headers, first, last, coding);
 
   // Read whole base64 quanta around the requested range so clients seeking in
   // a PDF or media file do not allocate the entire file for each small request.

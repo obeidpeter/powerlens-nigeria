@@ -8,6 +8,7 @@ import sqlite3
 import sys
 from pathlib import Path
 
+from d1_bridge import import_d1_queue, write_d1_closures
 from intake import import_table, source_records, wb_sync
 from release import export
 from receiver import make_receiver
@@ -61,6 +62,11 @@ def main():
     c = sub.add_parser("sync-wdi")
     c.add_argument("--token-file", required=True)
     c = sub.add_parser("backup")
+    c.add_argument("file")
+    c = sub.add_parser("import-d1-queue")
+    c.add_argument("file")
+    c.add_argument("--token-file", required=True)
+    c = sub.add_parser("export-d1-closures")
     c.add_argument("file")
     sub.add_parser("check")
     args = p.parse_args()
@@ -145,6 +151,17 @@ def main():
                 Path(args.file).unlink(missing_ok=True)
                 raise
             print("Backup integrity verified.")
+        elif args.cmd == "import-d1-queue":
+            user = authenticate(db, Path(args.token_file).read_text().strip())
+            payload = json.loads(Path(args.file).read_text(encoding="utf-8"))
+            db.execute("BEGIN IMMEDIATE")
+            summary = import_d1_queue(db, user, payload)
+            print(
+                f"D1 queue synced: {summary['imported']} imported, {summary['updated']} updated ({summary['total']} total)."
+            )
+        elif args.cmd == "export-d1-closures":
+            bundle = write_d1_closures(db, args.file)
+            print(f"Exported {bundle['count']} D1 closure payload(s) to {args.file}.")
         elif args.cmd == "check":
             ok = db.execute("PRAGMA integrity_check").fetchone()[0]
             if ok != "ok" or db.execute("PRAGMA foreign_key_check").fetchone():

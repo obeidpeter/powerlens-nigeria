@@ -1087,6 +1087,115 @@
      "Licence of the source data."
     ]
    ]
+  },
+  {
+   "file": "state-tariffs.csv",
+   "title": "State electricity regulator tariff orders and coverage",
+   "summary": "Verified end-user tariff orders issued by state electricity regulatory commissions under the Electricity Act 2023 alongside NERC federal Band A benchmarks and coverage status for transferred states.",
+   "row": "One row per verified state tariff band or per transferred state awaiting a transcribed primary order.",
+   "page": "/feeder-finder.html",
+   "coverage": "States with confirmed or ordered regulatory transfers from NERC under the Electricity Act 2023, as reviewed on the date in the reviewed column.",
+   "temporalCoverage": "2025-08/2026-12",
+   "sources": [
+    [
+     "Enugu State Electricity Regulatory Commission (EERC)",
+     "https://eerc.en.gov.ng/"
+    ],
+    [
+     "NERC notice on application of multiple tariff regimes in the NESI",
+     "https://nerc.gov.ng/media/application-of-multiple-tariff-regimes-inthe-nesi/"
+    ]
+   ],
+   "upstreamTerms": "Original state regulator orders and NERC notices remain at their publishers. Extracted facts are published with attribution.",
+   "columns": [
+    ["state", "PowerLens state identifier matching the Atlas."],
+    ["state_name", "Display name of the state."],
+    ["regulator", "Name of the state electricity regulatory commission or bureau."],
+    ["utility", "State-licensed distribution subsidiary or utility named in the order or register."],
+    ["parent_distributor", "Parent successor distribution company slug where applicable."],
+    ["order_number", "Official order number issued by the state regulator."],
+    ["effective", "Date the state tariff order took effect, as YYYY-MM-DD."],
+    ["band", "Service band priced by the row (A to E), where verified."],
+    ["state_rate_ngn_per_kwh", "State-approved end-user tariff in naira per kilowatt-hour."],
+    ["federal_benchmark_ngn_per_kwh", "Corresponding NERC federal MYTO benchmark in naira per kilowatt-hour for comparison."],
+    ["difference_ngn_per_kwh", "State rate minus federal benchmark in naira per kilowatt-hour."],
+    ["status", "Whether a primary state tariff order has been transcribed or is awaiting verification."],
+    ["order_url", "Link to the state regulator portal or order source."],
+    ["nerc_notice_url", "Link to NERC’s accompanying public notice where applicable."],
+    ["notes", "Context on frozen bands, compliance notices or jurisdictional limits."],
+    ["reviewed", "Date PowerLens reviewed the record, as YYYY-MM-DD."]
+   ]
+  },
+  {
+   "file": "grid-disturbances.csv",
+   "title": "National grid disturbance and collapse ledger",
+   "summary": "Documented total and partial national grid collapses recorded in NERC’s quarterly and annual reports from Q1 2025 through Q2 2026.",
+   "row": "One row per documented national grid collapse incident.",
+   "page": "/grid-disturbances.html",
+   "coverage": "Nigeria interconnected national grid, Q1 2025 through Q2 2026. Excludes local feeder faults and DisCo load shedding.",
+   "temporalCoverage": "2025-01/2026-06",
+   "sources": [
+    [
+     "NERC Third Quarter 2025 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/01/2025_Q3-Report.pdf"
+    ],
+    [
+     "NERC Fourth Quarter 2025 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/04/2025_Q4-Report.pdf"
+    ],
+    [
+     "NERC First Quarter 2026 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf"
+    ],
+    [
+     "NERC Second Quarter 2026 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf"
+    ]
+   ],
+   "upstreamTerms": "NERC retains rights in its reports. Incident records are factual extracts with attribution.",
+   "columns": [
+    ["id", "Stable PowerLens identifier for the grid collapse incident."],
+    ["date", "Calendar date of the disturbance, as YYYY-MM-DD."],
+    ["quarter", "NERC reporting quarter containing the incident."],
+    ["classification", "NERC classification: Total collapse or Partial collapse."],
+    ["time_wat", "Reported time of onset in West Africa Time (HH:MM), where specified."],
+    ["restored_wat", "Reported time of full system restoration in West Africa Time (HH:MM), where specified."],
+    ["restoration_minutes", "Reported duration from onset to full system restoration in minutes, where specified."],
+    ["reported_cause", "Documented cause or technical note from NERC’s report."],
+    ["source_label", "Name of the NERC report documenting the incident."],
+    ["source_url", "Direct HTTPS link to the NERC report."],
+    ["reviewed", "Date PowerLens last verified the record, as YYYY-MM-DD."]
+   ]
+  },
+  {
+   "file": "right-of-reply.csv",
+   "title": "Right-of-reply questions and institutional responses",
+   "summary": "Public log of document-specific questions prepared for regulators, utilities, ministries, lenders and contractors cited in PowerLens Monitor and investigations, with dispatch status and replies.",
+   "row": "One row per institution-and-record question pair.",
+   "page": "/right-of-reply.html",
+   "coverage": "Eighteen organisations attached to PowerLens Monitor commitments and accountability traces.",
+   "temporalCoverage": "2026-12",
+   "sources": [
+    [
+     "PowerLens Monitor promise tracker",
+     "/monitor-ledger.html"
+    ]
+   ],
+   "upstreamTerms": "PowerLens Nigeria editorial log under CC BY 4.0. Any quoted institutional response remains attributed to its author.",
+   "columns": [
+    ["organisation_key", "Short PowerLens identifier for the organisation."],
+    ["organisation", "Full name of the regulator, utility, ministry, lender or contractor."],
+    ["record_id", "Identifier of the Monitor commitment or investigation trace."],
+    ["record_title", "Published title of the record or investigation."],
+    ["record_url", "PowerLens page address of the record."],
+    ["question_requested", "Specific document, figure or clarification requested from the institution."],
+    ["draft_prepared", "Whether an editorial draft letter exists in editorial/replies/drafts (yes or no)."],
+    ["status", "Current dispatch or response state (e.g. Draft prepared — not yet dispatched, Invited, Replied, Declined, No reply by deadline)."],
+    ["date_asked", "Date a request was formally dispatched, as YYYY-MM-DD, or blank if unsent."],
+    ["channel", "Channel used to dispatch the request (Email, Letter, Telephone or Public form), or blank."],
+    ["deadline", "Response deadline given to the institution, as YYYY-MM-DD, or blank."],
+    ["reply_summary", "Published summary or statement received from the institution, or blank."]
+   ]
   }
  ]
 }

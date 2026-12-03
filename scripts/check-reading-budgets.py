@@ -17,7 +17,7 @@ import re
 from offline_tools import OFFLINE_TOOLS
 
 ROOT=Path(__file__).resolve().parents[1]/'dist'
-TOOLS={'check','numbers','market','models','solutions','regulators','who-regulates',*OFFLINE_TOOLS}
+TOOLS={'check','numbers','market','models','solutions','regulators','who-regulates','evidence-register','library',*OFFLINE_TOOLS}
 
 class Assets(HTMLParser):
     def __init__(self):
@@ -85,7 +85,7 @@ def offline_manifest():
         entries['/'+file]={'revision':digest,'assets':['/'+p for p in paths]}
     out=ROOT/'data'/'reading'/'offline-tools.js'
     text='self.POWERLENS_OFFLINE_TOOLS='+json.dumps(entries,sort_keys=True,separators=(',',':'))+';\n'
-    if not out.exists() or out.read_text()!=text:out.write_text(text)
+    if not out.exists() or out.read_text()!=text:out.write_text(text, encoding='utf-8', newline='\n')
 
 def main():
     p=argparse.ArgumentParser();p.add_argument('--report',action='store_true');p.add_argument('--offline',action='store_true')

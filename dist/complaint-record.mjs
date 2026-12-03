@@ -1,14 +1,15 @@
 import directory from './data/complaint-routes.mjs';
-import {savedKey, issues, events, blankRecord, localDate, validatedEntry, checkRecord, takeReceiptDraft, draftOrigin, saveRecord, chronological, complaintRoute, nextStep, recordText} from './complaint-record-model.mjs';
+import {savedKey, casesKey, issues, events, blankRecord, localDate, validatedEntry, checkRecord, takeReceiptDraft, draftOrigin,
+  loadCases, saveCase, deleteCase, caseLabel, escalationTimeline, whatsappText, whatsappLink, chronological, complaintRoute, nextStep, recordText} from './complaint-record-model.mjs';
 
 const id = key => document.getElementById(key);
 const controls = {state:id('complaint-state'),supplier:id('complaint-supplier'),otherSupplier:id('other-supplier'),
   issue:id('complaint-issue'),question:id('complaint-question'),amount:id('complaint-amount'),reference:id('complaint-reference')};
 const status = message => {id('complaint-status').textContent = message;};
+let cases = [];
+let activeCaseId = null;
 let record = blankRecord();
-let saved = null;
 let draft = null;
-let replacing = false;
 let storageChanged = false;
 try {
   draft = takeReceiptDraft(window.sessionStorage);
@@ -16,14 +17,16 @@ try {
   status('Temporary browser storage is unavailable. You can type your question below.');
 }
 try {
-  saved = localStorage.getItem(savedKey);
-  if (saved !== null) record = checkRecord(JSON.parse(saved));
+  cases = loadCases(localStorage);
+  if (cases.length) {
+    activeCaseId = cases[0].id;
+    record = checkRecord(cases[0].record);
+  }
 } catch {
-  replacing = saved !== null;
-  status('The device copy could not be opened. Download any notes you make here. You can deliberately delete an unreadable device copy.');
+  status('The saved complaints on this device could not be opened. Download any notes you make here, or start a new complaint.');
 }
 if (draft) {
-  if (saved === null) {
+  if (!cases.length) {
     record = draft;
     draft = null;
     status('The question from your ' + draftOrigin(record) + ' is ready. Edit it before contacting customer care.');
@@ -34,9 +37,10 @@ if (draft) {
   }
 }
 
-function element(tag, content) {
+function element(tag, content, className) {
   const node = document.createElement(tag);
-  node.textContent = content;
+  if (content !== undefined) node.textContent = content;
+  if (className) node.className = className;
   return node;
 }
 for (const [key,place] of Object.entries(directory.states)) controls.state.add(new Option(place.name,key));
@@ -51,6 +55,31 @@ function supplierChoices() {
   for (const slug of place.suppliers) controls.supplier.add(new Option(directory.suppliers[slug].label,slug));
   controls.supplier.add(new Option('Another supplier on my bill','other'));
   controls.supplier.value = record.supplier;
+}
+
+function renderCases() {
+  const list = id('complaint-case-list');
+  if (!list) return;
+  list.replaceChildren();
+  if (!cases.length) {
+    list.append(element('p','No saved complaints yet. Save this record to keep separate cases on this browser.','reader-note'));
+    return;
+  }
+  for (const item of cases) {
+    const btn = element('button', caseLabel(item.record, 'Saved case') + (item.updatedAt ? ' (' + item.updatedAt + ')' : ''), 'complaint-case-btn');
+    btn.type = 'button';
+    btn.setAttribute('role','listitem');
+    if (item.id === activeCaseId) btn.setAttribute('aria-current','true');
+    btn.addEventListener('click',() => {
+      activeCaseId = item.id;
+      record = checkRecord(item.record);
+      storageChanged = false;
+      resetEntry();
+      render();
+      status('Opened saved case: ' + caseLabel(record) + '.');
+    });
+    list.append(btn);
+  }
 }
 
 function renderRoute() {
@@ -71,6 +100,24 @@ function renderRoute() {
     links.append(entry);
   }
   box.append(links,element('small','Routes reviewed ' + directory.reviewed + '.'));
+}
+
+function renderCountdown() {
+  const box = id('complaint-countdown');
+  if (!box) return;
+  const info = escalationTimeline(record);
+  box.dataset.state = info.status;
+  box.replaceChildren();
+  const title = info.status === 'ready' ? 'Escalation window reached'
+    : info.status === 'extended' ? 'Initial 15-working-day window passed'
+    : info.status === 'waiting' ? 'Escalation countdown'
+    : info.status === 'resolved' ? 'Resolved'
+    : info.status === 'escalated' ? 'With regulator'
+    : 'Escalation timeline';
+  box.append(element('strong', title), element('p', info.summary));
+  const ref = element('a','NERC Customer Protection Regulations 2023 (Section 43)');
+  ref.href = info.source;
+  box.append(ref);
 }
 
 function renderLog() {
@@ -94,15 +141,19 @@ function renderLog() {
     list.append(row);
   }
   id('complaint-progress').textContent = record.entries.length ? nextStep(record) : '';
+  renderCountdown();
 }
 
 function updateSummary() {
   id('complaint-summary').textContent = recordText(record);
+  const wa = id('complaint-whatsapp');
+  if (wa) wa.href = whatsappLink(whatsappText(record));
   id('other-supplier-label').hidden = record.supplier !== 'other';
-  id('complaint-reopen').hidden = saved === null && !storageChanged;
-  id('complaint-delete').hidden = saved === null;
+  id('complaint-reopen').hidden = !activeCaseId && !storageChanged;
+  id('complaint-delete').hidden = !activeCaseId;
 }
 function render() {
+  renderCases();
   supplierChoices();
   for (const [key,control] of Object.entries(controls)) control.value = record[key];
   renderRoute();
@@ -123,18 +174,27 @@ for (const [key,control] of Object.entries(controls)) {
       controls.otherSupplier.value = '';
     }
     if (key === 'supplier' || key === 'state') renderRoute();
+    if (key === 'state' || key === 'issue') renderCountdown();
     updateSummary();
     status('');
   });
 }
+id('complaint-new-case')?.addEventListener('click',()=>{
+  activeCaseId = null;
+  record = blankRecord();
+  storageChanged = false;
+  resetEntry();
+  render();
+  status('Started a new blank complaint in this tab. Your previously saved cases remain intact.');
+});
 id('use-draft').addEventListener('click',()=>{
   if (!draft) return;
+  activeCaseId = null;
   record = draft;
   draft = null;
-  replacing = true;
   id('draft-choice').hidden = true;
   render();
-  status('The question from your ' + draftOrigin(record) + ' is open in this tab. Your previous device copy is still available.');
+  status('Started a new case with the question from your ' + draftOrigin(record) + '. Your earlier saved cases remain intact.');
 });
 id('ignore-draft').addEventListener('click',()=>{
   draft = null;
@@ -175,69 +235,72 @@ function ready() {
 }
 id('complaint-save').addEventListener('click',()=>{
   if (!ready()) return;
-  if (replacing && saved !== null && !window.confirm('Replace the saved complaint with the record open in this tab?')) return;
   try {
-    saved = saveRecord(localStorage,record,saved);
+    const savedResult = saveCase(localStorage, record, activeCaseId);
+    activeCaseId = savedResult.id;
+    cases = savedResult.cases;
     storageChanged = false;
-    replacing = false;
+    renderCases();
     updateSummary();
-    status('Saved on this device.');
+    status('Saved on this device (' + cases.length + (cases.length === 1 ? ' case stored' : ' cases stored') + ').');
   } catch (error) {
-    if (error.message?.startsWith('The device copy changed')) {
-      storageChanged = true;
-      updateSummary();
-      status(error.message);
-    } else {
-      status('The device copy could not be saved. Download the text to keep your record.');
-    }
+    status(error.message || 'The device copy could not be saved. Download the text to keep your record.');
   }
 });
 id('complaint-reopen').addEventListener('click',()=>{
   if (!window.confirm('Reopen the saved copy and discard unsaved notes in this tab?')) return;
   try {
-    const copy = localStorage.getItem(savedKey);
-    record = copy === null ? blankRecord() : checkRecord(JSON.parse(copy));
-    saved = copy;
+    cases = loadCases(localStorage);
+    const found = cases.find(item => item.id === activeCaseId) || cases[0] || null;
+    activeCaseId = found ? found.id : null;
+    record = found ? checkRecord(found.record) : blankRecord();
     storageChanged = false;
-    replacing = false;
     resetEntry();
     render();
-    status(copy === null ? 'The other tab removed the saved copy.' : 'Opened the device copy.');
+    status(found ? 'Opened the saved case.' : 'No saved cases remain on this device.');
   } catch {
     status('The saved copy could not be read.');
   }
 });
 id('complaint-delete').addEventListener('click',()=>{
-  if (!window.confirm('Delete the complaint saved in this browser? Notes in this tab will remain.')) return;
+  if (!activeCaseId) return;
+  if (!window.confirm('Delete this saved complaint case from this browser? Other saved cases remain untouched.')) return;
   try {
-    if (localStorage.getItem(savedKey) !== saved) {
-      status('The saved copy changed in another tab. Reopen it before deleting.');
-      return;
-    }
-    localStorage.removeItem(savedKey);
-    saved = null;
+    cases = deleteCase(localStorage, activeCaseId);
+    const next = cases[0] || null;
+    activeCaseId = next ? next.id : null;
+    record = next ? checkRecord(next.record) : blankRecord();
     storageChanged = false;
-    replacing = false;
-    updateSummary();
-    status('Device copy deleted. Clear this tab to remove the notes shown here.');
+    resetEntry();
+    render();
+    status('Saved case deleted.');
   } catch {
     status('The browser could not delete the saved copy.');
   }
 });
 id('complaint-clear').addEventListener('click',()=>{
-  if (!window.confirm('Clear the complaint and unfinished entries in this tab? Any device copy will remain.')) return;
+  if (!window.confirm('Clear the complaint and unfinished entries in this tab? Any saved cases will remain.')) return;
+  activeCaseId = null;
   record = blankRecord();
-  replacing = saved !== null;
   resetEntry();
   render();
   status('This tab has been cleared.');
 });
 window.addEventListener('storage',event=>{
-  if (event.key !== savedKey && event.key !== null) return;
-  // Keep unsaved edits visible while allowing the reader to reopen a new copy.
+  if (event.key !== savedKey && event.key !== casesKey && event.key !== null) return;
   storageChanged = true;
   updateSummary();
-  status('The saved copy changed in another tab. Download your edits or reopen the saved copy.');
+  status('Saved cases changed in another tab. Download your edits or reopen the saved copy.');
+});
+id('complaint-copy-wa')?.addEventListener('click',async()=>{
+  if (!ready()) return;
+  const text = whatsappText(record);
+  try {
+    await navigator.clipboard.writeText(text);
+    status('WhatsApp message copied. Paste it into your supplier’s customer-care chat.');
+  } catch {
+    status('Copying is blocked here. Use “Send on WhatsApp” or copy from the summary below.');
+  }
 });
 id('complaint-print').addEventListener('click',()=>{
   if (!ready()) return;

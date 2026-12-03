@@ -51,6 +51,8 @@ function renderQuestions() {
     const li=document.createElement('li');li.textContent=s;return li;
   }));
   id('complete').hidden=q.length!==0;
+  const wa=id('whatsapp');
+  if (wa) wa.href='https://wa.me/?text='+encodeURIComponent(questionText(pair[i],i));
   id('copy-status').textContent='';
   id('fallback-label').hidden=true;
 }

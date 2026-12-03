@@ -1,0 +1,129 @@
+{
+  "title": "Nigeria national grid disturbance and collapse ledger (2025–2026 Q2)",
+  "reviewed": "2026-12-03",
+  "method": "Compiled from NERC Quarterly Reports (2025 Q1 through 2026 Q2) and NERC’s 2025 Annual Report. Each row distinguishes total collapse from partial collapse and preserves zero-incident quarters so calm periods remain visible. Local feeder outages, load shedding and transformer faults are outside national grid collapse counts.",
+  "annual_benchmarks": [
+    {
+      "year": 2024,
+      "total_incidents": 9,
+      "notes": "NERC annual reporting recorded 9 national grid collapses across calendar year 2024.",
+      "source_label": "NERC Annual Report & Accounts 2025 (year-on-year comparison)",
+      "source_url": "https://nerc.gov.ng/resources/2025-annual-report-accounts/"
+    },
+    {
+      "year": 2025,
+      "total_incidents": 2,
+      "total_collapses": 1,
+      "partial_collapses": 1,
+      "notes": "NERC recorded 2 national grid collapses in 2025: 1 total collapse (10 September 2025) and 1 partial collapse (29 December 2025).",
+      "source_label": "NERC Annual Report & Accounts 2025",
+      "source_url": "https://nerc.gov.ng/resources/2025-annual-report-accounts/"
+    }
+  ],
+  "quarters": [
+    {
+      "quarter": "2025-Q1",
+      "period": "January–March 2025",
+      "total_collapses": 0,
+      "partial_collapses": 0,
+      "summary": "No total or partial national grid collapse recorded.",
+      "source_label": "NERC First Quarter 2025 Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2025/07/2025_Q1_Report.pdf"
+    },
+    {
+      "quarter": "2025-Q2",
+      "period": "April–June 2025",
+      "total_collapses": 0,
+      "partial_collapses": 0,
+      "summary": "No total or partial national grid collapse recorded.",
+      "source_label": "NERC Second Quarter 2025 Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2025/10/2025_Q2-Report.pdf"
+    },
+    {
+      "quarter": "2025-Q3",
+      "period": "July–September 2025",
+      "total_collapses": 1,
+      "partial_collapses": 0,
+      "summary": "One total system collapse on 10 September 2025.",
+      "source_label": "NERC Third Quarter 2025 Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2026/01/2025_Q3-Report.pdf"
+    },
+    {
+      "quarter": "2025-Q4",
+      "period": "October–December 2025",
+      "total_collapses": 0,
+      "partial_collapses": 1,
+      "summary": "One partial system collapse on 29 December 2025.",
+      "source_label": "NERC Fourth Quarter 2025 Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2026/04/2025_Q4-Report.pdf"
+    },
+    {
+      "quarter": "2026-Q1",
+      "period": "January–March 2026",
+      "total_collapses": 1,
+      "partial_collapses": 1,
+      "summary": "One total collapse (23 January 2026) and one partial collapse (27 January 2026).",
+      "source_label": "NERC First Quarter 2026 Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf"
+    },
+    {
+      "quarter": "2026-Q2",
+      "period": "April–June 2026",
+      "total_collapses": 0,
+      "partial_collapses": 0,
+      "summary": "Zero national grid disturbances (neither total nor partial collapse).",
+      "source_label": "NERC Second Quarter 2026 Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf"
+    }
+  ],
+  "incidents": [
+    {
+      "id": "collapse-2025-09-10",
+      "date": "2025-09-10",
+      "quarter": "2025-Q3",
+      "classification": "Total collapse",
+      "time_wat": "11:20",
+      "restored_wat": "11:48",
+      "restoration_minutes": 28,
+      "reported_cause": "Grid frequency/voltage cascade documented by NERC; full system restoration reported within 28 minutes.",
+      "source_label": "NERC Third Quarter 2025 Report & 2025 Annual Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2026/01/2025_Q3-Report.pdf"
+    },
+    {
+      "id": "collapse-2025-12-29",
+      "date": "2025-12-29",
+      "quarter": "2025-Q4",
+      "classification": "Partial collapse",
+      "time_wat": "14:01",
+      "restored_wat": "14:30",
+      "restoration_minutes": 29,
+      "reported_cause": "Failure of the Benin–Onitsha 330 kV line 1 circuit breaker at the Benin transmission station.",
+      "source_label": "NERC Fourth Quarter 2025 Report & 2025 Annual Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2026/04/2025_Q4-Report.pdf"
+    },
+    {
+      "id": "collapse-2026-01-23",
+      "date": "2026-01-23",
+      "quarter": "2026-Q1",
+      "classification": "Total collapse",
+      "time_wat": "12:40",
+      "restored_wat": "",
+      "restoration_minutes": null,
+      "reported_cause": "Classified by NERC as a total system collapse in Q1 2026.",
+      "source_label": "NERC First Quarter 2026 Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf"
+    },
+    {
+      "id": "collapse-2026-01-27",
+      "date": "2026-01-27",
+      "quarter": "2026-Q1",
+      "classification": "Partial collapse",
+      "time_wat": "",
+      "restored_wat": "",
+      "restoration_minutes": null,
+      "reported_cause": "Classified by NERC as a partial system collapse four days after the 23 January disturbance.",
+      "source_label": "NERC First Quarter 2026 Report",
+      "source_url": "https://nerc.gov.ng/wp-content/uploads/2026/07/2026_Q1-Report.pdf"
+    }
+  ]
+}

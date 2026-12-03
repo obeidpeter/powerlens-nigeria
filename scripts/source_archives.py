@@ -26,7 +26,7 @@ def load(path):
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_suffix('.partial')
-    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8')
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True) + '\n', encoding='utf-8', newline='\n')
     tmp.replace(path)
 
 
@@ -134,7 +134,7 @@ def render(rows, edition):
     doc += f'<p>Link checks dated {escape(checked)}. {len(rows):,} records cite {len(counts)} distinct source addresses. {gaps} records document evidence gaps and have no source address.</p><p>{covered} records have a verified copy ({total_pct:.1f}% of all records, {cited_pct:.1f}% of records with a citation). {failed} cited records had neither a reachable original on the checking network nor a verified working copy in this check. A refused or timed-out request is not conclusive evidence a document has been withdrawn.</p>'
     doc += '<p>Publisher-deposited files and dated open-data downloads are labelled separately. Downloaded files carry their source, date, rights and checksum in the <a href="/data/source-archives/index.json">archive index (JSON)</a>. Each original may support several records. A live link, an edition CSV or a description of a dataset does not by itself count as an archived copy.</p><p><a href="/evidence-register.html">Open the source register</a></p>'
     doc += '<div style="overflow-x:auto"><table><caption>Original sources and available copies</caption><thead><tr><th scope="col">Original source</th><th scope="col">Records</th><th scope="col">Live check</th><th scope="col">Copy</th></tr></thead><tbody>' + ''.join(table) + '</tbody></table></div></main></body></html>'
-    (OUTPUT / 'source-archive-coverage.html').write_text(doc, encoding='utf-8')
+    (OUTPUT / 'source-archive-coverage.html').write_text(doc, encoding='utf-8', newline='\n')
     return stats
 
 

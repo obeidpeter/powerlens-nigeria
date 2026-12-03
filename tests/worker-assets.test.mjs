@@ -14,7 +14,7 @@ test('the Worker delivers exact public edition bytes and content types',async()=
   const omitted=new Set(['server','.openai','_appgen_meta']);
   async function checkDirectory(subdirectory){
     for(const item of await readdir(subdirectory,{withFileTypes:true})){
-      if(item.name.startsWith('.') || (directory.replace(/\/$/,'')===subdirectory&&omitted.has(item.name)))continue;
+      if(item.name.startsWith('.') || (path.resolve(directory)===path.resolve(subdirectory)&&omitted.has(item.name)))continue;
       const full=path.join(subdirectory,item.name);
       if(item.isDirectory()){await checkDirectory(full);continue;}
       const pathname='/'+path.relative(directory,full).split(path.sep).join('/');

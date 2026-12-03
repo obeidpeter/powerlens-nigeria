@@ -2,6 +2,57 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 27,
+      "sourceRevisionDate": "2026-12-03",
+      "sourceRevisionAt": "2026-12-03T20:55:00Z",
+      "summary": "Find your feeder across all 11 distributors, compare federal vs. state-regulator tariffs (starting with Enugu EERC), check MAP/MAF meter rules, test household inverter surge loads, track national grid collapses and right-of-reply requests, manage multiple complaint cases with a 15-working-day / 30-day escalation clock, and read core consumer tool guides in Nigerian Pidgin.",
+      "evidenceFiles": [
+        "research/state-tariff-orders.json",
+        "atlas/state_tariffs.py",
+        "dist/feeder-finder-model.mjs",
+        "dist/get-a-meter-model.mjs",
+        "dist/household-power-model.mjs",
+        "research/grid-disturbances.json",
+        "scripts/build-grid-disturbances.py",
+        "scripts/build-right-of-reply.py",
+        "dist/complaint-record-model.mjs",
+        "dist/pidgin-guide.mjs",
+        ".github/workflows/ci.yml"
+      ],
+      "readerChanges": [
+        [
+          "Find your feeder, cap and tariff in one place",
+          "/feeder-finder.html",
+          "Search across all 11 distributors to see your unmetered monthly cap, approved Band A–E prices, verified state-regulator tariffs (including Enugu EERC vs. NERC), and open the bill, receipt or supply-diary tools pre-filled."
+        ],
+        [
+          "Check MAP & MAF metering rules and the 10-working-day window",
+          "/get-a-meter.html",
+          "Confirm free MAF eligibility under Order NERC/2026/121, check MAP price deregulation rules, spot vendor overcharges and track overdue installations."
+        ],
+        [
+          "Test household inverter surge loads and fuel breakeven",
+          "/household-power.html",
+          "Pick common Nigerian household appliances to catch borehole pump, freezer and AC startup surge limits before buying an inverter, and test local petrol or diesel pump prices."
+        ],
+        [
+          "Track national grid collapses quarter by quarter",
+          "/grid-disturbances.html",
+          "Every total and partial grid collapse documented in NERC’s quarterly reports from Q1 2025 to Q2 2026, paired with zero-incident quarters and CSV download."
+        ],
+        [
+          "Inspect questions sent to 18 electricity institutions",
+          "/right-of-reply.html",
+          "See every document-specific question prepared across PowerLens Monitor and investigations, distinguishing unsent drafts from dispatched requests and replies."
+        ],
+        [
+          "Manage multiple complaints, escalation deadlines, WhatsApp exports and Nigerian Pidgin guides",
+          "/complaint-record.html",
+          "Save separate complaint cases on one device, follow NERC’s 15-working-day / 30-day escalation countdown, copy or send WhatsApp summaries across six consumer tools, and open plain-language Nigerian Pidgin guides on the four core bill and outage tools."
+        ]
+      ]
+    },
+    {
       "edition": 26,
       "sourceRevisionDate": "2026-12-03",
       "sourceRevisionAt": "2026-12-03T18:37:09Z",

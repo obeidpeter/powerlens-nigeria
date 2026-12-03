@@ -1,7 +1,12 @@
 """Build approved JSON, RSS, text downloads and immutable release snapshots."""
 
+import contextlib
 import datetime as dt
-import fcntl
+try:
+    import fcntl
+except ImportError:  # Windows
+    fcntl = None
+    import msvcrt
 import hashlib
 import json
 import os
@@ -17,18 +22,40 @@ from publication import apply_indicators, html_page
 from store import HERE, Problem, now, safe_url
 
 
+@contextlib.contextmanager
+def _exclusive_lock(path):
+    with path.open("a+b") as lf:
+        if fcntl is not None:
+            fcntl.flock(lf, fcntl.LOCK_EX)
+            try:
+                yield lf
+            finally:
+                fcntl.flock(lf, fcntl.LOCK_UN)
+        else:
+            lf.seek(0)
+            msvcrt.locking(lf.fileno(), msvcrt.LK_LOCK, 1)
+            try:
+                yield lf
+            finally:
+                lf.seek(0)
+                msvcrt.locking(lf.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 def atomic(path, contents):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
-        staged = Path(f.name)
-        try:
+    staged = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as f:
+            staged = Path(f.name)
             f.write(contents)
             f.flush()
             os.fsync(f.fileno())
-            os.chmod(staged, 0o644)
-            os.replace(staged, path)
-        finally:
+        os.chmod(staged, 0o644)
+        os.replace(staged, path)
+    except BaseException:
+        if staged is not None:
             staged.unlink(missing_ok=True)
+        raise
 
 
 def rss(items, origin, editions=()):
@@ -95,8 +122,7 @@ def export(db, target, origin, lockdir):
     target, lockdir = Path(target), Path(lockdir)
     lockdir.mkdir(parents=True, exist_ok=True)
     lock = lockdir / "release.lock"
-    with lock.open("a+") as lf:
-        fcntl.flock(lf, fcntl.LOCK_EX)
+    with _exclusive_lock(lock):
         db.execute("BEGIN")
         try:
             items = []

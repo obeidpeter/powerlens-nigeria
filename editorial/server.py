@@ -1,6 +1,7 @@
 """Loopback-only editorial API and administration UI."""
 
 import collections
+import contextlib
 import http.server
 import json
 import sqlite3
@@ -132,7 +133,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
             )
         if not path.startswith("/api/"):
             raise Problem("Route unavailable.", 404)
-        with connect(self.server.path) as db:
+        with contextlib.closing(connect(self.server.path)) as db, db:
             auth = self.headers.get("Authorization", "")
             user = authenticate(db, auth[7:] if auth.startswith("Bearer ") else "")
             if self.command == "GET":

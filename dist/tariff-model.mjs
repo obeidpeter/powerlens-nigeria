@@ -1,9 +1,11 @@
 // Approved prices for every distributor. The tables come from NERC's tariff orders by way of
 // research/tariff-orders.json and atlas/tariffs.py. Nothing here adds a price of its own.
 import data from './data/tariffs.mjs';
+import stateData from './data/state-tariffs.mjs';
 import directory from './data/complaint-routes.mjs';
 
 export const tariffsReviewed = data.reviewed;
+export const stateTariffsReviewed = stateData.reviewed;
 export const tariffBands = Object.freeze(['A','B','C','D','E']);
 
 // One entry per distributor with a table, in the order of the directory. `label` is the name readers pick it by.
@@ -101,4 +103,42 @@ export function regulatorCaution(state, supplier) {
   const code = data.distributors[supplier].code;
   return overlap + (directory.states[state].scope === 'state' ? ' A state regulator can approve a different price.' : '')
     + ' Ask ' + code + ' which tariff order it applied.';
+}
+
+// Verified state-regulator tariff order for a state (e.g. Enugu EERC), or null where none is verified here.
+export function stateTariffOrder(state) {
+  return Object.hasOwn(stateData.orders, state) ? stateData.orders[state] : null;
+}
+
+export function stateTariffCoverage(state) {
+  return Object.hasOwn(stateData.coverage, state) ? stateData.coverage[state] : null;
+}
+
+export function allStateTariffOrders() {
+  return Object.entries(stateData.orders).map(([state, order]) => ({state, ...order}));
+}
+
+// Compare a state regulator's verified rate against the parent distributor's newest NERC order rate for a band.
+export function federalVsStateComparison(state, band = 'A') {
+  const order = stateTariffOrder(state);
+  if (!order || !Object.hasOwn(order.rates, band)) return null;
+  const parent = order.parentDistributor;
+  const nerc = currentTariff(parent);
+  const federalRate = nerc?.rates?.[band] ?? order.federalBenchmarkBandA ?? null;
+  const stateRate = order.rates[band];
+  return {
+    state,
+    band,
+    regulator: order.regulator,
+    utility: order.utility,
+    orderNumber: order.orderNumber,
+    effective: order.effective,
+    stateRate,
+    federalRate,
+    difference: federalRate !== null ? Number((stateRate - federalRate).toFixed(2)) : null,
+    url: order.url,
+    nercNoticeUrl: order.nercNoticeUrl,
+    notes: order.notes,
+    complianceContact: order.complianceContact,
+  };
 }

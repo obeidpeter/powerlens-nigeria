@@ -92,6 +92,21 @@ def library_entries():
         ('Check an estimated bill against the monthly cap', '/estimated-bill.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
          'No meter? Compare the units on your bill with the monthly cap NERC set for your feeder, and take the result to your supplier.',
          ['estimated billing', 'no meter', 'unmetered customer', 'energy cap', 'monthly energy cap', 'feeder cap', 'NERC cap']),
+        ('Find my feeder, cap and tariff', '/feeder-finder.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
+         'Search across all 11 distributors to see your unmetered monthly cap, approved Band A–E prices, federal vs. state regulator rates and direct links into the bill and diary tools.',
+         ['feeder finder', 'find my feeder', 'feeder band', 'state tariff', 'EERC', 'Enugu tariff', 'MainPower']),
+        ('How to get a meter (MAP & MAF check)', '/get-a-meter.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',
+         'Check free Meter Acquisition Fund (MAF) eligibility, MAP price deregulation rules, and the 10-working-day installation countdown.',
+         ['get a meter', 'MAP meter price', 'MAF free meter', 'Tranche C', 'meter installation delay', 'prepaid meter application']),
+        ('Generator vs. solar household check', '/household-power.html', 'PowerLens Solutions Lab', 'Calculator', 'Nigeria',
+         'Pick Nigerian household appliances, check motor startup surge warnings for borehole pumps, freezers and ACs against inverter ratings, and test local petrol or diesel pump prices.',
+         ['generator vs solar', 'inverter sizing', 'borehole pump surge', 'freezer surge', 'inverter kVA', 'petrol cost']),
+        ('National grid disturbance & collapse ledger', '/grid-disturbances.html', 'PowerLens Intelligence', 'Dataset', 'Nigeria',
+         'Every total and partial national grid collapse recorded in NERC’s quarterly reports from Q1 2025 to Q2 2026, paired with zero-incident quarters and annual benchmarks.',
+         ['grid collapse', 'national grid collapse', 'system disturbance', 'partial collapse', 'total collapse', 'blackout history']),
+        ('Right-of-reply tracker', '/right-of-reply.html', 'PowerLens Monitor', 'Dataset', 'Nigeria',
+         'Public log of document-specific questions prepared for 18 electricity institutions, regulators, lenders and contractors, showing dispatch status and replies.',
+         ['right of reply', 'institutional responses', 'NERC response', 'TCN response', 'NBET response', 'accountability']),
         ('Compare the electricity distributors', '/distributors/', 'PowerLens Intelligence', 'Dataset', 'Nigeria',
          'Compare the 11 distribution companies on metering, bills collected, energy billed, market payments and losses, quarter by quarter, from NERC’s reports. '
          'Each company’s page adds complaints, appeals and approved prices.',
@@ -108,7 +123,8 @@ def library_entries():
         yield dict(title=title, url=url, topic=topic, type=kind, geography=geography,
                    description=description, aliases=aliases, organisation='PowerLens Nigeria',
                    date='2026-12-03' if url in ('/complaint-record.html','/shared-meter.html','/solar-quotes.html','/service-window.html','/supply-diary.html',
-                                              '/estimated-bill.html','/distributors/','/follow.html','/data-dictionary.html') else '2026-12-02')
+                                              '/estimated-bill.html','/feeder-finder.html','/get-a-meter.html','/household-power.html','/grid-disturbances.html',
+                                              '/right-of-reply.html','/distributors/','/follow.html','/data-dictionary.html') else '2026-12-02')
     for slug, label in [('obasanjo','Olusegun Obasanjo'),('yaradua','Umaru Musa Yar’Adua'),
                         ('jonathan','Goodluck Jonathan'),('buhari','Muhammadu Buhari'),('tinubu','Bola Ahmed Tinubu')]:
         yield dict(title=f'Electricity under {label}',url=f'/history/{slug}.html',topic='PowerLens History',

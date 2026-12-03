@@ -24,10 +24,11 @@ SECTION_ROUTES = {
     '/atlas.html': {'/atlas-compare.html', '/night-lights.html', '/atlas-coverage.html', '/regulators.html'},
     '/tools.html': {'/models.html', '/market.html', '/market-power-options.html', '/solutions.html', '/shared-meter.html',
                     '/before-you-rent.html','/solar-quotes.html','/cost-per-sale.html','/complaint-record.html','/gudu-week.html',
-                    '/receipt-check.html','/service-window.html','/supply-diary.html','/estimated-bill.html'},
+                    '/receipt-check.html','/service-window.html','/supply-diary.html','/estimated-bill.html',
+                    '/feeder-finder.html','/get-a-meter.html','/household-power.html'},
     '/check.html': {'/headlines.html','/chart.html','/data.html','/intelligence.html','/figure-revisions.html',
-                    '/evidence-register.html','/review-calendar.html','/source-archive-coverage.html'},
-    '/monitor-ledger.html': {'/tracker.html','/after-the-ribbon.html','/bayelsa-grant.html','/reform-effects.html'},
+                    '/evidence-register.html','/review-calendar.html','/source-archive-coverage.html','/grid-disturbances.html'},
+    '/monitor-ledger.html': {'/tracker.html','/after-the-ribbon.html','/bayelsa-grant.html','/reform-effects.html','/right-of-reply.html'},
 }
 SECTION_PREFIXES = (('/states/','/atlas.html'),('/distributors/','/atlas.html'),('/media/','/media.html'),
                     ('/history/','/learn.html'),('/stories/','/learn.html'),('/intelligence/','/check.html'))
@@ -53,18 +54,21 @@ TOOLS = [('Check your prepaid electricity receipt','/receipt-check.html','Trace 
          ('Find my electricity regulator','/regulators.html','Find the supplier and complaints route for your location.'),
          ('Prepare an electricity complaint','/complaint-record.html','Keep a printable record of your disputed bill, complaint reference, replies and local escalation route.'),
          ('Am I getting my band’s hours?','/supply-diary.html','Log when the light comes and goes. Compare each day and week with the hours your tariff band promises.'),
-         ('Check an estimated bill','/estimated-bill.html','No meter? Compare the units on your bill with the monthly cap set for your feeder.')]
+         ('Check an estimated bill','/estimated-bill.html','No meter? Compare the units on your bill with the monthly cap set for your feeder.'),
+         ('Find my feeder, cap and tariff','/feeder-finder.html','Search across all 11 distributors to see your unmetered cap, Band A–E prices, and federal vs. state regulator rates.'),
+         ('How to get a meter (MAP & MAF check)','/get-a-meter.html','Check free MAF eligibility, MAP price deregulation rules, and the 10-working-day installation countdown.'),
+         ('Generator vs. solar household check','/household-power.html','Pick Nigerian household appliances, check motor startup surge warnings against inverter ratings, and test local fuel prices.')]
 # The homepage still features a short selection. The directory groups the full set by task.
 TOOL_GROUPS = [
     ('Bills and household costs', [
-        TOOLS[0], TOOLS[10], TOOLS[2], TOOLS[3],
+        TOOLS[0], TOOLS[10], TOOLS[11], TOOLS[13], TOOLS[2], TOOLS[3],
         ('Estimate household power costs','/models.html?model=household','Compare annual costs for the same electricity use on grid, petrol, diesel, solar or a mix.'),
     ]),
     ('Shops and markets', [
         TOOLS[1], TOOLS[5], TOOLS[4], TOOLS[6],
         ('Estimate the cost of business outages','/models.html?model=sme','Use working hours, backup receipts and lost trading income to assess a proposed upgrade.'),
     ]),
-    ('Supply, complaints and customer support', [TOOLS[9], TOOLS[7], TOOLS[8]]),
+    ('Supply, meters, complaints and customer support', [TOOLS[9], TOOLS[12], TOOLS[7], TOOLS[8]]),
     ('Energy and policy scenarios', [
         ('Test a tariff or subsidy','/models.html?model=tariff','See how discounted electricity units change a household bill and public funding.'),
         ('Compare power plant output','/models.html?model=generation','Change the mix of gas, hydro and solar capacity to estimate annual energy.'),
@@ -77,7 +81,7 @@ def links(pairs, path=''):
     return ''.join('<a href="'+url+'"'+(' aria-current="page"' if url==path else '')+'>'+escape(name)+'</a>' for name,url in pairs)
 def page(file, title, lead, body, head=''):
     text=f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} | PowerLens Nigeria</title><meta name="description" content="{escape(lead,quote=True)}"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><script defer src="/shell.js"></script>{head}</head><body><main id="content" class="pl-wrap pl-page"><div class="pl-pagehead"><h1>{escape(title)}</h1><p class="pl-deck">{escape(lead)}</p></div>{body}</main></body></html>'''
-    (DIST/file).write_text(text)
+    (DIST/file).write_text(text, encoding='utf-8', newline='\n')
 def article(file,title,lead,body,head=''):
     page(file,title,lead,'<div class="pl-story">'+body+'</div>',head)
 def section(title,body):
@@ -112,7 +116,7 @@ def home():
         text=text.replace('<nav class="grid-shortcuts"', '<p class="reader-image-credit">Editorial illustration of the transmission network at dusk.</p><nav class="grid-shortcuts"',1)
     if 'reader-card-credit' not in text:
         text=re.sub(r'(<img class="flagship-cover"[^>]*>)',lambda m:m[1]+'<small class="reader-card-credit">'+('Cartographic illustration · OCHA / OSGOF' if 'atlas-card' in m[1] else 'Editorial illustration')+'</small>',text)
-    path.write_text(text)
+    path.write_text(text, encoding='utf-8', newline='\n')
     return re.search(r'<section class="pl-strip" aria-label="National indicators">.*?</section>',text,flags=re.S)[0]
 def phone_box():
     """Offer the offline copies and the home-screen install. /tools-install.mjs shows it where it can work."""
@@ -130,9 +134,12 @@ def catalogue(indicators):
     records=json.loads((DIST/'data/monitor-ledger.json').read_text())['records']
     promise_list='<ul class="reader-records">'+''.join(f'<li><a href="/monitor-ledger.html#{escape(r["id"])}">{escape(r["title"])}</a> · {escape(r["geography"])}</li>' for r in records)+'</ul>'
     search='<form action="/library.html" class="reader-search"><label for="research-query">Find a figure, source or promise</label><div><input id="research-query" name="q" type="search" placeholder="Try metering or Abuja"><button type="submit">Search</button></div></form>'
-    page('check.html','Check a number or a promise','See the reporting period, follow the original source and check what has happened since a commitment was made.',search+indicators+section('Promise tracker','<p><a href="/monitor-ledger.html">Open the tracker and its evidence</a></p>'+promise_list))
+    ledgers = section('Reliability and institutional accountability',
+                      '<ul class="reader-records"><li><a href="/grid-disturbances.html">National grid disturbance &amp; collapse ledger</a> · NERC quarterly reports, 2025 to Q2 2026</li>'
+                      '<li><a href="/right-of-reply.html">Right-of-reply tracker</a> · 18 electricity institutions questioned across Monitor and investigations</li></ul>')
+    page('check.html','Check a number or a promise','See the reporting period, follow the original source and check what has happened since a commitment was made.',search+indicators+ledgers+section('Promise tracker','<p><a href="/monitor-ledger.html">Open the tracker and its evidence</a></p>'+promise_list))
 def information():
-    article('privacy.html','Privacy','What happens to information you enter into PowerLens.',section('Calculators and diaries','<p>The bill and shift calculations run in your browser. A shared result includes the text you choose to copy, print or send. The rental checklist saves on this device when you select Save. Your light or dark theme choice also stays on this device. On supported browsers, the offline cache stores tool pages and their calculation code. Saving every tool from the tools page also keeps the date of the last save on this device. The <a href="/supply-diary.html">supply diary</a> saves each entry on this device as you make it. It has backup, restore and delete controls, and it sends nothing to PowerLens or your distributor. The field diary stores entries locally and provides export and deletion controls. A link between tools can include the selected load or shift. Check a link before sharing it.</p>')+section('Electricity complaint records','<p>The <a href="/complaint-record.html">complaint worksheet</a> keeps entries in the open page. Opening it from a receipt check, the supply diary or the estimated-bill check passes the question in this browser tab. Choose Save to keep a copy on this device or Delete to remove the saved record. The worksheet does not send a complaint to a distributor or PowerLens.</p>')+section('Editorial corrections','<p>Sending a correction sends the page, disputed claim, proposed change, evidence link and any reporting period to the editorial queue. Online intake requires a signed-in session. The queue stores its account identifier, submission reference, timestamps and review history. The form has no name, email or meter number field. Anyone with a private receipt link can check its status. Keep the link private.</p>')+section('Audience measurement','<p>This edition includes no added audience analytics or tracking pixels. Selecting an external source or a sharing service opens that service under its own privacy terms.</p>'))
+    article('privacy.html','Privacy','What happens to information you enter into PowerLens.',section('Calculators and diaries','<p>The bill, feeder, meter, surge and shift calculations run in your browser. A shared result includes the text you choose to copy, print or send. The rental checklist saves on this device when you select Save. Your light or dark theme choice and Nigerian Pidgin guide preference also stay on this device. On supported browsers, the offline cache stores tool pages and their calculation code. Saving every tool from the tools page also keeps the date of the last save on this device. The <a href="/supply-diary.html">supply diary</a> saves each entry on this device as you make it. It has backup, restore and delete controls, and it sends nothing to PowerLens or your distributor. The field diary stores entries locally and provides export and deletion controls. A link between tools can include the selected state, supplier, feeder, load or shift. Check a link before sharing it.</p>')+section('Electricity complaint records','<p>The <a href="/complaint-record.html">complaint worksheet</a> keeps entries in the open page and lets you store multiple separate complaint cases in this browser. Opening it from a receipt check, meter check, supply diary or estimated-bill check passes the question in this browser tab. Choose Save to keep a case on this device or Delete to remove it. The worksheet does not send a complaint to a distributor or PowerLens.</p>')+section('Editorial corrections','<p>Sending a correction sends the page, disputed claim, proposed change, evidence link and any reporting period to the editorial queue. Online intake requires a signed-in session. The queue stores its account identifier, submission reference, timestamps and review history. The form has no name, email or meter number field. Anyone with a private receipt link can check its status. Keep the link private.</p>')+section('Audience measurement','<p>This edition includes no added audience analytics or tracking pixels. Selecting an external source or a sharing service opens that service under its own privacy terms.</p>'))
     article('contact.html','Contact PowerLens','Choose a route according to what needs to be checked.',section('A claim on the site','<p><a href="/corrections.html">Send an editorial correction</a> for a claim, number or source. Keep the private status link returned by the form.</p>')+section('A bill, meter or outage','<p><a href="/regulators.html">Find the supplier and complaints route for your location</a>. The PowerLens editorial queue handles corrections to this publication. A general editorial inbox and WhatsApp number have yet to be published.</p>'))
     article('licence.html','Licence and credits','Check the permission and attribution for each item before reusing it.',section('PowerLens material',licence_statement()+'<p><a href="/follow.html">How to cite PowerLens and reuse its data</a>.</p>')+section('Third-party material','<ul><li>The state boundaries credit OCHA and OSGOF under <a href="https://creativecommons.org/licenses/by/3.0/igo/">CC BY 3.0 IGO</a>.</li><li>The lead explainer credits Meneoma’s Lagos generator photograph under CC BY-SA 4.0. See the <a href="/investigation.html">original credit</a>.</li><li>The <a href="/night-lights.html">night-lights viewer</a> identifies NASA Earth Observatory and NASA/NOAA imagery, its years and its processing.</li><li>Inter, Barlow Condensed and Baskervville use the SIL Open Font License. '+links([('Inter licence','/assets/Inter-LICENSE.txt'),('Barlow Condensed licence','/assets/Barlow-Condensed-LICENSE.txt'),('Baskervville licence','/assets/Baskervville-LICENSE.txt')])+'</li></ul>'))
     article('how-we-use-ai.html','How we use AI','PowerLens uses AI assistance in site development, drafting and preliminary evidence review.',section('Words, images and audio','<p>AI assists with code, visual development and drafts. Editorial illustrations depict a subject. Documentary photographs, measured observations and satellite imagery carry their own credits. The metering film and podcast use a synthetic voice reading the published script. The chart uses the cited metering figures.</p><p><a href="/media/metering-rollout.html">Read the script and source</a>.</p>')+section('Evidence and decisions','<p>The interim reviewer checks disputed claims against independently located originals, including period, units and denominator. Preliminary assessments remain private. The site owner makes the final publication decision. A field report needs interviews or firsthand observations with a documented method. AI-generated scenes or voices cannot establish that anyone was interviewed or visited.</p>'))
@@ -203,7 +210,7 @@ def chrome(path):
     feeds=feed_links(route)
     if feeds and feeds not in text:
         text=re.sub(r'<link rel="alternate" type="application/atom\+xml"[^>]*>','',text).replace('</head>',feeds+'</head>',1)
-    path.write_text(consistent_names(text))
+    path.write_text(consistent_names(text), encoding='utf-8', newline='\n')
 if __name__=='__main__':
     catalogue(home())
     information()

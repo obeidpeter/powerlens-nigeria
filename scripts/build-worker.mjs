@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {cp, mkdir, readFile, readdir, rename, writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {findPython, pythonEnv} from './python-bin.mjs';
 
 await import('./build-stories.mjs');
 await import('./build-lesson-reading.mjs');
@@ -11,9 +12,14 @@ await import('./render-planner-tariffs.mjs');
 await import('./build-scenario-first-view.mjs');
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const python = findPython();
+const pyEnv = pythonEnv();
 // Regenerated stories and editorial pages must receive the same reading controls
 // as the existing pages before the Worker captures the edition.
 for (const command of [
+  ['atlas/state_tariffs.py'],
+  ['scripts/build-grid-disturbances.py'],
+  ['scripts/build-right-of-reply.py'],
   ['scripts/build-evidence-register.py'],
   ['scripts/source_archives.py','build','--strict-links'],
   ['scripts/build-history.py', '--zungeru-only'],
@@ -21,6 +27,7 @@ for (const command of [
   ['scripts/publish-editorial-pages.py'],
   ['scripts/reader_feeds.py'],
   ['scripts/build-reader-edition.py'],
+  ['scripts/sync-catalogue-entries.py'],
   ['scripts/feature-share-cards.py'],
   ['scripts/search_page_text.py'],
   ['scripts/build-reading-pages.py'],
@@ -28,7 +35,7 @@ for (const command of [
   ['scripts/check-reading-budgets.py', '--offline'],
   ['scripts/build-reader-sitemap.py']
 ]) {
-  execFileSync('python3',command,{cwd:root,stdio:'inherit'});
+  execFileSync(python,command,{cwd:root,env:pyEnv,stdio:'inherit'});
 }
 const dist = path.join(root, 'dist');
 const output = path.join(dist, 'server');
@@ -46,6 +53,10 @@ const types = {
   '.ogg':'audio/ogg', '.mp4':'video/mp4', '.webm':'video/webm'
 };
 
+const offloadR2 = process.env.POWERLENS_R2_OFFLOAD === '1' || process.argv.includes('--r2-offload');
+const R2_PREFIXES = ['/media/', '/reports/downloads/', '/data/source-archives/', '/data/evidence-editions/'];
+const R2_THRESHOLD_BYTES = 256 * 1024;
+const r2Candidates = [];
 const files = Object.create(null);
 async function collect(directory) {
   for (const entry of (await readdir(directory, {withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name,'en'))) {
@@ -58,11 +69,23 @@ async function collect(directory) {
     if (!entry.isFile()) throw new Error('Unexpected file type in public output: ' + filename);
     const bytes = await readFile(filename);
     const href = '/' + path.relative(dist, filename).split(path.sep).join('/');
-    files[href] = {
-      type: types[path.extname(filename).toLowerCase()] || 'application/octet-stream',
-      size: bytes.length, etag: '"' + createHash('sha256').update(bytes).digest('hex') + '"',
-      data: bytes.toString('base64')
-    };
+    const digest = createHash('sha256').update(bytes).digest('hex');
+    const type = types[path.extname(filename).toLowerCase()] || 'application/octet-stream';
+    const isLargeBinaryOrArchive = bytes.length >= R2_THRESHOLD_BYTES && R2_PREFIXES.some(prefix => href.startsWith(prefix));
+    if (isLargeBinaryOrArchive) {
+      r2Candidates.push({href, key: 'assets/' + digest.slice(0, 16) + href, size: bytes.length, type, sha256: digest});
+    }
+    if (offloadR2 && isLargeBinaryOrArchive) {
+      files[href] = {
+        type, size: bytes.length, etag: '"' + digest + '"',
+        storage: 'r2', key: 'assets/' + digest.slice(0, 16) + href
+      };
+    } else {
+      files[href] = {
+        type, size: bytes.length, etag: '"' + digest + '"',
+        data: bytes.toString('base64')
+      };
+    }
   }
 }
 
@@ -91,7 +114,7 @@ ${correctionsHandler}
 export default {
   async fetch(request, env, ctx) {
     const response = await handleCorrections(request, env, powerLensPublicFiles);
-    return response ?? servePowerLensAsset(request, powerLensPublicFiles);
+    return response ?? servePowerLensAsset(request, powerLensPublicFiles, env);
   }
 };
 `;
@@ -100,5 +123,13 @@ await mkdir(path.join(dist,'.openai'), {recursive:true});
 await writeFile(path.join(output,'index.js.tmp'),entry);
 await rename(path.join(output,'index.js.tmp'),path.join(output,'index.js'));
 await writeFile(path.join(dist,'.openai/hosting.json'),manifest);
+await writeFile(path.join(dist,'.openai/r2-assets.json'), JSON.stringify({
+  offloadEnabled: offloadR2,
+  thresholdBytes: R2_THRESHOLD_BYTES,
+  candidateCount: r2Candidates.length,
+  candidateTotalBytes: r2Candidates.reduce((sum, item) => sum + item.size, 0),
+  assets: r2Candidates
+}, null, 2) + '\n');
 await cp(path.join(root,'drizzle'),path.join(dist,'.openai/drizzle'),{recursive:true});
-console.log('Built Worker with ' + Object.keys(files).length + ' public files.');
+const r2MB = (r2Candidates.reduce((sum, item) => sum + item.size, 0) / 1048576).toFixed(2);
+console.log('Built Worker with ' + Object.keys(files).length + ' public files (' + (offloadR2 ? r2Candidates.length + ' offloaded to R2, saving ' + r2MB + ' MB raw' : r2Candidates.length + ' R2 offload candidates totaling ' + r2MB + ' MB raw') + ').');

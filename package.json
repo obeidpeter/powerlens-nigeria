@@ -4,6 +4,10 @@
   "type": "module",
   "scripts": {
     "build": "node scripts/build-worker.mjs",
-    "dev": "node scripts/preview-worker.mjs"
+    "rebuild": "node scripts/rebuild-all.mjs",
+    "dev": "node scripts/preview-worker.mjs",
+    "test": "node scripts/run-tests.mjs",
+    "test:node": "node scripts/run-tests.mjs --node-only",
+    "test:python": "node scripts/run-tests.mjs --python-only"
   }
 }

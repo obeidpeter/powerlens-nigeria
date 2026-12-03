@@ -1,3 +1,15 @@
+# Public edition status (Edition 27 current · Edition 22 archive preserved below)
+
+**Public edition 27, 3 December 2026.** PowerLens text, tables and data compilations are published under **CC BY 4.0** (`release/licence.json`). [See the full edition history and change log](/changes.html).
+
+## Added since Edition 22 (Editions 23–27)
+
+- **Edition 27 (3 December 2026):** Unified **Find My Feeder** (`/feeder-finder.html`) across all 2,309 NERC feeders with one-click pre-filled handoffs; **State Electricity Regulator Tariff Orders** (`research/state-tariff-orders.json`, starting with Enugu EERC `EERC/ORDER/2025/004` vs. NERC federal benchmark); **How to Get a Meter — MAP & MAF Check** (`/get-a-meter.html`, covering Order `NERC/2026/121` free MAF meters and 10-working-day MAP windows); **Generator vs. Solar Household Surge Check** (`/household-power.html`); **National Grid Disturbance & Collapse Ledger** (`/grid-disturbances.html`); **Public Right-of-Reply Tracker** (`/right-of-reply.html`); **multi-case complaint storage** with a **15-working-day / 30-day NERC escalation countdown** and WhatsApp sharing across six consumer tools; **Nigerian Pidgin plain-language guides** on the four core bill/outage tools; plus GitHub Actions CI (`.github/workflows/ci.yml`), R2 asset-offload support in the Worker, cross-platform build/test scripts, and a D1 ↔ SQLite newsroom reconciliation bridge (`editorial/d1_bridge.py`).
+- **Edition 26 (3 December 2026):** Nationwide MYTO tariffs for all 11 DisCos, six-quarter DisCo scorecards (`2025 Q1–2026 Q2`), December 2026 unmetered energy-cap check (`/estimated-bill.html`), supply-hours diary (`/supply-diary.html`), Atom feeds, column-for-column data dictionary, PWA home-screen install and CC BY 4.0 licensing.
+- **Editions 23–25 (3 December 2026):** Separated Atlas destinations, everyday-question library search, shareable market power options, five-trader Gudu field sheets and slow-network performance benchmarks.
+
+---
+
 # Public edition 22 archive
 
 This archived edition note records the site as it stood on 3 December 2026. [See the current public edition and change log](/changes.html).

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-NG"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>Generator vs. solar household check | PowerLens Nigeria</title>
+<meta name="description" content="Pick your Nigerian household appliances, check motor startup surge warnings (pumps, freezers, ACs) against inverter ratings, and compare monthly petrol or diesel costs with a solar quote.">
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/household-power.css">
+<script defer src="/shell.js"></script><script type="module" src="/household-power.mjs"></script>
+<link rel="stylesheet" href="/reader-edition.css"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script>
+<!--publication-preview-->
+<link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/household-power.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="PowerLens Nigeria">
+<meta property="og:title" content="Generator vs. solar household check | PowerLens Nigeria">
+<meta property="og:description" content="Pick your Nigerian household appliances, check motor startup surge warnings (pumps, freezers, ACs) against inverter ratings, and compare monthly petrol or diesel costs with a solar quote.">
+<meta property="og:url" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/household-power.html">
+<meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-nigeria.jpg">
+<meta property="og:image:alt" content="PowerLens Nigeria. A transmission line crosses the evening skyline.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Generator vs. solar household check | PowerLens Nigeria">
+<meta name="twitter:description" content="Pick your Nigerian household appliances, check motor startup surge warnings (pumps, freezers, ACs) against inverter ratings, and compare monthly petrol or diesel costs with a solar quote.">
+<meta name="twitter:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-nigeria.jpg">
+<meta name="twitter:image:alt" content="PowerLens Nigeria. A transmission line crosses the evening skyline.">
+<!--/publication-preview-->
+</head><body><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav></details></div></div></header><!--/reader-nav-->
+<main id="content" class="pl-wrap pl-page reader-tool hp-tool">
+<header class="reader-head"><a href="/tools.html">Electricity tools</a><h1>Generator vs. solar: household surge &amp; cost check</h1><p>Many household solar systems trip or fail because quotes ignore motor startup surges from borehole pumps, chest freezers and non-inverter ACs. Pick your appliances, check surge limits against your inverter rating, and test petrol or diesel pump prices against a solar quote. All figures are editable assumptions.</p></header>
+<noscript><section class="reader-panel"><h2>Check your loads on paper</h2><p>Add up the running watts of everything on at once, then add 2.5× to 3.5× startup surge for inductive motors (borehole pumps, chest freezers, non-inverter ACs). A 1 kVA inverter typically delivers ~800 W continuous at 0.8 power factor. Enable JavaScript for the interactive surge and fuel calculator, or open <a href="/solar-quotes.html">Compare two solar quotes</a>.</p></section></noscript>
+<div id="hp-app" hidden>
+<form id="hp-form" autocomplete="off" novalidate>
+<section class="reader-panel" aria-labelledby="hp-app-heading">
+<h2 id="hp-app-heading">1. Pick your household appliances</h2>
+<p class="reader-note">Edit quantities, nameplate watts and daily hours to match your home. Set unused items to 0.</p>
+<div class="pl-report-table" role="region" aria-label="Household appliance table" tabindex="0">
+<table class="hp-table"><caption>Illustrative Nigerian household appliances and startup surge factors</caption>
+<thead><tr><th scope="col">Appliance</th><th scope="col">Quantity</th><th scope="col">Watts each</th><th scope="col">Hours/day</th></tr></thead>
+<tbody id="hp-appliances"></tbody>
+</table>
+</div>
+</section>
+<section class="reader-panel" aria-labelledby="hp-assump-heading">
+<h2 id="hp-assump-heading">2. Proposed inverter, grid hours &amp; fuel price</h2>
+<div class="reader-grid">
+<label>Proposed inverter rating (kVA)<select id="hp-inverter"><option value="1">1.0 kVA (~800 W continuous)</option><option value="1.5">1.5 kVA (~1,200 W continuous)</option><option value="2.5">2.5 kVA (~2,000 W continuous)</option><option value="3.5">3.5 kVA (~2,800 W continuous)</option><option value="5">5.0 kVA (~4,000 W continuous)</option><option value="7.5">7.5 kVA (~6,000 W continuous)</option><option value="10">10.0 kVA (~8,000 W continuous)</option></select></label>
+<label>Battery chemistry<select id="hp-battery-type"><option value="lifepo4">Lithium / LiFePO4 (80% usable depth of discharge)</option><option value="tubular">Tubular lead-acid (50% usable depth of discharge)</option></select></label>
+<label>Average grid power (<span id="hp-grid-hours-out">8 hours/day</span>)<input type="range" id="hp-grid-hours" min="0" max="22" step="1" value="8"></label>
+<label>Generator fuel type<select id="hp-fuel-type"><option value="petrol">Petrol generator</option><option value="diesel">Diesel generator</option></select></label>
+<label>Local pump price (<span id="hp-fuel-price-out">₦1,000/litre</span>)<input type="range" id="hp-fuel-price" min="600" max="2500" step="25" value="1000"></label>
+<label>Generator monthly oil &amp; servicing (₦)<input type="number" id="hp-gen-maint" min="0" step="1000" value="12000"></label>
+<label>Solar + battery installed quote (₦)<input type="number" id="hp-solar-quote" min="100000" step="50000" value="3200000"></label>
+</div>
+<p id="hp-error" role="alert"></p>
+</form>
+<section class="reader-panel" id="hp-result" aria-labelledby="hp-result-heading" hidden>
+<h2 id="hp-result-heading">Reality check &amp; sizing summary</h2>
+<div id="hp-warnings" class="hp-warnings" role="status" hidden></div>
+<dl id="hp-metrics" class="hp-metrics"></dl>
+<p class="reader-note">Method: Continuous inverter capacity = kVA × 0.8 power factor; surge rating assumed at 2× continuous. Battery sizing divides off-grid energy by 85% inverter efficiency and battery depth of discharge. Fuel use assumes illustrative 0.55 L/kWh (petrol) or 0.36 L/kWh (diesel) at part load. Obtain an electrician’s load audit and written warranties before buying.</p>
+<div class="reader-actions">
+<button type="button" id="hp-copy" class="reader-primary">Copy for WhatsApp</button>
+<a id="hp-whatsapp" class="hp-wa-link" target="_blank" rel="noopener">Send on WhatsApp</a>
+<a class="hp-wa-link" href="/solar-quotes.html">Compare two written solar quotes</a>
+<a class="hp-wa-link" href="/models.html?model=household">Full 5-source annual model</a>
+</div>
+<details><summary>View summary text</summary><pre id="hp-summary"></pre></details>
+<p id="hp-copy-status" role="status" aria-live="polite"></p>
+</section>
+</div>
+<p id="reader-offline" class="pl-source" role="status"></p>
+</main>
+<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 27 · <time datetime="2026-12-03">3 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>
