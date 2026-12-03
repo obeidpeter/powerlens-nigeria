@@ -2,6 +2,66 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 25,
+      "sourceRevisionDate": "2026-12-03",
+      "sourceRevisionAt": "2026-12-03T12:51:21Z",
+      "summary": "Find a story by its published headline, share the exact market calculation, and carry both places into an Atlas correction. The five-trader Gudu study has matching printable and Excel field sheets.",
+      "evidenceFiles": [
+        "dist/library.mjs",
+        "worker/atlas-comparison.mjs",
+        "dist/market-options-ui.mjs",
+        "dist/field/gudu-five-trader.xlsx",
+        "dist/media/feed.xml"
+      ],
+      "readerChanges": [
+        [
+          "Search by a headline or two places",
+          "/library.html",
+          "Published headlines and common electricity questions lead to the relevant story, tool or comparison."
+        ],
+        [
+          "Reopen the same state comparison",
+          "/atlas-compare.html",
+          "A correction link includes both selected places. State and comparison links carry previews when shared."
+        ],
+        [
+          "Change and share the market tariff",
+          "/market-power-options.html",
+          "Use the rate on your bill or the dated FCT and Nasarawa example. The shared link restores the price and supply assumptions."
+        ],
+        [
+          "Use the five-trader Gudu field sheets",
+          "/about/gudu-study.html",
+          "Cases A–E each have seven daily rows in the Excel workbook and printable pack."
+        ],
+        [
+          "Find the podcast feed",
+          "/media.html",
+          "The show feed includes the original cover artwork, episode duration and a direct audio enclosure."
+        ]
+      ],
+      "performanceCheck": {
+        "method": "Three cold loads per task in a desktop browser with a simulated 500 kb/s connection and 150 ms added per response. The table shows the median and the range of the three runs. Timing on a Nigerian handset or mobile network may differ.",
+        "results": [
+          [
+            "First search answer for “MW”",
+            "8.77 s (7.68–9.22)",
+            "3.19 s (2.97–3.24)"
+          ],
+          [
+            "Household calculator, largest visible content",
+            "3.67 s (3.60–3.74)",
+            "0.94 s (0.91–0.96)"
+          ],
+          [
+            "Source register, largest visible content",
+            "6.31 s (6.21–6.32)",
+            "1.26 s (1.17–1.28)"
+          ]
+        ]
+      }
+    },
+    {
       "edition": 24,
       "sourceRevisionDate": "2026-12-03",
       "sourceRevisionAt": "2026-12-03T12:06:59Z",

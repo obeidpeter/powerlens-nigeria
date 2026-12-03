@@ -39,7 +39,7 @@ def reading_lists():
     for group in dict.fromkeys(x['topic'] for x in front):
         body+='<h2>'+escape(group)+'</h2>'+list_entries([x for x in front if x['topic']==group])
     write_page('reports/index.html','Research','Read the documents, data and methods behind Nigeria’s electricity system.',body,False)
-    internal='<p>'+anchor('See planned field reporting and recordings','/about/working-on.html')+'</p>'
+    internal='<p>'+anchor('Current public edition and change log','/changes.html')+' · '+anchor('Planned field reporting and recordings','/about/working-on.html')+'</p>'
     for group in dict.fromkeys(x['topic'] for x in desk):
         internal+='<h2>'+escape(group)+'</h2>'+list_entries([x for x in desk if x['topic']==group])
     write_page('about/building.html','How we are building PowerLens','Read the standards, design notes and operating documents. Draft proposals retain their original status.',internal)

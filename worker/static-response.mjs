@@ -1,5 +1,45 @@
 import {comparisonPairResponse} from './atlas-comparison.mjs';
 import {filteredMonitorResponse} from './monitor-view.mjs';
+// Prefer the visitor's original header when Cloudflare normalises Accept-Encoding.
+function transferCoding(request, compressible) {
+  const header = request.cf?.clientAcceptEncoding ?? request.headers.get('Accept-Encoding') ?? '';
+  const weights = new Map();
+  for (const entry of header.split(',')) {
+    const match = /^(gzip|identity|\*)(?:\s*;\s*q=(0(?:\.\d{0,3})?|1(?:\.0{0,3})?))?$/i.exec(entry.trim());
+    if (match) weights.set(match[1].toLowerCase(), Number(match[2] ?? 1));
+  }
+  const explicitIdentity = weights.get('identity');
+  const identity = explicitIdentity ?? (weights.get('*') === 0 ? 0 : 1);
+  const gzip = compressible ? (weights.get('gzip') ?? weights.get('*') ?? 0) : 0;
+  // Published byte offsets and strong If-Range validators describe the identity file.
+  if (request.headers.has('Range') && identity > 0) return 'identity';
+  if (gzip > 0 && (explicitIdentity === undefined || gzip >= explicitIdentity)) return 'gzip';
+  return identity > 0 ? 'identity' : null;
+}
+
+const missingPageHTML = `<!doctype html><html lang="en-NG"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Page not found | PowerLens Nigeria</title><link rel="icon" href="/assets/mark.svg">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-display.css"><script defer src="/reader-display.js"></script></head>
+<body><main class="pl-wrap pl-page" id="content"><header class="pl-pagehead">
+<a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img src="/assets/mark.svg" width="34" height="34" alt=""><b>PowerLens</b><span>Nigeria</span></a>
+<h1>Page not found</h1><p class="pl-deck">This address may have changed. Search for the article, tool or place you were looking for.</p>
+</header><nav class="pl-actions" aria-label="Find a PowerLens page"><a class="pl-primary" href="/library.html">Search PowerLens</a>
+<a class="pl-secondary" href="/states/">Browse state profiles</a><a class="pl-secondary" href="/atlas.html#national-map">Open the state map</a>
+<a class="pl-secondary" href="/">Go to the homepage</a></nav></main></body></html>`;
+
+function missingAsset(request, pathname) {
+  const headers = {'Vary':'Accept, Sec-Fetch-Dest','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'};
+  const documentRoute = /(?:\.html?\/?$|\/[^./]*\/?$)/i.test(pathname) && !/^\/(?:api|mcp|corrections|assets|data|field)(?:\/|$)/.test(pathname);
+  const accept = request.headers.get('Accept');
+  const dest = request.headers.get('Sec-Fetch-Dest');
+  const htmlAccept = /text\/html|application\/xhtml\+xml/i.test(accept || '');
+  const wantsPage = ['GET','HEAD'].includes(request.method) && documentRoute &&
+    (dest === 'document' || dest === 'iframe' || ((!dest || dest === 'empty') && (htmlAccept || (!dest && (!accept || accept === '*/*')))));
+  headers['Content-Type'] = wantsPage ? 'text/html; charset=utf-8' : 'text/plain; charset=utf-8';
+  return new Response(request.method === 'HEAD' ? null : (wantsPage ? missingPageHTML : 'Page not found'), {status:404,headers});
+}
+
 // The build provides a map of public paths to immutable file bytes, sizes and validators.
 export function servePowerLensAsset(request, files) {
   const url = new URL(request.url);
@@ -24,7 +64,7 @@ export function servePowerLensAsset(request, files) {
     return Response.redirect(url.toString(), 308);
   }
   if (pathname.endsWith('/')) pathname += 'index.html';
-  if (!Object.hasOwn(files, pathname)) return new Response('Page not found', {status: 404});
+  if (!Object.hasOwn(files, pathname)) return missingAsset(request, pathname);
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, {status: 405, headers: {Allow: 'GET, HEAD'}});
   }
@@ -43,16 +83,24 @@ export function servePowerLensAsset(request, files) {
     const filtered = filteredMonitorResponse(request,url,file);
     if (filtered) return filtered;
   }
+  const compressible = file.size >= 1024 &&
+    /^(text\/|application\/(?:javascript|json|geo\+json|xml)(?:;|$)|image\/svg\+xml(?:;|$))/i.test(file.type);
+  const coding = transferCoding(request, compressible);
+  if (!coding) return new Response(null, {status: 406, headers: {Vary: 'Accept-Encoding'}});
+  // The compressed stream depends on the runtime compressor. Its validator is weak.
+  const validator = coding === 'gzip' ? 'W/' + file.etag.slice(0, -1) + '-gzip"' : file.etag;
   const headers = new Headers({
     'Content-Type': file.type,
     'Cache-Control': 'private, max-age=0, must-revalidate',
-    'ETag': file.etag,
+    'ETag': validator,
     'Accept-Ranges': 'bytes',
     'X-Content-Type-Options': 'nosniff'
   });
+  if (compressible) headers.set('Vary', 'Accept-Encoding');
+  if (coding === 'gzip') headers.set('Content-Encoding', 'gzip');
   const validators = (request.headers.get('If-None-Match') || '').split(',');
-  if (validators.some(tag => tag.trim() === '*' || tag.trim().replace(/^W\//, '') === file.etag)) {
-    return new Response(null, {status: 304, headers});
+  if (validators.some(tag => tag.trim() === '*' || tag.trim().replace(/^W\//, '') === validator.replace(/^W\//, ''))) {
+    return new Response(null, {status: 304, headers, encodeBody: 'manual'});
   }
 
   let first = 0, last = file.size - 1, status = 200;
@@ -60,7 +108,7 @@ export function servePowerLensAsset(request, files) {
   const ifRange = request.headers.get('If-Range');
   // Multiple ranges may be served as a complete representation.
   const single = range && /^bytes=(\d*)-(\d*)$/i.exec(range.trim());
-  if (request.method === 'GET' && single && (!ifRange || ifRange === file.etag)) {
+  if (coding === 'identity' && request.method === 'GET' && single && (!ifRange || ifRange === file.etag)) {
     first = single[1] ? Number(single[1]) : Math.max(0, file.size - Number(single[2]));
     last = single[1] && single[2] ? Math.min(last, Number(single[2])) : last;
     if ((!single[1] && !single[2]) || first > last || first >= file.size) {
@@ -70,8 +118,8 @@ export function servePowerLensAsset(request, files) {
     headers.set('Content-Range', 'bytes ' + first + '-' + last + '/' + file.size);
     status = 206;
   }
-  headers.set('Content-Length', String(last - first + 1));
-  if (request.method === 'HEAD') return new Response(null, {status, headers});
+  if (coding === 'identity') headers.set('Content-Length', String(last - first + 1));
+  if (request.method === 'HEAD') return new Response(null, {status, headers, encodeBody: 'manual'});
 
   // Read whole base64 quanta around the requested range so clients seeking in
   // a PDF or media file do not allocate the entire file for each small request.
@@ -81,5 +129,9 @@ export function servePowerLensAsset(request, files) {
   const bytes = new Uint8Array(last - first + 1);
   const offset = first - firstGroup * 3;
   for (let i = 0; i < bytes.length; i++) bytes[i] = decoded.charCodeAt(offset + i);
+  if (coding === 'gzip') {
+    const body = new Response(bytes).body.pipeThrough(new CompressionStream('gzip'));
+    return new Response(body, {status, headers, encodeBody: 'manual'});
+  }
   return new Response(bytes, {status, headers});
 }

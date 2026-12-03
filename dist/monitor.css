@@ -109,3 +109,5 @@
 #ledger-more {flex-basis:100%;min-width:0;}
 #ledger-more summary {cursor:pointer;font-weight:650;min-height:2.75rem;align-content:center;}
 .mon-filter-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:.45rem 0 1rem;}
+
+.trail-head .trail-feature-heading { margin: .25rem 0 .65rem; font: 700 clamp(1.3rem, 2.7vw, 2.25rem)/1.1 var(--display); }

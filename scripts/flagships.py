@@ -6,7 +6,7 @@ PRODUCTS = [
     ('Atlas', '/atlas.html', 'Explore the electricity map for your state', '/atlas-compare.html', 'Compare states side by side', 'Nigeria'),
     ('History', '/history.html', 'Follow a reform across presidencies', '/history/zungeru.html', 'Trace Zungeru from construction to grid supply', 'Niger State'),
     ('Intelligence', '/intelligence.html', 'Check an electricity statistic', '/intelligence/2026-q2.html', 'Reproduce the quarterly billing and collections figures', 'Nigeria'),
-    ('Solutions Lab', '/solutions.html', 'Compare ways to power a working day', '/market-power-options.html', 'Compare grid, petrol, diesel and solar with storage', 'Nigeria'),
+    ('Solutions Lab', '/solutions.html', 'Compare ways to power a working day', '/market-power-options.html', 'Compare grid, diesel and solar with storage', 'Nigeria'),
     ('Monitor', '/tracker.html', 'Track a promise to its evidence', '/bayelsa-grant.html', 'Follow the money behind a Bayelsa mini-grid grant', 'Bayelsa'),
     ('Media', '/media.html', 'Watch and listen to the reporting', '/media/metering-rollout.html', 'Watch the metering film or play the podcast', 'Nigeria'),
 ]

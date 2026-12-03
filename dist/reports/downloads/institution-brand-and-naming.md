@@ -1,4 +1,6 @@
-# Name and institutional identity
+# Founding name proposal, 1 December 2026
+
+This historical planning memo records names considered on 1 December 2026. The publication subsequently launched as **PowerLens Nigeria**. [See the current publication and its editions](/changes.html).
 
 Name screen performed 1 December 2026. Recommended candidate for a public launch, subject to clearance, **LightCount Nigeria**. Its descriptor is **Independent electricity reporting and data**. Keep **PowerLens Nigeria** as the private development title while the owner resolves naming. The podcast uses its working title in the production documents. Carry any adopted name through the site masthead, OG metadata, RSS, accessible names, reader notices, file descriptions and support credits in one release.
 

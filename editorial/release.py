@@ -10,6 +10,7 @@ import sys
 import tempfile
 import xml.etree.ElementTree as ET
 from email.utils import format_datetime
+from html import escape
 from pathlib import Path
 
 from publication import apply_indicators, html_page
@@ -31,39 +32,53 @@ def atomic(path, contents):
 
 
 def rss(items, origin, editions=()):
+    itunes = "http://www.itunes.com/dtds/podcast-1.0.dtd"
+    atom = "http://www.w3.org/2005/Atom"
+    ET.register_namespace("itunes", itunes)
+    ET.register_namespace("atom", atom)
+    content = "http://purl.org/rss/1.0/modules/content/"
+    ET.register_namespace("content", content)
     channel = ET.Element("channel")
+    cover = origin + "/media/show-cover.jpg"
+    title = "PowerLens Nigeria"
     for key, val in (
-        ("title", "PowerLens Nigeria"),
-        ("link", origin + "/media.html"),
-        ("description", "Published PowerLens Nigeria recordings and transcripts. The metering edition uses synthetic narration."),
-        ("language", "en-NG"),
+        ("title", title), ("link", origin + "/media.html"),
+        ("description", "Reporting on Nigerian electricity through recorded explainers, evidence and transcripts. The metering edition uses synthetic narration."),
+        ("language", "en-NG"), (f"{{{itunes}}}author", title),
+        (f"{{{itunes}}}type", "episodic"), (f"{{{itunes}}}explicit", "false"),
     ):
         ET.SubElement(channel, key).text = val
+    ET.SubElement(channel, f"{{{itunes}}}category", text="News")
+    ET.SubElement(channel, f"{{{itunes}}}image", href=cover)
+    ET.SubElement(channel, f"{{{atom}}}link", href=origin + "/media/feed.xml", rel="self", type="application/rss+xml")
+    image = ET.SubElement(channel, "image")
+    for key, val in (("title", title), ("url", cover), ("link", origin + "/media.html")):
+        ET.SubElement(image, key).text = val
     published = []
     for record in items:
-        if record["kind"] != "media":
+        if record["kind"] != "media" or record["data"]["format"] == "youtube":
             continue
         media = record["data"]
-        enclosure = None if media["format"] == "youtube" else (
-            media["assetUrl"], media["bytes"], media["mime"]
-        )
         published.append((record["reviewedAt"], record["title"], record["summary"],
-                          origin + "/editorial/" + record["id"] + ".html", enclosure))
+                          origin + "/editorial/" + record["id"] + ".html",
+                          (media["assetUrl"], media["bytes"], media["mime"]), media["durationSeconds"], media.get("transcript", "")))
     for edition in editions:
         published.append((edition["publishedAt"], edition["title"], edition["summary"],
-                          origin + edition["path"], (origin + edition["audio"], edition["bytes"], "audio/mpeg")))
-    for stamp, title, summary, page, enclosure in sorted(
+                          origin + edition["path"], (origin + edition["audio"], edition["bytes"], "audio/mpeg"), edition["duration"], edition.get("transcript", "")))
+    for stamp, title, summary, page, enclosure, duration, transcript in sorted(
         published, key=lambda item: dt.datetime.fromisoformat(item[0]), reverse=True
     ):
         item = ET.SubElement(channel, "item")
         for key, val in (
             ("title", title), ("link", page), ("description", summary), ("guid", page),
             ("pubDate", format_datetime(dt.datetime.fromisoformat(stamp))),
+            (f"{{{itunes}}}duration", str(round(duration))), (f"{{{itunes}}}episodeType", "full"),
         ):
             ET.SubElement(item, key).text = val
-        if enclosure:
-            url, length, mime = enclosure
-            ET.SubElement(item, "enclosure", url=url, length=str(length), type=mime)
+        paragraphs = [summary, *transcript.split("\n\n")]
+        ET.SubElement(item, f"{{{content}}}encoded").text = "".join(f"<p>{escape(p)}</p>" for p in paragraphs if p.strip())
+        url, length, mime = enclosure
+        ET.SubElement(item, "enclosure", url=url, length=str(length), type=mime)
     feed = ET.Element("rss", version="2.0")
     feed.append(channel)
     return ET.tostring(feed, encoding="utf-8", xml_declaration=True)

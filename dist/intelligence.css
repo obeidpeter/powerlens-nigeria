@@ -177,3 +177,5 @@
 .fi-links{padding-left:1.3rem}.fi-links li{margin:.35rem 0}
 @media(max-width:47rem){.fi-paths{grid-template-columns:1fr;gap:1.1rem}}
 @media print{.fi-jump,.fi-back,.pl-head,.pl-foot{display:none}.fi-table{overflow:visible}.fi-table table{min-width:0;font-size:9pt}.fi-calcs,.fi-water{break-inside:avoid}}
+
+.fi-cover-header .fi-feature-heading { margin: .25rem 0 .65rem; font: 700 clamp(1.3rem, 2.7vw, 2.25rem)/1.1 var(--display); }

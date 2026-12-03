@@ -38,15 +38,22 @@
       link.setAttribute('data-page-correction','');
       const from = new URL(location.href);
       const ref = new URL(from.pathname, location.origin);
-      for (const key of keys) {
+      for (const key of from.pathname === '/atlas-compare.html' ? [] : keys) {
         const value = from.searchParams.get(key);
         if (value && /^[A-Za-z0-9_-]{1,80}$/.test(value)) ref.searchParams.set(key,value);
+      }
+      if (from.pathname === '/atlas-compare.html') {
+        // These controls contain only the 36 published states and the FCT.
+        for (const [key,id] of [['state','state'],['peer','pair-state']]) {
+          const selected = document.getElementById(id)?.selectedOptions?.[0];
+          if (selected && /^[a-z-]+$/.test(selected.value)) ref.searchParams.set(key, selected.value);
+        }
       }
       if (/^#[A-Za-z][\w-]{0,79}$/.test(from.hash) && document.getElementById(from.hash.slice(1))) ref.hash = from.hash;
       const page = ref.pathname + ref.search + ref.hash;
       link.href = '/corrections.html?' + new URLSearchParams({page:page.length <= 320 ? page : ref.pathname});
     }
-    document.querySelectorAll('a[href="/corrections.html"]').forEach(setCorrectionContext);
+    document.querySelectorAll('a[href="/corrections.html"],a[data-page-correction]').forEach(setCorrectionContext);
     for (const action of ['focusin', 'pointerdown', 'click']) {
       document.addEventListener(action, event => setCorrectionContext(event.target.closest?.('a')));
     }

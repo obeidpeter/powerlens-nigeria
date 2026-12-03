@@ -149,6 +149,12 @@
 :root[data-theme=light] .lab-workbench .lab-inputs select {
   background-color:var(--surface);color:var(--ink);
   background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-size:5px 5px;
+  background-position:calc(100% - 15px) center,calc(100% - 10px) center;
+  background-repeat:no-repeat;
 }
 :root[data-theme=light] .lab-workbench .lab-inputs button:hover {background:var(--ink);color:var(--on-accent)}
 :root[data-theme=light] .lab-workbench .lab-table tr[aria-current=true] :is(td,th) {background:var(--surface-raised)}
+
+.lab-field #lab-tariff-note,.lab-rate-source dd{font-size:.88rem;line-height:1.45;color:var(--ink)}
+.lab-card .lab-rate-source{display:block}.lab-rate-source dd{margin-top:.25rem}

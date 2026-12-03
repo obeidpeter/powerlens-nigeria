@@ -85,10 +85,13 @@ def finance_cover(hub=False):
         asset, alt = LEAD_IMAGES["intelligence"]
         art = (asset, alt, 960, 540)
         onward = ""
+    headline = 'Bills fell. <span>Cash collections rose.</span>'
+    heading = (f'<h1>PowerLens Intelligence</h1><h2 class="fi-feature-heading">{headline}</h2>' if hub else f'<h1>{headline}</h1>')
+    kicker = '<strong>Section overview</strong><span>Featured quarterly finance brief</span>' if hub else f'<strong>{name}</strong><span>Quarterly finance brief</span>'
     image, alt, width, height = art
     return f"""<div class="fi-cover{' fi-hub-cover' if hub else ' fi-article-cover'}">
-<header class="fi-cover-header"><p class="fi-kicker"><strong>{name}</strong><span>Quarterly finance brief</span></p>
-<h1>Bills fell. <span>Cash collections rose.</span></h1>
+<header class="fi-cover-header"><p class="fi-kicker">{kicker}</p>
+{heading}
 <p class="fi-scope">April–June 2026 <span>11 reporting distributors</span></p></header>
 <dl class="fi-metrics" aria-label="Customer accounts in billions of naira">
 <div><dt>Billed</dt><dd>₦{billed}<small>bn</small></dd></div>

@@ -1,5 +1,6 @@
 // Personalize the initial HTML for bookmarked comparisons from the same reviewed
 // options the browser uses. The default response remains a cacheable static file.
+import {sharePreview} from './share-preview.mjs';
 const comparisonTemplates = new WeakMap();
 function comparisonTemplate(file) {
   if (comparisonTemplates.has(file)) return comparisonTemplates.get(file);
@@ -28,7 +29,6 @@ export function comparisonPairResponse(request,url,file) {
   const preferred = query.get('peer');
   const second = records.has(preferred) && preferred !== first ? preferred :
     table.find(id => id !== first) || (first === 'bayelsa' ? 'lagos' : 'bayelsa');
-  if (first === 'lagos' && second === 'bayelsa') return null;
 
   const selected = {state:first,'pair-state':second};
   let panel = template.panel.replace(/(<select id="(state|pair-state)"[^>]*>)([\s\S]*?)(<\/select>)/g,
@@ -41,7 +41,13 @@ export function comparisonPairResponse(request,url,file) {
       const id=old==='lagos'?first:second;
       return open + '/states/'+id+'.html">' + records.get(id).name + ' profile' + close;
     });
-  return new Response(request.method==='HEAD' ? null : template.before+panel+template.after,{
+  const pairPath = '/atlas-compare.html?' + new URLSearchParams({state:first,peer:second});
+  const correctionPath = '/corrections.html?' + new URLSearchParams({page:pairPath});
+  const title = 'Compare ' + records.get(first).name + ' and ' + records.get(second).name + ' | PowerLens Nigeria';
+  const description = 'Compare the two 2021 electricity access estimates. ' + reading;
+  const header = sharePreview(template.before, pairPath, title, description);
+  const html = (header + panel + template.after).replaceAll('href="/corrections.html"', 'data-page-correction href="' + correctionPath + '"');
+  return new Response(request.method==='HEAD' ? null : html,{
     headers:{'Content-Type':file.type,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff'}
   });
 }

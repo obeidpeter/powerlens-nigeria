@@ -1,4 +1,4 @@
-import {referenceNote,setBandControls,supplyBands} from './trader-fuel.mjs';
+import {periodLabel,referenceNote,setBandControls,supplyBands} from './trader-fuel.mjs';
 import {mountPetrol} from './trader-fuel-ui.mjs';
 import {compare, fields, fromQuery, toQuery} from './market-options-model.mjs';
 import {clock} from './market-model.mjs';
@@ -99,6 +99,10 @@ export function mountWorkbench(host, {onSettingsChange, onHourChange}) {
     fuel.value=settings.fuel ?? '';
     tariff.value=settings.tariff;
     band.value=Object.keys(supplyBands).find(key=>supplyBands[key].tariff===settings.tariff && supplyBands[key].duration===settings.duration) || 'custom';
+    const rate = new Intl.NumberFormat('en-NG',{minimumFractionDigits:2,maximumFractionDigits:4}).format(settings.tariff);
+    const matchesReference = Object.values(supplyBands).some(reference => reference.tariff === settings.tariff);
+    const source = matchesReference ? 'Matches the '+periodLabel+' AEDC benchmark for the FCT and Nasarawa.' : 'Entered for this scenario.';
+    find('[data-rate-source]').textContent = '₦'+rate+'/kWh · '+source;
     for (const [key, field] of Object.entries(controls)) makeSelect(selects[key], field, settings[key]);
     for (const card of cards) {
       const result = results[card.key];

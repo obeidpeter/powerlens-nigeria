@@ -1,3 +1,4 @@
+import {sharePreview} from './share-preview.mjs';
 import {monitorFields, monitorFilterState, matchingMonitorIds, monitorCount} from '../dist/monitor-filter.mjs';
 
 const monitorTemplateCache=new WeakMap();
@@ -22,7 +23,13 @@ export function filteredMonitorResponse(request,url,file) {
   if (!template)return null;
   const state=monitorFilterState(url.searchParams,template.index);
   const matching=matchingMonitorIds(template.index,state);
-  const body=template.html
+  const filters = new URLSearchParams();
+  for (const key of monitorFields) if (key !== 'q' && state[key]) filters.set(key,state[key]);
+  const filterNames = [...filters.values()].join(' · ');
+  const html = filterNames ? sharePreview(template.html, '/monitor-ledger.html?' + filters,
+    'Promise tracker · ' + filterNames + ' | PowerLens Nigeria',
+    'Follow documented electricity commitments and milestones. Selected filters: ' + filterNames + '.') : template.html;
+  const body=html
     .replace(/(<article class="mon-record" id="([^"]+)")/g,(all,opening,id)=>opening+(matching.has(id)?'':' hidden'))
     .replace(/(<input type="search" name="q" maxlength="180" value=")"/,(_,prefix)=>prefix+monitorAttribute(state.q)+'"')
     .replace('<details id="ledger-more">', ['owner','stage','gap','money'].some(name=>state[name]) ? '<details id="ledger-more" open>' : '<details id="ledger-more">')

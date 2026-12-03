@@ -69,9 +69,14 @@ def write_edition(origin, title, summary):
 if __name__ == "__main__":
     import xml.etree.ElementTree as ET
     from urllib.parse import urlsplit
-    # The published podcast already records the site's origin. Re-render the page
-    # from recorded assets without synthesising a new voice or replacing the feed.
+    import sys
+    sys.path.insert(0, str(ROOT / "editorial"))
+    from release import rss
     link = ET.parse(MEDIA / "feed.xml").findtext("./channel/link")
     site = urlsplit(link)
-    record = next(item for item in json.loads((MEDIA / "editions.json").read_text())["episodes"] if item["id"] == SLUG)
-    write_edition(f"{site.scheme}://{site.netloc}", record["title"], record["summary"])
+    origin = f"{site.scheme}://{site.netloc}"
+    editions = json.loads((MEDIA / "editions.json").read_text())["episodes"]
+    items = json.loads((ROOT / "dist/data/editorial.json").read_text())["items"]
+    record = next(item for item in editions if item["id"] == SLUG)
+    write_edition(origin, record["title"], record["summary"])
+    (MEDIA / "feed.xml").write_bytes(rss(items, origin, editions))

@@ -21,7 +21,10 @@ for (const command of [
   ['scripts/publish-editorial-pages.py'],
   ['scripts/build-reader-edition.py'],
   ['scripts/feature-share-cards.py'],
+  ['scripts/search_page_text.py'],
   ['scripts/build-reading-pages.py'],
+  ['scripts/public_previews.py'],
+  ['scripts/check-reading-budgets.py', '--offline'],
   ['scripts/build-reader-sitemap.py']
 ]) {
   execFileSync('python3',command,{cwd:root,stdio:'inherit'});
@@ -64,8 +67,9 @@ async function collect(directory) {
 
 await collect(dist);
 if (!Object.hasOwn(files, '/index.html')) throw new Error('Missing the PowerLens homepage.');
-const [staticHandler, atlasComparison, monitorView, monitorRules, correctionsHandler, manifest] = await Promise.all([
+const [staticHandler, shareMetadata, atlasComparison, monitorView, monitorRules, correctionsHandler, manifest] = await Promise.all([
   readFile(path.join(root,'worker/static-response.mjs'),'utf8'),
+  readFile(path.join(root,'worker/share-preview.mjs'),'utf8'),
   readFile(path.join(root,'worker/atlas-comparison.mjs'),'utf8'),
   readFile(path.join(root,'worker/monitor-view.mjs'),'utf8'),
   readFile(path.join(dist,'monitor-filter.mjs'),'utf8'),
@@ -78,8 +82,9 @@ const [staticHandler, atlasComparison, monitorView, monitorRules, correctionsHan
 const entry = `
 const powerLensPublicFiles = ${JSON.stringify(files)};
 ${monitorRules}
-${monitorView.replace(/^import [^\n]+;\n/, '')}
-${atlasComparison}
+${monitorView.replace(/^import [^\n]+;\n/gm, '')}
+${shareMetadata}
+${atlasComparison.replace(/^import [^\n]+;\n/gm, '')}
 ${staticHandler.replace(/^(?:import [^\n]+;\n)+/, '')}
 ${correctionsHandler}
 export default {

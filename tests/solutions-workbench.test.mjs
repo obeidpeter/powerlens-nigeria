@@ -10,7 +10,9 @@ const pages = ['solutions','market-power-options'].map(slug => read('../dist/' +
 
 test('both entry points render the same accessible simulator with real equipment assets', () => {
   for (const page of pages) {
-    assert.ok(page.includes(template));
+    const commonControls = template.slice(template.indexOf('<div class="lab-layout">'));
+    assert.ok(page.includes(commonControls));
+    assert.ok(page.includes(page === pages[0] ? '<h1 id="lab-title">PowerLens Solutions Lab' : '<h1 id="lab-title">Power options for a market'));
     assert.equal((page.match(/<h1[ >]/g) ?? []).length,1);
     const ids = [...page.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(new Set(ids).size,ids.length);

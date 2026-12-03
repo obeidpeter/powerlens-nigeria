@@ -1,10 +1,10 @@
 import {format,scenarioFields,assumptions,fieldNames,guidance} from './scenario-display.mjs';
 import {models,defaults,evaluate} from './model-engine.mjs';
-import {createSmeGuide} from './sme-guide.mjs';
 const el=(tag,attrs={},txt='')=>{const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(txt)e.textContent=txt;return e};
 const append=(parent,...children)=>{parent.append(...children);return parent};
 const query=new URLSearchParams(location.search), selected=query.get('model');
 const id=Object.hasOwn(models,selected)?selected:'tariff', model=models[id];
+const createSmeGuide = id === 'sme' ? (await import('./sme-guide.mjs')).createSmeGuide : null;
 // Household results compare equivalent alternatives. Give each the same emphasis.
 const primaryMetric = {
   tariff: 'Monthly customer bill',

@@ -1,4 +1,6 @@
-# PowerLens Nigeria December 2026 edition
+# Public edition 22 archive
+
+This archived edition note records the site as it stood on 3 December 2026. [See the current public edition and change log](/changes.html).
 **Public edition 22, 3 December 2026. National indicators reviewed 1 December 2026. Independent reader and device validation remains open.**
 
 The website connects three questions. How much electricity is generated and paid for? Who receives service, and how do we know? Which improvements could change the bill and the hours of supply for users? A secondary school reader can begin with the lead explainer. A policymaker or investor can follow its evidence into the data, source registers and audit.

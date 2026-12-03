@@ -296,8 +296,8 @@ def evidence_trail(landing):
                    + link("All electricity commitments", "#tracker-commitments"))
     else:
         actions = link("State evidence profile", "/states/bayelsa.html") + link("Explore the 3D grant story", "/stories/grant.html") + link("Browse the promise tracker", "/monitor-ledger.html")
-    return (f'<section class="mon-workbench" aria-labelledby="monitor-case-heading"><header class="trail-head"><p class="trail-kicker"><a href="/tracker.html">PowerLens Monitor</a><span>Bayelsa trace</span></p>'
-            f'<h1 id="monitor-case-heading">Which mini-grid grant reached Bayelsa?</h1></header>'
+    heading = ('<p class="trail-kicker">Section overview · Featured project trace</p><h1 id="monitor-case-heading">PowerLens Monitor</h1><h2 class="trail-feature-heading">Which mini-grid grant reached Bayelsa?</h2>' if landing else '<p class="trail-kicker"><a href="/tracker.html">PowerLens Monitor</a><span>Bayelsa trace</span></p><h1 id="monitor-case-heading">Which mini-grid grant reached Bayelsa?</h1>')
+    return (f'<section class="mon-workbench" aria-labelledby="monitor-case-heading"><header class="trail-head">{heading}</header>'
             f'<div class="trail-layout" data-evidence-trail><nav class="trail-choices" aria-label="Inspect evidence by scope">{"".join(choices)}</nav>'
             f'<div class="trail-card"><figure class="trail-image"><img src="/assets/grid-dark/{art}.webp" alt="{h(alt)}" width="{width}" height="{height}" decoding="async"><figcaption>Illustration</figcaption></figure>'
             + "".join(panels) + '</div></div>'

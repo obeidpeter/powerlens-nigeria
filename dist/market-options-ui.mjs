@@ -84,6 +84,10 @@ function syncLink() {
   const url=new URL(location.href);url.search='';url.hash=params.size ? 'scenario='+params : '';
   byId('opt-url').value=url.href;
   byId('opt-url').hidden=true;
+  const lines = Object.entries(results).map(([id,result]) =>
+    options[id]+' · '+result.full+'/24 full hours · '+(result.market===null?'cost pending':money(result.market/365)+'/day'));
+  const message = ['PowerLens market comparison',...lines,url.href].join('\n');
+  byId('opt-whatsapp').href='https://wa.me/?text='+encodeURIComponent(message);
 }
 function updateCards(){
   const cards=[];
@@ -127,8 +131,7 @@ function render() {
   results=compare(settings);
   workbench.showScenario(settings,results,hour);
   updateCards();visit();syncLink();
-  const lines = Object.entries(results).map(([id,r])=>options[id]+' · '+r.full+'/24 full hours · '+(r.market===null?'cost pending':money(r.market/365)+'/day'));
-  byId('opt-whatsapp').href='https://wa.me/?text='+encodeURIComponent('PowerLens market comparison\n'+lines.join('\n')+'\n'+location.origin+location.pathname);
+
 }
 function apply() {
   if (!form.reportValidity()) return false;
@@ -157,6 +160,17 @@ byId('opt-share').addEventListener('click',async()=>{
     input.hidden=false;input.focus();input.select();
     byId('opt-feedback').textContent='Copy the selected scenario link.';
   }
+});
+window.addEventListener('hashchange',event=>{
+  // Opening another scenario in the same tab does not reload the document.
+  const hash=location.hash;
+  if (!hash.startsWith('#scenario=') && (hash || !new URL(event.oldURL).hash.startsWith('#scenario='))) return;
+  const params=new URLSearchParams(hash.startsWith('#scenario=') ? hash.slice(10) : location.search);
+  settings=fromQuery(params);
+  hour=initialHour(params);
+  view.value=Object.hasOwn(options,params.get('view')) ? params.get('view') : 'grid';
+  restoreFields();
+  render();
 });
 byId('opt-print').addEventListener('click',()=>window.print());
 restoreFields();

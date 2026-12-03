@@ -1,8 +1,8 @@
 <section class="lab-workbench" aria-labelledby="lab-title">
   <header class="lab-intro">
-    <div class="lab-kicker"><a href="/solutions.html">Solutions Lab</a><span>Power supply comparison</span></div>
+    <div class="lab-kicker"><a href="/solutions.html">Solutions Lab</a><span>Detailed market calculator</span></div>
     <h1 id="lab-title">Power options for a market</h1>
-    <p>Compare the cost and hours of supply for one illustrative working day in Yenagoa.</p>
+    <p>Compare grid, diesel and solar for a fictional market day in Yenagoa. The starting grid price comes from an Abuja Electricity Distribution Company (AEDC) order for the FCT and Nasarawa.</p>
     <a class="lab-window-link" href="/service-window.html">Plan power for your own hours and equipment</a>
   </header>
 
@@ -23,7 +23,8 @@
       <p id="lab-band-note"></p>
       </div>
       <div class="lab-field">
-        <label for="lab-tariff">Grid tariff (₦/kWh)</label><input id="lab-tariff" type="number" min="0" max="5000" step="any" required>
+        <label for="lab-tariff">Grid tariff (₦/kWh)</label><input id="lab-tariff" value="209.50" aria-describedby="lab-tariff-note" type="number" min="0" max="5000" step="any" required>
+        <p id="lab-tariff-note"><span data-lab-reference>September 2026 AEDC reference for the FCT and Nasarawa.</span> For a local estimate, enter the ₦/kWh rate on your bill and your observed supply hours.</p>
       </div>
       <div class="lab-field">
         <label for="lab-duration">Grid supply window</label>
@@ -49,6 +50,7 @@
             <div><dt>Supply at <span class="lab-card-time">18:00</span></dt><dd data-result="supply">Full</dd></div>
             <div><dt>Energy supplied</dt><dd data-result="energy">4.95 kWh</dd></div>
             <div><dt>Market cost / day</dt><dd data-result="cost">₦8,705</dd></div>
+            <div class="lab-rate-source"><dt>Grid price used</dt><dd data-rate-source>₦209.50/kWh · September 2026 AEDC benchmark for the FCT and Nasarawa.</dd></div>
           </dl><div class="lab-track" aria-hidden="true"></div><p class="lab-count" data-result="full">Full supply for 20 of 24 hours</p></div>
         </article>
         <article class="lab-card" data-option="diesel">

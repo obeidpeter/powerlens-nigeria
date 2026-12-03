@@ -9,10 +9,14 @@ const filler = new Set('a an are as at can did do does for from have how i in is
 const questions = {
   '/learn.html?lesson=flow': ['How does electricity get to my house?', 'How does electricity reach homes?', 'how electricity gets to my home',
     'generation transmission and distribution', 'generation versus distribution', 'generation vs distribution', 'difference between generation and distribution', 'how does the grid work?', 'understand how the grid works'],
+  '/history/jonathan.html': ['electricity privatisation in 2013','privatisation in 2013','reforms under Jonathan','Goodluck Jonathan electricity reforms'],
+  '/history/zungeru.html': ['Zungeru first electricity','first grid export from Zungeru','when did Zungeru start generating'],
+  '/intelligence/2026-q2.html': ['quarterly finance brief','what did distributors collect','electricity revenue collection','electricity billing and collections','NERC quarterly finance'],
   '/history.html': ['historical electricity statistics','history of electricity in Nigeria','electricity history since 1999'],
-  '/media/metering-rollout.html': ['metering podcast', 'metering film'],
-  '/market-power-options.html': ['compare costs of electricity', 'compare cost of grid and generator', 'compare generator and solar power costs'],
-  '/monitor-ledger.html': ['electricity reform','reform commitments','electricity promises','track electricity reforms','government electricity projects'],
+  '/media/metering-rollout.html': ['metering podcast', 'metering film', 'metering documentary', 'metering transcript', 'electricity meter documentary', 'listen to the metering episode'],
+  '/solutions.html': ['power options for a market','powerlens solutions lab'],
+  '/market-power-options.html': ['power options for a market', 'compare grid and generator costs','compare costs of electricity', 'compare cost of grid and generator', 'compare generator and solar power costs'],
+  '/monitor-ledger.html': ['which government promises were delivered','what happened to electricity promises','electricity reform','reform commitments','electricity promises','track electricity reforms','government electricity projects'],
   '/atlas-compare.html': ['compare two states', 'compare states', 'state comparison', 'compare state electricity'],
   '/reports/blueprint-02-solutions-assessment.html': ['gas to power','gas power','gas-to-power research','gas rehabilitation','solar energy solutions','compare energy technologies'],
   '/media.html': ['latest podcast','watch a documentary','watch a film','watch or listen','electricity films and podcasts'],
@@ -24,8 +28,9 @@ const questions = {
   '/learn.html?lesson=grid': ['Why did my light go off?', 'Why is there no light?', 'Why does NEPA take light?', 'NEPA took light', 'They took light', 'Why are there power cuts?'],
   '/learn.html?lesson=units': ['How much power does my appliance use?', 'What is a kilowatt hour?', 'MW vs kWh', 'MW and kWh', 'what is a megawatt', 'what is MW', 'what does MW mean', 'what does kWh mean', 'what does a kilowatt hour mean', 'power and energy units', 'difference between power and energy'],
   '/models.html?model=solar': ['How long until solar pays for itself?', 'solar payback'],
-  '/models.html?model=sme': ['What do power cuts cost my business?', 'How much do I spend on backup power?', 'How much does it cost to run my gen?'],
-  '/solar-quotes.html': ['How long will my inverter last?', 'Compare my inverter quotes']
+  '/models.html?model=sme': ['how much petrol does my gen use','generator petrol consumption','What do power cuts cost my business?', 'How much do I spend on backup power?', 'How much does it cost to run my gen?'],
+  '/after-the-ribbon.html': ['did the power station actually start generating','did the project deliver power','check whether the project delivered electricity'],
+  '/solar-quotes.html': ['solar for my shop','can a battery run my freezer','compare solar and inverter quotes','How long will my inverter last?', 'Compare my inverter quotes']
 };
 const normalise = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
   .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/%/g,' percent ').replace(/\bper cent\b/g,'percent').replace(/₦/g,' naira ')
@@ -80,6 +85,7 @@ export function billingChoices(value, records=[]) {
   if (publishedError) return [editorialCorrection];
   if (q==='contact' || /\bcontact\b/.test(q) && /\b(powerlens|editor|website)\b/.test(q)) return [contactRoute];
   // Institutional and numerical searches keep the ordinary evidence ranking.
+  if (/\b(bill|billing|billed)\b/.test(q) && /\b(error|mistake|wrong|disput\w*)\b/.test(q)) return [complaintRecord,billedRoute,regulatorRoute];
   const complaint = /\b(complain|complaint|complaints|escalate|contact|regulator|regulates)\b/.test(q) || /\breport (?:a |my |an )?(?:fault|outage|meter problem)\b/.test(q);
   if (/\b(history|reform|revenue|efficiency|collections?|installations?|rollout|statistics|contracts?|act|privatisation|dataset|market share|inflation|price index|quarterly|subsidy)\b/.test(q) || (/\breports?\b/.test(q) && !complaint)) return [];
   if (/\b(shared|split|compound|neighbour[s]?|tenant[s]?|landlord)\b/.test(q)) return [];
@@ -118,7 +124,11 @@ export function relatedPages(value) {
   const suggested=billingChoices(q);
   if (suggested.length) return suggested;
   if (/\b(complain\w*|fault|outage|token|rejected|regulator|contact)\b/.test(q)) return [regulatorRoute];
-  if (/\b(generator|gen|fuel|petrol|shop|shift)\b/.test(q)) return [plannerRoute];
+  if (/\b(film|documentary|podcast|transcript|episode|interview)\b/.test(q)) return [{url:'/media.html',label:'Browse PowerLens Media',detail:'Listen, watch or read an episode.'}];
+  if (/\b(presiden\w*|histori\w*|privatis\w*|obasanjo|yaradua|jonathan|buhari|tinubu|zungeru)\b/.test(q)) return [{url:'/history.html',label:'Explore electricity history',detail:'Follow reforms and projects across presidencies.'}];
+  if (/\b(quarterly|finance|billed|revenue|collections?)\b/.test(q)) return [{url:'/intelligence.html',label:'Explore PowerLens Intelligence',detail:'Read the finance brief and follow published figures.'}];
+  if (/\b(promises?|programmes?|commitments?|delivered)\b/.test(q)) return [{url:'/monitor-ledger.html',label:'Open the promise tracker',detail:'Trace promises to documents and delivery records.'}];
+  if (/\b(generator|gen|fuel|petrol|shop|shift|freezer|battery|solar)\b/.test(q)) return [plannerRoute];
   if (/\b(receipt|units|bill|meter)\b/.test(q)) return [prepaidRoute,billedRoute];
   if (/\d|\b(figure|statistics|percentage|revenue|collection|generation)\b/.test(q)) return [
     {url:'/check.html',label:'Browse published numbers',detail:'Check figures, periods and their sources.'}
@@ -165,26 +175,34 @@ export function prepareRecords(records, figures) {
     [{url:'/reports/',detail:'Browse published studies, methods and files on Nigeria’s electricity sector.'},
       'Research publications','Research','Research index',['research publications','research papers','download research']]
   ]) {
-    if (!records.some(row=>row.url===route.url)) locations.push({
+    if (!records.some(row=>row.url===route.url && !row.pageOnly)) locations.push({
       url:route.url,title,description:route.detail,aliases,collection:readerCollection,topic,type,
       date:'2026-12-03',geography:'Nigeria',organisation:'PowerLens Nigeria'
     });
   }
-  return [...records, ...locations, ...figureRecords(figures)].map(item => {
+  const guides = new Map(locations.map(row => [row.url,row]));
+  const indexed = records.map(row => row.pageOnly && guides.has(row.url) ? {...row,...guides.get(row.url)} : row);
+  const added = locations.filter(row => !records.some(existing => existing.url === row.url));
+  return [...indexed, ...added, ...figureRecords(figures)].map(item => {
     const description = item.url === '/learn.html?lesson=meter'
       ? 'Compare the billing period, units used and price per unit with your last bill or vending receipt. Then check whether the total includes arrears, tax or other deductions.'
       : item.description;
     const title = normalise(item.title);
-    const aliases = [...(item.aliases || []), ...(questions[item.url] || [])].map(normalise);
-    const haystack = normalise([item.title, ...aliases, description, item.topic, item.organisation,
+    const distributor = supplyRoutes.find(route => route.url === item.url);
+    if (distributor && item.pageOnly) item = {...item,type:'Distributor profile',topic:'Electricity supply',geography:'Distribution service areas'};
+    const aliases = [...(item.aliases || []), ...(questions[item.url] || []), ...(distributor?.names || []),
+      item.pageTitle].filter(Boolean).map(normalise);
+    const headlineKey = normalise(item.headline);
+    const haystack = normalise([item.title, headlineKey, ...aliases, description, item.pageSummary, item.topic, item.organisation,
       item.geography, item.type, item.period, item.date, item.reference?.[0]].filter(Boolean).join(' '));
-    return {...item, description, titleKey:title, aliasKeys:aliases, haystack, areas:geographicAreas(item.geography,states,item.title),
+    return {...item, description, titleKey:title, headlineKey, aliasKeys:aliases, haystack, areas:geographicAreas(item.geography,states,item.title),
       year:String(item.date || '').match(/(?:19|20)\d{2}/)?.[0] || ''};
   });
 }
 
 function relevance(record, query, words) {
   if (!query) return 1;
+  if (record.headlineKey && record.headlineKey === query) return 650;
   if (record.titleKey === query || record.aliasKeys.includes(query)) return 500;
   if (!words.every(word => {
     if (/^\d+(?:\.\d+)?$/.test(word)) return (' ' + record.haystack + ' ').includes(' ' + word + ' ');
@@ -206,7 +224,7 @@ export function findRecords(records, filters = {}) {
   const choices = billingChoices(query,records);
   // Preserve the order of places in a comparison question and open the matching Atlas pair.
   let comparison = null;
-  if (/^(?:compare|comparison (?:of|between))\b/.test(query)) {
+  if (/^(?:compare|comparison (?:of|between)|difference between)\b/.test(query) || /\b(?:vs|versus)\b/.test(query)) {
     const states = records.filter(row=>row.type==='State profile').map(row=>{
       const names = row.url === '/states/fct.html' ? ['abuja','fct','federal capital territory'] : [normalise(row.geography)];
       const index = names.filter(name=>hasTerm(query,name)).map(name=>query.indexOf(name)).sort((a,b)=>a-b)[0];
