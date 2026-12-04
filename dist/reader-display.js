@@ -7,7 +7,7 @@
   function applyTheme(theme) {
     root.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.content = theme === 'light' ? '#f6f9fc' : '#091321';
+    if (meta) meta.content = theme === 'light' ? '#f4f7fb' : '#07111f';
     switches.forEach(button => {
       button.textContent = theme === 'light' ? 'Dark theme' : 'Light theme';
       button.title = 'Switch to ' + button.textContent.toLowerCase();
@@ -112,4 +112,74 @@
       }
     }, 60);
   });
+
+  // Add copy buttons inside framed editorial <pre><code> blocks (e.g. curl & MCP config snippets).
+  for (const pre of document.querySelectorAll('.pl-story pre, main.pl-article pre')) {
+    const codeEl = pre.querySelector('code');
+    if (!codeEl || pre.parentElement?.classList.contains('pl-code-wrap')) continue;
+    const wrap = document.createElement('div');
+    wrap.className = 'pl-code-wrap';
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.append(pre);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pl-code-copy';
+    btn.textContent = 'Copy';
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent || '');
+        btn.dataset.copied = '1';
+        btn.textContent = 'Copied ✓';
+        window.setTimeout(() => {
+          delete btn.dataset.copied;
+          btn.textContent = 'Copy';
+        }, 1800);
+      } catch {
+        btn.textContent = 'Select text';
+        window.setTimeout(() => { btn.textContent = 'Copy'; }, 1800);
+      }
+    });
+    wrap.append(btn);
+  }
+
+  // Reading progress bar for long-form articles & subtle floating "Top ↑" button on tall pages.
+  const isLongRead = Boolean(document.querySelector('main.pl-article, .pl-story'));
+  let progressBar = null;
+  if (isLongRead && root.dataset.embedded !== 'true') {
+    progressBar = document.createElement('div');
+    progressBar.className = 'pl-read-progress';
+    progressBar.setAttribute('aria-hidden', 'true');
+    document.body.prepend(progressBar);
+  }
+  let topBtn = null;
+  if (root.dataset.embedded !== 'true') {
+    topBtn = document.createElement('button');
+    topBtn.type = 'button';
+    topBtn.className = 'pl-back-top';
+    topBtn.textContent = 'Top ↑';
+    topBtn.setAttribute('aria-label', 'Back to top');
+    topBtn.addEventListener('click', () => {
+      const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+      window.scrollTo({top: 0, behavior: reduced ? 'auto' : 'smooth'});
+    });
+    document.body.append(topBtn);
+  }
+  if (progressBar || topBtn) {
+    let ticking = false;
+    const syncScroll = () => {
+      ticking = false;
+      const y = window.scrollY || 0;
+      if (progressBar) {
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        progressBar.style.width = Math.min(100, Math.max(0, (y / docH) * 100)).toFixed(1) + '%';
+      }
+      if (topBtn) {
+        topBtn.classList.toggle('is-visible', y > Math.max(600, window.innerHeight * 1.4));
+      }
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(syncScroll); }
+    }, {passive: true});
+    syncScroll();
+  }
 })();

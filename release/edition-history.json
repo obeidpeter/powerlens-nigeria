@@ -2,6 +2,39 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 32,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T09:30:00Z",
+      "summary": "Deep aesthetic and reading-experience polish: anchor scroll-margin clearance under sticky headers, subtle dark-aware scrollbars, frosted-glass feature headers, consistent rotating disclosure chevrons, top reading progress bar and floating Back-to-Top button (respecting reduced motion), universal '/' quick-search keyboard shortcut with desktop keycap hint, theme-color race fix between shell.js and reader-display.js, tokenized Light/Dark CSS for the Receipt Checker and State Atlas (fixing Light Mode comparison panel contrast), distinct ON/OFF Supply Diary buttons and alert-orange Estimated Bill overbilling hatching, framed editorial code blocks with one-click Copy buttons and tinted pull quotes, and semantic severity/status pills on the Grid Disturbances and Right-of-Reply ledgers.",
+      "evidenceFiles": [
+        "dist/style.css",
+        "dist/feature-edition.css",
+        "dist/shell.js",
+        "dist/reader-display.js",
+        "dist/reader-display.css",
+        "dist/reading.css",
+        "dist/receipt-check.css",
+        "dist/atlas.css",
+        "dist/supply-diary.css",
+        "dist/estimated-bill.css",
+        "dist/my-records.css",
+        "scripts/build-grid-disturbances.py",
+        "scripts/build-right-of-reply.py"
+      ],
+      "readerChanges": [
+        [
+          "Cleaner long-read navigation, quick-search shortcut (/) and copyable API snippets",
+          "/follow.html",
+          "Long stories and reference pages now show a slim reading progress bar, a Back-to-Top button, anchor jump clearance under the sticky header, a '/' quick-search shortcut, and one-click Copy buttons on API and MCP code snippets."
+        ],
+        [
+          "Tokenized Light/Dark tool surfaces, distinct Supply Diary ON/OFF buttons & ledger status pills",
+          "/grid-disturbances.html",
+          "Upgraded Receipt Checker, State Atlas comparison cards, Supply Diary controls, Estimated Bill overbilling bars, and semantic severity/status badges across the Grid Disturbances and Right-of-Reply ledgers."
+        ]
+      ]
+    },
+    {
       "edition": 31,
       "sourceRevisionDate": "2026-12-04",
       "sourceRevisionAt": "2026-12-04T09:15:00Z",

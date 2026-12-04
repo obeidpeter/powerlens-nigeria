@@ -3,9 +3,34 @@
   if (!theme) {
     theme = document.createElement('meta');
     theme.name = 'theme-color';
+    theme.content = document.documentElement.dataset.theme === 'light' ? '#f4f7fb' : '#07111f';
     document.head.append(theme);
   }
-  theme.content = '#07111f';
+  // Subtle "/" keyboard shortcut hint on desktop header search link + quick-search handler.
+  const searchLink = document.querySelector('.pl-utilities a[href="/library.html"]');
+  if (searchLink && !searchLink.querySelector('.pl-kbd')) {
+    const kbd = document.createElement('kbd');
+    kbd.className = 'pl-kbd';
+    kbd.setAttribute('aria-hidden', 'true');
+    kbd.textContent = '/';
+    searchLink.title = 'Search PowerLens (press /)';
+    searchLink.append(kbd);
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
+    const tag = event.target?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target?.isContentEditable) return;
+    const localSearch = ['#tools-search', '#ff-query', '#sm-search', '#research-query', '#state-query', 'input[type="search"]']
+      .map(sel => document.querySelector(sel))
+      .find(el => el && !el.hidden && el.offsetParent !== null);
+    event.preventDefault();
+    if (localSearch) {
+      localSearch.focus();
+      localSearch.select?.();
+    } else if (location.pathname !== '/library.html') {
+      location.href = '/library.html';
+    }
+  });
   const menu = document.querySelector('.pl-mobile-nav');
   if (menu) {
     document.addEventListener('pointerdown', event => {
