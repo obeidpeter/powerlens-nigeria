@@ -357,16 +357,31 @@ def render_directories(states, layout, sources):
 
     out = DIST / "distributors"
     out.mkdir(exist_ok=True)
-    directory = ('<h1>Electricity distributors</h1><p>Choose the name on your bill to find customer care and compare the company’s quarterly figures. A state subsidiary or a separately licensed supplier may handle service at your address. '
-                 'In a state with its own regulator, the bill may carry a newer state-licensed company’s name. ' + link("Find the names for your state", "/regulators.html") + '</p><div class="atlas-downloads">')
+    directory = (
+        '<h1>Electricity distributors</h1><p>Choose the name on your bill to find customer care and compare the company’s quarterly figures. A state subsidiary or a separately licensed supplier may handle service at your address. '
+        'In a state with its own regulator, the bill may carry a newer state-licensed company’s name. ' + link("Find the names for your state", "/regulators.html") + '</p>'
+        '<div class="disco-dir-filter" id="disco-dir-bar" hidden>'
+        '<label for="disco-dir-filter">Find your DisCo by state or company<input type="search" id="disco-dir-filter" placeholder="e.g. Lagos, Edo, Plateau, Abuja, Ikeja" autocomplete="off"></label>'
+        '<p id="disco-dir-count" class="atlas-meta" role="status" aria-live="polite"></p></div>'
+        '<div class="disco-dir-grid">'
+    )
     for row in finance_rows():
         key = row["distribution_company"]
         company = COMPANIES[key]
         title = company["label"]
+        slug = distro_slug(key)
         areas = [s for s in states if title in s["distributors"]]
         assert areas
+        area_names = ", ".join(place_name(s) for s in areas)
         profiles = ' · '.join(link(place_name(s), f'/states/{s["id"]}.html#your-electricity') for s in areas)
-        directory += link(title, distro_path(key))
+        terms = escape(f"{title} {key} {slug} {area_names}".lower(), quote=True)
+        directory += (
+            f'<article class="disco-dir-card" data-disco-terms="{terms}">'
+            f'<h2>{link(title, distro_path(key))}</h2>'
+            f'<p class="disco-dir-states">{escape(area_names)}</p>'
+            f'<p class="disco-dir-links">{link("Profile & tariffs", distro_path(key))} · {link("Follow the Naira", "/money-flow.html?entity=" + slug)}</p>'
+            '</article>'
+        )
         licensed = ""
         with_licensees = [s for s in areas if licensees(s)]
         if with_licensees:
@@ -378,10 +393,10 @@ def render_directories(states, layout, sources):
         caution = f'<p>{escape(company["contact_note"])}</p>' if company.get("contact_note") else ""
         body = f'''<div class="atlas-intro"><div><div class="pl-eyebrow">Electricity distributors</div><h1>{escape(title)}</h1></div></div><h2>Where the network operates</h2><p>{profiles}</p><p>Select your place for your regulator and escalation route. A state can contain several operators. Check the supplier or local subsidiary on your bill. {link("Source for operating areas", sources["distribution"]["url"])}</p>{licensed}
 <h2>Contact customer care</h2><p>Report the billing or supply issue to the operator on your bill and keep the reference for follow-up. {link(title + " customer care", company["contact"])} · {link("Check your regulator", "/regulators.html")} · {link("Keep a complaint record", "/complaint-record.html")}</p>{caution}
-{tariff_block(distro_slug(key), areas)}
-<h2>Tools for customers</h2><p>{tools_for_distributor(distro_slug(key))}</p>
-{scorecards.section(results, distro_slug(key), [s["name"] for s in areas])}
-<p>{link("Data brief: bills and collections, April–June 2026", "/intelligence/2026-q2.html#distributors")} · {link("Distributor directory", "/distributors/")}</p>'''
+{tariff_block(slug, areas)}
+<h2>Tools for customers</h2><p>{tools_for_distributor(slug)}</p>
+{scorecards.section(results, slug, [s["name"] for s in areas])}
+<p>{link("Trace " + title + " money & energy flows", "/money-flow.html?entity=" + slug)} · {link("Data brief: bills and collections, April–June 2026", "/intelligence/2026-q2.html#distributors")} · {link("Distributor directory", "/distributors/")}</p>'''
         (DIST / distro_path(key).lstrip("/")).write_text(layout(title + " customer guide", "Customer care, supply areas, prices, tools and quarterly results for " + title + ".", body, "distributors", subpage=True))
     directory += '</div>' + scorecards.comparison(results, lambda slug: "/distributors/" + slug + ".html")
     compare_head = '<link rel="stylesheet" href="/disco-compare.css"><link rel="stylesheet" href="/fact-card.css"><script type="module" src="/disco-compare.mjs"></script>'

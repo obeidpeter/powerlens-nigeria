@@ -330,6 +330,12 @@ async function start() {
   let page = Math.max(1, Number.parseInt(selection.page,10) || 1);
   function render() {
     const query = {q:filters.q.value,product:filters.product.value,source:selection.source,record:selection.record};
+    const optSummary = document.querySelector('#register-options > summary');
+    if (optSummary) {
+      const optActive = (filters.product.value ? 1 : 0) + (current !== manifest.edition ? 1 : 0);
+      optSummary.querySelector('.pl-filter-badge')?.remove();
+      if (optActive > 0) optSummary.append(element('span', optActive + ' active', 'pl-filter-badge'));
+    }
     const matches = matchRecords(rows,query,searchIndex);
     const last = Math.max(1,Math.ceil(matches.length / pageSize));
     page = Math.min(page,last);

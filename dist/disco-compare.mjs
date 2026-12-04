@@ -1,6 +1,31 @@
 import {compareTwoDiscos, lossGap, sortDiscoRows} from './disco-compare-model.mjs';
 import {buildFactCardSvg, downloadPngCard, downloadSvgCard} from './fact-card.mjs';
 
+// Live state/name filter for the 11-DisCo directory cards above the scorecard table.
+const dirBar = document.getElementById('disco-dir-bar');
+const dirInput = document.getElementById('disco-dir-filter');
+const dirCount = document.getElementById('disco-dir-count');
+const dirCards = [...document.querySelectorAll('.disco-dir-card')];
+if (dirBar && dirInput && dirCards.length) {
+  dirBar.hidden = false;
+  const syncDir = () => {
+    const terms = dirInput.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let visible = 0;
+    for (const card of dirCards) {
+      const hay = (card.dataset.discoTerms || card.textContent || '').toLowerCase();
+      const show = terms.every(t => hay.includes(t));
+      card.hidden = !show;
+      if (show) visible += 1;
+    }
+    if (dirCount) {
+      dirCount.textContent = terms.length
+        ? (visible ? `Showing ${visible} of ${dirCards.length} distributors` : 'No matching distributor. Try a state name (e.g. Lagos, Edo, Plateau).')
+        : '';
+    }
+  };
+  dirInput.addEventListener('input', syncDir);
+}
+
 const section = document.getElementById('compare');
 const table = section?.querySelector('table.score-compare');
 if (section && table) {

@@ -1,5 +1,5 @@
 """Build the task pages and common, script-independent navigation for PowerLens."""
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 from datetime import date
 import json
@@ -162,6 +162,24 @@ def phone_box():
             '<p id="tools-ios" hidden>On an iPhone or iPad, open the Share menu in Safari and choose Add to Home Screen.</p>'
             '<p id="tools-phone-status" class="pl-source" role="status"></p></section>')
 def catalogue(indicators):
+    triage_items = [
+        ('My light was cut off', '/disconnection-check.html', 'Notice, dispute & 48h reconnection rules'),
+        ('Token rejected / meter fault', '/meter-trouble.html', 'Tamper, tenant debt & STS rollover'),
+        ('Crazy estimated bill', '/estimated-bill.html', 'Check NERC’s monthly kWh cap'),
+        ('Band A hours too low', '/supply-diary.html', 'Log hours & 7-day downgrade trigger'),
+        ('I want a meter (MAP / MAF)', '/get-a-meter.html', 'Free MAF check & 10-day timeline'),
+        ('Find my feeder & tariff', '/feeder-finder.html', 'All 11 DisCos & state regulators'),
+    ]
+    triage = (
+        '<section class="tools-triage" aria-labelledby="tools-triage-heading">'
+        '<h2 id="tools-triage-heading">Start from your situation</h2>'
+        '<div class="tools-triage-grid">'
+        + ''.join(
+            f'<a href="{href}"><strong>{escape(label)}</strong><span>{escape(hint)}</span></a>'
+            for label, href, hint in triage_items
+        )
+        + '</div></section>'
+    )
     group_ids = ['tools-bills', 'tools-shops', 'tools-rights', 'tools-policy']
     jump_nav = (
         '<nav class="tools-jump-pills" aria-label="Tool categories">'
@@ -180,7 +198,7 @@ def catalogue(indicators):
         f'<section id="{gid}" data-tool-group><h2>{escape(title)}</h2>{cards(items, mark_offline=True)}</section>'
         for gid, (title, items) in zip(group_ids, TOOL_GROUPS)
     )
-    page('tools.html','Electricity tools','Check a bill, log your supply, compare power costs or test an energy decision.',phone_box()+jump_nav+groups,
+    page('tools.html','Electricity tools','Check a bill, log your supply, compare power costs or test an energy decision.',triage+phone_box()+jump_nav+groups,
          head='<script type="module" src="/tools-install.mjs"></script>')
     records=json.loads((DIST/'data/monitor-ledger.json').read_text())['records']
     promise_list='<ul class="reader-records">'+''.join(f'<li><a href="/monitor-ledger.html#{escape(r["id"])}">{escape(r["title"])}</a> · {escape(r["geography"])}</li>' for r in records)+'</ul>'
@@ -231,17 +249,43 @@ def chrome(path):
         text=text.replace('</main>',note+'</main>',1)
     if path == DIST/'about.html':
         text=re.sub(r'<p>Public edition \d+ · [^<]+?</p>', '<p>'+EDITION_LABEL+' · '+EDITION_DATE+'.</p>',text,count=1)
+    text=re.sub(r'<!--reader-breadcrumb-->.*?<!--/reader-breadcrumb-->','',text,flags=re.S)
+    text=text.replace('<meta name="theme-color" content="#173f34">', '<meta name="theme-color" content="#07111f">')
     match=re.search(r'<main\b[^>]*>',text)
     if not match:return
     main=match[0]
     found=re.search(r'\bid="([^"]+)"',main)
     target=found[1] if found else 'content'
-    if not found:text=text.replace(main,main[:-1]+' id="content">',1)
+    if not found:
+        main_new=main[:-1]+' id="content">'
+        text=text.replace(main,main_new,1)
+        main=main_new
     route='/'+path.relative_to(DIST).as_posix();route=route.replace('/index.html','/') if route.endswith('/index.html') else route
     nav=links(MAIN,route)
     current_section = section_for(route)
     if current_section:
         nav=nav.replace('href="'+current_section+'"','href="'+current_section+'" aria-current="location"',1)
+    if current_section and 'aria-label="Breadcrumb"' not in text:
+        section_names = {url: name for name, url in MAIN}
+        title_match = re.search(r'<title>(.*?)</title>', text, flags=re.S | re.I)
+        page_label = unescape(re.sub(r'\s*\|\s*PowerLens Nigeria\s*$', '', title_match[1].strip())) if title_match else route.strip('/')
+        crumbs = [('Home', '/'), (section_names[current_section], current_section)]
+        if route.startswith('/states/') and route != '/states/':
+            crumbs.append(('State profiles', '/states/'))
+        elif route.startswith('/distributors/') and route != '/distributors/':
+            crumbs.append(('Electricity distributors', '/distributors/'))
+        elif route.startswith('/reports/') and route != '/reports/':
+            crumbs.append(('Research publications', '/reports/'))
+        elif route.startswith('/stories/') and route != '/stories/':
+            crumbs.append(('Stories', '/stories.html'))
+        elif route.startswith('/history/') and route != '/history/':
+            crumbs.append(('History', '/history.html'))
+        crumb_html = (
+            '<!--reader-breadcrumb--><nav class="pl-breadcrumb" aria-label="Breadcrumb"><ol>'
+            + ''.join(f'<li><a href="{u}">{escape(lbl)}</a></li>' for lbl, u in crumbs)
+            + f'<li aria-current="page">{escape(page_label)}</li></ol></nav><!--/reader-breadcrumb-->'
+        )
+        text = text.replace(main, main + crumb_html, 1)
     if route in FEATURE_PAGES:
         tag=re.search(r'<body\b[^>]*>',text,flags=re.I)
         if tag and 'grid-after-dark-feature' not in tag[0]:

@@ -78,6 +78,61 @@
       .catch(() => {offline.textContent = 'Offline access is unavailable in this browser session.';});
   }
 
+  // Show a persistent "Pinned home feeder" cross-tool switcher bar on consumer tools when a feeder is pinned.
+  const toolHost = document.querySelector('main.reader-tool, main.receipt-tool, main.diary-tool, main.bill-tool, main.vault-tool, main:has(#mf-app)');
+  if (toolHost && root.dataset.embedded !== 'true') {
+    let pin = null;
+    try { pin = JSON.parse(localStorage.getItem('powerlens-home-feeder-v1') || 'null'); } catch {}
+    if (pin && pin.feeder && pin.supplier) {
+      const bar = document.createElement('aside');
+      bar.className = 'pl-pinned-bar';
+      bar.setAttribute('aria-label', 'Pinned home feeder quick switcher');
+      const meta = document.createElement('div');
+      meta.className = 'pl-pinned-meta';
+      const strong = document.createElement('strong');
+      strong.textContent = 'Pinned feeder:';
+      const detail = document.createElement('span');
+      detail.textContent = [pin.feeder, pin.supplierLabel || pin.supplier, pin.stateLabel].filter(Boolean).join(' · ');
+      meta.append(strong, detail);
+      const linksWrap = document.createElement('div');
+      linksWrap.className = 'pl-pinned-links';
+      const quickTools = [
+        ['Estimated bill', '/estimated-bill.html'],
+        ['Supply diary', '/supply-diary.html'],
+        ['Receipt check', '/receipt-check.html'],
+        ['Disconnection', '/disconnection-check.html'],
+        ['Meter trouble', '/meter-trouble.html'],
+        ['Follow the Naira', '/money-flow.html?entity=' + encodeURIComponent(pin.supplier)],
+      ];
+      for (const [label, href] of quickTools) {
+        const destPath = href.split('?')[0];
+        if (destPath === location.pathname) continue;
+        const a = document.createElement('a');
+        a.href = href;
+        a.textContent = label;
+        linksWrap.append(a);
+      }
+      if (location.pathname !== '/feeder-finder.html') {
+        const change = document.createElement('a');
+        change.href = '/feeder-finder.html?feeder=' + encodeURIComponent(pin.id || '');
+        change.textContent = 'Change';
+        linksWrap.append(change);
+      }
+      const unpin = document.createElement('button');
+      unpin.type = 'button';
+      unpin.textContent = 'Unpin';
+      unpin.addEventListener('click', () => {
+        try { localStorage.removeItem('powerlens-home-feeder-v1'); } catch {}
+        bar.remove();
+      });
+      linksWrap.append(unpin);
+      bar.append(meta, linksWrap);
+      const anchor = toolHost.querySelector('.pl-breadcrumb');
+      if (anchor) anchor.after(bar);
+      else toolHost.prepend(bar);
+    }
+  }
+
   // Progressively decorate numbered tool step headings ("1. Pick your...") with crisp pill badges.
   for (const h2 of document.querySelectorAll('.reader-tool .reader-panel > h2')) {
     if (h2.querySelector('.reader-step-badge') || h2.childElementCount > 0) continue;

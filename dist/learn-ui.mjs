@@ -9,7 +9,22 @@ const head=el('section',{class:'plm-modelhead'});head.append(el('h2',{},lesson.t
 const grid=el('section',{class:'plm-lesson-grid'}),left=el('div'),fig=el('figure',{class:'plm-figure'}),right=el('article',{class:'plm-lesson-copy'});
 left.append(fig);grid.append(left,right);parent.append(grid);
 for(const [h,p] of lesson.sections)right.append(el('h3',{},h),el('p',{},p));
-const foot=el('div',{class:'plm-lesson-foot'}),sources=el('div',{class:'plm-srcs'});for(const k of lesson.sources)sources.append(el('a',{href:references[k][1]},references[k][0]));foot.append(sources,el('a',{class:'plm-tool',href:'/models.html?model='+lesson.model},lesson.cta));parent.append(foot);
+const foot=el('div',{class:'plm-lesson-foot'}),sources=el('div',{class:'plm-srcs'});for(const k of lesson.sources)sources.append(el('a',{href:references[k][1]},references[k][0]));
+const lessonActions=el('div',{class:'plm-actions'});
+const extraLinks={
+ money:[['/money-flow.html','Open Follow the Naira explorer']],
+ grid:[['/grid-disturbances.html','Open national grid collapse ledger']],
+ tariffs:[['/feeder-finder.html','Find my feeder, cap & tariff']],
+ meter:[['/receipt-check.html','Check a prepaid receipt'],['/meter-trouble.html','Diagnose prepaid meter trouble']]
+};
+for(const [href,label] of extraLinks[id]||[])lessonActions.append(el('a',{class:'plm-tool',href},label));
+lessonActions.append(el('a',{class:'plm-tool',href:'/models.html?model='+lesson.model},lesson.cta));
+foot.append(sources,lessonActions);parent.append(foot);
+const lessonOrder=Object.keys(lessons),lessonIdx=lessonOrder.indexOf(id);
+const pager=el('nav',{class:'plm-lesson-pager','aria-label':'Lesson navigation'});
+if(lessonIdx>0){const prevId=lessonOrder[lessonIdx-1];pager.append(el('a',{class:'plm-pager-prev',href:'?lesson='+prevId+'#lesson-text-'+prevId},'← Previous: '+lessons[prevId].title));}
+if(lessonIdx>=0 && lessonIdx<lessonOrder.length-1){const nextId=lessonOrder[lessonIdx+1];pager.append(el('a',{class:'plm-pager-next',href:'?lesson='+nextId+'#lesson-text-'+nextId},'Next: '+lessons[nextId].title+' →'));}
+parent.append(pager);
 const shell=(content,title,w=540,h=260)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'"><title>'+title+'</title>'+content+'</svg>';
 const text=(x,y,content,size=14,fill='#ffffff',align='start',bold=false)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+fill+'" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="'+(bold?'700':'400')+'">'+content+'</text>';
 const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+c+'"/>';

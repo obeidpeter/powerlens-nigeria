@@ -33,7 +33,17 @@ const questions = {
   '/solar-quotes.html': ['solar for my shop','can a battery run my freezer','compare solar and inverter quotes','How long will my inverter last?', 'Compare my inverter quotes'],
   '/supply-diary.html': ['Am I getting my band’s hours?', 'How many hours of light should I get?', 'How many hours of supply for Band A?', 'record power cuts', 'keep a record of outages', 'track hours of light'],
   '/estimated-bill.html': ['Is my estimated bill too high?', 'How much can I be billed without a meter?', 'What is the energy cap for my feeder?', 'I have no meter', 'bill for a house with no meter'],
-  '/distributors/': ['Which DisCo is best?', 'How is my DisCo performing?', 'compare DisCos', 'compare distribution companies', 'which DisCo has the most meters', 'DisCo losses', 'complaints by DisCo']
+  '/distributors/': ['Which DisCo is best?', 'How is my DisCo performing?', 'compare DisCos', 'compare distribution companies', 'which DisCo has the most meters', 'DisCo losses', 'complaints by DisCo'],
+  '/disconnection-check.html': ['Was my disconnection unlawful?', 'unlawful disconnection', 'they cut my light', 'cut my light without notice', '10 days notice disconnection', 'shared transformer disconnection', '48 hours reconnection'],
+  '/meter-trouble.html': ['rejected token', 'tamper lockout', 'meter tamper', 'previous tenant debt', 'debt migration', 'faulty prepaid meter', 'unused credit transfer', 'STS rollover', 'TID rollover', 'meter trouble'],
+  '/get-a-meter.html': ['how to get a meter', 'apply for a meter', 'free meter', 'MAF meter', 'MAP meter', 'Meter Acquisition Fund', '10 working days meter', 'meter reimbursement'],
+  '/feeder-finder.html': ['find my feeder', 'what band is my feeder', 'feeder lookup', 'Band A feeder', 'Enugu tariff', 'state tariff order'],
+  '/household-power.html': ['generator vs solar', 'gen vs solar', 'borehole inverter', 'solar for my house', 'household inverter size', 'AC inverter size'],
+  '/money-flow.html': ['Follow the Naira', 'electricity subsidy', 'tariff shortfall', 'NBET invoice', 'power sector money flow', 'policy sandbox'],
+  '/grid-disturbances.html': ['national grid collapse', 'grid collapse ledger', 'system collapse', 'total collapse', 'partial collapse', 'grid disturbances'],
+  '/state-markets.html': ['Electricity Act 2023', 'state electricity market', 'state market transition', 'EERC', 'state regulatory transfer'],
+  '/right-of-reply.html': ['right of reply', 'institutional replies', 'questions sent to DisCos'],
+  '/my-records.html': ['my saved records', 'backup my records', 'local vault', 'export my complaints']
 };
 const normalise = value => String(value ?? '').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase()
   .replace(/(\d),(?=\d{3}(?:\D|$))/g,'$1').replace(/%/g,' percent ').replace(/\bper cent\b/g,'percent').replace(/₦/g,' naira ')
@@ -72,13 +82,31 @@ const supplyRoutes = [
   detail:'Find the service area, complaint route and quarterly figures.'
 }));
 const plannerRoute = {url:'/service-window.html',label:'Plan power for my shop',detail:'Compare the cost of grid supply, generator fuel and solar for your working hours.'};
+const disconnectionRoute = {url:'/disconnection-check.html',label:'Check if my disconnection was unlawful',detail:'Check 10-working-day written notice, active bill-dispute protections and the 48-hour reconnection rule.'};
+const meterTroubleRoute = {url:'/meter-trouble.html',label:'Diagnose prepaid meter trouble & debt',detail:'Rejected tokens, tamper lockouts, previous-tenant arrears, faulty meters and STS rollover.'};
+const getMeterRoute = {url:'/get-a-meter.html',label:'How to get a meter (MAP & MAF check)',detail:'Check free MAF eligibility, MAP price rules and the 10-working-day installation countdown.'};
+const feederRoute = {url:'/feeder-finder.html',label:'Find my feeder, cap and tariff',detail:'Search across all 11 DisCos for unmetered caps, Band A–E prices and state-regulator rates.'};
+const householdRoute = {url:'/household-power.html',label:'Generator vs. solar household check',detail:'Size inverters for borehole pumps, freezers and ACs with state solar yields and 5-year TCO.'};
+const moneyFlowRoute = {url:'/money-flow.html',label:'Follow the Naira (money & subsidy flows)',detail:'Trace six quarters of NERC billing, collection, NBET/MO and subsidy flows or test reforms.'};
+const gridCollapseRoute = {url:'/grid-disturbances.html',label:'National grid disturbance & collapse ledger',detail:'Verified ledger of total and partial national grid collapses from NERC quarterly reports.'};
+const stateMarketsRoute = {url:'/state-markets.html',label:'State electricity market transition tracker',detail:'Track Electricity Act 2023 regulatory transfers, commissions and tariff orders across 36 states & FCT.'};
+const vaultRoute = {url:'/my-records.html',label:'My saved records (Local backup vault)',detail:'Export, restore or clear locally saved PowerLens complaints, supply diaries and checklists.'};
 function everydayRoutes(q) {
   if (['nepa','phcn','light','crazy bill'].includes(q)) return [billedRoute,prepaidRoute];
   if (['unit','units','token','tokens'].includes(q)) return [prepaidRoute,billedRoute];
-  if (['band','band a','service band'].includes(q)) return [{url:'/learn.html?lesson=tariffs',label:'Check my service band',detail:'Understand service bands and tariff orders.'}];
+  if (['band','band a','service band'].includes(q)) return [{url:'/learn.html?lesson=tariffs',label:'Check my service band',detail:'Understand service bands and tariff orders.'}, feederRoute];
   if (['supply hours','hours of supply','hours of light','light hours','outage diary','supply diary','power cut diary'].includes(q)) return [diaryRoute];
   if (['no meter','unmetered','energy cap','monthly energy cap','estimated bill cap'].includes(q)) return [estimatedRoute,billedRoute];
-  if (['gen','generator','petrol generator','i pass my neighbour','i better pass my neighbour','i pass my neighbor'].includes(q)) return [plannerRoute];
+  if (['gen','generator','petrol generator','i pass my neighbour','i better pass my neighbour','i pass my neighbor'].includes(q)) return [plannerRoute, householdRoute];
+  if (['unlawful disconnection','disconnection','disconnected','cut my light','they cut my light','reconnection','48 hours reconnection'].includes(q)) return [disconnectionRoute, complaintRecord];
+  if (['tamper','tamper lockout','meter tamper','meter trouble','previous tenant debt','debt migration','sts rollover','tid rollover','rejected token','faulty meter'].includes(q)) return [meterTroubleRoute, complaintRecord];
+  if (['get a meter','how to get a meter','free meter','maf meter','map meter','apply for a meter','meter reimbursement'].includes(q)) return [getMeterRoute];
+  if (['my feeder','find my feeder','feeder finder','feeder cap','band a feeder'].includes(q)) return [feederRoute];
+  if (['follow the naira','electricity subsidy','tariff shortfall','policy sandbox'].includes(q)) return [moneyFlowRoute];
+  if (['national grid collapse','grid collapse ledger','system collapse','total collapse','partial collapse'].includes(q)) return [gridCollapseRoute];
+  if (['electricity act 2023','state electricity market','state market transition','eerc'].includes(q)) return [stateMarketsRoute];
+  if (['my saved records','backup my records','local vault'].includes(q)) return [vaultRoute];
+  if (['generator vs solar','gen vs solar','borehole inverter','household solar','solar for my house'].includes(q)) return [householdRoute, plannerRoute];
   const distributor = supplyRoutes.find(row => row.names.includes(q));
   return distributor ? [distributor] : [];
 }
@@ -110,6 +138,10 @@ export function billingChoices(value, records=[]) {
   const estimated = /\bestimated\b/.test(q) && /\bbill(?:s|ing|ed)?\b/.test(q) || /\b(?:no|without (?:a )?) ?meter\b/.test(q) && /\bbill(?:s|ing|ed)?\b/.test(q) ||
     /\b(?:unmetered|energy cap)\b/.test(q);
   const tokenFault = /\btoken\b/.test(q) && /\b(rejected|invalid|failed|refused|error|accept|accepting)\b/.test(q);
+  if (/\b(disconnect\w*|cut off|cut my light|reconnect\w*)\b/.test(q)) return [disconnectionRoute, complaintRecord];
+  if (/\b(tamper|tid rollover|sts rollover|tenant debt|debt migration|unused credit|faulty meter)\b/.test(q)) return [meterTroubleRoute, complaintRecord];
+  if (/\b(?:get|apply|request|buy|free)\b.*\bmeter\b|\b(?:map|maf)\s+meter\b/.test(q)) return [getMeterRoute];
+  if (/\bmy feeder\b|\bfind\b.*\bfeeder\b/.test(q)) return [feederRoute];
   if (complaint || tokenFault || prepaid) {
     const supplier = supplyRoutes.find(row => row.names.some(name=>hasTerm(q,name)));
     const state = records.find(row => row.type==='State profile' && [normalise(row.geography),...(row.url==='/states/fct.html'?['abuja','fct']:[])].some(name=>hasTerm(q,name)));
@@ -118,7 +150,8 @@ export function billingChoices(value, records=[]) {
     if (stateRoute && (complaint || tokenFault || !['/states/fct.html','/states/nasarawa.html'].includes(state.url))) return [stateRoute];
     const localSupplier = supplyRoutes.find(row => hasTerm(q,normalise(row.place)));
     if (localSupplier && (complaint || tokenFault || localSupplier.code!=='AEDC')) return [localSupplier];
-    if (complaint || tokenFault) return [regulatorRoute];
+    if (tokenFault) return [regulatorRoute, meterTroubleRoute];
+    if (complaint) return [regulatorRoute];
     if (prepaid) return [prepaidRoute, billedRoute];
   }
   const generator = /\b(gen|genset|generators?)\b/.test(q);
@@ -134,6 +167,11 @@ export function relatedPages(value) {
   const q=searchQuery(value);
   const suggested=billingChoices(q);
   if (suggested.length) return suggested;
+  if (/\b(disconnect\w*|reconnect\w*)\b/.test(q)) return [disconnectionRoute, complaintRecord];
+  if (/\b(tamper|rollover|debt migration|faulty meter)\b/.test(q)) return [meterTroubleRoute, complaintRecord];
+  if (/\b(subsidy|shortfall|nbet|money flow|naira)\b/.test(q)) return [moneyFlowRoute];
+  if (/\b(collapse|disturbance)\b/.test(q)) return [gridCollapseRoute];
+  if (/\b(electricity act|state market|state regulator)\b/.test(q)) return [stateMarketsRoute, regulatorRoute];
   if (/\b(complain\w*|fault|outage|token|rejected|regulator|contact)\b/.test(q)) return [regulatorRoute];
   if (/\b(film|documentary|podcast|transcript|episode|interview)\b/.test(q)) return [{url:'/media.html',label:'Browse PowerLens Media',detail:'Listen, watch or read an episode.'}];
   if (/\b(presiden\w*|histori\w*|privatis\w*|obasanjo|yaradua|jonathan|buhari|tinubu|zungeru)\b/.test(q)) return [{url:'/history.html',label:'Explore electricity history',detail:'Follow reforms and projects across presidencies.'}];
@@ -397,7 +435,29 @@ async function mount() {
     results.replaceChildren(routes,status,recovery,grid,pages);
     let page = Math.max(1,Number.parseInt(address.searchParams.get('page'),10)||1);
 
+    const filterSummary = details.querySelector('summary');
+    function syncFilterBadge() {
+      if (!filterSummary) return;
+      const activeCount = choices.filter(([name]) => name === 'collection'
+        ? fields[name].value !== readerCollection : Boolean(fields[name].value)).length;
+      filterSummary.querySelector('.pl-filter-badge')?.remove();
+      if (activeCount > 0) {
+        filterSummary.append(element('span', activeCount + ' active', 'pl-filter-badge'));
+      }
+    }
+    for (const chip of form.querySelectorAll('.library-quick-chips a')) {
+      chip.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const chipQuery = new URL(chip.href, location.href).searchParams.get('q') || '';
+        search.value = chipQuery;
+        page = 1;
+        refresh(true);
+      });
+    }
+
     function refresh(moveFocus=false) {
+      syncFilterBadge();
       const filters = Object.fromEntries(Object.entries(fields).map(([key,input])=>[key,input.value]));
       if (filters.collection === 'All collections') filters.collection='';
       const matches = findRecords(records,filters);
