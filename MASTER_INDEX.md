@@ -1,6 +1,6 @@
 # PowerLens Nigeria project index
 
-**4 December 2026 · Public Edition 28 (CC BY 4.0 for PowerLens text, tables and data)**
+**4 December 2026 · Public Edition 29 (CC BY 4.0 for PowerLens text, tables and data)**
 
 Start with the sector study for the evidence, the national blueprint for the policy decisions, or the operating handbook for the practical launch and funding plan. Run `npm run dev` (Node.js 24+ and Python 3.12+) to preview the full Worker locally, `npm run build` to build `dist/server/index.js`, and `npm test` to run all Python and Node.js verification suites. See `release/operating-guide.md` and `.github/workflows/ci.yml` for full commands.
 

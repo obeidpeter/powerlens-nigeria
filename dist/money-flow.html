@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-NG"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>Follow the Naira: Electricity money &amp; subsidy flows | PowerLens Nigeria</title>
+<meta name="description" content="Interactive Sankey explorer tracing Nigeria’s electricity money, energy losses, DisCo remittances and federal tariff-shortfall obligations across all 11 DisCos and six NERC quarters (2025 Q1 to 2026 Q2), plus a What-If policy sandbox.">
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/money-flow.css"><link rel="stylesheet" href="/fact-card.css">
+<script defer src="/shell.js"></script><script type="module" src="/money-flow.mjs"></script>
+<link rel="stylesheet" href="/reader-edition.css"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script>
+<!--publication-preview-->
+<link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/money-flow.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="PowerLens Nigeria">
+<meta property="og:title" content="Follow the Naira: Electricity money &amp; subsidy flows | PowerLens Nigeria">
+<meta property="og:description" content="Interactive Sankey explorer tracing Nigeria’s electricity money, energy losses, DisCo remittances and federal tariff-shortfall obligations across all 11 DisCos and six NERC quarters (2025 Q1 to 2026 Q2), plus a What-If policy sandbox.">
+<meta property="og:url" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/money-flow.html">
+<meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-intelligence.jpg">
+<meta property="og:image:alt" content="PowerLens editorial illustration from the quarterly electricity finance brief.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Follow the Naira: Electricity money &amp; subsidy flows | PowerLens Nigeria">
+<meta name="twitter:description" content="Interactive Sankey explorer tracing Nigeria’s electricity money, energy losses, DisCo remittances and federal tariff-shortfall obligations across all 11 DisCos and six NERC quarters (2025 Q1 to 2026 Q2), plus a What-If policy sandbox.">
+<meta name="twitter:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-intelligence.jpg">
+<meta name="twitter:image:alt" content="PowerLens editorial illustration from the quarterly electricity finance brief.">
+<!--/publication-preview-->
+</head><body><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html">Tools</a><a href="/check.html" aria-current="location">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html">Tools</a><a href="/check.html" aria-current="location">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav></details></div></div></header><!--/reader-nav-->
+<main id="content" class="pl-wrap pl-page reader-tool mf-page">
+<header class="reader-head">
+<a href="/check.html">Numbers &amp; Intelligence</a>
+<h1>Follow the Naira: where Nigeria’s electricity money goes</h1>
+<p>Trace every billion naira and gigawatt-hour across Nigeria’s grid — from power plants and DisCo trading points through unbilled losses, unpaid bills, NBET and Market Operator remittances, and the federal tariff-shortfall obligation. Inspect six quarters of verified NERC actuals, or switch to the Policy Sandbox to test how metering, loss reduction and tariff changes alter cash flow and subsidies.</p>
+</header>
+<noscript>
+<section class="reader-panel">
+<h2>Verified Q2 2026 national electricity ledger (April–June 2026)</h2>
+<p>Enable JavaScript for the interactive 6-quarter Sankey flow diagram, individual DisCo drilldown and What-If Policy Sandbox. Below is NERC’s verified national summary for Q2 2026:</p>
+<div class="pl-report-table" role="region" aria-label="Verified Q2 2026 national electricity money ledger" tabindex="0">
+<table><caption>NERC Second-Quarter 2026 national ledger (All 11 successor DisCos)</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">Amount</th><th scope="col">Verified NERC basis</th></tr></thead>
+<tbody>
+<tr><th scope="row">Grid energy generated</th><td>8,784.93 GWh</td><td>28 grid-connected plants over 91 days (8.44% transmission loss factor)</td></tr>
+<tr><th scope="row">Energy at DisCo trading points</th><td>6,982.32 GWh</td><td>5,812.31 GWh billed (83.24%); 1,170.01 GWh unbilled gap</td></tr>
+<tr><th scope="row">Regulatory value of energy received</th><td>₦946.57bn</td><td>NERC Q2 2026 Report, Table 5, printed p. 33</td></tr>
+<tr><th scope="row">Customer bills issued</th><td>₦744.67bn</td><td>78.67% billing efficiency (₦201.90bn unbilled value gap)</td></tr>
+<tr><th scope="row">Customer cash collected</th><td>₦603.64bn</td><td>81.06% collection efficiency (₦141.03bn uncollected gap; 36.23% ATC&amp;C loss vs. 16.92% target)</td></tr>
+<tr><th scope="row">DisCo upstream remittance</th><td>₦385.44bn</td><td>93.92% of ₦410.38bn invoice (₦306.62bn NBET + ₦78.82bn Market Operator; ₦24.94bn unpaid)</td></tr>
+<tr><th scope="row">Retained / escrow residual</th><td>₦218.20bn</td><td>Arithmetic residual before escrow waterfall, debt service and opex — not DisCo profit</td></tr>
+<tr><th scope="row">Federal tariff-shortfall obligation</th><td>₦321.26bn</td><td>Separate debtor on generation invoices; federal cash payment status unverified</td></tr>
+</tbody>
+</table>
+</div>
+<p><a download href="/data/money-flow.csv">Download all 6 quarters × 12 entities (CSV)</a> · <a download href="/data/money-flow.json">Download structured JSON</a> · <a href="/intelligence/2026-q2.html">Read the Q2 2026 finance brief</a></p>
+</section>
+</noscript>
+<div id="mf-app" hidden>
+<div class="mf-mode-bar">
+<div class="mf-tabs" role="group" aria-label="Explorer mode">
+<button type="button" id="mf-tab-actuals" class="mf-tab" aria-pressed="true">Verified NERC actuals (2025 Q1–2026 Q2)</button>
+<button type="button" id="mf-tab-sandbox" class="mf-tab" aria-pressed="false">What-If policy sandbox (Modelled)</button>
+</div>
+<p class="reader-note">All verified figures cite exact NERC quarterly tables; modelled scenarios stay strictly separated.</p>
+</div>
+
+<div id="mf-sandbox-banner" class="mf-sandbox-banner" hidden>
+<strong>Modelled Policy Scenario — Editable Assumptions:</strong> These sliders apply transparent reform levers onto NERC’s verified Q2 2026 national baseline (₦946.57bn regulatory value, 36.23% ATC&amp;C loss, ₦321.26bn federal tariff shortfall). They are exploratory policy math, not official NERC projections.
+</div>
+
+<section class="reader-panel" id="mf-actuals-controls" aria-label="Select quarter, distributor and flow lens">
+<div class="mf-controls-grid">
+<label>Distribution company or national total<select id="mf-entity"></select></label>
+<div>
+<label for="mf-quarter">Reporting quarter</label>
+<div class="mf-quarter-nav">
+<button type="button" id="mf-q-prev" aria-label="Previous quarter">←</button>
+<select id="mf-quarter"></select>
+<button type="button" id="mf-q-next" aria-label="Next quarter">→</button>
+</div>
+</div>
+<label>Flow lens<select id="mf-lens"><option value="naira">Naira money &amp; subsidy flows (₦ billion)</option><option value="energy">Physical grid energy (GWh)</option></select></label>
+</div>
+<div class="mf-chips" id="mf-chips" role="group" aria-label="Quick distributor shortcuts"></div>
+</section>
+
+<section class="reader-panel" id="mf-sandbox-controls" aria-labelledby="mf-sandbox-heading" hidden>
+<h2 id="mf-sandbox-heading">Test reform levers on Nigeria’s Q2 2026 baseline</h2>
+<div class="mf-presets" id="mf-presets" role="group" aria-label="Policy scenario presets"></div>
+<p id="mf-preset-summary" class="reader-note"></p>
+<div class="mf-sliders">
+<div class="mf-slider-card">
+<label for="mf-s-meter">Close 4.85M unmetered customer gap <output id="mf-out-meter" for="mf-s-meter">0% of gap</output></label>
+<input type="range" id="mf-s-meter" min="0" max="100" step="5" value="0">
+<small>Conservative rule: full metering recovers half the billing-efficiency gap toward a 96% ceiling (+8.67 pp max).</small>
+</div>
+<div class="mf-slider-card">
+<label for="mf-s-billing">Direct loss &amp; bypass reduction <output id="mf-out-billing" for="mf-s-billing">+0.0 pp</output></label>
+<input type="range" id="mf-s-billing" min="0" max="18" step="0.5" value="0">
+<small>Feeder energy auditing, transformer metering and theft enforcement lifting billing efficiency (capped at 97%).</small>
+</div>
+<div class="mf-slider-card">
+<label for="mf-s-collect">Collection efficiency target <output id="mf-out-collect" for="mf-s-collect">81.1%</output></label>
+<input type="range" id="mf-s-collect" min="50" max="97" step="0.5" value="81.06">
+<small>Q2 2026 national actual was 81.06% (ranging from 47.74% in Kano to 92.68% in Benin).</small>
+</div>
+<div class="mf-slider-card">
+<label for="mf-s-tariff">Retail tariff shift vs. Q2 2026 <output id="mf-out-tariff" for="mf-s-tariff">0.0%</output></label>
+<input type="range" id="mf-s-tariff" min="-30" max="40" step="0.5" value="0">
+<small>Wholesale generation cost stays fixed (₦647.72bn/qtr). Cutting retail rates lowers bills but widens public subsidy obligation (e.g. Enugu EERC’s −23.4% Band A cut).</small>
+</div>
+</div>
+</section>
+
+<dl id="mf-kpis" class="mf-kpi-grid" aria-label="Key flow figures"></dl>
+
+<section class="reader-panel mf-stage-panel" aria-labelledby="mf-stage-title">
+<div class="mf-stage-head">
+<h2 id="mf-stage-title">Follow the Naira</h2>
+</div>
+<p id="mf-stage-sub" class="mf-stage-sub"></p>
+<div id="mf-svg-wrap" class="mf-svg-wrap" role="region" aria-label="Interactive electricity money and energy flow diagram" tabindex="0"></div>
+<ul class="mf-legend" aria-label="Flow colour key">
+<li><span class="mf-dot" style="background:var(--mf-value)"></span>Energy / regulatory value</li>
+<li><span class="mf-dot" style="background:var(--mf-billed)"></span>Customer bills</li>
+<li><span class="mf-dot" style="background:var(--mf-cash)"></span>Cash collected</li>
+<li><span class="mf-dot" style="background:var(--mf-upstream)"></span>Upstream (NBET &amp; MO)</li>
+<li><span class="mf-dot" style="background:var(--mf-loss)"></span>Unbilled / uncollected loss</li>
+<li><span class="mf-dot" style="background:var(--mf-subsidy)"></span>Public tariff shortfall (separate debtor)</li>
+<li><span class="mf-dot" style="background:var(--mf-residual)"></span>Retained escrow residual (not profit)</li>
+</ul>
+<div id="mf-inspector" class="mf-inspector" role="status" aria-live="polite"></div>
+<div class="fact-card-bar">
+<button type="button" id="mf-card-png">Download share card (PNG)</button>
+<button type="button" id="mf-card-svg">Download share card (SVG)</button>
+<button type="button" id="mf-copy-link">Copy shareable link</button>
+<p id="mf-card-status" class="fact-card-note" role="status" aria-live="polite">Generate a 1200×630 attributed card for WhatsApp, X or reports.</p>
+</div>
+<ul id="mf-cautions" class="mf-cautions"></ul>
+</section>
+
+<section class="reader-panel" id="mf-per100-section" aria-labelledby="mf-per100-heading">
+<h2 id="mf-per100-heading">For every ₦100 of electricity delivered</h2>
+<div id="mf-per100-track" class="mf-per100-track" aria-hidden="true"></div>
+<ul id="mf-per100-list" class="mf-per100-list"></ul>
+</section>
+
+<section class="reader-panel" aria-labelledby="mf-table-heading">
+<h2 id="mf-table-heading">Underlying flow ledger &amp; primary sources</h2>
+<div class="pl-report-table" role="region" aria-label="Flow stage values and citations" tabindex="0">
+<table><caption>Every node shown in the active diagram</caption>
+<thead><tr><th scope="col">Stage</th><th scope="col">Value</th><th scope="col">Definition &amp; accounting note</th><th scope="col">Primary citation</th></tr></thead>
+<tbody id="mf-table-body"><tr><th scope="row">Regulatory value of energy (Q2 2026)</th><td>₦946.57bn</td><td>All 11 successor DisCos combined.</td><td>NERC Q2 2026 Report, Table 5, p. 33</td></tr></tbody>
+</table>
+</div>
+<p><a download href="/data/money-flow.csv">Download all 6 quarters × 12 entities (CSV)</a> · <a download href="/data/money-flow.json">Download structured JSON</a> · <a href="/data-dictionary.html#money-flow">Column definitions</a> · <a href="/api/v1/money-flow">Query via JSON API</a></p>
+</section>
+</div>
+<nav aria-label="Related intelligence and tools"><a href="/intelligence/2026-q2.html">Q2 2026 quarterly finance brief</a><a href="/distributors/">Compare all 11 distributors</a><a href="/state-markets.html">State electricity market tracker</a><a href="/receipt-check.html">Check your prepaid receipt</a></nav>
+<p id="reader-offline" class="pl-source" role="status"></p>
+</main>
+<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 29 · <time datetime="2026-12-04">4 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

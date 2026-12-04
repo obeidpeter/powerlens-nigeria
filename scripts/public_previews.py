@@ -31,6 +31,7 @@ SECTION_IMAGES = {
     "/history": ("powerlens-history", "PowerLens editorial illustration from the history of Nigeria’s electricity sector."),
     "/intelligence": ("powerlens-intelligence", "PowerLens editorial illustration from the quarterly electricity finance brief."),
     "/grid-disturbances.html": ("powerlens-intelligence", "PowerLens editorial illustration from the quarterly electricity finance brief."),
+    "/money-flow.html": ("powerlens-intelligence", "PowerLens editorial illustration from the quarterly electricity finance brief."),
     "/solutions.html": ("powerlens-solutions", "PowerLens editorial illustration of electricity supply options."),
     "/market-power-options.html": ("powerlens-solutions", "PowerLens editorial illustration of electricity supply options."),
     "/reform-effects.html": ("powerlens-reform-effects", "PowerLens illustration from the tenant and tariff reporting guide."),

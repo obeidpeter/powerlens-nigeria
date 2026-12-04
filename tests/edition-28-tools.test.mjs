@@ -260,7 +260,7 @@ test('Worker exposes public /api/v1/ JSON endpoints, CORS headers and read-only 
   const mcpList = await mcpListRes.json();
   assert.deepEqual(
     mcpList.result.tools.map(t => t.name),
-    ['lookup_feeder_cap', 'get_state_regulator_and_tariffs', 'get_disco_scorecard', 'get_grid_disturbances', 'search_powerlens_evidence']
+    ['lookup_feeder_cap', 'get_state_regulator_and_tariffs', 'get_disco_scorecard', 'get_grid_disturbances', 'search_powerlens_evidence', 'get_money_flow_ledger']
   );
 
   const mcpCallRes = await fetchWorker('/api/v1/mcp', {

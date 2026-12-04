@@ -2,6 +2,33 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 29,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T08:35:00Z",
+      "summary": "Launch Follow the Naira (/money-flow.html): an interactive SVG Sankey explorer tracing verified NERC money, physical energy, NBET/MO market remittance and federal tariff-shortfall flows across all 11 DisCos and six quarters (2025 Q1–2026 Q2), paired with an explicitly separated What-If Policy Sandbox, shareable PNG/SVG fact cards, CSV/JSON downloads, /api/v1/money-flow and public MCP tool get_money_flow_ledger.",
+      "evidenceFiles": [
+        "scripts/build-money-flow.py",
+        "dist/money-flow-model.mjs",
+        "dist/money-flow.mjs",
+        "dist/money-flow.html",
+        "dist/data/money-flow.csv",
+        "dist/data/money-flow.json",
+        "worker/public-api.mjs"
+      ],
+      "readerChanges": [
+        [
+          "Follow the Naira: interactive NESI money, energy and subsidy flow explorer",
+          "/money-flow.html",
+          "Explore six quarters of verified NERC financial and physical energy waterfalls across all 11 DisCos and national totals, see where every ₦100 of electricity delivered goes, click any stream for its exact NERC report table and PDF page, or switch to the What-If Policy Sandbox to test metering, ATC&C loss reduction, collections and tariff shifts."
+        ],
+        [
+          "Query NESI money and subsidy flows via open JSON API and public MCP",
+          "/follow.html",
+          "Added /api/v1/money-flow and the sixth public read-only MCP tool (get_money_flow_ledger) alongside a 72-row CSV download documented in the Data Dictionary."
+        ]
+      ]
+    },
+    {
       "edition": 28,
       "sourceRevisionDate": "2026-12-04",
       "sourceRevisionAt": "2026-12-04T08:15:00Z",

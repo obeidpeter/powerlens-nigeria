@@ -28,7 +28,7 @@ SECTION_ROUTES = {
                     '/feeder-finder.html','/get-a-meter.html','/household-power.html',
                     '/disconnection-check.html','/meter-trouble.html','/my-records.html'},
     '/check.html': {'/headlines.html','/chart.html','/data.html','/intelligence.html','/figure-revisions.html',
-                    '/evidence-register.html','/review-calendar.html','/source-archive-coverage.html','/grid-disturbances.html'},
+                    '/evidence-register.html','/review-calendar.html','/source-archive-coverage.html','/grid-disturbances.html','/money-flow.html'},
     '/monitor-ledger.html': {'/tracker.html','/after-the-ribbon.html','/bayelsa-grant.html','/reform-effects.html','/right-of-reply.html'},
 }
 SECTION_PREFIXES = (('/states/','/atlas.html'),('/distributors/','/atlas.html'),('/media/','/media.html'),
@@ -74,6 +74,7 @@ TOOL_GROUPS = [
     ]),
     ('Supply, meters, complaints and customer support', [TOOLS[9], TOOLS[12], TOOLS[14], TOOLS[15], TOOLS[7], TOOLS[8], TOOLS[16]]),
     ('Energy and policy scenarios', [
+        ('Follow the Naira: money, energy & subsidy flows','/money-flow.html','Trace six quarters of verified NERC energy, billing, collection, NBET/MO and federal tariff-shortfall flows, or test metering, loss and tariff levers in the Policy Sandbox.'),
         ('Test a tariff or subsidy','/models.html?model=tariff','See how discounted electricity units change a household bill and public funding.'),
         ('Compare power plant output','/models.html?model=generation','Change the mix of gas, hydro and solar capacity to estimate annual energy.'),
         ('Test electricity market reforms','/models.html?model=reform','See how supply, metering and collections affect unpaid costs.'),
@@ -138,8 +139,10 @@ def catalogue(indicators):
     records=json.loads((DIST/'data/monitor-ledger.json').read_text())['records']
     promise_list='<ul class="reader-records">'+''.join(f'<li><a href="/monitor-ledger.html#{escape(r["id"])}">{escape(r["title"])}</a> · {escape(r["geography"])}</li>' for r in records)+'</ul>'
     search='<form action="/library.html" class="reader-search"><label for="research-query">Find a figure, source or promise</label><div><input id="research-query" name="q" type="search" placeholder="Try metering or Abuja"><button type="submit">Search</button></div></form>'
-    ledgers = section('Reliability and institutional accountability',
-                      '<ul class="reader-records"><li><a href="/grid-disturbances.html">National grid disturbance &amp; collapse ledger</a> · NERC quarterly reports, 2025 to Q2 2026</li>'
+    ledgers = section('Money flows, reliability and institutional accountability',
+                      '<ul class="reader-records"><li><a href="/money-flow.html">Follow the Naira: electricity money, energy &amp; subsidy flow explorer</a> · Six NERC quarters (2025 Q1–2026 Q2), all 11 DisCos and What-If Policy Sandbox</li>'
+                      '<li><a href="/grid-disturbances.html">National grid disturbance &amp; collapse ledger</a> · NERC quarterly reports, 2025 to Q2 2026</li>'
+                      '<li><a href="/state-markets.html">State electricity market transition tracker</a> · 36 states &amp; FCT post-Electricity Act 2023 milestones</li>'
                       '<li><a href="/right-of-reply.html">Right-of-reply tracker</a> · 18 electricity institutions questioned across Monitor and investigations</li></ul>')
     page('check.html','Check a number or a promise','See the reporting period, follow the original source and check what has happened since a commitment was made.',search+indicators+ledgers+section('Promise tracker','<p><a href="/monitor-ledger.html">Open the tracker and its evidence</a></p>'+promise_list))
 def information():
