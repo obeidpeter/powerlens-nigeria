@@ -248,6 +248,7 @@ export function evaluateHouseholdPower(appliances, rawAssumptions = {}) {
     stateSolar,
     usableDailyKwhPerKwp,
     runningWatts: Math.round(runningWatts),
+    gridHoursPerDay,
     simultaneousWatts: Math.round(simultaneousWatts),
     maxStaggeredWatts: Math.round(maxStaggeredWatts),
     unStaggeredWatts: Math.round(unStaggeredWatts),
@@ -347,4 +348,18 @@ export function householdSummary(res) {
   ].filter(Boolean);
   if (res.warnings.length) lines.push('', '*Sizing warnings:*', ...res.warnings.map(w => '- ' + w));
   return lines.join('\n');
+}
+
+export function householdSolarQuoteLink(res) {
+  if (!res || !(res.runningWatts > 0)) return '/solar-quotes.html';
+  const loadKw = Math.max(0.05, Math.round((res.runningWatts / 1000) * 1000) / 1000);
+  const backupHours = Math.max(1, Math.min(24, Math.round(24 - (res.gridHoursPerDay ?? 8))));
+  const energy = Math.max(0.05, Number((res.backupDailyKwh || (loadKw * backupHours)).toFixed(2)));
+  const params = new URLSearchParams({
+    household: '1',
+    load: String(loadKw),
+    hours: String(backupHours),
+    energy: String(energy),
+  });
+  return '/solar-quotes.html#' + params.toString();
 }

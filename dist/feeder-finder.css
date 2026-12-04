@@ -21,4 +21,12 @@
 .ff-detail-head {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.65rem 1rem}
 .ff-pin-bar {display:flex;flex-wrap:wrap;gap:.5rem}
 .ff-pin-btn[aria-pressed="true"] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.ff-budget-calc {margin:1.25rem 0;padding:1rem;border:1px solid var(--line-subtle,var(--line));border-radius:8px;background:var(--surface)}
+.ff-budget-calc h3 {margin:0 0 .5rem}
+.ff-calc-controls {display:flex;flex-wrap:wrap;align-items:end;gap:.65rem 1rem;margin-bottom:.65rem}
+.ff-calc-controls label {margin:0;flex:1 1 11rem}
+.ff-calc-vat {display:inline-flex!important;flex-direction:row;align-items:center;gap:.45rem;min-height:42px;flex:0 0 auto!important}
+.ff-calc-vat input {width:1.1rem!important;height:1.1rem}
+.ff-cap-shortcut {min-height:42px;padding:.45rem .85rem}
+.ff-calc-shock:not(:empty) {margin:.5rem 0 .85rem;padding:.65rem .9rem;border-left:4px solid var(--accent);background:var(--paper);border-radius:6px;font-weight:600}
 @media(max-width:600px) {.ff-result-btn {grid-template-columns:1fr}.ff-cap-pill {grid-column:1;grid-row:auto}}

@@ -228,3 +228,147 @@ export function providerQuestion(r) {
   lines.push('Please confirm my tariff class, the unit rate and whether it includes VAT, and show how each deduction and the units credited were calculated.');
   return lines.join(' ');
 }
+
+export const receiptLogKey = 'powerlens-receipt-log-v1';
+
+export function receiptLogEntry(r) {
+  if (!r || !Number.isFinite(r.paid) || !Number.isFinite(r.units)) throw Error('Complete a receipt check before saving to your log.');
+  const effectiveRate = r.units > 0 ? Number((r.paid / r.units).toFixed(2)) : null;
+  const impliedRate = r.implied !== null && Number.isFinite(r.implied) ? Number(r.implied.toFixed(2)) : null;
+  return {
+    id: String(Date.now()) + '-' + Math.random().toString(36).slice(2, 7),
+    date: r.date || new Date().toISOString().slice(0, 10),
+    state: r.state || '',
+    place: r.place || '',
+    supplier: r.supplier || '',
+    supplierName: r.supplierName || '',
+    band: r.band || '',
+    paid: Number(r.paid.toFixed(2)),
+    vat: r.vat !== null ? Number(r.vat.toFixed(2)) : null,
+    recovery: r.recovery !== null ? Number(r.recovery.toFixed(2)) : null,
+    other: r.other !== null ? Number(r.other.toFixed(2)) : null,
+    units: Number(r.units.toFixed(3)),
+    rate: r.rate !== null ? Number(r.rate.toFixed(2)) : null,
+    impliedRate,
+    effectiveRate,
+    gap: r.gap !== null ? Number(r.gap.toFixed(2)) : null,
+    status: r.status || 'checked',
+  };
+}
+
+export function loadReceiptLog(storage) {
+  if (!storage) return [];
+  try {
+    const raw = storage.getItem(receiptLogKey);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.entries) ? parsed.entries : [];
+    return list.filter(item => item && Number.isFinite(Number(item.paid)) && Number.isFinite(Number(item.units))).slice(0, 100);
+  } catch {
+    return [];
+  }
+}
+
+export function saveReceiptLog(storage, entries) {
+  if (!storage) return [];
+  const clean = (Array.isArray(entries) ? entries : []).slice(0, 100);
+  storage.setItem(receiptLogKey, JSON.stringify({version: 1, entries: clean}));
+  return clean;
+}
+
+export function summarizeReceiptLog(entries = []) {
+  const list = Array.isArray(entries) ? entries : [];
+  let totalPaid = 0;
+  let totalUnits = 0;
+  let totalRecovery = 0;
+  let totalOther = 0;
+  let totalGap = 0;
+  let gapCount = 0;
+  for (const row of list) {
+    totalPaid += Number(row.paid) || 0;
+    totalUnits += Number(row.units) || 0;
+    totalRecovery += Number(row.recovery) || 0;
+    totalOther += Number(row.other) || 0;
+    if (row.gap !== null && row.gap !== undefined && Number.isFinite(Number(row.gap))) {
+      totalGap += Number(row.gap);
+      gapCount += 1;
+    }
+  }
+  const avgEffectiveRate = totalUnits > 0 ? Number((totalPaid / totalUnits).toFixed(2)) : null;
+
+  // Detect >5% effective-rate jumps or new recovery deductions between consecutive entries for the same state + supplier.
+  const chronological = [...list].sort((a, b) => String(a.date || '').localeCompare(String(b.date || '')));
+  const alerts = [];
+  const lastByGroup = new Map();
+  for (const row of chronological) {
+    const groupKey = (row.state || '') + '|' + (row.supplier || '');
+    const prev = lastByGroup.get(groupKey);
+    if (prev) {
+      const prevRate = prev.impliedRate ?? prev.effectiveRate;
+      const curRate = row.impliedRate ?? row.effectiveRate;
+      if (prevRate > 0 && curRate > 0) {
+        const pct = ((curRate - prevRate) / prevRate) * 100;
+        if (pct > 5) {
+          alerts.push({
+            kind: 'rate-jump',
+            date: row.date,
+            fromRate: prevRate,
+            toRate: curRate,
+            pct: Number(pct.toFixed(1)),
+            message: 'Effective rate jumped +' + pct.toFixed(1) + '% between ' + prev.date + ' (' + price(prevRate) + ') and ' + row.date + ' (' + price(curRate) + '). Confirm whether your tariff band or deduction schedule changed.',
+          });
+        }
+      }
+      if ((prev.recovery === null || prev.recovery === 0) && Number(row.recovery) > 0) {
+        alerts.push({
+          kind: 'new-recovery',
+          date: row.date,
+          amount: Number(row.recovery),
+          message: 'New debt/recovery deduction of ' + naira(Number(row.recovery)) + ' appeared on ' + row.date + ' (previous purchase on ' + prev.date + ' had none). Ask your supplier for the written arrears breakdown.',
+        });
+      }
+    }
+    lastByGroup.set(groupKey, row);
+  }
+
+  return {
+    count: list.length,
+    totalPaid: Number(totalPaid.toFixed(2)),
+    totalUnits: Number(totalUnits.toFixed(3)),
+    totalRecovery: Number(totalRecovery.toFixed(2)),
+    totalOther: Number(totalOther.toFixed(2)),
+    totalGap: gapCount ? Number(totalGap.toFixed(2)) : null,
+    avgEffectiveRate,
+    alerts,
+  };
+}
+
+export function receiptLogCsv(entries = []) {
+  const esc = v => {
+    const s = v === null || v === undefined ? '' : String(v);
+    return /[",\n]/.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s;
+  };
+  const header = ['Date', 'State', 'Supplier', 'Band', 'Paid (NGN)', 'VAT (NGN)', 'Recovery (NGN)', 'Other (NGN)', 'Units (kWh)', 'Effective Rate (NGN/kWh)', 'Gap (NGN)', 'Status'];
+  const rows = (Array.isArray(entries) ? entries : []).map(r => [
+    r.date, r.place || r.state, r.supplierName || r.supplier, r.band,
+    r.paid, r.vat ?? '', r.recovery ?? '', r.other ?? '', r.units,
+    r.effectiveRate ?? '', r.gap ?? '', r.status,
+  ].map(esc).join(','));
+  return [header.join(','), ...rows].join('\n') + '\n';
+}
+
+export function receiptLogComplaintQuestion(entries = [], summary = summarizeReceiptLog(entries)) {
+  if (!entries.length) return '';
+  const latest = [...entries].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))[0];
+  const parts = [
+    'Across ' + summary.count + ' prepaid electricity purchases logged on my device'
+    + (latest.place ? ' in ' + latest.place : '')
+    + (latest.supplierName ? ' (' + latest.supplierName + ')' : '')
+    + ', I paid ' + naira(summary.totalPaid) + ' and received ' + kwh(summary.totalUnits)
+    + (summary.avgEffectiveRate !== null ? ' (average effective cost ' + price(summary.avgEffectiveRate) + ')' : '') + '.',
+  ];
+  if (summary.totalRecovery > 0) parts.push('Recorded debt/recovery deductions totalled ' + naira(summary.totalRecovery) + '.');
+  if (summary.alerts.length) parts.push('Flagged change: ' + summary.alerts[0].message);
+  parts.push('Please provide a written vend reconciliation showing my confirmed tariff band, unit rate, VAT treatment and every deduction across these purchases.');
+  return parts.join(' ');
+}

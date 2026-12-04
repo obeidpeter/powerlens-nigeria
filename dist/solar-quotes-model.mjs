@@ -103,3 +103,28 @@ export function compareQuote(raw, target) {
   if (price !== null) questions.push('Which items, commissioning work and ongoing charges are included in the ₦' + formatNumber(price) + ' installed price?');
   return {pv, capacity, basis, usable, efficiency, inverter, kva, price, warranty, delivered, excludedByKva, powerPass, energyPass, coveredHours, coverageLimit:scheduled?.limit, missing, questions: questions.slice(0, 3)};
 }
+
+export function readHouseholdTarget(hash) {
+  if (typeof hash !== 'string' || hash.length > 2000) return null;
+  const params = new URLSearchParams(hash.replace(/^#/, ''));
+  if (params.get('household') !== '1') return null;
+  const load = Number(params.get('load'));
+  const hours = Number(params.get('hours'));
+  const energy = Number(params.get('energy'));
+  if (!Number.isFinite(load) || load <= 0 || load > 1000) return null;
+  if (!Number.isInteger(hours) || hours < 1 || hours > 24) return null;
+  if (!Number.isFinite(energy) || energy <= 0 || energy > 24000) return null;
+  const from = 18;
+  const fullDay = hours === 24;
+  const until = fullDay ? from : (from + hours) % 24;
+  // Preserve both peak simultaneous power (for inverter testing) and actual daily backup kWh (for battery testing).
+  let profile = null;
+  let effectiveLoad = load;
+  if (hours >= 2 && energy >= load - 1e-6 && energy < load * hours - 1e-6) {
+    const rest = Math.max(0, (energy - load) / (hours - 1));
+    profile = [load, ...Array(hours - 1).fill(rest)];
+  } else if (energy < load) {
+    effectiveLoad = Number((energy / hours).toFixed(3)) || load;
+  }
+  return {from, until, fullDay, hours, load: effectiveLoad, peakLoad: load, energy, profile};
+}

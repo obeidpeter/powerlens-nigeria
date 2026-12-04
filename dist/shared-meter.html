@@ -4,8 +4,8 @@
 <meta name="theme-color" content="#07111f"><title>Split a shared electricity bill | PowerLens Nigeria</title>
 <meta name="description" content="Divide one electricity payment using household submeter readings or an agreed split. Account for common lighting and pumping and see any unassigned balance.">
 
-<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/shared-meter.css">
-<script defer src="/shell.js"></script><script type="module" src="/shared-meter.mjs"></script>
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/shared-meter.css"><link rel="stylesheet" href="/pidgin-guide.css">
+<script defer src="/shell.js"></script><script type="module" src="/shared-meter.mjs"></script><script type="module" src="/pidgin-guide.mjs"></script>
 <link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script>
 
 <link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png">
@@ -36,7 +36,7 @@
 <div id="split-app" hidden>
 <form id="split-form" autocomplete="off">
 <section class="reader-panel" aria-labelledby="period-heading">
-<div class="split-section-head"><h2 id="period-heading">The payment</h2><button type="button" id="split-example">Try a worked example</button></div>
+<div class="split-section-head"><h2 id="period-heading">The payment</h2><div class="split-head-actions"><button type="button" id="split-example">Try a worked example</button><button type="button" id="split-rollover">Start next month (carry closing → opening)</button></div></div>
 <div class="reader-grid">
 <label>Period starts<input type="date" name="from" required></label><label>Period ends<input type="date" name="until" required></label>
 <label>Total paid (₦)<input type="number" name="paid" min="0" step="0.01" inputmode="decimal" required></label>
@@ -61,7 +61,8 @@
 <section aria-labelledby="homes-heading" id="split-home-section">
 <h2 id="homes-heading">Households</h2><p id="split-home-note" class="reader-note"></p>
 <div id="split-households" class="reader-grid"></div></section>
-<div class="reader-actions"><button class="reader-primary" type="submit">Calculate household shares</button></div>
+<div class="reader-actions"><button class="reader-primary" type="submit">Calculate household shares</button><button type="button" id="split-save">Save compound setup on this device</button><button type="button" id="split-clear-saved" hidden>Remove saved setup</button></div>
+<p id="split-save-status" class="reader-note" role="status" aria-live="polite"></p>
 <p id="split-status" role="status"></p>
 </form>
 <section id="split-output" hidden aria-labelledby="split-heading">
@@ -74,6 +75,6 @@
 </section>
 </div>
 <section class="split-notes"><h2>How the split works</h2><p>In reading mode, each recorded kWh uses the same average cost from your payment. Shared lights or pumping are divided only under the agreement you choose. Any unmatched use and payment outside the electricity portion stay visible. The agreement method divides the electricity amount by the proportions you select. The calculator rounds to the nearest kobo across the split so the amounts add back to the payment.</p>
-<p>Entries stay in this tab. The shareable summary uses household numbers and the figures you choose to copy.</p>
+<p>You can save your compound’s unit labels and submeter readings privately on this device (use flat or room labels like “Flat 1” or “Shop A” rather than personal names) and back them up anytime in <a href="/my-records.html">My saved records</a>.</p>
 <nav aria-label="Related household tools"><a href="/stories/meter.html">Explore one meter, three front doors</a><a href="/before-you-rent.html">Compare properties before you rent</a><a href="/receipt-check.html">Check a prepaid receipt</a></nav>
-</section><p id="reader-offline" class="pl-source" role="status"></p></main><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><div class="pl-foot-meta"><strong class="pl-foot-brand">PowerLens Nigeria</strong><span class="pl-foot-edition">Public edition 35 · <time datetime="2026-12-04">4 December 2026</time></span></div><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>
+</section><p id="reader-offline" class="pl-source" role="status"></p></main><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><div class="pl-foot-meta"><strong class="pl-foot-brand">PowerLens Nigeria</strong><span class="pl-foot-edition">Public edition 36 · <time datetime="2026-12-04">4 December 2026</time></span></div><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

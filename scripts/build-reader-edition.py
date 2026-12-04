@@ -99,6 +99,8 @@ MULTILINGUAL_ROUTES = {
     '/receipt-check.html', '/estimated-bill.html', '/supply-diary.html', '/complaint-record.html',
     '/feeder-finder.html', '/get-a-meter.html', '/household-power.html',
     '/disconnection-check.html', '/meter-trouble.html', '/money-flow.html',
+    '/shared-meter.html', '/before-you-rent.html', '/service-window.html',
+    '/cost-per-sale.html', '/solar-quotes.html',
 }
 def cards(options, mark_offline=False):
     def badges(url):

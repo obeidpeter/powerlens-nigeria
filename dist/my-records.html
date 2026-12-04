@@ -32,6 +32,24 @@
 <header class="reader-head"><a href="/tools.html">Electricity tools</a><h1>My saved records (Local backup vault)</h1><p>Everything you enter in PowerLens tools stays privately inside this browser. Export a single offline JSON backup before clearing browser cache or switching phones, and restore it on another device whenever you need it.</p></header>
 <noscript><section class="reader-panel"><h2>JavaScript required for local browser storage</h2><p>Browser local storage can only be inspected and backed up with JavaScript enabled. Individual tools also allow printing or downloading text copies of your records.</p></section></noscript>
 <div id="vault-app" hidden>
+<section class="reader-panel" id="vault-radar-section" aria-labelledby="vault-radar-heading">
+<h2 id="vault-radar-heading">Active deadlines &amp; rights radar</h2>
+<p id="vault-radar-empty" class="reader-note">No active escalation countdowns, MAP 10-day deadlines, Band A triggers or receipt rate jumps found in this browser yet.</p>
+<ul id="vault-radar-list" class="vault-radar-list" hidden></ul>
+<div class="reader-actions" id="vault-radar-actions" hidden>
+<button type="button" id="vault-ics-all" class="reader-primary">Download all deadlines (.ics)</button>
+</div>
+</section>
+<section class="reader-panel" id="vault-pack-section" aria-labelledby="vault-pack-heading">
+<h2 id="vault-pack-heading">Combined Hearing Evidence Pack (NERC Forum / State Regulator)</h2>
+<p id="vault-pack-note" class="reader-note">Combine your saved home feeder, complaint cases, supply diary, MAP countdown and prepaid receipt log into one clean, English-only, zero-PII dossier.</p>
+<div class="reader-actions">
+<button type="button" id="vault-pack-download" class="reader-primary">Download evidence pack (.txt)</button>
+<button type="button" id="vault-pack-copy">Copy evidence pack</button>
+<button type="button" id="vault-pack-print">Print evidence pack</button>
+</div>
+<details id="vault-pack-details" hidden><summary>Preview combined evidence pack</summary><pre id="vault-pack-preview"></pre></details>
+</section>
 <section class="reader-panel" aria-labelledby="vault-stored-heading">
 <h2 id="vault-stored-heading">Stored in this browser</h2>
 <p id="vault-summary" class="reader-note"></p>
@@ -52,4 +70,4 @@
 <nav aria-label="Related electricity tools"><a href="/complaint-record.html">Complaint records</a><a href="/supply-diary.html">Supply-hours diary</a><a href="/before-you-rent.html">Before you rent</a><a href="/tools.html">All electricity tools</a></nav>
 <p id="reader-offline" class="pl-source" role="status"></p>
 </main>
-<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><div class="pl-foot-meta"><strong class="pl-foot-brand">PowerLens Nigeria</strong><span class="pl-foot-edition">Public edition 35 · <time datetime="2026-12-04">4 December 2026</time></span></div><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>
+<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><div class="pl-foot-meta"><strong class="pl-foot-brand">PowerLens Nigeria</strong><span class="pl-foot-edition">Public edition 36 · <time datetime="2026-12-04">4 December 2026</time></span></div><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

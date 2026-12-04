@@ -121,6 +121,61 @@ export const pidginGuides = Object.freeze({
       'Switch to “What-If policy sandbox” to slide metering, loss reduction, collections, and tariff buttons — modelled figures always carry clear warning badge.'
     ],
     rights: 'Every actual number here come straight from NERC quarterly reports. Money wey remain after upstream payment no be automatic DisCo profit — e still get escrow debt, network running cost, and taxes.'
+  },
+  '/shared-meter.html': {
+    title: 'Nigerian Pidgin guide: How to share one compound light bill fairly',
+    intro: 'If two or more flats or shops dey use one main meter, dis calculator dey share di bill cleanly using submeter readings or agreed percentage — and e show any balance wey nobody explain.',
+    steps: [
+      'Enter di dates wey di bill cover, di total money wey una pay, and how much of dat money na for light alone.',
+      'Choose whether una get submeter readings (opening and closing kWh) or agreed percentage split.',
+      'Label each flat or room (like Flat 1, Upstairs, BQ — no put personal names) and put each reading.',
+      'Save di setup for your phone so next month you fit tap “Start next month” to carry closing readings enter opening automatically.'
+    ],
+    rights: 'Every tenant get right to see di original DisCo bill or prepaid receipt before paying shared money. Any unmeasured loss or arrears go show separately so nobody go pay hidden charge.'
+  },
+  '/before-you-rent.html': {
+    title: 'Nigerian Pidgin guide: Light questions to ask before you pay house rent',
+    intro: 'Plenty house rent wahala for Nigeria dey come from shared meter fight, landlord debt, and surprise diesel or service charge. Compare two flats side by side before you pay.',
+    steps: [
+      'Switch between Property A and Property B as you inspect each flat or shop — no enter house address.',
+      'Record whether di flat get hin own meter, who dey check di units, and whether dem show you recent light bill.',
+      'Enter any generator or estate service charge and how many hours of NEPA/grid light dem say dey come.',
+      'Copy or send di automatic landlord questions on WhatsApp to ask anything wey still unclear before paying.'
+    ],
+    rights: 'Under NERC rules, previous tenant debt no suppose transfer to new tenant automatically. Always inspect recent bills and get meter and backup terms in writing before signing.'
+  },
+  '/service-window.html': {
+    title: 'Nigerian Pidgin guide: Plan light for your shop working hours',
+    intro: 'Whether you be tailor, barber, welder, or cold-room trader, check how grid, petrol, diesel, and solar with battery cover your exact opening hours.',
+    steps: [
+      'Tap “Edit appliances” to pick your shop opening and closing hours and tick di machines wey you dey use.',
+      'Add any custom machine (like sewing machine, clipper, pressing iron, or freezer) with watts and hours.',
+      'Compare which hours each power source go cover fully, partly, or leave you without light.',
+      'Carry your shift straight enter “Compare solar quotes” or “Electricity cost per sale” with one tap.'
+    ],
+    rights: 'Knowing your real hourly load stop you from buying small inverter wey go trip or big generator wey dey chop fuel for nothing.'
+  },
+  '/cost-per-sale.html': {
+    title: 'Nigerian Pidgin guide: How much light money dey enter one sale?',
+    intro: 'Divide di money wey you spend on NEPA, petrol, or diesel during one shift by di haircuts, bags of ice, or goods wey you actually sell.',
+    steps: [
+      'Pick your business type (barber, ice seller, or custom product) and enter your total power spending for one shift.',
+      'Enter how many items or services you produce during dat same shift.',
+      'If any goods spoil or melt because light go off (like melted ice or bad fish), enter dat number separately.',
+      'Check di exact naira power cost per sellable item so you fit price your work without running at loss.'
+    ],
+    rights: 'Keeping spoiled stock separate from normal running cost help you see di true cost of blackouts when comparing grid, generator, or solar backup.'
+  },
+  '/solar-quotes.html': {
+    title: 'Nigerian Pidgin guide: Compare two solar installer quotes properly',
+    intro: 'Plenty solar quotes dey write big battery numbers without saying how much usable AC power go reach your socket. Put two written quotes side by side to spot hidden gaps.',
+    steps: [
+      'Enter di hours wey you need backup light and your running load in kW (or bring am straight from Shop Planner or Household Power).',
+      'Type di exact panel kWp, continuous inverter kW (or kVA), battery kWh, and price wey each installer write.',
+      'Choose whether di battery number na nominal DC, usable DC, or usable AC — leave anything missing blank.',
+      'Read di three sharp questions wey di tool write for each installer and send am to dem before paying deposit.'
+    ],
+    rights: 'Never pay for solar based on kVA alone or verbal promise. Demand written continuous kW output, usable battery kWh, and clear warranty terms.'
   }
 });
 
@@ -235,6 +290,61 @@ const regionalGuides = Object.freeze({
         'Yi amfani da “What-If policy sandbox” don gwada tasirin raba mita, rage asara, da sauyin farashi.'
       ],
       rights: 'Dukkan alkaluman da aka tabbatar sun fito ne daga rahotannin kwata-kwata na NERC. Ragowar kuɗi bayan biyan NBET da MO ba ribar DisCo kai tsaye ba ce.'
+    },
+    '/shared-meter.html': {
+      title: 'Jagoran Hausa: Raba kuɗin mita ta haɗin gwiwa cikin adalci',
+      intro: 'Idan gidaje ko shaguna biyu ko fiye suna amfani da mita guda, wannan kayan aiki yana raba kuɗin wuta ta amfani da karatun ƙaramar mita ko yarjejeniyar kashi.',
+      steps: [
+        'Shigar da kwanakin da lissafin ya ƙunsa, jimillar kuɗin da aka biya, da ɓangaren kuɗin wuta.',
+        'Zaɓi ko za a yi amfani da karatun ƙananan mitoci ko yarjejeniyar kaso.',
+        'Sanya sunan ɗaki ko falo (kamar Flat 1, BQ — ba sunayen mutane ba) da karatun farko da na ƙarshe.',
+        'Ajiye tsarin a wayarka domin wata mai zuwa ka danna “Start next month” don mayar da karatun ƙarshe ya zama na farko.'
+      ],
+      rights: 'Kowane mai haya yana da haƙƙin ganin ainihin rasidin DisCo kafin biyan kuɗin haɗin gwiwa. Duk kuɗin da ba a bayyana ba zai fito daban.'
+    },
+    '/before-you-rent.html': {
+      title: 'Jagoran Hausa: Tambayoyin wutar lantarki kafin biyan kuɗin haya',
+      intro: 'Kwatanta yanayin wutar lantarki na gidaje ko shaguna biyu kafin ka biya kuɗin haya don guje wa bashin tsohon mai haya da kuɗin janareto marasa tushe.',
+      steps: [
+        'Sauya tsakanin Gida A da Gida B yayin dubawa — kada ka shigar da ainihin adireshi.',
+        'Rubuta ko gidan yana da mitarsa ta kansa, wa ke duba units, da ko an nuna maka rasidin baya-bayan nan.',
+        'Shigar da kuɗin janareto ko service charge da adadin sa’o’in wutar NEPA da aka yi iƙirari.',
+        'Kwafi ko tura tambayoyin da suka rage ta WhatsApp ga mai gida kafin ka sanya hannu.'
+      ],
+      rights: 'A ƙarƙashin dokokin NERC, ba za a ɗora wa sabon mai haya bashin tsohon mai haya ba. Nemi ganin rasidin baya-bayan nan a rubuce.'
+    },
+    '/service-window.html': {
+      title: 'Jagoran Hausa: Shirya wutar lantarki don sa’o’in aikin shago',
+      intro: 'Kwatanta wutar NEPA, janareton fetur, dizal, da sola mai batir bisa ainihin sa’o’in buɗe shagonka da kayan aikinka.',
+      steps: [
+        'Danna “Edit appliances” don zaɓar sa’o’in buɗewa da rufewa da injinan da kake amfani da su.',
+        'Ƙara duk wani kayan aiki (kamar injin ɗinki, airon, ko firiza) tare da watts da sa’o’insa.',
+        'Duba ko wace hanyar wuta za ta rufe dukkan sa’o’in aikinka ko za ta bar gibin duhu.',
+        'Tura lissafin kai tsaye zuwa “Compare solar quotes” ko “Electricity cost per sale”.'
+      ],
+      rights: 'Sanin ainihin ƙarfin da shagonka ke buƙata yana kare ka daga siyan inverter ƙarama ko janareto mai cin mai fiye da kima.'
+    },
+    '/cost-per-sale.html': {
+      title: 'Jagoran Hausa: Nawa kuɗin wuta yake ƙarawa a kowace siyarwa?',
+      intro: 'Raba jimillar kuɗin wuta ko man janareto na aiki guda da adadin kayan ko hidimar da ka sayar.',
+      steps: [
+        'Zaɓi nau’in sana’arka (mai aski, mai sayar da ƙanƙara, ko wata sana’a) sannan ka shigar da kuɗin wuta.',
+        'Shigar da adadin kayan da ka samar a wannan lokacin aikin.',
+        'Idan wasu kaya sun lalace ko ƙanƙara ta narke saboda ɗaukewar wuta, shigar da adadin daban.',
+        'Duba ainihin kuɗin wuta kan kowane abu da za a iya sayarwa don sanya farashi mai riba.'
+      ],
+      rights: 'Raba asarar kaya da kuɗin wuta na yau da kullum yana nuna ainihin tsadar rashin wuta ga sana’arka.'
+    },
+    '/solar-quotes.html': {
+      title: 'Jagoran Hausa: Kwatanta takardun farashin sola guda biyu',
+      intro: 'Gwada farashin sola guda biyu don ganin ainihin ƙarfin inverter (kW) da makamashin batir mai amfani (kWh AC) kafin ka biya.',
+      steps: [
+        'Shigar da sa’o’in da kake buƙatar batir da jimillar nauyin kayanka a kW.',
+        'Shigar da adadin panels (kWp), continuous kW (ko kVA), girman batir (kWh), da farashi daga kowace takarda.',
+        'Zaɓi ko adadin batir ɗin nominal DC ne, usable DC, ko usable AC — bar abin da babu a fanko.',
+        'Kwafi tambayoyi uku masu muhimmanci ka tura wa kowane mai haɗa sola kafin ka biya kuɗi.'
+      ],
+      rights: 'Kada ka biya kuɗin sola bisa kVA kawai ko alƙawarin baki. Nemi rubutaccen ƙarfin continuous kW, usable kWh, da garanti.'
     }
   },
   yo: {
@@ -347,6 +457,61 @@ const regionalGuides = Object.freeze({
         'Lo “What-If policy sandbox” láti dán ipa pínpín míítà, dídín àdánù kù àti ìyípadà owó iná wò.'
       ],
       rights: 'Gbogbo nọ́mbà gidi wá tààrà láti ìròyìn NERC. Owó tó kù lẹ́yìn sísan NBET àti MO kì í ṣe èrè tààrà fún DisCo.'
+    },
+    '/shared-meter.html': {
+      title: 'Ìtọ́sọ́nà Yorùbá: Bí a ṣe ń pín owó míítà àjọlò ní tọ̀nà',
+      intro: 'Tí ilé tàbí ṣọ́ọ̀bù méjì tàbí jù bẹ́ẹ̀ lọ bá ń lo míítà kan, irinṣẹ́ yìí máa pín owó iná pẹ̀lú kíkà míítà kékeré tàbí ìpín àdéhùn, ó sì fi èyí tí kò ṣe kedere hàn.',
+      steps: [
+        'Tẹ ọjọ́ tí owó náà bo, gbogbo owó tí ẹ san, àti iye owó tó jẹ́ ti iná nìkan.',
+        'Yan bóyá ẹ ní kíkà míítà kékeré (opening àti closing kWh) tàbí ìpín àdéhùn (%).',
+        'Fi orúkọ ilé kọ̀ọ̀kan sí i (bíi Flat 1, Upstairs, BQ — má fi orúkọ ènìyàn sí i) kí o tẹ kíkà míítà.',
+        'Fipamọ́ sórí fóònù rẹ kí o lè tẹ “Start next month” ní oṣù tó ń bọ̀ láti gbé closing di opening.'
+      ],
+      rights: 'Olùgbé kọ̀ọ̀kan ní ẹ̀tọ́ láti rí ìwé-ẹ̀rí DisCo gidi kí ó tó san owó àjọpín. Ìyàtọ̀ tàbí gbèsè á hàn lọ́tọ̀.'
+    },
+    '/before-you-rent.html': {
+      title: 'Ìtọ́sọ́nà Yorùbá: Ìbéèrè iná mànàmáná kí o tó san owó ilé',
+      intro: 'Ṣe àfiwé ètò iná àti owó jẹ́nẹ́rétọ̀ fún ilé tàbí ṣọ́ọ̀bù méjì kí o tó san owó ilé, láì tẹ àdírẹ́sì gidi.',
+      steps: [
+        'Yí padà láàárín Property A àti Property B nígbà tí o bá ń yẹ ilé wò.',
+        'Kọ bóyá ilé náà ní míítà tirẹ̀, ẹni tó ń rí iye units, àti bóyá wọ́n fi ìwé-ẹ̀rí iná tuntun hàn ọ́.',
+        'Tẹ owó jẹ́nẹ́rétọ̀ tàbí service charge àti iye wákàtí iná NEPA tí wọ́n sọ.',
+        'Da àwọn ìbéèrè tó ṣẹ́kù kọ tàbí fi ránṣẹ́ sí onílé lórí WhatsApp kí o tó fọwọ́ sí ìwé.'
+      ],
+      rights: 'Lábẹ́ òfin NERC, gbèsè olùgbé àtijọ́ kò gbọdọ̀ di ti olùgbé tuntun láìsí àlàyé. Ní ìwé-ẹ̀rí àti àdéhùn iná ní àkọsílẹ̀.'
+    },
+    '/service-window.html': {
+      title: 'Ìtọ́sọ́nà Yorùbá: Ṣètò agbára iná fún àkókò iṣẹ́ ṣọ́ọ̀bù rẹ',
+      intro: 'Ṣe àfiwé iná NEPA, jẹ́nẹ́rétọ̀ epo bẹntiróòlù, díísẹ́lì, àti sóólà pẹ̀lú bátìrì fún àwọn wákàtí tí ṣọ́ọ̀bù rẹ ń ṣiṣẹ́.',
+      steps: [
+        'Tẹ “Edit appliances” láti yan wákàtí ṣíṣí àti títì ṣọ́ọ̀bù rẹ àti àwọn ẹ̀rọ rẹ.',
+        'Fi ẹ̀rọ mìíràn kún un (bíi ẹ̀rọ ìránṣọ, ayọ̀nù tàbí fírísà) pẹ̀lú watts àti wákàtí.',
+        'Wo irú orísun iná tó bo gbogbo wákàtí iṣẹ́ rẹ àti iye owó ojoojúmọ́.',
+        'Gbé ètò rẹ lọ tààrà sí “Compare solar quotes” tàbí “Electricity cost per sale”.'
+      ],
+      rights: 'Mímọ iye agbára tí ṣọ́ọ̀bù rẹ ń lò gan-an máa dáàbò bò ọ́ kúrò lọ́wọ́ ríra inverter kékeré tàbí jẹ́nẹ́rétọ̀ tó ń jẹ epo jù.'
+    },
+    '/cost-per-sale.html': {
+      title: 'Ìtọ́sọ́nà Yorùbá: Èló ni owó iná lórí ọjà kọ̀ọ̀kan tí o tà?',
+      intro: 'Pín gbogbo owó iná tàbí epo tí o ná lórí iṣẹ́ kan sí iye irun gígé, àpò yìnyín tàbí ọjà tí o tà.',
+      steps: [
+        'Yan irú iṣẹ́ rẹ (onírun, olùyìnyín tàbí ọjà mìíràn) kí o tẹ gbogbo owó iná fún àkókò iṣẹ́ náà.',
+        'Tẹ iye ọjà tàbí iṣẹ́ tí o ṣe jáde ní àkókò kan náà.',
+        'Tí ọjà kan bá bàjẹ́ tàbí yìnyín bá yọ́ nítorí àìsí iná, tẹ iye yẹn lọ́tọ̀.',
+        'Wo iye náírà iná lórí ọjà kọ̀ọ̀kan tó ṣeé tà kí o lè fi iye títọ́ tà á.'
+      ],
+      rights: 'Pípa ọjà tó bàjẹ́ mọ́ lọ́tọ̀ máa fi iye gidi tí àìsí iná ń náni hàn ọ́ nígbà tí o bá ń ṣe àfiwé jẹ́nẹ́rétọ̀ àti sóólà.'
+    },
+    '/solar-quotes.html': {
+      title: 'Ìtọ́sọ́nà Yorùbá: Ṣe àfiwé ìwé iye owó sóólà méjì',
+      intro: 'Ṣàyẹ̀wò ìwé iye owó sóólà méjì láti mọ agbára inverter gidi (kW) àti agbára bátìrì tó ṣeé lò (kWh AC) kí o tó sanwó.',
+      steps: [
+        'Tẹ àwọn wákàtí tí o nílò iná àti gbogbo agbára ẹ̀rọ rẹ ní kW (tàbí gbé e wá láti Household Power / Shop Planner).',
+        'Tẹ agbára pánẹ́lì (kWp), continuous kW (tàbí kVA), bátìrì (kWh), àti iye owó lórí ìwé kọ̀ọ̀kan.',
+        'Yan bóyá bátìrì náà jẹ́ nominal DC, usable DC, tàbí usable AC — fi èyí tí kò sí sílẹ̀ lófo.',
+        'Da àwọn ìbéèrè mẹ́ta fún olùṣètò kọ̀ọ̀kan kọ kí o bi wọ́n kí o tó sanwó àkọ́kọ́.'
+      ],
+      rights: 'Má sanwó sóólà lórí kVA nìkan tàbí ìlérí ẹnu. Béèrè fún continuous kW, usable kWh, àti ìwé ìdánilójú (warranty) ní àkọsílẹ̀.'
     }
   },
   ig: {
@@ -459,6 +624,61 @@ const regionalGuides = Object.freeze({
         'Jiri “What-If policy sandbox” nwalee mmetụta itinye mita, ibelata mfu ọkụ na mgbanwe ọnụ ahịa.'
       ],
       rights: 'Ọnụ ọgụgụ niile a kwadoro sitere kpọmkwem n’akụkọ NERC. Ego fọdụrụ mgbe e kwụsịrị NBET na MO abụghị uru DisCo kpọmkwem.'
+    },
+    '/shared-meter.html': {
+      title: 'Ntụziaka Igbo: Otu e si ekewa ụgwọ mita jikọtara ọnụ n’ụzọ ziri ezi',
+      intro: 'Ọ bụrụ na ụlọ ma ọ bụ ụlọ ahịa abụọ ma ọ bụ karịa na-eji otu mita, ngwaọrụ a na-ekewa ụgwọ ọkụ site na submeter ma ọ bụ nkwekọrịta pasentị.',
+      steps: [
+        'Tinye ụbọchị ụgwọ ahụ kpuchiri, mkpokọta ego e kwụrụ, na ego nke bụ maka ọkụ naanị.',
+        'Họrọ ma ị ga-eji ọnụọgụ submeter (opening na closing kWh) ma ọ bụ nkwekọrịta pasentị.',
+        'Tinye aha ụlọ nke ọ bụla (dịka Flat 1, Upstairs, BQ — etinyela aha mmadụ) na ọnụọgụ mita.',
+        'Chekwaa ya n’ekwentị gị ka ị pịa “Start next month” n’ọnwa na-abịa iji mee closing bụrụ opening.'
+      ],
+      rights: 'Onye obibi ọ bụla nwere ikike ịhụ akwụkwọ nnata DisCo tupu ọ kwụọ ụgwọ jikọtara ọnụ. Ego ọ bụla a na-akọwaghị ga-apụta iche.'
+    },
+    '/before-you-rent.html': {
+      title: 'Ntụziaka Igbo: Ajụjụ ọkụ eletrik tupu ị kwụọ ụgwọ ụlọ',
+      intro: 'Tụlee nhazi ọkụ na ụgwọ jenareto nke ụlọ ma ọ bụ ụlọ ahịa abụọ tupu ị kwụọ ụgwọ ụlọ, n’etinyeghị adreesị gị.',
+      steps: [
+        'Gbanwee n’etiti Property A na Property B mgbe ị na-elele ụlọ abụọ ahụ.',
+        'Detuo ma ụlọ ahụ nwere mita nke ya, onye na-enyocha units, na ma e gosiri gị akwụkwọ ụgwọ ọhụrụ.',
+        'Tinye ụgwọ jenareto ma ọ bụ service charge na awa ọkụ NEPA ha kwuru.',
+        'Detuo ma ọ bụ ziga ajụjụ ndị fọdụrụ na WhatsApp nye onye nwe ụlọ tupu ị banye nkwekọrịta.'
+      ],
+      rights: 'N’okpuru iwu NERC, ụgwọ onye biara mbụ ekwesịghị ịgafe n’aka onye ọhụrụ n’amaghị ama. Rịọ akwụkwọ ụgwọ ọhụrụ n’edemede.'
+    },
+    '/service-window.html': {
+      title: 'Ntụziaka Igbo: Hazie ọkụ maka awa ọrụ ụlọ ahịa gị',
+      intro: 'Tụlee ọkụ NEPA, jenareto mmanụ ụgbọala, diesel, na solar nwere batrị maka awa ụlọ ahịa gị na-arụ ọrụ.',
+      steps: [
+        'Pịa “Edit appliances” iji họrọ awa ị na-emeghe na imechi ụlọ ahịa gị na ngwaọrụ gị.',
+        'Tinye ngwaọrụ ndị ọzọ (dịka ígwè akwa, ígwè ikpo akwa ma ọ bụ friza) na watts na awa ha.',
+        'Hụ ebe ike ọkụ nke ga-ekpuchi awa ọrụ gị niile yana ụgwọ kwa ụbọchị.',
+        'Buga atụmatụ gị ozugbo na “Compare solar quotes” ma ọ bụ “Electricity cost per sale”.'
+      ],
+      rights: 'Ịmara kpọmkwem ike ọkụ ụlọ ahịa gị chọrọ na-echebe gị ịzụta obere inverter ma ọ bụ jenareto na-eri mmanụ karịrị akarị.'
+    },
+    '/cost-per-sale.html': {
+      title: 'Ntụziaka Igbo: Ego ole ka ọkụ na-agbakwunye n’otu ngwaahịa?',
+      intro: 'Kewaa mkpokọta ego ị mefuru n’ọkụ ma ọ bụ mmanụ jenareto n’otu oge ọrụ site n’ọnụọgụ ngwaahịa ma ọ bụ ọrụ ị rere.',
+      steps: [
+        'Họrọ ụdị azụmahịa gị (onye na-akpụ isi, onye na-ere ice, ma ọ bụ ngwaahịa ọzọ) ma tinye ụgwọ ọkụ.',
+        'Tinye ọnụọgụ ngwaahịa ma ọ bụ ọrụ ị rụpụtara n’otu oge ọrụ ahụ.',
+        'Ọ bụrụ na ngwaahịa mebiri ma ọ bụ ice gbazere n’ihi enweghị ọkụ, tinye ọnụọgụ ahụ iche.',
+        'Lee kpọmkwem ego ọkụ dị n’otu ngwaahịa a ga-ere ka ị ghara ire n’efu.'
+      ],
+      rights: 'Idebe ngwaahịa mebiri emebi iche na-enyere gị aka ịhụ ezigbo ọnụ ahịa nkwụsị ọkụ mgbe ị na-atụle solar ma ọ bụ jenareto.'
+    },
+    '/solar-quotes.html': {
+      title: 'Ntụziaka Igbo: Tụlee akwụkwọ ọnụ ahịa solar abụọ',
+      intro: 'Tụlee akwụkwọ ọnụ ahịa solar abụọ iji hụ ezigbo ike inverter (kW) na ike batrị a ga-eji arụ ọrụ (kWh AC) tupu ị kwụọ ụgwọ.',
+      steps: [
+        'Tinye awa ị chọrọ ọkụ batrị na mkpokọta ike ngwaọrụ gị na kW (ma ọ bụ bubata ya site na Household Power / Shop Planner).',
+        'Tinye ike panels (kWp), continuous kW (ma ọ bụ kVA), ike batrị (kWh), na ọnụ ahịa dị n’akwụkwọ nke ọ bụla.',
+        'Họrọ ma ọnụọgụ batrị bụ nominal DC, usable DC, ma ọ bụ usable AC — hapụ ihe na-adịghị n’efu.',
+        'Detuo ajụjụ atọ dị mkpa maka onye na-etinye solar nke ọ bụla tupu ị kwụọ ego.'
+      ],
+      rights: 'Ekwela ịkwụ ụgwọ solar dabere na kVA naanị ma ọ bụ nkwa ọnụ. Rịọ continuous kW, usable kWh, na akwụkwọ ikike (warranty) n’edemede.'
     }
   }
 });

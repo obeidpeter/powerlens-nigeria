@@ -1,4 +1,4 @@
-import {compareQuote, eveningTarget, formatNumber as fmt, illustrativeQuotes} from './solar-quotes-model.mjs';
+import {compareQuote, eveningTarget, formatNumber as fmt, illustrativeQuotes, readHouseholdTarget} from './solar-quotes-model.mjs';
 import {readSolarShift} from './service-window-model.mjs';
 import {clock} from './market-model.mjs';
 
@@ -10,23 +10,31 @@ const output = get('quote-output');
 let current, isExample = false, sampleEdited = false;
 const start = get('target-from'), end = get('target-until'), load = get('target-load'), fullDay = get('target-full-day');
 const plannerShift = readSolarShift(location.hash);
+const householdTarget = plannerShift ? null : readHouseholdTarget(location.hash);
+const importedShift = plannerShift || householdTarget;
 let previousEnd = end.value;
-if (plannerShift) {
-  start.value = clock(plannerShift.from);
-  end.value = clock(plannerShift.until);
-  load.value = String(plannerShift.load);
-  fullDay.checked = plannerShift.fullDay;
-  previousEnd = plannerShift.fullDay ? clock((plannerShift.from + 4) % 24) : end.value;
-} else if (new URLSearchParams(location.hash.slice(1)).has('shift')) {
+if (importedShift) {
+  start.value = clock(importedShift.from);
+  end.value = clock(importedShift.until);
+  load.value = String(importedShift.load);
+  fullDay.checked = importedShift.fullDay;
+  previousEnd = importedShift.fullDay ? clock((importedShift.from + 4) % 24) : end.value;
+} else if (new URLSearchParams(location.hash.slice(1)).has('shift') || new URLSearchParams(location.hash.slice(1)).has('household')) {
   get('quote-import').textContent = 'This planner link is incomplete. Enter your hours and running load below.';
   get('quote-import').hidden = false;
 }
 function usingPlannerInputs() {
-  return plannerShift && start.value === clock(plannerShift.from) && end.value === clock(plannerShift.until) &&
-    Number(load.value) === plannerShift.load && fullDay.checked === plannerShift.fullDay;
+  return importedShift && start.value === clock(importedShift.from) && end.value === clock(importedShift.until) &&
+    Number(load.value) === importedShift.load && fullDay.checked === importedShift.fullDay;
 }
 function plannerSummary() {
-  if (!plannerShift) return '';
+  if (!importedShift) return '';
+  if (householdTarget) {
+    const note = usingPlannerInputs()
+      ? 'Peak simultaneous load ' + fmt(householdTarget.peakLoad) + ' kW · ' + householdTarget.hours + ' h off-grid backup · ' + fmt(householdTarget.energy) + ' kWh/day target.'
+      : 'Using the edited hours and a constant running load.';
+    return 'From Household Power check · ' + note;
+  }
   const equipment = plannerShift.equipment.map(item => item.label + ' (' + fmt(item.kw) + ' kW)').join(', ');
   const sourceNote = plannerShift.profile
     ? 'The comparison uses the imported hour-by-hour schedule. Peak load is '+fmt(plannerShift.load)+' kW.'
@@ -37,11 +45,11 @@ function plannerSummary() {
 function updateShift() {
   end.disabled = fullDay.checked;
   if (fullDay.checked) end.value = start.value;
-  if (plannerShift) {
+  if (importedShift) {
     get('quote-import').textContent = plannerSummary();
     get('quote-import').hidden = false;
   }
-  get('target-load-label').textContent = usingPlannerInputs() && plannerShift.profile ? 'Imported peak load (kW)' : 'Running load (kW)';
+  get('target-load-label').textContent = usingPlannerInputs() && importedShift.profile ? 'Imported peak load (kW)' : 'Running load (kW)';
 }
 updateShift();
 
@@ -165,7 +173,7 @@ function compare(focus = true) {
   if (!hasQuotedValues()) { get('quote-status').textContent = 'Enter figures from a quote or try the illustrative pair.'; return; }
   try {
     const target = eveningTarget({from:start.value,until:end.value,load:load.value,fullDay:fullDay.checked,
-      profile:usingPlannerInputs() ? plannerShift.profile ?? null : null});
+      profile:usingPlannerInputs() ? importedShift.profile ?? null : null});
     const results = letters.map(l => {
       try { return compareQuote(values(l), target); }
       catch (e) { throw Error('Quote ' + l + '. ' + e.message); }

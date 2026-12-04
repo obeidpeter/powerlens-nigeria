@@ -3,6 +3,7 @@ import {bandHours} from './service-bands.mjs';
 import {storageKey, states, newDiary, addChange, setTotal, removeEntry, currentState, changes, totals, review, verdict, hoursText, dateText,
   recordText, complaintQuestion, triggerComplaintQuestion, complianceTriggers, toCSV, exportDiary, importDiary, saveDiary, loadDiary, exampleDiary, lagosNow} from './supply-diary-model.mjs';
 import {serviceRules} from './supply-rules.mjs';
+import {buildFactCardSvg, downloadPngCard, downloadSvgCard} from './fact-card.mjs';
 
 const id = key => document.getElementById('diary-' + key);
 const status = message => {id('status').textContent = message;};
@@ -247,6 +248,61 @@ function renderShare(current, result) {
   else if (example) note.textContent = 'The example cannot be sent to a complaint record.';
   else if (question) note.textContent = 'Choose your state above so the complaint record can show the right route.';
   else note.textContent = 'The complaint record opens blank until your diary shows at least three full days below your band’s minimum on average.';
+
+  const hpLink = id('household');
+  if (hpLink) {
+    const hpParams = new URLSearchParams();
+    if (result.week && result.week.counted > 0) {
+      const avg = Math.max(0, Math.min(22, Math.round(result.week.average)));
+      hpParams.set('hours', String(avg));
+      hpLink.textContent = 'Test generator vs. solar at ' + result.week.average.toFixed(1) + ' h/day';
+    } else {
+      hpLink.textContent = 'Test generator vs. solar from these hours';
+    }
+    if (current.state) hpParams.set('state', current.state);
+    hpLink.href = '/household-power.html' + (hpParams.toString() ? '?' + hpParams.toString() : '');
+  }
+
+  const cardBar = id('card-bar');
+  if (cardBar) {
+    cardBar.replaceChildren();
+    if (result.week && result.week.counted > 0) {
+      const placeLabel = directory.states[current.state]?.name || 'Nigeria';
+      const supLabel = current.supplier && directory.suppliers[current.supplier] ? directory.suppliers[current.supplier].label : '';
+      const cardData = {
+        eyebrow: example ? 'POWERLENS NIGERIA · ILLUSTRATIVE EXAMPLE FORTNIGHT' : 'POWERLENS NIGERIA · SELF-LOGGED SUPPLY DIARY',
+        title: (result.band ? 'Band ' + result.band + ' Supply Log' : 'Daily Electricity Supply Log') + ' — ' + placeLabel,
+        subtitle: [supLabel, result.week.counted + ' full ' + (result.week.counted === 1 ? 'day' : 'days') + ' recorded locally (zero PII)'].filter(Boolean).join(' · '),
+        metrics: [
+          {label: '7-Day Average', value: hoursText(result.week.average) + '/day', note: result.minimum !== null ? 'Band ' + result.band + ' target: ' + result.minimum + ' h/day' : 'Self-logged hours'},
+          {label: 'Daily Shortfall', value: result.minimum !== null ? (result.week.shortfall > 0 ? '-' + hoursText(result.week.shortfall) : 'On target') : 'Pick band', note: result.minimum !== null && result.run.longest.length > 1 ? 'Longest run below: ' + result.run.longest.length + ' days' : 'Latest 7-day window'},
+          {label: 'Days Below Minimum', value: result.minimum !== null ? result.below + ' of ' + result.counted : String(result.counted) + ' full days', note: 'NERC Band rules'},
+        ],
+        source: 'Source: Self-logged on PowerLens Supply Diary (/supply-diary.html) · NERC Service Band & Order NERC/2023/003 thresholds',
+      };
+      const pngBtn = element('button', 'Download share card (PNG)');
+      pngBtn.type = 'button';
+      pngBtn.addEventListener('click', async () => {
+        try {
+          await downloadPngCard(buildFactCardSvg(cardData), 'powerlens-supply-diary.png');
+          shareStatus('Downloaded PNG supply-diary share card.');
+        } catch {
+          downloadSvgCard(buildFactCardSvg(cardData), 'powerlens-supply-diary.svg');
+          shareStatus('Downloaded SVG supply-diary share card.');
+        }
+      });
+      const svgBtn = element('button', 'Download share card (SVG)');
+      svgBtn.type = 'button';
+      svgBtn.addEventListener('click', () => {
+        downloadSvgCard(buildFactCardSvg(cardData), 'powerlens-supply-diary.svg');
+        shareStatus('Downloaded SVG supply-diary share card.');
+      });
+      cardBar.append(pngBtn, svgBtn);
+      cardBar.hidden = false;
+    } else {
+      cardBar.hidden = true;
+    }
+  }
 }
 
 function render() {

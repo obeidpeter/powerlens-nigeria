@@ -206,3 +206,52 @@ export function computeCapHistoryDiffs(history = []) {
   }
   return rows;
 }
+
+// Compare monthly bill costs (for a kWh target) or monthly units bought (for a Naira budget)
+// across Bands A–E using verified NERC MYTO and state-regulator rates, plus Band B -> A shock.
+export function estimateBandCosts(bands = [], {mode = 'kwh', amount = 200, includeVat = true} = {}) {
+  const num = Number(amount);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  const vatRate = includeVat ? 0.075 : 0;
+  const vatFactor = 1 + vatRate;
+  const rows = bands.map(b => {
+    const rate = Number.isFinite(b.nercRate) ? b.nercRate : null;
+    const stateRate = Number.isFinite(b.stateRate) ? b.stateRate : null;
+    if (mode === 'naira') {
+      const units = rate ? Number((num / (rate * vatFactor)).toFixed(1)) : null;
+      const stateUnits = stateRate ? Number((num / (stateRate * vatFactor)).toFixed(1)) : null;
+      return {band: b.band, minHours: b.minHours, nercRate: rate, stateRate, units, stateUnits, energyCost: null, vatCost: null, totalCost: null, stateTotalCost: null};
+    }
+    const energyCost = rate !== null ? Math.round(num * rate * 100) / 100 : null;
+    const vatCost = energyCost !== null ? Math.round(energyCost * vatRate * 100) / 100 : null;
+    const totalCost = energyCost !== null ? Math.round((energyCost + vatCost) * 100) / 100 : null;
+    const stateTotalCost = stateRate !== null ? Math.round(num * stateRate * vatFactor * 100) / 100 : null;
+    return {band: b.band, minHours: b.minHours, nercRate: rate, stateRate, energyCost, vatCost, totalCost, stateTotalCost, units: null, stateUnits: null};
+  });
+
+  const bandA = rows.find(r => r.band === 'A');
+  const bandB = rows.find(r => r.band === 'B');
+  let shock = null;
+  if (bandA?.nercRate && bandB?.nercRate) {
+    if (mode === 'naira' && bandA.units !== null && bandB.units !== null && bandB.units > 0) {
+      const diffUnits = Number((bandA.units - bandB.units).toFixed(1));
+      const pct = Number((((bandA.units - bandB.units) / bandB.units) * 100).toFixed(1));
+      shock = {
+        mode: 'naira',
+        diffUnits,
+        pct,
+        summary: 'Moving from Band B to Band A cuts a ₦' + num.toLocaleString('en-NG') + ' monthly budget by ' + Math.abs(diffUnits).toLocaleString('en-NG') + ' kWh (' + Math.abs(pct) + '% fewer units for the same spend).',
+      };
+    } else if (bandA.totalCost !== null && bandB.totalCost !== null && bandB.totalCost > 0) {
+      const diffNaira = Math.round((bandA.totalCost - bandB.totalCost) * 100) / 100;
+      const pct = Number((((bandA.totalCost - bandB.totalCost) / bandB.totalCost) * 100).toFixed(1));
+      shock = {
+        mode: 'kwh',
+        diffNaira,
+        pct,
+        summary: 'Moving from Band B to Band A raises a ' + num.toLocaleString('en-NG') + ' kWh monthly bill by +₦' + diffNaira.toLocaleString('en-NG', {maximumFractionDigits: 0}) + ' (+' + pct + '%)' + (includeVat ? ' including 7.5% VAT.' : ' before VAT.'),
+      };
+    }
+  }
+  return {mode, amount: num, includeVat, rows, shock};
+}

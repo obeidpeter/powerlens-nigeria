@@ -7,6 +7,8 @@ export const vaultSlots = Object.freeze([
   {key: 'powerlens.complaint-records.v2', label: 'Electricity complaint cases (v2)', toolHref: '/complaint-record.html'},
   {key: 'powerlens.complaint-record.v1', label: 'Latest complaint record (v1)', toolHref: '/complaint-record.html'},
   {key: 'powerlens-supply-diary-v1', label: 'Supply-hours diary', toolHref: '/supply-diary.html'},
+  {key: 'powerlens-receipt-log-v1', label: 'Saved prepaid receipt log', toolHref: '/receipt-check.html'},
+  {key: 'powerlens-shared-meter-v1', label: 'Shared-meter compound setup', toolHref: '/shared-meter.html'},
   {key: 'powerlens-home-feeder-v1', label: 'Pinned home feeder', toolHref: '/feeder-finder.html'},
   {key: 'powerlens-meter-tracker-v1', label: 'MAP meter countdown & reimbursement tracker', toolHref: '/get-a-meter.html'},
   {key: 'powerlens-household-power-v1', label: 'Household generator vs. solar plan', toolHref: '/household-power.html'},
@@ -35,6 +37,16 @@ function describeSlot(key, raw) {
       const parsed = JSON.parse(raw);
       const n = Array.isArray(parsed?.entries) ? parsed.entries.length : 0;
       return n + (n === 1 ? ' diary entry' : ' diary entries') + (parsed?.band ? ' · Band ' + parsed.band : '');
+    }
+    if (key === 'powerlens-receipt-log-v1') {
+      const parsed = JSON.parse(raw);
+      const list = Array.isArray(parsed) ? parsed : Array.isArray(parsed?.entries) ? parsed.entries : [];
+      return list.length + (list.length === 1 ? ' saved prepaid receipt' : ' saved prepaid receipts');
+    }
+    if (key === 'powerlens-shared-meter-v1') {
+      const parsed = JSON.parse(raw);
+      const n = Array.isArray(parsed?.households) ? parsed.households.length : Number(parsed?.count) || 0;
+      return n + ' households' + (parsed?.until ? ' · period ending ' + parsed.until : '');
     }
     if (key === 'powerlens-home-feeder-v1') {
       const parsed = JSON.parse(raw);

@@ -546,6 +546,38 @@ def section(book, slug, served):
             + link("What each column means", "/data-dictionary.html") + f'</p><p class="atlas-meta">Reports read {day(book.source["retrieved"])}.</p></section>')
 
 
+def trends_script(book):
+    """Compact verified 6-quarter JSON payload for client-side DisCo trends, metering pace & complaints."""
+    def num(slug, measure, q):
+        val = book.value(slug, measure, q)
+        return None if val is None else float(val)
+    payload = {
+        "quarters": list(book.quarters),
+        "latest": book.latest,
+        "reviewed": book.source["retrieved"],
+        "discos": {
+            slug: {
+                "label": LABELS[slug],
+                "active": num(slug, "active_registered_customers", book.latest),
+                "metered": num(slug, "metered_active_customers", book.latest),
+                "series": {
+                    "metering": [num(slug, "metering_rate_pct", q) for q in book.quarters],
+                    "meteredInQ": [num(slug, "customers_metered_in_quarter", q) for q in book.quarters],
+                    "collection": [num(slug, "collection_efficiency_pct", q) for q in book.quarters],
+                    "loss": [num(slug, "atcc_loss_pct", q) for q in book.quarters],
+                    "complaints": [num(slug, "complaints_received", q) for q in book.quarters],
+                    "appealsReceived": [num(slug, "forum_appeals_received", q) for q in book.quarters],
+                    "appealsResolved": [num(slug, "forum_appeals_resolved", q) for q in book.quarters],
+                    "appealsPending": [num(slug, "forum_appeals_pending", q) for q in book.quarters],
+                },
+            }
+            for slug in ELEVEN
+        },
+    }
+    raw = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/json" id="disco-trends-data">{raw}</script>'
+
+
 def comparison(book, path):
     """All eleven companies side by side for the newest quarter. `path` gives a company's page from its slug."""
     quarter, first = book.latest, book.quarters[0]
@@ -570,7 +602,8 @@ def comparison(book, path):
             '<p class="score-key">Loss is the share of the electricity a company received, valued at the approved tariff, that was not billed or not paid for. '
             'NERC sets each company a target for the year.</p>'
             + '<p>' + link("NERC’s " + report_name(quarter), book.urls[quarter]) + ' · ' + link("Download every quarter (CSV)", "/data/disco-quarterly.csv") + ' · '
-            + link("What each column means", "/data-dictionary.html") + f'</p><p class="atlas-meta">Reports read {day(book.source["retrieved"])}.</p></section>')
+            + link("What each column means", "/data-dictionary.html") + f'</p><p class="atlas-meta">Reports read {day(book.source["retrieved"])}.</p>'
+            + trends_script(book) + '</section>')
 
 
 def csv_rows(book):
