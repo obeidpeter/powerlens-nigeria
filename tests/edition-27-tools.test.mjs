@@ -74,8 +74,12 @@ test('complaint escalation countdown tracks NERC 15-working-day and 30-day statu
   assert.ok(whatsappLink(wa).startsWith('https://wa.me/?text='));
 });
 
-test('Nigerian Pidgin plain-language guides cover the four core consumer tools', () => {
-  const routes = ['/receipt-check.html', '/estimated-bill.html', '/supply-diary.html', '/complaint-record.html'];
+test('Nigerian Pidgin plain-language guides cover the core consumer tools', () => {
+  const routes = [
+    '/receipt-check.html', '/estimated-bill.html', '/supply-diary.html', '/complaint-record.html',
+    '/feeder-finder.html', '/get-a-meter.html', '/household-power.html',
+    '/disconnection-check.html', '/meter-trouble.html',
+  ];
   assert.deepEqual(Object.keys(pidginGuides).sort(), [...routes].sort());
   for (const route of routes) {
     const guide = guideForPath(route);

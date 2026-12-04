@@ -25,11 +25,17 @@
 .complaint-countdown p {margin:.25rem 0}
 .complaint-countdown a {font-size:.9rem}
 .complaint-wa-link {display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:.55rem 1rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}
+.complaint-remedies {border:1px solid var(--line);border-radius:8px;padding:.75rem 1rem;margin:.85rem 0}
+.complaint-remedies legend {font-weight:700;padding:0 .35rem}
+.complaint-remedy-item {display:flex!important;align-items:flex-start;gap:.6rem;font-weight:400!important;margin:.5rem 0!important;cursor:pointer}
+.complaint-remedy-item input {width:auto!important;margin-top:.2rem;flex:0 0 auto}
 @media(max-width:720px) {.complaint-layout {grid-template-columns:minmax(0,1fr);gap:0}}
 @media print {
  body:has(#complaint-app:not([hidden])) .complaint-header, #complaint-app:not([hidden])>.complaint-layout, #complaint-cases-bar, #draft-choice, #complaint-log, #complaint-storage, #complaint-status, #complaint-output h2, #complaint-output .reader-actions {display:none!important}
  body:has(#complaint-app:not([hidden])) #complaint-guide {display:none!important}
- #complaint-output,.complaint-paper {padding:0;border:0;background:white;color:black}
- #complaint-summary {white-space:pre-wrap;font:11pt/1.4 Arial,sans-serif;color:black}
+ body:not(.print-petition) #complaint-petition-section {display:none!important}
+ body.print-petition #complaint-output, body.print-petition #complaint-petition-section h2, body.print-petition #complaint-petition-section .reader-note, body.print-petition #complaint-petition-section fieldset, body.print-petition #complaint-petition-section .reader-actions, body.print-petition #complaint-petition-section summary {display:none!important}
+ #complaint-output,#complaint-petition-section,.complaint-paper {padding:0;border:0;background:white;color:black}
+ #complaint-summary,#petition-preview {white-space:pre-wrap;font:11pt/1.4 Arial,sans-serif;color:black}
  .complaint-paper dt {margin:.8em 0}
 }

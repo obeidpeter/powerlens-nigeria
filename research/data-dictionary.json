@@ -1196,6 +1196,49 @@
     ["deadline", "Response deadline given to the institution, as YYYY-MM-DD, or blank."],
     ["reply_summary", "Published summary or statement received from the institution, or blank."]
    ]
+  },
+  {
+   "file": "state-markets.csv",
+   "title": "State electricity market transition milestones (Electricity Act 2023)",
+   "summary": "Milestone-by-milestone decentralisation tracker for Nigeria’s 36 states and the FCT covering NERC transfer orders, completed handovers, state-licensed distribution companies, active public contacts and verified state tariff orders.",
+   "row": "One row per state or the FCT (37 rows total).",
+   "page": "/state-markets.html",
+   "coverage": "All 36 Nigerian states and the Federal Capital Territory.",
+   "temporalCoverage": "2024-10/2026-12",
+   "sources": [
+    [
+     "NERC state electricity regulatory commissions directory",
+     "https://nerc.gov.ng/resources/sercs/"
+    ],
+    [
+     "NERC 2025 Annual Report (Table 10, state-licensed utilities)",
+     "https://nerc.gov.ng/wp-content/uploads/2026/08/2025-Annual-Report_Pub.pdf#page=86"
+    ],
+    [
+     "PowerLens state regulator directory",
+     "/regulators.html"
+    ]
+   ],
+   "upstreamTerms": "PowerLens Nigeria structured milestone compilation under CC BY 4.0, derived strictly from cited NERC and state commission records.",
+   "columns": [
+    ["state_slug", "Lowercase PowerLens jurisdiction slug matching the State Atlas."],
+    ["jurisdiction", "Name of the Nigerian state or Federal Capital Territory (Abuja)."],
+    ["zone", "Nigerian geopolitical zone of the jurisdiction."],
+    ["stage", "Highest verified transition stage reached under the Electricity Act 2023."],
+    ["regulator", "Name of the federal (NERC) or state electricity regulator."],
+    ["transfer_order_issued", "Whether NERC has issued an oversight transfer order for the state (yes or no)."],
+    ["oversight_completed", "Whether NERC confirms regulatory oversight transfer is complete (yes or no)."],
+    ["transfer_date", "Confirmed oversight transfer date as YYYY-MM-DD, or blank if unconfirmed or federal."],
+    ["confirmed_by", "Latest date by which NERC confirmed completed transition when an exact handover day is not printed, or blank."],
+    ["state_sub_discos_licensed", "Whether NERC’s 2025 Annual Report lists state-licensed distribution companies for the state (yes or no)."],
+    ["state_licensees", "Semicolon-separated names of NERC-listed state-licensed distribution companies, or blank."],
+    ["public_contact_published", "Whether a transitioning or state-regulated commission has a working public email, phone or website listed (yes, no, or n/a-federal)."],
+    ["independent_tariff_order_verified", "Whether PowerLens has transcribed a verified independent state tariff order (yes or no)."],
+    ["tariff_order_number", "Official reference number of the verified state tariff order, or blank."],
+    ["milestones_met", "Count of the five verified post-Electricity Act 2023 decentralisation milestones met (0 to 5)."],
+    ["source_url", "Direct HTTPS link to the primary NERC transfer order or directory record."],
+    ["reviewed", "Date PowerLens last verified the underlying regulatory register, as YYYY-MM-DD."]
+   ]
   }
  ]
 }

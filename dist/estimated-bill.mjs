@@ -1,6 +1,6 @@
 import directory from './data/complaint-routes.mjs';
 import {capMonth, consumedMonth, capsReviewed, capFile, businessUnits, feederById, findFeeders, appliedSupplier, capCoverage, checkBill, verdict,
-  sourceLine, complaintQuestion, summaryText, energy} from './estimated-bill-model.mjs';
+  sourceLine, complaintQuestion, summaryText, energy, naira, computeDisputeSchedule, disputeScheduleText, disputeComplaintQuestion} from './estimated-bill-model.mjs';
 
 const id = key => document.getElementById('bill-' + key);
 const shown = 40;
@@ -240,4 +240,115 @@ if (initState && Object.hasOwn(directory.states, initState)) {
     if (matched) choose(matched);
   }
 }
+
+let multiSchedule = null;
+const multiRowsBox = id('multi-rows');
+function addMultiRow(defaultLabel = '') {
+  if (!multiRowsBox || multiRowsBox.children.length >= 12) return;
+  const idx = multiRowsBox.children.length + 1;
+  const row = element('div', undefined, 'bill-multi-row');
+  const mkField = (labelText, cls, placeholder, inputmode) => {
+    const lbl = element('label', labelText);
+    const inp = document.createElement('input');
+    inp.className = cls;
+    inp.placeholder = placeholder;
+    if (inputmode) inp.inputMode = inputmode;
+    lbl.append(inp);
+    return lbl;
+  };
+  const labelField = mkField('Bill month', 'bm-label', 'e.g. Oct 2026');
+  if (defaultLabel) labelField.querySelector('input').value = defaultLabel;
+  const kwhField = mkField('Billed (kWh)', 'bm-kwh', 'e.g. 320', 'decimal');
+  const capField = mkField('Cap (kWh)', 'bm-cap', feeder ? String(feeder.caps[0]) : 'e.g. 175', 'decimal');
+  const removeBtn = element('button', 'Remove');
+  removeBtn.type = 'button';
+  removeBtn.addEventListener('click', () => {
+    if (multiRowsBox.children.length > 1) row.remove();
+  });
+  row.append(labelField, kwhField, capField, removeBtn);
+  multiRowsBox.append(row);
+}
+if (multiRowsBox) {
+  addMultiRow('Month 1');
+  addMultiRow('Month 2');
+  addMultiRow('Month 3');
+  id('multi-add')?.addEventListener('click', () => addMultiRow('Month ' + (multiRowsBox.children.length + 1)));
+  id('multi-form')?.addEventListener('submit', event => {
+    event.preventDefault();
+    try {
+      const months = [...multiRowsBox.querySelectorAll('.bill-multi-row')].map(r => ({
+        label: r.querySelector('.bm-label').value,
+        billedKwh: r.querySelector('.bm-kwh').value,
+        capKwh: r.querySelector('.bm-cap').value,
+      }));
+      const undisputedRaw = (id('multi-undisputed').value || '').split(',').map(s => s.trim()).filter(Boolean);
+      const rateVal = id('multi-rate').value || id('rate').value;
+      multiSchedule = computeDisputeSchedule({feeder, rate: rateVal, months, undisputedBills: undisputedRaw});
+      id('multi-error').textContent = '';
+
+      const summaryEl = id('multi-summary');
+      summaryEl.replaceChildren();
+      const addCard = (dt, dd) => {
+        const box = element('div');
+        box.append(element('dt', dt), element('dd', dd));
+        summaryEl.append(box);
+      };
+      addCard('Total excess above cap', energy(multiSchedule.totalExcessKwh));
+      addCard('Estimated overcharge', multiSchedule.totalExcessNaira !== null ? naira(multiSchedule.totalExcessNaira) : 'Enter rate/kWh');
+      addCard('Overbilled months', multiSchedule.overMonths + ' of ' + multiSchedule.rows.length);
+      addCard('Sec. 36 interim payment', multiSchedule.interimMonthlyPayment !== null
+        ? naira(multiSchedule.interimMonthlyPayment) + '/month'
+        : 'Add past undisputed bills');
+
+      const tbody = id('multi-tbody');
+      tbody.replaceChildren();
+      for (const r of multiSchedule.rows) {
+        const tr = element('tr');
+        const th = element('th', r.label);
+        th.scope = 'row';
+        tr.append(
+          th,
+          element('td', energy(r.billedKwh)),
+          element('td', energy(r.capKwh)),
+          element('td', r.over ? energy(r.excessKwh) : '0 kWh (within cap)'),
+          element('td', r.excessNaira !== null ? naira(r.excessNaira) : '—')
+        );
+        tbody.append(tr);
+      }
+
+      const txt = disputeScheduleText(multiSchedule, feeder, place);
+      id('multi-text').textContent = txt;
+      id('multi-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(txt);
+      id('multi-result').hidden = false;
+    } catch (error) {
+      multiSchedule = null;
+      id('multi-result').hidden = true;
+      id('multi-error').textContent = error.message;
+    }
+  });
+
+  id('multi-copy')?.addEventListener('click', async () => {
+    const text = id('multi-text').textContent;
+    try {
+      await navigator.clipboard.writeText(text);
+      id('multi-status').textContent = 'Multi-month reconciliation copied.';
+    } catch {
+      id('multi-status').textContent = 'Copying is blocked here. Expand “View reconciliation text” to copy manually.';
+    }
+  });
+  id('multi-print')?.addEventListener('click', () => window.print());
+  id('multi-complaint')?.addEventListener('click', event => {
+    if (!multiSchedule || !multiSchedule.overMonths || !place) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    try {
+      sessionStorage.setItem('powerlens.complaint-draft.v1', JSON.stringify({
+        question: disputeComplaintQuestion(multiSchedule, feeder, place),
+        state: place,
+        supplier: applied(),
+        issue: 'billing',
+      }));
+    } catch {}
+  });
+}
+
 id('app').hidden = false;

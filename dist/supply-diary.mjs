@@ -1,7 +1,7 @@
 import directory from './data/complaint-routes.mjs';
 import {bandHours} from './service-bands.mjs';
 import {storageKey, states, newDiary, addChange, setTotal, removeEntry, currentState, changes, totals, review, verdict, hoursText, dateText,
-  recordText, complaintQuestion, toCSV, exportDiary, importDiary, saveDiary, loadDiary, exampleDiary, lagosNow} from './supply-diary-model.mjs';
+  recordText, complaintQuestion, triggerComplaintQuestion, complianceTriggers, toCSV, exportDiary, importDiary, saveDiary, loadDiary, exampleDiary, lagosNow} from './supply-diary-model.mjs';
 import {serviceRules} from './supply-rules.mjs';
 
 const id = key => document.getElementById('diary-' + key);
@@ -190,8 +190,51 @@ function renderEntries(current) {
   if (all.length > 400) list.append(element('li','Older entries are in the backup file.'));
 }
 
+function renderTriggers(result) {
+  const box = id('triggers');
+  if (!box) return;
+  const info = complianceTriggers(result);
+  box.replaceChildren();
+  if (!info.bandADowngrade && !info.monthlyCompliance.length) {
+    box.hidden = true;
+    return;
+  }
+  box.hidden = false;
+  if (info.bandADowngrade) {
+    const card = element('div', undefined, 'diary-trigger-card' + (info.bandADowngrade.triggered ? ' diary-trigger-alert' : ''));
+    card.append(
+      element('strong', info.bandADowngrade.headline),
+      element('p', info.bandADowngrade.detail)
+    );
+    box.append(card);
+  }
+  if (info.monthlyCompliance.length) {
+    const wrap = element('div', undefined, 'diary-trigger-card');
+    wrap.append(element('strong', 'Order NERC/2023/003 monthly 90% threshold check'));
+    for (const m of info.monthlyCompliance) {
+      const row = element('div', undefined, 'diary-month-bar');
+      const pct = Math.min(100, Math.max(0, m.pctOfMinimum));
+      const track = element('div', undefined, 'diary-month-track');
+      const fill = element('span', undefined, m.below90 ? 'diary-month-fill diary-month-low' : 'diary-month-fill');
+      fill.style.width = pct.toFixed(1) + '%';
+      const marker = element('span', undefined, 'diary-month-90');
+      marker.title = '90% threshold';
+      track.append(fill, marker);
+      const summary = m.month + ' (' + m.counted + '/' + m.daysInMonth + ' full days): '
+        + hoursText(m.average) + '/day (' + m.pctOfMinimum.toFixed(1) + '% of ' + m.minimum + ' h minimum)'
+        + (m.status === 'below-90' ? ' — below 90% compensation threshold (' + hoursText(m.thresholdHours) + ')'
+          : m.status === 'below-90-early' ? ' — currently below 90%; keep logging full days'
+          : m.status === 'band-e' ? ' — Band E is outside NERC/2023/003 Bands A–D compensation'
+          : ' — meets 90% threshold');
+      row.append(element('p', summary), track);
+      wrap.append(row);
+    }
+    box.append(wrap);
+  }
+}
+
 function renderShare(current, result) {
-  const summary = recordText(current), question = complaintQuestion(current);
+  const summary = recordText(current), question = triggerComplaintQuestion(current);
   id('summary').textContent = summary;
   const short = 'PowerLens supply diary. ' + verdict(result) + ' ' + location.origin + '/supply-diary.html';
   id('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(short);
@@ -220,6 +263,7 @@ function render() {
   renderNow(current);
   id('verdict').textContent = verdict(result);
   renderFigures(result);
+  renderTriggers(result);
   renderDays(result);
   renderRules(current);
   renderEntries(current);
@@ -268,7 +312,7 @@ id('example-close').addEventListener('click',() => {
 id('more').addEventListener('click',() => { showAll = true; render(); });
 
 id('complaint').addEventListener('click',event => {
-  const current = active(), question = complaintQuestion(current);
+  const current = active(), question = triggerComplaintQuestion(current);
   if (id('complaint').hasAttribute('aria-disabled')) { event.preventDefault(); return; }
   if (id('complaint').hasAttribute('data-blank')) return;
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

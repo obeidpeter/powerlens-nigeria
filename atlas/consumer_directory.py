@@ -384,4 +384,5 @@ def render_directories(states, layout, sources):
 <p>{link("Data brief: bills and collections, April–June 2026", "/intelligence/2026-q2.html#distributors")} · {link("Distributor directory", "/distributors/")}</p>'''
         (DIST / distro_path(key).lstrip("/")).write_text(layout(title + " customer guide", "Customer care, supply areas, prices, tools and quarterly results for " + title + ".", body, "distributors", subpage=True))
     directory += '</div>' + scorecards.comparison(results, lambda slug: "/distributors/" + slug + ".html")
-    (out / "index.html").write_text(layout("Electricity distributors", "Find your electricity supplier, its customer care and how its quarterly results compare.", directory, "distributors"))
+    compare_head = '<link rel="stylesheet" href="/disco-compare.css"><link rel="stylesheet" href="/fact-card.css"><script type="module" src="/disco-compare.mjs"></script>'
+    (out / "index.html").write_text(layout("Electricity distributors", "Find your electricity supplier, its customer care and how its quarterly results compare.", directory, "distributors", head=compare_head), encoding="utf-8", newline="\n")

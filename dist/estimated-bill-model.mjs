@@ -207,3 +207,97 @@ export function summaryText(result, feeder, state) {
     'Source: ' + source.label, source.url,
     'Caps read from NERC’s files on ' + longDate(capsReviewed) + '.'].join('\n');
 }
+
+// Multi-month estimated bill overbilling reconciliation & NERC CPR 2023 Section 36 12-month average calculator.
+export function computeDisputeSchedule({feeder = null, rate = '', months = [], undisputedBills = []} = {}) {
+  const defaultCap = feeder?.caps?.length ? feeder.caps[0] : null;
+  const price = typed(rate, 'the rate per kWh on the bill', 2000, false);
+  const rows = [];
+  for (let i = 0; i < months.length; i++) {
+    const item = months[i] || {};
+    const label = String(item.label || ('Month ' + (i + 1))).trim();
+    const hasKwh = String(item.billedKwh ?? '').trim() !== '';
+    const hasCap = String(item.capKwh ?? '').trim() !== '';
+    if (!hasKwh && !hasCap) continue;
+    const billedKwh = typed(item.billedKwh, 'the billed kWh for ' + label, 100000, true);
+    const capKwh = hasCap ? typed(item.capKwh, 'the feeder cap kWh for ' + label, 100000, true)
+      : defaultCap !== null ? defaultCap : (() => { throw new RangeError('Enter the NERC cap (kWh) for ' + label + ' or select a feeder above.'); })();
+    const excessKwh = Math.max(0, Math.round((billedKwh - capKwh) * 100) / 100);
+    const excessNaira = price !== null ? Math.round(excessKwh * price * 100) / 100 : null;
+    rows.push({label, billedKwh, capKwh, excessKwh, excessNaira, over: excessKwh > 0});
+  }
+  if (!rows.length) throw new RangeError('Add at least one month with billed kWh to reconcile.');
+
+  const validUndisputed = [];
+  for (const raw of undisputedBills) {
+    const clean = String(raw ?? '').replaceAll(',', '').trim();
+    if (!clean) continue;
+    const amount = Number(clean);
+    if (!/^\d+(\.\d{1,2})?$/.test(clean) || !(amount >= 0) || amount > 50000000) {
+      throw new RangeError('Check the undisputed monthly bill amounts (₦).');
+    }
+    validUndisputed.push(amount);
+  }
+  const interimMonthlyPayment = validUndisputed.length
+    ? Math.round((validUndisputed.reduce((a, b) => a + b, 0) / validUndisputed.length) * 100) / 100
+    : null;
+
+  const totalBilledKwh = Math.round(rows.reduce((s, r) => s + r.billedKwh, 0) * 100) / 100;
+  const totalCapKwh = Math.round(rows.reduce((s, r) => s + r.capKwh, 0) * 100) / 100;
+  const totalExcessKwh = Math.round(rows.reduce((s, r) => s + r.excessKwh, 0) * 100) / 100;
+  const totalExcessNaira = price !== null ? Math.round(rows.reduce((s, r) => s + (r.excessNaira || 0), 0) * 100) / 100 : null;
+  const overMonths = rows.filter(r => r.over).length;
+
+  return {
+    rows,
+    rate: price,
+    totalBilledKwh,
+    totalCapKwh,
+    totalExcessKwh,
+    totalExcessNaira,
+    overMonths,
+    undisputedCount: validUndisputed.length,
+    interimMonthlyPayment,
+  };
+}
+
+export function disputeScheduleText(schedule, feeder = null, state = '') {
+  const place = directory.states[state];
+  const supplier = feeder ? capFile(feeder.supplier)?.label : '';
+  const lines = [
+    'Multi-month estimated-bill reconciliation · PowerLens Nigeria',
+    '',
+    supplier ? 'Supplier: ' + supplier + (place ? ' · ' + place.name : '') : (place ? 'Location: ' + place.name : ''),
+    feeder ? 'Feeder: ' + feeder.feeder + ' (' + feeder.unit + ')' : '',
+    schedule.rate !== null ? 'Tariff rate used: ' + naira(schedule.rate) + '/kWh' : '',
+    '',
+    'Month-by-month comparison:',
+    ...schedule.rows.map(r => '- ' + r.label + ': billed ' + energy(r.billedKwh) + ' vs. cap ' + energy(r.capKwh)
+      + (r.over ? ' → ' + energy(r.excessKwh) + ' above cap' + (r.excessNaira !== null ? ' (' + naira(r.excessNaira) + ')' : '') : ' → within cap')),
+    '',
+    'Total billed: ' + energy(schedule.totalBilledKwh) + ' across ' + schedule.rows.length + ' month' + (schedule.rows.length === 1 ? '' : 's') + '.',
+    'Total excess above cap: ' + energy(schedule.totalExcessKwh) + (schedule.totalExcessNaira !== null ? ' (' + naira(schedule.totalExcessNaira) + ' before VAT)' : '') + ' across ' + schedule.overMonths + ' overbilled month' + (schedule.overMonths === 1 ? '' : 's') + '.',
+  ].filter(Boolean);
+  if (schedule.interimMonthlyPayment !== null) {
+    lines.push('NERC CPR 2023 Section 36 interim payment (average of ' + schedule.undisputedCount + ' undisputed bill' + (schedule.undisputedCount === 1 ? '' : 's') + '): ' + naira(schedule.interimMonthlyPayment) + '/month while the dispute is under review.');
+  }
+  lines.push('', 'Rule basis: NERC Customer Protection Regulations 2023, Sections 35, 36, 42 and 43 (' + regulations + ').');
+  return lines.join('\n');
+}
+
+export function disputeComplaintQuestion(schedule, feeder = null, state = '') {
+  if (!schedule.overMonths) return '';
+  const place = directory.states[state];
+  const parts = [
+    'I am an unmetered customer disputing ' + schedule.overMonths + ' of ' + schedule.rows.length + ' estimated monthly bills'
+      + (feeder ? ' on feeder ' + feeder.feeder + ' (' + feeder.unit + ')' : '') + '.',
+    'Across the reconciled period, my bills charged ' + energy(schedule.totalBilledKwh) + ' against total applicable monthly caps of ' + energy(schedule.totalCapKwh)
+      + ', resulting in ' + energy(schedule.totalExcessKwh) + ' above NERC’s approved caps'
+      + (schedule.totalExcessNaira !== null ? ' (approximately ' + naira(schedule.totalExcessNaira) + ' at ' + naira(schedule.rate) + '/kWh before VAT)' : '') + '.',
+  ];
+  if (schedule.interimMonthlyPayment !== null) {
+    parts.push('In line with Section 36 of NERC’s Customer Protection Regulations 2023, I am paying my average undisputed bill of ' + naira(schedule.interimMonthlyPayment) + ' while this billing dispute is reviewed.');
+  }
+  parts.push('Please reconcile my account and refund/credit the excess charges at the next billing cycle' + (place?.scope === 'federal' ? ' under Section 42 of NERC’s Customer Protection Regulations 2023.' : '.'));
+  return parts.join(' ');
+}

@@ -1,6 +1,7 @@
 import directory from './data/complaint-routes.mjs';
 import {savedKey, casesKey, issues, events, blankRecord, localDate, validatedEntry, checkRecord, takeReceiptDraft, draftOrigin,
-  loadCases, saveCase, deleteCase, caseLabel, escalationTimeline, whatsappText, whatsappLink, chronological, complaintRoute, nextStep, recordText} from './complaint-record-model.mjs';
+  loadCases, saveCase, deleteCase, caseLabel, escalationTimeline, whatsappText, whatsappLink, chronological, complaintRoute, nextStep, recordText,
+  petitionRemedies, petitionText} from './complaint-record-model.mjs';
 
 const id = key => document.getElementById(key);
 const controls = {state:id('complaint-state'),supplier:id('complaint-supplier'),otherSupplier:id('other-supplier'),
@@ -144,10 +145,22 @@ function renderLog() {
   renderCountdown();
 }
 
+function selectedRemedies() {
+  const box = id('petition-remedy-list');
+  if (!box) return [];
+  return [...box.querySelectorAll('input[type="checkbox"]:checked')].map(cb => cb.value);
+}
+
+function updatePetition() {
+  const preview = id('petition-preview');
+  if (preview) preview.textContent = petitionText(record, selectedRemedies());
+}
+
 function updateSummary() {
   id('complaint-summary').textContent = recordText(record);
   const wa = id('complaint-whatsapp');
   if (wa) wa.href = whatsappLink(whatsappText(record));
+  updatePetition();
   id('other-supplier-label').hidden = record.supplier !== 'other';
   id('complaint-reopen').hidden = !activeCaseId && !storageChanged;
   id('complaint-delete').hidden = !activeCaseId;
@@ -318,6 +331,49 @@ id('complaint-export').addEventListener('click',()=>{
   anchor.click();
   window.setTimeout(()=>URL.revokeObjectURL(url),1000);
   status('Downloaded the complaint record as text.');
+});
+
+const remedyBox = id('petition-remedy-list');
+if (remedyBox) {
+  for (const [key, labelText] of Object.entries(petitionRemedies)) {
+    const lbl = element('label', undefined, 'complaint-remedy-item');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = key;
+    cb.addEventListener('change', updatePetition);
+    lbl.append(cb, element('span', labelText));
+    remedyBox.append(lbl);
+  }
+}
+id('petition-copy')?.addEventListener('click', async () => {
+  if (!ready()) return;
+  const text = petitionText(record, selectedRemedies());
+  try {
+    await navigator.clipboard.writeText(text);
+    status('Formal petition copied. Fill in your personal account details offline before submitting.');
+  } catch {
+    status('Copying is blocked here. Expand “Preview formal petition text” to copy manually.');
+  }
+});
+id('petition-print')?.addEventListener('click', () => {
+  if (!ready()) return;
+  updatePetition();
+  const details = id('petition-preview')?.closest('details');
+  if (details) details.open = true;
+  document.body.classList.add('print-petition');
+  window.print();
+  window.setTimeout(() => document.body.classList.remove('print-petition'), 500);
+});
+id('petition-export')?.addEventListener('click', () => {
+  if (!ready()) return;
+  const blob = new Blob([petitionText(record, selectedRemedies()) + '\n'], {type:'text/plain;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = url;
+  anchor.download = 'powerlens-formal-petition-' + localDate() + '.txt';
+  anchor.click();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status('Downloaded the formal regulator petition as text.');
 });
 resetEntry();
 render();

@@ -107,6 +107,18 @@ def library_entries():
         ('Right-of-reply tracker', '/right-of-reply.html', 'PowerLens Monitor', 'Dataset', 'Nigeria',
          'Public log of document-specific questions prepared for 18 electricity institutions, regulators, lenders and contractors, showing dispatch status and replies.',
          ['right of reply', 'institutional responses', 'NERC response', 'TCN response', 'NBET response', 'accountability']),
+        ('Was my disconnection unlawful?', '/disconnection-check.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',
+         'Check 10-working-day written notice, active bill-dispute protections, shared-transformer disconnection bans and the 48-hour reconnection rule under NERC CPR 2023.',
+         ['unlawful disconnection', 'illegal disconnection', 'reconnection 48 hours', '10 working days notice', 'shared transformer cut']),
+        ('Prepaid meter trouble & debt check', '/meter-trouble.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',
+         'Zero-PII diagnostic for rejected tokens, STS TID rollover, tamper lockouts, previous-tenant debt migration, faulty meters and unused credit transfer.',
+         ['meter trouble', 'tamper mode', 'token rejected', 'TID rollover', 'previous tenant debt', 'credit transfer']),
+        ('My saved records (Local backup vault)', '/my-records.html', 'PowerLens Solutions Lab', 'Checklist', 'Nigeria',
+         'Inspect, export, restore or clear all PowerLens complaint cases, supply diaries and checklists saved locally on this phone in one offline JSON backup.',
+         ['local backup', 'saved records', 'export complaints', 'restore diary', 'offline vault']),
+        ('State electricity market transition tracker', '/state-markets.html', 'PowerLens Atlas', 'Dataset', 'Nigeria',
+         'Track Nigeria’s 36 states and FCT across five verified Electricity Act 2023 decentralisation milestones: transfer orders, completed handovers, state sub-DisCos, public contacts and independent tariff orders.',
+         ['state electricity markets', 'Electricity Act 2023', 'SERC tracker', 'state regulators', 'decentralisation']),
         ('Compare the electricity distributors', '/distributors/', 'PowerLens Intelligence', 'Dataset', 'Nigeria',
          'Compare the 11 distribution companies on metering, bills collected, energy billed, market payments and losses, quarter by quarter, from NERC’s reports. '
          'Each company’s page adds complaints, appeals and approved prices.',
@@ -122,7 +134,8 @@ def library_entries():
     ]:
         yield dict(title=title, url=url, topic=topic, type=kind, geography=geography,
                    description=description, aliases=aliases, organisation='PowerLens Nigeria',
-                   date='2026-12-03' if url in ('/complaint-record.html','/shared-meter.html','/solar-quotes.html','/service-window.html','/supply-diary.html',
+                   date='2026-12-04' if url in ('/disconnection-check.html','/meter-trouble.html','/my-records.html','/state-markets.html')
+                   else '2026-12-03' if url in ('/complaint-record.html','/shared-meter.html','/solar-quotes.html','/service-window.html','/supply-diary.html',
                                               '/estimated-bill.html','/feeder-finder.html','/get-a-meter.html','/household-power.html','/grid-disturbances.html',
                                               '/right-of-reply.html','/distributors/','/follow.html','/data-dictionary.html') else '2026-12-02')
     for slug, label in [('obasanjo','Olusegun Obasanjo'),('yaradua','Umaru Musa Yar’Adua'),

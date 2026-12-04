@@ -41,7 +41,7 @@ def artwork(path):
     for prefix, (name, alt) in SECTION_IMAGES.items():
         if path == prefix or path.startswith((prefix + "/", prefix + ".")):
             return "/assets/share/" + name + ".jpg", alt
-    if path.startswith(("/states/", "/atlas-", "/distributors/")):
+    if path.startswith(("/states/", "/atlas-", "/distributors/")) or path == "/state-markets.html":
         return "/assets/share/nigeria-atlas.jpg", "PowerLens Atlas. Map of Nigeria’s 36 states and the Federal Capital Territory."
     if path in {"/tracker.html", "/monitor-ledger.html", "/bayelsa-grant.html", "/after-the-ribbon.html", "/right-of-reply.html"}:
         return "/assets/share/powerlens-monitor.jpg", "PowerLens Monitor. A field engineer surveys an electricity connection."

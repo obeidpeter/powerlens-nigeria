@@ -146,6 +146,11 @@ class Checks:
             self.check((self.root.parent/'worker/corrections.mjs').is_file() or (self.root/'server/index.js').is_file(),
                        'Missing server for the corrections review route', 'worker routes')
             return
+        if pathname == 'api/v1' or pathname.startswith('api/v1/'):
+            handler=self.root.parent/'worker/public-api.mjs'
+            self.check(handler.is_file() or (self.root/'server/index.js').is_file(),
+                       'Missing server for public API route /'+pathname, 'worker routes')
+            return
         target = (self.root/pathname).resolve()
         if not target.is_relative_to(self.root):
             self.check(False,f'{source} target outside public directory: {raw}','local links')

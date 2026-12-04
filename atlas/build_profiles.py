@@ -15,8 +15,8 @@ def tag(s): return escape(str(s),quote=True)
 def ref(id):
  s=sources[id];return f'<a href="{tag(s["url"])}">{tag(s["organisation"])}</a>'
 def p(text,source=None):return f'<p>{tag(text)}'+(' '+ref(source) if source else '')+'</p>'
-def layout(title,desc,body,section,*,state=None,subpage=False):
- return f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{tag(title)} | PowerLens Nigeria</title><meta name="description" content="{tag(desc)}"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atlas.css"><script defer src="/shell.js"></script></head><body><main id="content" class="pl-wrap atlas-wrap atlas-state-text">{atlas_nav(section, state, subpage)}{body}</main></body></html>'''
+def layout(title,desc,body,section,*,state=None,subpage=False,head=''):
+ return f'''<!doctype html><html lang="en-NG"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{tag(title)} | PowerLens Nigeria</title><meta name="description" content="{tag(desc)}"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/atlas.css"><script defer src="/shell.js"></script>{head}</head><body><main id="content" class="pl-wrap atlas-wrap atlas-state-text">{atlas_nav(section, state, subpage)}{body}</main></body></html>'''
 all_coverage = []
 all_projects = []
 registers = {}

@@ -18,6 +18,7 @@ const pyEnv = pythonEnv();
 // as the existing pages before the Worker captures the edition.
 for (const command of [
   ['atlas/state_tariffs.py'],
+  ['scripts/build-state-markets.py'],
   ['scripts/build-grid-disturbances.py'],
   ['scripts/build-right-of-reply.py'],
   ['scripts/build-evidence-register.py'],
@@ -91,13 +92,14 @@ async function collect(directory) {
 
 await collect(dist);
 if (!Object.hasOwn(files, '/index.html')) throw new Error('Missing the PowerLens homepage.');
-const [staticHandler, shareMetadata, atlasComparison, monitorView, monitorRules, correctionsHandler, manifest] = await Promise.all([
+const [staticHandler, shareMetadata, atlasComparison, monitorView, monitorRules, correctionsHandler, publicApiHandler, manifest] = await Promise.all([
   readFile(path.join(root,'worker/static-response.mjs'),'utf8'),
   readFile(path.join(root,'worker/share-preview.mjs'),'utf8'),
   readFile(path.join(root,'worker/atlas-comparison.mjs'),'utf8'),
   readFile(path.join(root,'worker/monitor-view.mjs'),'utf8'),
   readFile(path.join(dist,'monitor-filter.mjs'),'utf8'),
   readFile(path.join(root,'worker/corrections.mjs'),'utf8'),
+  readFile(path.join(root,'worker/public-api.mjs'),'utf8'),
   readFile(path.join(root,'.openai/hosting.json'),'utf8')
 ]);
 
@@ -111,8 +113,11 @@ ${shareMetadata}
 ${atlasComparison.replace(/^import [^\n]+;\n/gm, '')}
 ${staticHandler.replace(/^(?:import [^\n]+;\n)+/, '')}
 ${correctionsHandler}
+${publicApiHandler}
 export default {
   async fetch(request, env, ctx) {
+    const publicApi = await handlePublicApi(request, powerLensPublicFiles);
+    if (publicApi) return publicApi;
     const response = await handleCorrections(request, env, powerLensPublicFiles);
     return response ?? servePowerLensAsset(request, powerLensPublicFiles, env);
   }

@@ -55,7 +55,7 @@ export function checkRecord(raw) {
 }
 
 // The tools that can hand a question to this record, by the issue they set.
-const draftOrigins = {prepaid:'receipt check', band:'supply diary', billing:'bill check', meter:'meter check'};
+const draftOrigins = {prepaid:'receipt check', band:'supply diary', billing:'bill check', meter:'meter check', supply:'disconnection check'};
 export const draftOrigin = record => draftOrigins[record?.issue] || 'receipt check';
 
 // Remove the temporary question before parsing so even an invalid handoff is consumed.
@@ -313,5 +313,93 @@ export function recordText(record, prepared = localDate()) {
   lines.push('Next step',nextStep(record),'',route.first,...route.notes,route.next,...route.contacts);
   for (const [label,url] of route.links) lines.push(url.startsWith('mailto:') || url.startsWith('/') ? label : label + ' — ' + url);
   lines.push('Complaint routes reviewed ' + directory.reviewed + '.');
+  return lines.join('\n');
+}
+
+export const petitionRemedies = Object.freeze({
+  reconcile: 'Reconciliation of disputed bills against NERC monthly energy caps and refund/credit of excess charges at the next billing cycle (NERC CPR 2023, Sections 35, 36 & 42).',
+  band: 'Written confirmation of feeder service-band compliance, mandatory downgrade where Band A failed for 7 consecutive days, and tariff compensation under Order NERC/2023/003.',
+  meter: 'Immediate installation/replacement of a working prepaid meter within the 10-working-day MAP window or verified free MAF allocation (Order NERC/2026/121), plus transfer of any verified unused credit.',
+  reconnect: 'Immediate reconnection of electricity supply within 48 hours and cancellation of any unauthorized disconnection or reconnection fee (NERC CPR 2023, Sections 11–18).',
+  debt: 'Itemized written billing statement separating prior-occupier arrears or unexplained prepaid deductions, and restoration of accurate vending.',
+});
+
+export function petitionText(record, selectedRemedies = [], prepared = localDate()) {
+  const place = directory.states[record.state];
+  const supplier = record.supplier === 'other'
+    ? (record.otherSupplier || 'Electricity Distributor / Supplier on Bill')
+    : (directory.suppliers[record.supplier]?.label || 'Electricity Distributor / Supplier on Bill');
+  const route = complaintRoute(record);
+  const timeline = escalationTimeline(record, prepared);
+  const addressee = place?.scope === 'state'
+    ? 'The Chairman / Head of Consumer Affairs,\n' + place.regulator + ' (' + place.name + ')'
+    : 'The Secretary,\nNERC Consumer Complaints Forum Office' + (place ? ' (' + place.name + ' jurisdiction)' : '');
+  const chosenRemedies = (selectedRemedies || []).filter(k => Object.hasOwn(petitionRemedies, k)).map(k => petitionRemedies[k]);
+  if (!chosenRemedies.length) {
+    if (record.issue === 'billing') chosenRemedies.push(petitionRemedies.reconcile);
+    else if (record.issue === 'band') chosenRemedies.push(petitionRemedies.band);
+    else if (record.issue === 'meter') chosenRemedies.push(petitionRemedies.meter);
+    else if (record.issue === 'supply') chosenRemedies.push(petitionRemedies.reconnect);
+    else if (record.issue === 'prepaid') chosenRemedies.push(petitionRemedies.debt);
+    else chosenRemedies.push('A written investigation, reconciliation of the customer’s account, and appropriate statutory redress.');
+  }
+
+  const lines = [
+    'FORMAL ELECTRICITY CONSUMER PETITION',
+    '====================================',
+    'Date: ' + prepared,
+    '',
+    'TO:',
+    addressee,
+    place?.email ? 'Email: ' + place.email : '',
+    place?.phone ? 'Phone: ' + place.phone : '',
+    place?.contact ? 'Directory / Portal: ' + place.contact : '',
+    '',
+    'COMPLAINANT DETAILS (Fill in by hand after printing — never stored in browser):',
+    'Full Name: ____________________________________________',
+    'Service Address: ______________________________________',
+    'Account / Meter No.: __________________________________',
+    'Phone / Email: ________________________________________',
+    '',
+    'RESPONDENT (SUPPLIER): ' + supplier,
+    place?.licensees?.length ? 'State-Licensed Distribution Subsidiary (NERC 2025 Annual Report): ' + place.licensees.join('; ') : '',
+    'State / Jurisdiction: ' + (place?.name || 'Not specified'),
+    'Dispute Category: ' + (issues[record.issue] || 'Electricity service / billing dispute'),
+    'Supplier Complaint Reference: ' + (record.reference || '________________ (Attach acknowledgement if issued)'),
+    'Amount in Dispute: ' + (record.amount ? '₦' + record.amount : 'Not specified / non-monetary relief'),
+    '',
+    '1. STATEMENT OF COMPLAINT',
+    record.question || 'Please state the exact billing, metering, tariff-band or disconnection complaint here.',
+    '',
+    '2. CHRONOLOGY OF PRIOR ENGAGEMENT WITH SUPPLIER',
+  ].filter(line => line !== '');
+
+  if (!record.entries.length) {
+    lines.push('- No supplier contact entries recorded yet. Attach dates and copies of written complaint submissions before filing.');
+  } else {
+    for (const {entry} of chronological(record.entries)) {
+      lines.push('- ' + entry.date + ' | ' + events[entry.kind] + (entry.channel ? ' (' + entry.channel + ')' : '') + ': ' + entry.note);
+    }
+  }
+
+  lines.push(
+    '',
+    '3. STATUTORY ESCALATION STATUS',
+    timeline.summary,
+    route.next,
+    '',
+    '4. RELIEF / REMEDIES REQUESTED',
+    ...chosenRemedies.map((text, idx) => (idx + 1) + '. ' + text),
+    '',
+    '5. EVIDENCE CHECKLIST (Tick attached copies)',
+    '[ ] Copy of disputed bill(s) or prepaid vending receipt(s)',
+    '[ ] Copy of written complaint to supplier and complaint reference / ticket number',
+    '[ ] Copy of supplier reply (or proof that 15 working days / 30 days elapsed without resolution)',
+    '[ ] Supporting photos / supply-hours log / NERC cap printout / tenancy agreement (where applicable)',
+    '',
+    'Complainant Signature: ___________________________    Date: _______________',
+    '',
+    'Prepared using PowerLens Nigeria (NERC Customer Protection Regulations 2023 reference; no account or meter number stored in browser).'
+  );
   return lines.join('\n');
 }

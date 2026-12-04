@@ -297,3 +297,88 @@ export function exampleDiary() {
   }
   return checkDiary(diary);
 }
+
+// Automatic Band A 7-consecutive-day downgrade trigger and Order NERC/2023/003 90% monthly compliance detector.
+function daysInCalendarMonth(ym) {
+  const [y, m] = ym.split('-').map(Number);
+  return new Date(Date.UTC(y, m, 0)).getUTCDate();
+}
+
+export function complianceTriggers(result) {
+  if (!result || result.minimum === null || !result.counted) {
+    return {bandADowngrade: null, monthlyCompliance: [], anyTriggered: false};
+  }
+  let bandADowngrade = null;
+  if (result.band === 'A' && result.run) {
+    const longest = result.run.longest;
+    const current = result.run.current;
+    const triggered = longest.length >= 7;
+    bandADowngrade = {
+      triggered,
+      longestDays: longest.length,
+      currentDays: current.length,
+      from: longest.from || '',
+      until: longest.until || '',
+      headline: triggered
+        ? 'Band A 7-consecutive-day downgrade threshold reached (' + longest.length + ' straight days below 20 h)'
+        : current.length > 0
+          ? 'Band A shortfall watch: ' + current.length + ' of 7 consecutive days below 20 h'
+          : 'No active Band A downgrade streak',
+      detail: triggered
+        ? 'Your diary records ' + longest.length + ' consecutive full days below 20 hours (' + dateText(longest.from) + ' to ' + dateText(longest.until)
+          + '). Under NERC Band A service rules, a feeder failing to meet 20 hours/day for 7 consecutive days must be downgraded to the band matching its actual supply.'
+        : current.length > 0
+          ? 'Your current run below 20 hours is ' + current.length + ' consecutive day' + (current.length === 1 ? '' : 's') + '. Keep logging daily: 7 consecutive days below 20 hours triggers mandatory feeder downgrade under NERC Band A rules.'
+          : 'Your latest full day met Band A’s 20-hour minimum.',
+    };
+  }
+
+  const eligibleForCompensation = ['A', 'B', 'C', 'D'].includes(result.band);
+  const monthlyCompliance = (result.months || []).map(row => {
+    const totalDays = daysInCalendarMonth(row.month);
+    const pctOfMinimum = Math.round((row.average / result.minimum) * 1000) / 10;
+    const thresholdHours = Math.round(result.minimum * 0.9 * 100) / 100;
+    const below90 = eligibleForCompensation && row.average < thresholdHours;
+    return {
+      month: row.month,
+      counted: row.counted,
+      daysInMonth: totalDays,
+      average: row.average,
+      minimum: result.minimum,
+      thresholdHours,
+      pctOfMinimum,
+      below90,
+      sufficient: row.counted >= 7,
+      status: !eligibleForCompensation
+        ? 'band-e'
+        : below90
+          ? (row.counted >= 7 ? 'below-90' : 'below-90-early')
+          : 'meets-90',
+    };
+  });
+
+  const anyTriggered = Boolean(bandADowngrade?.triggered || monthlyCompliance.some(m => m.below90 && m.sufficient));
+  return {bandADowngrade, monthlyCompliance, anyTriggered};
+}
+
+export function triggerComplaintQuestion(diary) {
+  const base = complaintQuestion(diary);
+  if (!base) return '';
+  const result = review(diary);
+  const triggers = complianceTriggers(result);
+  const extras = [];
+  if (triggers.bandADowngrade?.triggered) {
+    extras.push('Because my record shows ' + triggers.bandADowngrade.longestDays + ' consecutive days below 20 hours ('
+      + dateText(triggers.bandADowngrade.from) + ' to ' + dateText(triggers.bandADowngrade.until)
+      + '), please confirm whether this feeder has been reported to NERC and downgraded from Band A under NERC’s 7-consecutive-day Band A service rule.');
+  }
+  const breached = triggers.monthlyCompliance.filter(m => m.below90 && m.sufficient);
+  if (breached.length) {
+    const latest = breached.at(-1);
+    extras.push('For ' + latest.month + ', my ' + latest.counted + '-day average of ' + hoursText(latest.average)
+      + ' is ' + latest.pctOfMinimum.toFixed(1) + '% of Band ' + result.band + '’s ' + result.minimum
+      + '-hour minimum (below the 90% threshold of ' + hoursText(latest.thresholdHours)
+      + ' under Order NERC/2023/003). Please confirm what tariff compensation or credit adjustment applies.');
+  }
+  return extras.length ? base + ' ' + extras.join(' ') : base;
+}

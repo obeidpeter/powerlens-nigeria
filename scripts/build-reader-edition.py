@@ -21,11 +21,12 @@ MAIN = [('Learn','/learn.html'),('State atlas','/atlas.html'),('Tools','/tools.h
 # Current location uses the same six destinations on wide and narrow screens.
 SECTION_ROUTES = {
     '/learn.html': {'/investigation.html', '/stories.html', '/history.html', '/street-mystery.html', '/hydropower.html'},
-    '/atlas.html': {'/atlas-compare.html', '/night-lights.html', '/atlas-coverage.html', '/regulators.html'},
+    '/atlas.html': {'/atlas-compare.html', '/night-lights.html', '/atlas-coverage.html', '/regulators.html', '/state-markets.html'},
     '/tools.html': {'/models.html', '/market.html', '/market-power-options.html', '/solutions.html', '/shared-meter.html',
                     '/before-you-rent.html','/solar-quotes.html','/cost-per-sale.html','/complaint-record.html','/gudu-week.html',
                     '/receipt-check.html','/service-window.html','/supply-diary.html','/estimated-bill.html',
-                    '/feeder-finder.html','/get-a-meter.html','/household-power.html'},
+                    '/feeder-finder.html','/get-a-meter.html','/household-power.html',
+                    '/disconnection-check.html','/meter-trouble.html','/my-records.html'},
     '/check.html': {'/headlines.html','/chart.html','/data.html','/intelligence.html','/figure-revisions.html',
                     '/evidence-register.html','/review-calendar.html','/source-archive-coverage.html','/grid-disturbances.html'},
     '/monitor-ledger.html': {'/tracker.html','/after-the-ribbon.html','/bayelsa-grant.html','/reform-effects.html','/right-of-reply.html'},
@@ -57,7 +58,10 @@ TOOLS = [('Check your prepaid electricity receipt','/receipt-check.html','Trace 
          ('Check an estimated bill','/estimated-bill.html','No meter? Compare the units on your bill with the monthly cap set for your feeder.'),
          ('Find my feeder, cap and tariff','/feeder-finder.html','Search across all 11 distributors to see your unmetered cap, Band A–E prices, and federal vs. state regulator rates.'),
          ('How to get a meter (MAP & MAF check)','/get-a-meter.html','Check free MAF eligibility, MAP price deregulation rules, and the 10-working-day installation countdown.'),
-         ('Generator vs. solar household check','/household-power.html','Pick Nigerian household appliances, check motor startup surge warnings against inverter ratings, and test local fuel prices.')]
+         ('Generator vs. solar household check','/household-power.html','Pick Nigerian household appliances, check motor startup surge warnings against inverter ratings, and test local fuel prices.'),
+         ('Was my disconnection unlawful?','/disconnection-check.html','Check 10-working-day written notice, active bill-dispute protection, shared-transformer disconnection bans and the 48-hour reconnection rule.'),
+         ('Prepaid meter trouble & debt check','/meter-trouble.html','Zero-PII diagnostic for rejected tokens, tamper lockouts, previous-tenant arrears, faulty meters and unused credit transfer.'),
+         ('My saved records (Local backup vault)','/my-records.html','Export, restore or clear all PowerLens complaint cases, supply diaries and checklists stored locally on this phone.')]
 # The homepage still features a short selection. The directory groups the full set by task.
 TOOL_GROUPS = [
     ('Bills and household costs', [
@@ -68,7 +72,7 @@ TOOL_GROUPS = [
         TOOLS[1], TOOLS[5], TOOLS[4], TOOLS[6],
         ('Estimate the cost of business outages','/models.html?model=sme','Use working hours, backup receipts and lost trading income to assess a proposed upgrade.'),
     ]),
-    ('Supply, meters, complaints and customer support', [TOOLS[9], TOOLS[12], TOOLS[7], TOOLS[8]]),
+    ('Supply, meters, complaints and customer support', [TOOLS[9], TOOLS[12], TOOLS[14], TOOLS[15], TOOLS[7], TOOLS[8], TOOLS[16]]),
     ('Energy and policy scenarios', [
         ('Test a tariff or subsidy','/models.html?model=tariff','See how discounted electricity units change a household bill and public funding.'),
         ('Compare power plant output','/models.html?model=generation','Change the mix of gas, hydro and solar capacity to estimate annual energy.'),

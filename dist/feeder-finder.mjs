@@ -1,6 +1,7 @@
 import directory from './data/complaint-routes.mjs';
 import {capMonth, consumedMonth, capsReviewed, energy, feederDetails, searchFeeders, totalFeeders} from './feeder-finder-model.mjs';
 import {allStateTariffOrders, tariffDistributors} from './tariff-model.mjs';
+import {buildFactCardSvg, downloadPngCard, downloadSvgCard} from './fact-card.mjs';
 
 const el = id => document.getElementById('ff-' + id);
 
@@ -126,6 +127,73 @@ function renderDetail(row) {
   table.append(thead, tbody);
   tableWrap.append(table);
   box.append(tableWrap);
+
+  const histSection = node('div', undefined, 'ff-history');
+  histSection.append(node('h3', 'Monthly energy-cap timeline & change check'));
+  if (info.historyDiffs.length > 1) {
+    const hTableWrap = node('div', undefined, 'pl-report-table');
+    const hTable = node('table');
+    hTable.append(node('caption', 'Published monthly energy caps for ' + row.feeder));
+    const hHead = node('thead');
+    const hRow = node('tr');
+    for (const col of ['Cap month', 'Energy consumed', 'Published cap', 'Month-over-month change']) {
+      const th = node('th', col);
+      th.scope = 'col';
+      hRow.append(th);
+    }
+    hHead.append(hRow);
+    const hBody = node('tbody');
+    for (const h of info.historyDiffs) {
+      const tr = node('tr');
+      const th = node('th', h.month);
+      th.scope = 'row';
+      const deltaLabel = h.deltaKwh === null
+        ? 'Baseline'
+        : (h.deltaKwh > 0 ? '+' : '') + h.deltaKwh + ' kWh (' + (h.deltaPct > 0 ? '+' : '') + h.deltaPct.toFixed(1) + '%)' + (h.spike ? ' · Spike alert' : '');
+      tr.append(th, node('td', h.consumed), node('td', h.caps.map(energy).join(' / ')), node('td', deltaLabel));
+      hBody.append(tr);
+    }
+    hTable.append(hHead, hBody);
+    hTableWrap.append(hTable);
+    histSection.append(hTableWrap);
+  } else {
+    histSection.append(node('p', 'Current verified baseline: ' + capMonth + ' (covering electricity consumed in ' + consumedMonth + ') — ' + row.caps.map(energy).join(' / ') + '. Month-over-month cap deltas and spike alerts populate here automatically as additional NERC monthly cap PDFs are archived.', 'reader-note'));
+  }
+  box.append(histSection);
+
+  const cardBar = node('div', undefined, 'fact-card-bar');
+  const cardData = {
+    eyebrow: 'POWERLENS NIGERIA · FEEDER CAP & TARIFF CARD',
+    title: row.feeder,
+    subtitle: row.supplierLabel + ' · ' + row.unit + ' · ' + row.stateLabel + ' · ' + (info.place ? info.place.regulator : 'NERC'),
+    metrics: [
+      {label: 'Unmetered Cap (' + consumedMonth + ')', value: row.caps.map(energy).join(' / '), note: 'NERC Cap PDF p.' + row.page},
+      {label: 'Band A (20+ hrs/day)', value: info.bands[0]?.nercRate != null ? '₦' + info.bands[0].nercRate.toFixed(2) + '/kWh' : 'Check order', note: info.stateCompare ? 'State order: ₦' + info.stateCompare.stateRate.toFixed(2) : 'NERC MYTO'},
+      {label: 'Band C (12+ hrs/day)', value: info.bands[2]?.nercRate != null ? '₦' + info.bands[2].nercRate.toFixed(2) + '/kWh' : 'Check order', note: 'Approved non-MD'},
+    ],
+    source: 'Source: NERC ' + capMonth + ' Monthly Energy Cap (' + (info.capFile?.code || row.supplier.toUpperCase()) + ', p.' + row.page + ') & MYTO Orders · Reviewed ' + capsReviewed,
+  };
+  const pngBtn = node('button', 'Download share card (PNG)');
+  pngBtn.type = 'button';
+  const svgBtn = node('button', 'Download share card (SVG)');
+  svgBtn.type = 'button';
+  const cardNote = node('p', 'Attributed 1200×630 card for WhatsApp or X (generated locally in your browser).', 'fact-card-note');
+  const slug = row.feeder.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 40);
+  svgBtn.addEventListener('click', () => {
+    downloadSvgCard(buildFactCardSvg(cardData), 'powerlens-feeder-' + slug + '.svg');
+    cardNote.textContent = 'Downloaded SVG share card.';
+  });
+  pngBtn.addEventListener('click', async () => {
+    try {
+      await downloadPngCard(buildFactCardSvg(cardData), 'powerlens-feeder-' + slug + '.png');
+      cardNote.textContent = 'Downloaded PNG share card.';
+    } catch {
+      downloadSvgCard(buildFactCardSvg(cardData), 'powerlens-feeder-' + slug + '.svg');
+      cardNote.textContent = 'PNG export unavailable in this browser; downloaded crisp SVG share card instead.';
+    }
+  });
+  cardBar.append(pngBtn, svgBtn, cardNote);
+  box.append(cardBar);
 
   const actions = node('div', undefined, 'reader-actions ff-actions');
   actions.append(
