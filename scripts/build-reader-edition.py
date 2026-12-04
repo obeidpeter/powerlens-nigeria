@@ -5,6 +5,7 @@ from datetime import date
 import json
 import re
 
+from flagships import card_cover
 from home_features import HERO_PICTURE, indicator_strip
 from offline_tools import APP_LINKS, OFFLINE_TOOLS
 from reuse_pages import dictionary_body, dictionary_head, feed_links, follow_body, licence_statement
@@ -151,15 +152,18 @@ def home():
         ('Monitor', '/monitor-ledger.html', 'Track 16 public commitments, grants and site-level delivery evidence.'),
         ('Media', '/media.html', 'Watch short captioned data films and listen to audio briefs.'),
     ]
+    cover_sizes = '(max-width: 560px) 92vw, (max-width: 900px) 45vw, min(30vw, 442px)'
     band_areas = (
         '<section class="pl-section home-areas" aria-labelledby="home-areas-heading">'
         '<div class="pl-sechead"><h2 id="home-areas-heading">Six areas of PowerLens</h2><a class="pl-textlink" href="/library.html">Search all 910 sources →</a></div>'
         '<div class="home-areas-grid">'
         + ''.join(
-            f'<a class="home-area-card" href="{href}"><strong>{escape(name)}</strong><span>{escape(desc)}</span></a>'
+            f'<a class="home-area-card" href="{href}">{card_cover(name, cover_sizes)}'
+            f'<div class="home-area-copy"><strong>{escape(name)}</strong><span>{escape(desc)}</span></div></a>'
             for name, href, desc in areas_data
         )
-        + '</div></section>'
+        + '</div><p class="reader-image-credit">Editorial illustrations. Atlas map adapted from OCHA and OSGOF. '
+        '<a href="/licence.html">Map and illustration credits</a>.</p></section>'
     )
 
     band_tools = (

@@ -134,3 +134,27 @@ test('Progressive disclosure streamlines Receipt Check, Household Power, Supply 
   assert.ok(crHtml.includes('class="reader-export-more"'));
   assert.ok(readDist('complaint-record.mjs').includes("id('complaint-petition-drawer')"));
 });
+
+test('Each of the six area cards links to its current hub with its original artwork', () => {
+  const expected = [
+    ['Atlas', '/atlas.html#national-map', 'atlas-card.svg'],
+    ['History', '/history.html', 'hydro.webp'],
+    ['Intelligence', '/intelligence.html', 'meter.webp'],
+    ['Solutions Lab', '/tools.html', 'solar.webp'],
+    ['Monitor', '/monitor-ledger.html', 'substation.webp'],
+    ['Media', '/media.html', 'media.webp'],
+  ];
+  const cards = [...readDist('index.html').matchAll(/<a class="home-area-card" href="([^"]+)">([\s\S]*?)<\/a>/g)];
+  assert.equal(cards.length, expected.length);
+  for (const [i, [name, destination, image]] of expected.entries()) {
+    const [, link, body] = cards[i];
+    assert.equal(link, destination);
+    assert.ok(body.includes(`<strong>${name}</strong>`));
+    assert.ok(body.includes(`src="/assets/grid-dark/${image}"`));
+    assert.ok(body.includes('loading="lazy"'));
+    if (image.endsWith('.webp')) {
+      assert.ok(body.includes(`${image.slice(0, -5)}-card-480.avif 480w`));
+      assert.ok(body.includes(`${image.slice(0, -5)}-card-800.avif 800w`));
+    }
+  }
+});

@@ -13,29 +13,38 @@ PRODUCTS = [
 
 
 CARD_IMAGES = {
-    'atlas': 'atlas-card.svg',
-    'history': 'hydro.webp',
-    'intelligence': 'meter.webp',
-    'solutions': 'solar.webp',
-    'tracker': 'substation.webp',
-    'media': 'media.webp',
+    'Atlas': 'atlas-card.svg',
+    'History': 'hydro.webp',
+    'Intelligence': 'meter.webp',
+    'Solutions Lab': 'solar.webp',
+    'Monitor': 'substation.webp',
+    'Media': 'media.webp',
 }
+
+
+def card_cover(name, sizes):
+    image = CARD_IMAGES[name]
+    directory = '/assets/grid-dark'
+    if image.endswith('.svg'):
+        art = f'<img class="flagship-cover" src="{directory}/{image}" width="864" height="360"'
+        source = ''
+    else:
+        stem = image.removesuffix('.webp')
+        source = (f'<source type="image/avif" srcset="{directory}/{stem}-card-480.avif 480w, '
+                  f'{directory}/{stem}-card-800.avif 800w" sizes="{sizes}">')
+        art = (f'<img class="flagship-cover" src="{directory}/{image}" width="800" height="533" '
+               f'srcset="{directory}/{stem}-480.webp 480w, {directory}/{image} 800w" sizes="{sizes}"')
+    return (f'<picture>{source}{art} alt="" loading="lazy" decoding="async" fetchpriority="low">'
+            '</picture>')
 
 
 def home_navigation():
     entries = []
+    sizes = '(max-width: 33rem) 92vw, (max-width: 55rem) 45vw, min(29vw, 420px)'
     for name, url, question, feature, action, _ in PRODUCTS:
-        page = url.removeprefix('/').removesuffix('.html')
-        image = CARD_IMAGES[page]
-        responsive = ''
-        if image.endswith('.webp'):
-            small = image.removesuffix('.webp') + '-480.webp'
-            responsive = (f'srcset="/assets/grid-dark/{small} 480w, /assets/grid-dark/{image} 800w" '
-                          'sizes="(max-width: 33rem) 92vw, (max-width: 55rem) 45vw, min(29vw, 420px)" ')
         entries.append(
             f'<article><h3><a class="flagship-cover-link" href="{url}">'
-            f'<img class="flagship-cover" src="/assets/grid-dark/{image}" {responsive}alt="" '
-            f'width="720" height="300" loading="lazy" decoding="async"><span>PowerLens {name}</span></a></h3>'
+            f'{card_cover(name, sizes)}<span>PowerLens {name}</span></a></h3>'
             f'<p>{escape(question)}.</p>'
             f'<a class="flagship-action" href="{feature}">{escape(action)}</a></article>'
         )

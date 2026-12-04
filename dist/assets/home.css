@@ -1268,6 +1268,36 @@ body[data-page="index"] .grid-shortcuts {
 }
 .grid-shortcut-map img { object-fit: cover; object-position: center; }
 body[data-page="index"] .flagship-entries article { min-width: 0; border: 0; padding: 0; }
+
+.home-area-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.home-area-card picture {
+  display: block;
+  width: 100%;
+  aspect-ratio: 12 / 5;
+  background: #102539;
+}
+.home-area-card .flagship-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  border-radius: 0;
+}
+.home-area-copy {
+  display: grid;
+  gap: .28rem;
+  padding: .85rem 1.15rem 1rem;
+}
+.home-areas .reader-image-credit { margin-top: .7rem; }
+
 .flagship-cover-link { display: grid; gap: .75rem; overflow: hidden; }
 .flagship-cover {
   display: block;
