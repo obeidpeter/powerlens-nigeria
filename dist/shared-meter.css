@@ -12,6 +12,9 @@
 .split-tool input:disabled {opacity:.6}
 .split-tool .reader-note {margin:.6rem 0;line-height:1.5}
 .split-section-head,.split-notes nav {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.65rem 1rem}
+.split-head-actions {display:flex;flex-wrap:wrap;gap:.5rem}
+.split-house-name {margin-bottom:.6rem}
+#split-save-status:not(:empty) {border-left:3px solid var(--accent);padding:.5rem .75rem;background:var(--surface);border-radius:4px}
 .split-field-row,.split-rule {margin-top:1rem}
 .split-rule {max-width:32rem}
 .split-tool #split-home-section {margin:1.65rem 0}

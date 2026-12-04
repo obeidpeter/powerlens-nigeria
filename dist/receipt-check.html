@@ -95,13 +95,33 @@
 <h3 id="receipt-guidance-title">What would complete this check?</h3><ul id="receipt-guidance-list"></ul>
 <div id="receipt-rate-actions" class="receipt-buttons" hidden><button id="receipt-use-manual" type="button">Enter the price on my receipt</button><button id="receipt-use-unknown" type="button">Continue without a confirmed rate</button></div>
 </section>
-<div class="receipt-actions"><a id="receipt-whatsapp" target="_blank" rel="noopener noreferrer">Share verdict on WhatsApp</a><button type="button" id="receipt-print">Print result</button><a id="receipt-route" href="/regulators.html">Complaint and regulator route</a></div>
+<div class="receipt-actions"><button type="button" id="receipt-log-save" class="receipt-primary">Save check to my receipt log</button><a id="receipt-whatsapp" target="_blank" rel="noopener noreferrer">Share verdict on WhatsApp</a><button type="button" id="receipt-print">Print result</button><a id="receipt-route" href="/regulators.html">Complaint and regulator route</a></div>
 <p class="receipt-help receipt-share-help">WhatsApp receives the selected meter location, verdict and checker link when you choose to share. Printing includes the amounts in your breakdown.</p>
 <h3>Ask your supplier</h3><p id="receipt-question" tabindex="0"></p><div class="receipt-buttons"><button type="button" id="receipt-copy">Copy question</button><button type="button" id="receipt-download">Download question</button></div>
 <p><a id="receipt-complaint" href="/complaint-record.html">Start a complaint record with this question</a></p>
 <p class="receipt-help receipt-handoff-help">Choosing this link carries the question, supplier and location into the next page in this tab. You can edit the question there.</p><p id="receipt-share-status" role="status"></p></div>
 </section>
 </div>
+
+<section id="receipt-log-section" class="receipt-log-section" aria-labelledby="receipt-log-heading" hidden>
+<div class="receipt-log-head">
+<div><h2 id="receipt-log-heading">My saved prepaid receipt log (this device)</h2><p class="receipt-help">Stores date, supplier, naira amounts and kWh only — never meter numbers or tokens. Automatically checks for &gt;5% effective-rate jumps and new recovery deductions across consecutive top-ups. Backed up with <a href="/my-records.html">My saved records</a>.</p></div>
+</div>
+<dl id="receipt-log-kpis" class="receipt-log-kpis"></dl>
+<div id="receipt-log-alerts" class="receipt-log-alerts" role="status" hidden></div>
+<div class="pl-report-table" role="region" aria-label="Saved prepaid receipt history" tabindex="0">
+<table class="receipt-log-table">
+<thead><tr><th scope="col">Date</th><th scope="col">Supplier / Band</th><th scope="col">Paid</th><th scope="col">Deductions</th><th scope="col">Units</th><th scope="col">Effective rate</th><th scope="col">Gap</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+<tbody id="receipt-log-body"></tbody>
+</table>
+</div>
+<div class="receipt-buttons">
+<button type="button" id="receipt-log-csv">Download log (CSV)</button>
+<a id="receipt-log-complaint" class="receipt-log-link" href="/complaint-record.html">Take log to Complaint Record</a>
+<button type="button" id="receipt-log-clear">Clear saved log</button>
+</div>
+<p id="receipt-log-status" class="receipt-help" role="status" aria-live="polite"></p>
+</section>
 
 <section class="receipt-method"><h2>Which tariff matches the receipt?</h2>
 <p>Read the end-user tariff for the purchase date and the non-maximum-demand service band. The checker offers a published rate only where the supplier’s NERC tariff order names the state. Lagos, Enugu and other states the orders leave out have none. Where an order names a state that now has its own regulator, the result says so, because that regulator can approve a different price.</p>
@@ -112,4 +132,4 @@
 <p>AEDC explains that the value of units loaded when a meter was installed can be recovered on a later purchase. Enter that amount only if you can identify it on this transaction. <a href="https://www.abujaelectricity.com/understanding-preloaded-units-on-your-meter/">AEDC’s explanation of preloaded units</a>.</p>
 <p>For dates outside the verified coverage, use a supplier-confirmed rate as a manual comparison. When that price or its VAT treatment is unclear, choose “I do not know the rate”. <a href="https://nerc.gov.ng/resources/">NERC publication index</a>.</p>
 <p>The example uses constructed figures. Checks against redacted customer receipts are still pending.</p></section>
-<p id="reader-offline" class="pl-source" role="status"></p></main><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><div class="pl-foot-meta"><strong class="pl-foot-brand">PowerLens Nigeria</strong><span class="pl-foot-edition">Public edition 35 · <time datetime="2026-12-04">4 December 2026</time></span></div><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>
+<p id="reader-offline" class="pl-source" role="status"></p></main><!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><div class="pl-foot-meta"><strong class="pl-foot-brand">PowerLens Nigeria</strong><span class="pl-foot-edition">Public edition 36 · <time datetime="2026-12-04">4 December 2026</time></span></div><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

@@ -36,8 +36,13 @@ function apportion(amount, weights) {
   return portions.map(part => part.kobo);
 }
 
+function labelOf(raw, index) {
+  const clean = typeof raw?.name === 'string' ? raw.name.trim().slice(0, 40) : '';
+  return clean || ('Household ' + (index + 1));
+}
+
 function usageOf(raw, index) {
-  const name = 'Household ' + (index + 1);
+  const name = labelOf(raw, index);
   const from = decimal(raw.opening, 3, name + ' opening reading');
   const to = decimal(raw.closing, 3, name + ' closing reading');
   if (from === null && to === null) return null;
@@ -57,14 +62,14 @@ export function splitBill(raw) {
   if (energy !== null && energy > paid) throw Error('The electricity amount being divided cannot exceed the total paid.');
   const weights = raw.households.map((row, index) => {
     if (raw.rule !== 'percent') return 1;
-    const value = decimal(row.percent, 2, 'Household ' + (index + 1) + ' agreed percentage', 10000);
+    const value = decimal(row.percent, 2, labelOf(row, index) + ' agreed percentage', 10000);
     if (value === null) throw Error('Enter each household’s agreed percentage, including any zero share.');
     return value;
   });
   if (raw.rule === 'percent' && weights.reduce((sum, val) => sum + val, 0) !== 10000) throw Error('The agreed percentages must total 100%.');
   const readings = raw.mode === 'readings';
   const households = raw.households.map((row, index) => ({
-    label:'Household ' + (index + 1), use:readings ? usageOf(row,index) : null,
+    label:labelOf(row, index), use:readings ? usageOf(row,index) : null,
     share:raw.rule === 'equal' ? '1 of ' + weights.length + ' equal shares' :
       raw.rule === 'percent' ? quantity.format(weights[index] / 100) + '%' : 'No split agreed',
     privateCost:null, sharedCost:null, agreedCost:null, assigned:0
@@ -139,3 +144,76 @@ export const example = {
   mode:'readings', mainKwh:'150', sharedKwh:'30', rule:'equal',
   households:[{opening:'120', closing:'180'}, {opening:'270', closing:'320'}]
 };
+
+export const sharedMeterKey = 'powerlens-shared-meter-v1';
+
+export function saveSharedMeter(storage, raw) {
+  if (!storage || !raw) return null;
+  const count = Math.max(2, Math.min(12, Number(raw.count ?? raw.households?.length) || 2));
+  const clean = {
+    version: 1,
+    mode: raw.mode === 'agreement' ? 'agreement' : 'readings',
+    rule: ['none', 'equal', 'percent'].includes(raw.rule) ? raw.rule : 'none',
+    count,
+    from: String(raw.from || '').slice(0, 10),
+    until: String(raw.until || '').slice(0, 10),
+    paid: String(raw.paid ?? '').slice(0, 20),
+    energy: String(raw.energy ?? '').slice(0, 20),
+    allEnergy: Boolean(raw.allEnergy),
+    mainKwh: String(raw.mainKwh ?? '').slice(0, 20),
+    sharedKwh: String(raw.sharedKwh ?? '').slice(0, 20),
+    households: Array.from({length: count}, (_, i) => {
+      const h = raw.households?.[i] || {};
+      return {
+        name: String(h.name || '').trim().slice(0, 40),
+        opening: String(h.opening ?? '').slice(0, 20),
+        closing: String(h.closing ?? '').slice(0, 20),
+        percent: String(h.percent ?? '').slice(0, 12),
+      };
+    }),
+  };
+  storage.setItem(sharedMeterKey, JSON.stringify(clean));
+  return clean;
+}
+
+export function loadSharedMeter(storage) {
+  if (!storage) return null;
+  try {
+    const raw = storage.getItem(sharedMeterKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.households)) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function rolloverToNextMonth(raw) {
+  const count = Math.max(2, Math.min(12, Number(raw?.count ?? raw?.households?.length) || 2));
+  const nextFrom = typeof raw?.until === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.until) ? raw.until : '';
+  return {
+    version: 1,
+    mode: raw?.mode === 'agreement' ? 'agreement' : 'readings',
+    rule: ['none', 'equal', 'percent'].includes(raw?.rule) ? raw.rule : 'none',
+    count,
+    from: nextFrom,
+    until: '',
+    paid: '',
+    energy: '',
+    allEnergy: Boolean(raw?.allEnergy),
+    mainKwh: '',
+    sharedKwh: '',
+    households: Array.from({length: count}, (_, i) => {
+      const h = raw?.households?.[i] || {};
+      const closing = String(h.closing ?? '').trim();
+      const opening = String(h.opening ?? '').trim();
+      return {
+        name: String(h.name || '').trim().slice(0, 40),
+        opening: closing || opening,
+        closing: '',
+        percent: String(h.percent ?? '').slice(0, 12),
+      };
+    }),
+  };
+}

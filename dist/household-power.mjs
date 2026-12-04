@@ -1,7 +1,8 @@
 import {
   defaultAssumptions, defaultBatteryLife, defaultBatteryReplacementCost, evaluateHouseholdPower,
-  householdSummary, loadHouseholdPlan, naira, presets, saveHouseholdPlan, solarYields,
+  householdSolarQuoteLink, householdSummary, loadHouseholdPlan, naira, presets, saveHouseholdPlan, solarYields,
 } from './household-power-model.mjs';
+import {loadDiary, review as reviewDiary} from './supply-diary-model.mjs';
 
 const el = id => document.getElementById('hp-' + id);
 
@@ -120,6 +121,52 @@ function loadDefaults() {
   el('solar-quote').value = String(defaultAssumptions.solarQuote);
 }
 
+function applyUrlHours() {
+  const rawHours = new URLSearchParams(location.search).get('hours');
+  if (rawHours === null || rawHours === '') return null;
+  const parsed = Number(rawHours);
+  if (!Number.isFinite(parsed)) return null;
+  const clamped = Math.max(0, Math.min(22, Math.round(parsed)));
+  el('grid-hours').value = String(clamped);
+  return clamped;
+}
+
+function renderDiaryBar(urlHours) {
+  const bar = el('diary-bar');
+  if (!bar) return;
+  bar.replaceChildren();
+  let diaryAvg = null;
+  let diaryDays = 0;
+  try {
+    const saved = loadDiary(localStorage);
+    const rev = reviewDiary(saved);
+    if (rev?.week && rev.week.counted > 0) {
+      diaryAvg = rev.week.average;
+      diaryDays = rev.week.counted;
+    }
+  } catch {}
+  if (urlHours !== null) {
+    bar.append(node('span', 'Grid hours set to ' + urlHours + ' h/day from your Supply Diary link. Adjust the slider anytime.'));
+    bar.hidden = false;
+    return;
+  }
+  if (diaryAvg !== null) {
+    const rounded = Math.max(0, Math.min(22, Math.round(diaryAvg)));
+    const text = node('span', 'Your local Supply Diary averages ' + diaryAvg.toFixed(1) + ' h/day (' + diaryDays + ' full ' + (diaryDays === 1 ? 'day' : 'days') + ').');
+    const btn = node('button', 'Use ' + rounded + ' h/day from my Supply Diary');
+    btn.type = 'button';
+    btn.id = 'hp-use-diary-hours';
+    btn.addEventListener('click', () => {
+      el('grid-hours').value = String(rounded);
+      update();
+    });
+    bar.append(text, btn);
+    bar.hidden = false;
+    return;
+  }
+  bar.hidden = true;
+}
+
 function restoreSavedOrDefaults() {
   let saved = null;
   try { saved = loadHouseholdPlan(localStorage); } catch {}
@@ -135,6 +182,7 @@ function restoreSavedOrDefaults() {
         if (home?.state && Object.hasOwn(solarYields.states, home.state)) el('state').value = home.state;
       } catch {}
     }
+    renderDiaryBar(applyUrlHours());
     return;
   }
   rows = [];
@@ -161,6 +209,7 @@ function restoreSavedOrDefaults() {
   el('fuel-type').value = a.fuelType === 'diesel' ? 'diesel' : 'petrol';
   el('fuel-price').value = String(a.fuelPrice || defaultAssumptions.petrolPrice);
   el('gen-maint').value = String(a.genMonthlyMaint ?? defaultAssumptions.genMonthlyMaint);
+  renderDiaryBar(applyUrlHours());
 }
 
 el('fuel-type').addEventListener('change', () => {
@@ -298,6 +347,11 @@ function update() {
     const summary = householdSummary(res);
     el('summary').textContent = summary;
     el('whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(summary);
+    const quoteLink = el('solar-quotes');
+    if (quoteLink) {
+      quoteLink.href = householdSolarQuoteLink(res);
+      quoteLink.textContent = 'Check solar quotes for this ' + (res.runningWatts / 1000).toFixed(2) + ' kW / ' + res.backupDailyKwh + ' kWh load';
+    }
     el('result').hidden = false;
   } catch (err) {
     latest = null;

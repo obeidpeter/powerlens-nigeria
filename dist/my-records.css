@@ -9,3 +9,10 @@
 .vault-file-label {display:inline-flex;align-items:center;gap:.5rem;min-height:43px;padding:.55rem 1rem;border:1px solid var(--line);border-radius:var(--radius-sm,6px);background:var(--surface);font-weight:600;cursor:pointer}
 .vault-file-label input {width:auto}
 #vault-status:not(:empty) {border-left:3px solid var(--accent);padding:.65rem;background:var(--surface);margin-top:.85rem}
+.vault-radar-list {list-style:none;margin:.85rem 0 0;padding:0;display:grid;gap:.65rem}
+.vault-radar-item {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.6rem 1rem;padding:.85rem 1rem;border:1px solid var(--line-subtle,var(--line));border-left:4px solid var(--accent);border-radius:var(--radius-md,8px);background:var(--surface)}
+.vault-radar-urgent {border-left-color:var(--status-danger,#e06c3a);background:color-mix(in srgb,var(--status-danger,#e06c3a) 8%,var(--surface))}
+.vault-radar-warn {border-left-color:var(--status-warn,#eab308);background:color-mix(in srgb,var(--status-warn,#eab308) 8%,var(--surface))}
+.vault-radar-tag {font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--accent)}
+.vault-radar-item p {margin:.2rem 0 0;font-size:.92rem;color:var(--muted)}
+#vault-pack-preview {max-height:24rem;overflow:auto;padding:.85rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);white-space:pre-wrap;font-size:.86rem}

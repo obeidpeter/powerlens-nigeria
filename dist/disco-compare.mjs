@@ -1,4 +1,4 @@
-import {compareTwoDiscos, lossGap, sortDiscoRows} from './disco-compare-model.mjs';
+import {buildDualTrendSvg, compareTwoDiscos, lossGap, meteringPaceRows, sortDiscoRows} from './disco-compare-model.mjs';
 import {buildFactCardSvg, downloadPngCard, downloadSvgCard} from './fact-card.mjs';
 
 // Live state/name filter for the 11-DisCo directory cards above the scorecard table.
@@ -164,8 +164,16 @@ if (section && table) {
 
   const resultWrap = document.createElement('div');
   resultWrap.className = 'atlas-table-scroll';
+  const trendWrap = document.createElement('div');
+  trendWrap.className = 'disco-trend-grid-wrap';
   const cardBar = document.createElement('div');
   cardBar.className = 'fact-card-bar';
+
+  let trendsData = null;
+  try {
+    const rawJson = document.getElementById('disco-trends-data')?.textContent;
+    if (rawJson) trendsData = JSON.parse(rawJson);
+  } catch {}
 
   function renderH2H() {
     const a = bySlug[leftPick.sel.value];
@@ -211,6 +219,47 @@ if (section && table) {
     }
     tbl.append(thead, tb);
     resultWrap.replaceChildren(tbl);
+
+    // 6-quarter trajectory overlay charts for the two selected DisCos.
+    trendWrap.replaceChildren();
+    if (trendsData?.discos?.[a.slug] && trendsData?.discos?.[b.slug]) {
+      const da = trendsData.discos[a.slug].series;
+      const db = trendsData.discos[b.slug].series;
+      const qs = trendsData.quarters || [];
+      const legend = document.createElement('p');
+      legend.className = 'disco-trend-legend';
+      const dotA = document.createElement('span');
+      dotA.className = 'disco-legend-a';
+      dotA.textContent = a.company;
+      const dotB = document.createElement('span');
+      dotB.className = 'disco-legend-b';
+      dotB.textContent = b.company;
+      legend.append('6-quarter trend (' + (qs[0] || '') + ' – ' + (qs.at(-1) || '') + '): ', dotA, ' vs. ', dotB);
+
+      const charts = document.createElement('div');
+      charts.className = 'disco-trend-cards';
+      const specs = [
+        ['metering', 'Customers with a meter (%)'],
+        ['collection', 'Bills collected (%)'],
+        ['loss', 'ATC&C loss (%) — lower is better'],
+      ];
+      for (const [metricKey, metricTitle] of specs) {
+        const card = document.createElement('figure');
+        card.className = 'disco-trend-card';
+        const capEl = document.createElement('figcaption');
+        capEl.textContent = metricTitle;
+        const holder = document.createElement('div');
+        holder.innerHTML = buildDualTrendSvg(qs, da[metricKey] || [], db[metricKey] || [], {
+          labelA: a.company,
+          labelB: b.company,
+          metricLabel: metricTitle,
+          unit: '%',
+        });
+        card.append(capEl, holder);
+        charts.append(card);
+      }
+      trendWrap.append(legend, charts);
+    }
 
     const cardData = {
       eyebrow: 'POWERLENS NIGERIA · DISCO SCORECARD COMPARISON (Q2 2026)',
@@ -261,7 +310,114 @@ if (section && table) {
 
   leftPick.sel.addEventListener('change', renderH2H);
   rightPick.sel.addEventListener('change', renderH2H);
-  panel.append(h2, intro, controls, resultWrap, cardBar);
+  panel.append(h2, intro, controls, resultWrap, trendWrap, cardBar);
   section.insertAdjacentElement('afterend', panel);
   renderH2H();
+
+  // Build Metering-Gap Pace & Customer Complaints / Forum Appeals explorer right below Head-to-Head.
+  if (trendsData?.discos) {
+    const paceRows = meteringPaceRows(trendsData);
+    const pacePanel = document.createElement('section');
+    pacePanel.id = 'disco-pace-panel';
+    pacePanel.className = 'disco-h2h';
+    pacePanel.setAttribute('aria-labelledby', 'disco-pace-heading');
+
+    const ph2 = document.createElement('h2');
+    ph2.id = 'disco-pace-heading';
+    ph2.textContent = 'Metering-gap pace, complaints & NERC Forum appeals';
+    const pIntro = document.createElement('p');
+    pIntro.textContent = 'Unmetered active customers (Q2 2026), trailing 4-quarter metering run-rate (Q3 2025 – Q2 2026), customer complaints and NERC Forum appeal resolution. Click any column header to sort.';
+
+    const pScroll = document.createElement('div');
+    pScroll.className = 'atlas-table-scroll';
+    const pTbl = document.createElement('table');
+    pTbl.className = 'atlas-register-table';
+    const pCap = document.createElement('caption');
+    pCap.textContent = 'Distributor metering pace and complaints scorecard (NERC Q3 2025 – Q2 2026)';
+    pTbl.append(pCap);
+
+    const cols = [
+      ['company', 'Company'],
+      ['unmetered', 'Unmetered gap'],
+      ['annualPace', 'Metered (last 4 qtrs)'],
+      ['yearsToFull', 'Implied yrs at pace'],
+      ['latestComplaints', 'Q2 complaints'],
+      ['appealResolutionPct', 'Forum appeals resolved'],
+    ];
+    let pSortKey = 'yearsToFull';
+    let pSortDir = 'desc';
+
+    const pHead = document.createElement('thead');
+    const pHr = document.createElement('tr');
+    const pThs = [];
+    const pBody = document.createElement('tbody');
+
+    const fmtInt = v => v === null ? '–' : v.toLocaleString('en-NG');
+    function renderPaceBody() {
+      const sorted = sortDiscoRows(paceRows, pSortKey, pSortDir);
+      pBody.replaceChildren();
+      for (const r of sorted) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.scope = 'row';
+        const a = document.createElement('a');
+        a.href = '/distributors/' + r.slug + '.html#scorecard';
+        a.textContent = r.company;
+        th.append(a);
+        const mkTd = (txt, cls) => {
+          const td = document.createElement('td');
+          td.textContent = txt;
+          if (cls) td.className = cls;
+          return td;
+        };
+        const appealsText = r.latestAppealsReceived !== null
+          ? r.latestAppealsResolved + ' / ' + r.latestAppealsReceived + (r.appealResolutionPct !== null ? ' (' + r.appealResolutionPct.toFixed(0) + '%)' : '')
+          : '–';
+        tr.append(
+          th,
+          mkTd(fmtInt(r.unmetered)),
+          mkTd(fmtInt(r.annualPace)),
+          mkTd(r.yearsToFull !== null ? r.yearsToFull.toFixed(1) + ' yrs' : '–', r.yearsToFull !== null && r.yearsToFull >= 10 ? 'score-gap-high' : ''),
+          mkTd(fmtInt(r.latestComplaints)),
+          mkTd(appealsText)
+        );
+        pBody.append(tr);
+      }
+      pThs.forEach((th, idx) => {
+        if (cols[idx][0] === pSortKey) th.setAttribute('aria-sort', pSortDir === 'asc' ? 'ascending' : 'descending');
+        else th.removeAttribute('aria-sort');
+      });
+    }
+
+    cols.forEach(([key, label]) => {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'score-sort-btn';
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        if (pSortKey === key) pSortDir = pSortDir === 'asc' ? 'desc' : 'asc';
+        else {
+          pSortKey = key;
+          pSortDir = key === 'company' ? 'asc' : 'desc';
+        }
+        renderPaceBody();
+      });
+      th.append(btn);
+      pThs.push(th);
+      pHr.append(th);
+    });
+    pHead.append(pHr);
+    pTbl.append(pHead, pBody);
+    pScroll.append(pTbl);
+
+    const caveat = document.createElement('p');
+    caveat.className = 'atlas-meta';
+    caveat.textContent = 'Notes: Implied years at recent pace is a linear illustration (Q2 2026 unmetered customers ÷ Q3 2025–Q2 2026 installations); actual rollout speeds change with MAF Tranches B–C and MAP uptake. NERC’s 2026 complaint counts exclude 16 states whose electricity regulation has transferred to state regulators.';
+
+    pacePanel.append(ph2, pIntro, pScroll, caveat);
+    panel.insertAdjacentElement('afterend', pacePanel);
+    renderPaceBody();
+  }
 }

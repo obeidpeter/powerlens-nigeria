@@ -1,6 +1,6 @@
 import directory from './data/complaint-routes.mjs';
 import {
-  capMonth, clearHomeFeeder, consumedMonth, capsReviewed, energy, feederDetails,
+  capMonth, clearHomeFeeder, consumedMonth, capsReviewed, energy, estimateBandCosts, feederDetails,
   findFeederById, loadHomeFeeder, saveHomeFeeder, searchFeeders, totalFeeders,
 } from './feeder-finder-model.mjs';
 import {allStateTariffOrders, tariffDistributors} from './tariff-model.mjs';
@@ -200,6 +200,102 @@ function renderDetail(row, {scroll = true} = {}) {
   table.append(thead, tbody);
   tableWrap.append(table);
   box.append(tableWrap);
+
+  // Interactive Tariff Band "What-If" Budget & Bill-Shock Estimator.
+  if (info.bands.some(b => b.nercRate !== null)) {
+    const calc = node('section', undefined, 'ff-budget-calc');
+    calc.setAttribute('aria-label', 'Monthly tariff band cost and budget estimator');
+    calc.append(node('h3', 'What-if monthly bill & Band-migration check'));
+    const controlsRow = node('div', undefined, 'ff-calc-controls');
+    const modeLabel = node('label', 'Calculate by');
+    const modeSel = document.createElement('select');
+    modeSel.id = 'ff-calc-mode';
+    modeSel.add(new Option('Monthly consumption (kWh)', 'kwh'));
+    modeSel.add(new Option('Monthly budget (₦)', 'naira'));
+    modeLabel.append(modeSel);
+
+    const amtLabel = node('label', 'Monthly kWh');
+    const amtInput = document.createElement('input');
+    amtInput.id = 'ff-calc-amount';
+    amtInput.type = 'number';
+    amtInput.min = '1';
+    amtInput.step = 'any';
+    amtInput.value = String(row.caps[0] || 200);
+    amtLabel.append(amtInput);
+
+    const vatLabel = node('label', undefined, 'ff-calc-vat');
+    const vatCb = document.createElement('input');
+    vatCb.id = 'ff-calc-vat';
+    vatCb.type = 'checkbox';
+    vatCb.checked = true;
+    vatLabel.append(vatCb, node('span', 'Include 7.5% VAT'));
+
+    const capBtn = node('button', 'Use feeder cap (' + energy(row.caps[0]) + ')', 'ff-cap-shortcut');
+    capBtn.type = 'button';
+    capBtn.addEventListener('click', () => {
+      modeSel.value = 'kwh';
+      amtInput.value = String(row.caps[0]);
+      renderCalc();
+    });
+
+    controlsRow.append(modeLabel, amtLabel, vatLabel, capBtn);
+    const shockNote = node('p', '', 'ff-calc-shock');
+    const calcOut = node('div', undefined, 'pl-report-table');
+
+    function renderCalc() {
+      const mode = modeSel.value;
+      amtLabel.firstChild.textContent = mode === 'naira' ? 'Monthly budget (₦)' : 'Monthly kWh';
+      const est = estimateBandCosts(info.bands, {mode, amount: amtInput.value, includeVat: vatCb.checked});
+      if (!est) {
+        shockNote.textContent = 'Enter a positive amount above to compare across Bands A–E.';
+        calcOut.replaceChildren();
+        return;
+      }
+      shockNote.textContent = est.shock ? est.shock.summary : '';
+      const t = node('table');
+      const thRow = node('tr');
+      const headers = mode === 'naira'
+        ? ['Band', 'Min hrs/day', 'Units bought (NERC rate)', ...(info.stateCompare ? ['Units (State order)'] : [])]
+        : ['Band', 'Min hrs/day', 'Energy cost', ...(est.includeVat ? ['7.5% VAT', 'Est. monthly total'] : ['Est. monthly total']), ...(info.stateCompare ? ['State order total'] : [])];
+      for (const h of headers) {
+        const th = node('th', h);
+        th.scope = 'col';
+        thRow.append(th);
+      }
+      const headEl = node('thead');
+      headEl.append(thRow);
+      const bodyEl = node('tbody');
+      const fmtN = v => v === null ? '—' : '₦' + v.toLocaleString('en-NG', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      for (const item of est.rows) {
+        const tr = node('tr');
+        const bTh = node('th', 'Band ' + item.band);
+        bTh.scope = 'row';
+        tr.append(bTh, node('td', item.minHours + ' hrs'));
+        if (mode === 'naira') {
+          tr.append(node('td', item.units !== null ? item.units.toLocaleString('en-NG') + ' kWh' : 'Not listed'));
+          if (info.stateCompare) tr.append(node('td', item.stateUnits !== null ? item.stateUnits.toLocaleString('en-NG') + ' kWh' : '—'));
+        } else {
+          tr.append(node('td', fmtN(item.energyCost)));
+          if (est.includeVat) tr.append(node('td', fmtN(item.vatCost)));
+          tr.append(node('td', fmtN(item.totalCost)));
+          if (info.stateCompare) tr.append(node('td', fmtN(item.stateTotalCost)));
+        }
+        bodyEl.append(tr);
+      }
+      t.append(headEl, bodyEl);
+      calcOut.replaceChildren(t);
+    }
+
+    modeSel.addEventListener('change', () => {
+      amtInput.value = modeSel.value === 'naira' ? '20000' : String(row.caps[0] || 200);
+      renderCalc();
+    });
+    amtInput.addEventListener('input', renderCalc);
+    vatCb.addEventListener('change', renderCalc);
+    calc.append(controlsRow, shockNote, calcOut);
+    renderCalc();
+    box.append(calc);
+  }
 
   const histSection = node('div', undefined, 'ff-history');
   histSection.append(node('h3', 'Monthly energy-cap timeline & change check'));

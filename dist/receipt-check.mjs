@@ -1,4 +1,8 @@
-import {checkReceipt, example, receiptTariffReference, supportsReceiptOrder, kwh, naira, price, providerQuestion, receiptGuidance, receiptVerdict, shareReceiptVerdict} from './receipt-check-model.mjs';
+import {
+  checkReceipt, example, receiptTariffReference, supportsReceiptOrder, kwh, naira, price,
+  providerQuestion, receiptGuidance, receiptVerdict, shareReceiptVerdict,
+  loadReceiptLog, receiptLogComplaintQuestion, receiptLogCsv, receiptLogEntry, saveReceiptLog, summarizeReceiptLog,
+} from './receipt-check-model.mjs';
 
 import directory from './data/complaint-routes.mjs';
 import {federalVsStateComparison, tariffDistributors} from './tariff-model.mjs';
@@ -256,7 +260,145 @@ el('download').addEventListener('click',() => {
   el('share-status').textContent='Question prepared for download.';
 });
 el('print').addEventListener('click',() => { if (latestResult) window.print(); });
+
+let receiptLog = [];
+try { receiptLog = loadReceiptLog(localStorage); } catch {}
+
+function renderReceiptLog() {
+  const sec = el('log-section');
+  if (!sec) return;
+  if (!receiptLog.length) {
+    sec.hidden = true;
+    return;
+  }
+  const summary = summarizeReceiptLog(receiptLog);
+  const kpis = el('log-kpis');
+  kpis.replaceChildren();
+  const addKpi = (dt, dd) => {
+    const box = document.createElement('div');
+    const t = document.createElement('dt');
+    t.textContent = dt;
+    const d = document.createElement('dd');
+    d.textContent = dd;
+    box.append(t, d);
+    kpis.append(box);
+  };
+  addKpi('Saved purchases', String(summary.count));
+  addKpi('Total spent', naira(summary.totalPaid));
+  addKpi('Total units credited', kwh(summary.totalUnits));
+  addKpi('Average effective cost', summary.avgEffectiveRate !== null ? price(summary.avgEffectiveRate) : '—');
+  if (summary.totalRecovery > 0) addKpi('Debt/recovery deducted', naira(summary.totalRecovery));
+
+  const alertsBox = el('log-alerts');
+  alertsBox.replaceChildren();
+  if (summary.alerts.length) {
+    const h3 = document.createElement('strong');
+    h3.textContent = 'Rate or deduction changes detected (' + summary.alerts.length + ')';
+    const ul = document.createElement('ul');
+    for (const a of summary.alerts) {
+      const li = document.createElement('li');
+      li.textContent = a.message;
+      ul.append(li);
+    }
+    alertsBox.append(h3, ul);
+    alertsBox.hidden = false;
+  } else {
+    alertsBox.hidden = true;
+  }
+
+  const tbody = el('log-body');
+  tbody.replaceChildren();
+  const ordered = [...receiptLog].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  for (const item of ordered) {
+    const tr = document.createElement('tr');
+    const td = txt => { const cell = document.createElement('td'); cell.textContent = txt; return cell; };
+    const th = document.createElement('th');
+    th.scope = 'row';
+    th.textContent = item.date || '—';
+    const dedParts = [];
+    if (item.vat) dedParts.push('VAT ' + naira(item.vat));
+    if (item.recovery) dedParts.push('Rec ' + naira(item.recovery));
+    if (item.other) dedParts.push('Other ' + naira(item.other));
+    const actTd = document.createElement('td');
+    const rm = document.createElement('button');
+    rm.type = 'button';
+    rm.textContent = 'Remove';
+    rm.setAttribute('aria-label', 'Remove saved receipt dated ' + item.date);
+    rm.addEventListener('click', () => {
+      receiptLog = receiptLog.filter(r => r.id !== item.id);
+      try { saveReceiptLog(localStorage, receiptLog); } catch {}
+      renderReceiptLog();
+      el('log-status').textContent = 'Removed receipt from this browser log.';
+    });
+    actTd.append(rm);
+    tr.append(
+      th,
+      td([item.supplierName || item.place || 'Unspecified', item.band ? 'Band ' + item.band : ''].filter(Boolean).join(' · ')),
+      td(naira(item.paid)),
+      td(dedParts.length ? dedParts.join(', ') : '—'),
+      td(kwh(item.units)),
+      td(item.effectiveRate !== null ? price(item.effectiveRate) : '—'),
+      td(item.gap !== null ? naira(item.gap) : '—'),
+      actTd
+    );
+    tbody.append(tr);
+  }
+  sec.hidden = false;
+}
+
+el('log-save')?.addEventListener('click', () => {
+  if (!latestResult) return;
+  if (exampleState) {
+    el('share-status').textContent = 'The fictional worked example is not saved to your personal receipt log. Enter a real receipt first.';
+    return;
+  }
+  try {
+    const entry = receiptLogEntry(latestResult);
+    receiptLog = [entry, ...receiptLog].slice(0, 100);
+    saveReceiptLog(localStorage, receiptLog);
+    renderReceiptLog();
+    el('share-status').textContent = 'Saved to your local receipt log (' + receiptLog.length + ' total on this device).';
+  } catch (err) {
+    el('share-status').textContent = err.message || 'Could not save to browser storage.';
+  }
+});
+
+el('log-csv')?.addEventListener('click', () => {
+  if (!receiptLog.length) return;
+  const url = URL.createObjectURL(new Blob([receiptLogCsv(receiptLog)], {type: 'text/csv;charset=utf-8'}));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'powerlens-receipt-log-' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  el('log-status').textContent = 'Downloaded saved receipt log as CSV.';
+});
+
+el('log-complaint')?.addEventListener('click', event => {
+  if (!receiptLog.length || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  const latest = [...receiptLog].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')))[0];
+  try {
+    sessionStorage.setItem('powerlens.complaint-draft.v1', JSON.stringify({
+      question: receiptLogComplaintQuestion(receiptLog),
+      state: latest.state || '',
+      supplier: latest.supplier || '',
+      issue: 'billing',
+    }));
+  } catch {}
+});
+
+el('log-clear')?.addEventListener('click', () => {
+  if (!receiptLog.length || !window.confirm('Clear all ' + receiptLog.length + ' saved receipts from this browser?')) return;
+  receiptLog = [];
+  try { localStorage.removeItem('powerlens-receipt-log-v1'); } catch {}
+  renderReceiptLog();
+  el('log-status').textContent = 'Cleared saved receipt log from this browser.';
+});
+
 form.reset();
+renderReceiptLog();
 const receiptParams = new URLSearchParams(location.search);
 let preState = receiptParams.get('state') || '';
 let preSupplier = receiptParams.get('supplier') || '';

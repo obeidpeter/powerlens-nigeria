@@ -1,4 +1,7 @@
-import {splitBill, householdDetail, summaryText, example, money, kwh} from './shared-meter-model.mjs';
+import {
+  splitBill, householdDetail, summaryText, example, money, kwh,
+  loadSharedMeter, rolloverToNextMonth, saveSharedMeter, sharedMeterKey,
+} from './shared-meter-model.mjs';
 
 const get = id => document.getElementById(id);
 const form = get('split-form');
@@ -25,16 +28,26 @@ function numberField(text, step, maximum) {
 for (let i = 2; i <= 12; i++) field('count').add(new Option(String(i), String(i)));
 const rows = Array.from({length:12}, (_, i) => {
   const box = element('fieldset');
-  box.append(element('legend', 'Household ' + (i + 1)));
+  const legend = element('legend', 'Household ' + (i + 1));
+  box.append(legend);
+  const nameLabel = element('label', 'Unit label (optional — e.g. Flat ' + (i + 1) + ', BQ; no personal names)', 'split-house-name');
+  const nameInput = element('input');
+  nameInput.type = 'text';
+  nameInput.maxLength = 40;
+  nameInput.placeholder = 'Household ' + (i + 1);
+  nameInput.addEventListener('input', () => {
+    legend.textContent = nameInput.value.trim() || ('Household ' + (i + 1));
+  });
+  nameLabel.append(nameInput);
   const inputs = element('div', undefined, 'split-house-inputs');
   const opening = numberField('Opening reading (kWh)', '0.001');
   const closing = numberField('Closing reading (kWh)', '0.001');
   const percent = numberField('Agreed percentage (%)', '0.01', 100);
   percent.label.className = 'split-house-percent';
   inputs.append(opening.label, closing.label);
-  box.append(inputs, percent.label);
+  box.append(nameLabel, inputs, percent.label);
   get('split-households').append(box);
-  return {box, inputs, opening:opening.input, closing:closing.input, percent:percent.input, percentLabel:percent.label};
+  return {box, legend, name:nameInput, inputs, opening:opening.input, closing:closing.input, percent:percent.input, percentLabel:percent.label};
 });
 
 function syncFields() {
@@ -69,11 +82,31 @@ function syncFields() {
 }
 function inputs() {
   const values = Object.fromEntries(['mode','rule','from','until','paid','energy','mainKwh','sharedKwh'].map(name => [name,field(name).value]));
+  values.count = Number(field('count').value);
   values.allEnergy = field('allEnergy').checked;
   values.households = rows.slice(0,Number(field('count').value)).map(row => ({
-    opening:row.opening.value, closing:row.closing.value, percent:row.percent.value
+    name:row.name.value, opening:row.opening.value, closing:row.closing.value, percent:row.percent.value
   }));
   return values;
+}
+
+function applyState(state) {
+  if (!state) return;
+  for (const name of ['mode','rule','from','until','paid','energy','mainKwh','sharedKwh']) {
+    field(name).value = state[name] ?? '';
+  }
+  field('allEnergy').checked = Boolean(state.allEnergy);
+  const count = Math.max(2, Math.min(12, Number(state.count ?? state.households?.length) || 2));
+  field('count').value = String(count);
+  rows.forEach((row, i) => {
+    const h = state.households?.[i] || {};
+    row.name.value = h.name ?? '';
+    row.legend.textContent = row.name.value.trim() || ('Household ' + (i + 1));
+    for (const name of ['opening','closing','percent']) row[name].value = h[name] ?? '';
+  });
+  activeMode = field('mode').value;
+  agreements.clear();
+  syncFields();
 }
 function invalidate() {
   const hadResult = !get('split-output').hidden;
@@ -135,16 +168,36 @@ function calculate(focus = true) {
 form.addEventListener('submit', event => { event.preventDefault(); calculate(); });
 get('split-example').addEventListener('click', () => {
   if (touched && !window.confirm('Replace the current entries with the worked example?')) return;
-  for (const name of ['mode','rule','from','until','paid','energy','mainKwh','sharedKwh']) field(name).value = example[name];
-  field('allEnergy').checked = example.allEnergy;
-  field('count').value = String(example.households.length);
-  rows.forEach((row,i) => {
-    for (const name of ['opening','closing','percent']) row[name].value = example.households[i]?.[name] ?? '';
-  });
+  applyState(example);
   edition = 'Illustrative worked example.'; touched = false;
-  activeMode = example.mode;
-  agreements.clear();
-  syncFields(); calculate();
+  calculate();
+});
+get('split-save')?.addEventListener('click', () => {
+  try {
+    saveSharedMeter(localStorage, inputs());
+    get('split-clear-saved').hidden = false;
+    get('split-save-status').textContent = 'Compound setup and readings saved privately on this device.';
+  } catch {
+    get('split-save-status').textContent = 'Browser storage is unavailable here. Copy or print your breakdown instead.';
+  }
+});
+get('split-rollover')?.addEventListener('click', () => {
+  const next = rolloverToNextMonth(inputs());
+  applyState(next);
+  edition = '';
+  get('split-output').hidden = true;
+  try {
+    if (localStorage.getItem(sharedMeterKey) !== null) {
+      saveSharedMeter(localStorage, next);
+    }
+  } catch {}
+  get('split-save-status').textContent = 'Carried closing submeter readings into opening readings for the new period. Enter the new closing readings and payment when ready.';
+});
+get('split-clear-saved')?.addEventListener('click', () => {
+  if (!window.confirm('Remove the saved shared-meter compound setup from this browser?')) return;
+  try { localStorage.removeItem(sharedMeterKey); } catch {}
+  get('split-clear-saved').hidden = true;
+  get('split-save-status').textContent = 'Saved compound setup removed from this browser.';
 });
 get('split-copy').addEventListener('click', async () => {
   const text = get('split-text');
@@ -159,5 +212,16 @@ get('split-copy').addEventListener('click', async () => {
   }
 });
 get('split-print').addEventListener('click', () => window.print());
-syncFields();
+try {
+  const saved = loadSharedMeter(localStorage);
+  if (saved) {
+    applyState(saved);
+    get('split-clear-saved').hidden = false;
+    get('split-save-status').textContent = 'Restored your saved compound setup from this device.';
+  } else {
+    syncFields();
+  }
+} catch {
+  syncFields();
+}
 get('split-app').hidden = false;

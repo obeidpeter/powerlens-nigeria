@@ -2,6 +2,50 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 36,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T12:10:00Z",
+      "summary": "Connected feature upgrade across core tools: Supply Diary PNG/SVG shortfall share cards and direct handoff of logged grid hours into Household Power, Household Power peak-load & backup-kWh handoff into Solar Quote Comparator, zero-PII local Prepaid Receipt Log with >5% tariff-drift and new recovery deduction alerts plus CSV/complaint export, persistent Shared-Meter compound ledger with editable flat labels and one-tap next-month closing-to-opening rollover, Active Deadlines Radar (.ics) and Combined Hearing Evidence Pack dossier on /my-records.html, Feeder Finder monthly what-if bill & Band B-to-A bill-shock estimator, 6-quarter dual-line DisCo trend overlays and Metering-Gap Pace / Complaints & Forum Appeals scorecard on /distributors/, and complete Pidgin, Hausa, Yorùbá and Igbo plain-language guides across the remaining 5 offline tools.",
+      "evidenceFiles": [
+        "dist/supply-diary.html",
+        "dist/supply-diary.mjs",
+        "dist/household-power.html",
+        "dist/household-power.mjs",
+        "dist/household-power-model.mjs",
+        "dist/solar-quotes.mjs",
+        "dist/solar-quotes-model.mjs",
+        "dist/receipt-check.html",
+        "dist/receipt-check.mjs",
+        "dist/receipt-check-model.mjs",
+        "dist/shared-meter.html",
+        "dist/shared-meter.mjs",
+        "dist/shared-meter-model.mjs",
+        "dist/local-vault-model.mjs",
+        "dist/my-records.html",
+        "dist/my-records.mjs",
+        "dist/my-records-dashboard-model.mjs",
+        "dist/feeder-finder.mjs",
+        "dist/feeder-finder-model.mjs",
+        "atlas/scorecards.py",
+        "dist/disco-compare.mjs",
+        "dist/disco-compare-model.mjs",
+        "dist/pidgin-guide.mjs",
+        "scripts/build-reader-edition.py"
+      ],
+      "readerChanges": [
+        [
+          "Connected Supply Diary → Household Power → Solar Quotes & local Prepaid Receipt Log",
+          "/receipt-check.html",
+          "Carry your real logged grid hours from Supply Diary into Household Power and straight into Solar Quote Comparator, download Supply Diary share cards, and track consecutive prepaid purchases for >5% rate jumps or new deductions locally."
+        ],
+        [
+          "Rights Deadline Radar, Hearing Evidence Pack, Shared-Meter rollover & 6-quarter DisCo trends",
+          "/my-records.html",
+          "My Saved Records now surfaces live complaint, MAP and Band A deadlines (.ics) and compiles a unified zero-PII Hearing Evidence Pack; Shared Meter saves flat labels and carries closing readings into next month; Feeder Finder estimates Band A–E monthly bills; /distributors/ adds 6-quarter trend overlays and metering-gap pace; and all 15 consumer offline tools now carry Pidgin, Hausa, Yorùbá and Igbo guides."
+        ]
+      ]
+    },
+    {
       "edition": 35,
       "sourceRevisionDate": "2026-12-04",
       "sourceRevisionAt": "2026-12-04T11:45:00Z",
