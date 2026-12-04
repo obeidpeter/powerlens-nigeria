@@ -93,8 +93,8 @@ def write(data):
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f"><title>National grid disturbance ledger | PowerLens Nigeria</title>
 <meta name="description" content="Source-backed ledger of Nigeria’s national grid total and partial collapses from NERC quarterly and annual reports (2025 to Q2 2026).">
-<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css">
-<script defer src="/shell.js"></script><script src="/reader-display.js" defer></script>
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-edition.css"><link rel="stylesheet" href="/reader-display.css"><link rel="stylesheet" href="/fact-card.css">
+<script defer src="/shell.js"></script><script src="/reader-display.js" defer></script><script type="module" src="/grid-card.mjs"></script>
 </head><body>
 <main id="content" class="pl-wrap pl-page">
 <header class="pl-pagehead">
@@ -109,6 +109,7 @@ def write(data):
 <div class="pl-stat"><strong>9 → 2</strong><b>Annual collapses (2024 vs. 2025)</b><p class="pl-source">NERC Annual Report 2025</p></div>
 <div class="pl-stat"><strong>50 Hz ±0.5%</strong><b>Grid Code frequency band</b><p class="pl-source">Excursions trigger protection trips</p></div>
 </div>
+<div id="grid-fact-card" class="fact-card-bar" hidden data-total="{total_incidents}" data-full="{total_full}" data-partial="{total_partial}" data-calm="{calm_quarters} of {len(data["quarters"])}" data-reviewed="{escape(data["reviewed"], quote=True)}"></div>
 </section>
 <section>
 <h2>Recorded collapse incidents (newest first)</h2>

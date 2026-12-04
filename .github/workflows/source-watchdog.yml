@@ -1,0 +1,45 @@
+name: Source Freshness & Link Watchdog
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  watchdog:
+    name: Check Editorial Review Dates & Official Links
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Run source freshness and URL health check
+        id: audit
+        run: |
+          python3 scripts/check-source-freshness.py --check-urls --format markdown --out watchdog-report.md
+          python3 scripts/check-source-freshness.py --check-urls --format json --out watchdog-report.json
+          HAS_ISSUES=$(python3 -c "import json; print('true' if json.load(open('watchdog-report.json'))['has_issues'] else 'false')")
+          echo "has_issues=$HAS_ISSUES" >> "$GITHUB_OUTPUT"
+          cat watchdog-report.md
+
+      - name: Open or update watchdog GitHub Issue when attention is needed
+        if: steps.audit.outputs.has_issues == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="Editorial Watchdog: Source review due or official link failure"
+          EXISTING=$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --body-file watchdog-report.md
+          else
+            gh issue create --title "$TITLE" --body-file watchdog-report.md
+          fi

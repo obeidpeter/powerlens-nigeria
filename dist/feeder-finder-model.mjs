@@ -94,6 +94,7 @@ export function feederDetails(row) {
     capFile: file,
     capPageUrl: file ? file.url + '#page=' + row.page : '',
     history,
+    historyDiffs: computeCapHistoryDiffs(history),
     tariff,
     bands,
     feederAppendixUrl: terms?.feedersPage ? terms.url + '#page=' + terms.feedersPage : '',
@@ -110,4 +111,26 @@ export function feederDetails(row) {
       distributor: '/distributors/' + row.supplier + '.html#tariffs',
     },
   };
+}
+
+// Compute month-over-month cap deltas & spike flags when multi-month history is available.
+export function computeCapHistoryDiffs(history = []) {
+  const rows = [];
+  for (let i = 0; i < history.length; i++) {
+    const item = history[i];
+    const currentVal = Array.isArray(item.caps) && item.caps.length ? item.caps[0] : null;
+    const prevVal = i > 0 && Array.isArray(history[i - 1].caps) && history[i - 1].caps.length ? history[i - 1].caps[0] : null;
+    const deltaKwh = currentVal !== null && prevVal !== null ? currentVal - prevVal : null;
+    const deltaPct = deltaKwh !== null && prevVal > 0 ? Math.round((deltaKwh / prevVal) * 1000) / 10 : null;
+    const spike = deltaPct !== null && Math.abs(deltaPct) >= 20;
+    rows.push({
+      month: item.month,
+      consumed: item.consumed,
+      caps: item.caps || [],
+      deltaKwh,
+      deltaPct,
+      spike,
+    });
+  }
+  return rows;
 }

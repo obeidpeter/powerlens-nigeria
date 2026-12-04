@@ -22,6 +22,15 @@
 .diary-figures dt {color:var(--muted);font-size:.92rem}
 .diary-figures dd {margin:.3rem 0 0;font:650 clamp(1.15rem,2.6vw,1.5rem)/1.25 var(--sans);overflow-wrap:anywhere}
 .diary-figures dd.diary-figure-note {font:400 .9rem/1.4 var(--sans);color:var(--muted)}
+.diary-triggers {display:grid;gap:.7rem;margin:1rem 0}
+.diary-trigger-card {padding:.8rem 1rem;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:6px;background:var(--paper)}
+.diary-trigger-alert {border-left-color:#e06c3a}
+.diary-trigger-card p {margin:.35rem 0;line-height:1.45;font-size:.95rem}
+.diary-month-bar {margin:.5rem 0}
+.diary-month-track {position:relative;height:10px;background:var(--surface-raised);border-radius:4px;overflow:visible}
+.diary-month-fill {display:block;height:100%;background:var(--chart-mark);border-radius:4px}
+.diary-month-low {background:#e06c3a}
+.diary-month-90 {position:absolute;left:90%;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
 
 /* One row per day: a bar of hours with light out of 24, and the band minimum as one line down the list. */
 .diary-table {max-width:100%;overflow-x:auto}

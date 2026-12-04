@@ -45,6 +45,14 @@
 .bill-notes {max-width:82ch;margin:2rem 0}
 .bill-notes p {line-height:1.55}
 .bill-notes nav {display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;margin-top:1rem}
+.bill-multi-rows {display:grid;gap:.55rem;margin:.75rem 0}
+.bill-multi-row {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:.5rem;align-items:end}
+.bill-multi-row label {margin:0}
+.bill-multi-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:.9rem 0}
+.bill-multi-summary > div {padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.bill-multi-summary dt {color:var(--muted);font-size:.9rem}
+.bill-multi-summary dd {margin:.25rem 0 0;font-weight:700;font-size:1.15rem}
+@media(max-width:640px) {.bill-multi-row {grid-template-columns:1fr 1fr}}
 @media(max-width:520px) {
   .bill-bars > div {grid-template-columns:minmax(0,1fr) auto;gap:.2rem .7rem}
   .bill-track {grid-column:1 / -1;grid-row:2}

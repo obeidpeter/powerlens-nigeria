@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en-NG"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>Prepaid meter trouble &amp; debt check | PowerLens Nigeria</title>
+<meta name="description" content="Zero-PII diagnostic for Nigerian prepaid meter issues: rejected tokens, STS TID rollover, tamper lockouts, previous-tenant debt migration, faulty meters and unused credit transfer.">
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/meter-trouble.css"><link rel="stylesheet" href="/pidgin-guide.css">
+<script defer src="/shell.js"></script><script type="module" src="/meter-trouble.mjs"></script><script type="module" src="/pidgin-guide.mjs"></script>
+<link rel="stylesheet" href="/reader-edition.css"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script>
+<!--publication-preview-->
+<link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/meter-trouble.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_NG">
+<meta property="og:site_name" content="PowerLens Nigeria">
+<meta property="og:title" content="Prepaid meter trouble &amp; debt check | PowerLens Nigeria">
+<meta property="og:description" content="Zero-PII diagnostic for Nigerian prepaid meter issues: rejected tokens, STS TID rollover, tamper lockouts, previous-tenant debt migration, faulty meters and unused credit transfer.">
+<meta property="og:url" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/meter-trouble.html">
+<meta property="og:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-nigeria.jpg">
+<meta property="og:image:alt" content="PowerLens Nigeria. A transmission line crosses the evening skyline.">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Prepaid meter trouble &amp; debt check | PowerLens Nigeria">
+<meta name="twitter:description" content="Zero-PII diagnostic for Nigerian prepaid meter issues: rejected tokens, STS TID rollover, tamper lockouts, previous-tenant debt migration, faulty meters and unused credit transfer.">
+<meta name="twitter:image" content="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/assets/share/powerlens-nigeria.jpg">
+<meta name="twitter:image:alt" content="PowerLens Nigeria. A transmission line crosses the evening skyline.">
+<!--/publication-preview-->
+</head><body><!--reader-nav--><a class="pl-skip" href="#content">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav><div class="pl-utilities"><a href="/library.html">Search</a><button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button><details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu"><a href="/learn.html">Learn</a><a href="/atlas.html">State atlas</a><a href="/tools.html" aria-current="location">Tools</a><a href="/check.html">Numbers</a><a href="/monitor-ledger.html">Promises</a><a href="/media.html">Media</a></nav></details></div></div></header><!--/reader-nav-->
+<main id="content" class="pl-wrap pl-page reader-tool mt-tool">
+<header class="reader-head"><a href="/tools.html">Electricity tools</a><h1>Prepaid meter trouble &amp; debt check</h1><p>Facing a rejected token, tamper lockout, dead meter, missing unused credit, or a previous tenant’s arrears loaded onto your meter? Identify what applies under NERC rules without entering your meter number or token.</p></header>
+<noscript><section class="reader-panel"><h2>Quick prepaid meter safeguards</h2><ul><li>Never pay unreceipted cash to clear a tamper code or “wipe meter debt”.</li><li>If a new rental meter carries a previous tenant’s arrears, demand an itemized billing ledger showing the dates the debt accrued.</li><li>Before a faulty or old prepaid meter is removed, photograph the remaining kWh balance and signed meter-change form so unused units are transferred.</li></ul><p><a href="/receipt-check.html">Check a prepaid receipt</a> · <a href="/complaint-record.html">Prepare a complaint record</a></p></section></noscript>
+<div id="mt-app" hidden>
+<section class="reader-panel" aria-labelledby="mt-form-heading">
+<h2 id="mt-form-heading">1. Choose the problem you are facing</h2>
+<form id="mt-form" autocomplete="off" novalidate>
+<ul id="mt-scenarios" class="mt-scenarios"></ul>
+<div class="reader-grid">
+<label>State or FCT (optional)<select id="mt-state"><option value="">Choose your state</option></select></label>
+<label>Supplier on your bill (optional)<select id="mt-supplier" disabled><option value="">Choose your state first</option></select></label>
+<label>Days since you first reported it (optional)<input type="number" id="mt-days" min="0" max="3650" inputmode="numeric" placeholder="e.g. 5"></label>
+</div>
+<div class="reader-actions"><button type="submit" class="reader-primary">Show steps &amp; NERC rules</button></div>
+<p id="mt-error" role="alert"></p>
+</form>
+</section>
+<section class="reader-panel" id="mt-result" aria-labelledby="mt-result-heading" hidden>
+<h2 id="mt-result-heading" tabindex="-1">Diagnostic &amp; action steps</h2>
+<p id="mt-verdict" class="mt-verdict"></p>
+<p id="mt-summary"></p>
+<p id="mt-wait" class="reader-note" hidden></p>
+<p id="mt-state-note" class="reader-note" hidden></p>
+<h3>Step-by-step checks</h3>
+<ol id="mt-checks"></ol>
+<div class="mt-safeguard"><strong>Consumer safeguard:</strong> <span id="mt-safeguard"></span></div>
+<h3>Written request for your supplier</h3>
+<p id="mt-question" class="mt-question"></p>
+<div class="reader-actions">
+<a id="mt-complaint" class="reader-primary" href="/complaint-record.html">Open in complaint record</a>
+<button type="button" id="mt-copy">Copy for WhatsApp</button>
+<a id="mt-whatsapp" class="mt-link" target="_blank" rel="noopener">Send on WhatsApp</a>
+<a id="mt-related" class="mt-link" href="/receipt-check.html">Related tool</a>
+</div>
+<p id="mt-copy-status" role="status" aria-live="polite"></p>
+<h3>Official NERC references</h3>
+<ul id="mt-sources"></ul>
+</section>
+</div>
+<nav aria-label="Related electricity tools"><a href="/receipt-check.html">Check a prepaid receipt</a><a href="/get-a-meter.html">How to get a meter (MAP &amp; MAF)</a><a href="/disconnection-check.html">Unlawful disconnection check</a><a href="/complaint-record.html">Prepare a complaint record</a></nav>
+<p id="reader-offline" class="pl-source" role="status"></p>
+</main>
+<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 28 · <time datetime="2026-12-04">4 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

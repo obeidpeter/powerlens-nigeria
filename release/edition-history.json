@@ -2,6 +2,60 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 28,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T08:15:00Z",
+      "summary": "Check unlawful disconnections and prepaid meter trouble, reconcile multi-month estimated overbilling and 12-month averages, generate printable NERC Forum Office / SERC formal petitions, track Band A 7-day downgrade triggers and 90% monthly thresholds, read guides in Nigerian Pidgin, Hausa, Yorùbá and Igbo, back up all local records in one offline vault, download attributed PNG/SVG share cards, explore state market transitions and DisCo head-to-head scorecards, and query verified datasets over the open /api/v1/ JSON API and public /api/v1/mcp server.",
+      "evidenceFiles": [
+        "dist/disconnection-check-model.mjs",
+        "dist/meter-trouble-model.mjs",
+        "dist/estimated-bill-model.mjs",
+        "dist/complaint-record-model.mjs",
+        "dist/supply-diary-model.mjs",
+        "dist/pidgin-guide.mjs",
+        "dist/local-vault-model.mjs",
+        "dist/fact-card.mjs",
+        "dist/disco-compare-model.mjs",
+        "scripts/build-state-markets.py",
+        "worker/public-api.mjs",
+        "scripts/check-source-freshness.py",
+        "scripts/import-energy-caps.py",
+        ".github/workflows/source-watchdog.yml"
+      ],
+      "readerChanges": [
+        [
+          "Check unlawful disconnection and 48-hour reconnection rights",
+          "/disconnection-check.html",
+          "Guided checklist under NERC Customer Protection Regulations 2023 (Sections 11–18, 36 and 43) covering 10-working-day written notice, active bill disputes, shared-transformer bans and 48-hour reconnection."
+        ],
+        [
+          "Diagnose prepaid meter trouble and prior-tenant debt migration",
+          "/meter-trouble.html",
+          "Zero-PII decision tree for rejected tokens, STS TID key changes, tamper lockouts, faulty meter replacement, unused credit transfer and unverified prior-occupier arrears."
+        ],
+        [
+          "Reconcile multi-month estimated overcharges and generate formal regulator petitions",
+          "/complaint-record.html",
+          "Calculate 2–12 month cap overcharges and Section 36 12-month average interim payments on the Estimated Bill Check, auto-detect Band A 7-day downgrade and 90% monthly compensation triggers in Supply Diary, and generate print-ready NERC Forum Office or SERC petitions."
+        ],
+        [
+          "Read plain-language guides in Pidgin, Hausa, Yorùbá and Igbo, and back up local records",
+          "/my-records.html",
+          "Nine core consumer tools now offer Nigerian Pidgin, Hausa, Yorùbá and Igbo plain-language guides (keeping official NERC citations in English), plus a unified offline JSON backup vault for every record stored on your phone."
+        ],
+        [
+          "Track state electricity market decentralisation and compare DisCos head-to-head",
+          "/state-markets.html",
+          "Score all 36 states and the FCT across five verified Electricity Act 2023 milestones, sort DisCos by ATC&C loss gap or compare any two distributors side by side, and download attributed PNG/SVG share cards."
+        ],
+        [
+          "Query verified NERC & SERC datasets via open JSON API and public MCP",
+          "/follow.html",
+          "Developers, journalists and AI assistants can query feeder caps, state regulators, DisCo scorecards, grid collapses and PowerLens evidence over /api/v1/ and /api/v1/mcp under CC BY 4.0."
+        ]
+      ]
+    },
+    {
       "edition": 27,
       "sourceRevisionDate": "2026-12-03",
       "sourceRevisionAt": "2026-12-03T20:55:00Z",

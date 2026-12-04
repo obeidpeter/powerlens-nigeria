@@ -1,0 +1,11 @@
+.mt-tool {max-width:920px}
+.mt-tool [hidden] {display:none!important}
+.mt-scenarios {display:grid;gap:.65rem;margin:.75rem 0 1rem;padding:0;list-style:none}
+.mt-option {display:flex;align-items:flex-start;gap:.65rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.mt-option input {width:auto;margin-top:.2rem;flex:0 0 auto}
+.mt-option span {display:grid;gap:.2rem}
+.mt-option small {color:var(--muted);font-weight:400}
+.mt-verdict {font-size:1.15rem;font-weight:700;padding:.85rem 1rem;border-left:4px solid var(--accent);background:var(--surface);border-radius:6px;margin:.5rem 0 .85rem}
+.mt-safeguard {padding:.8rem 1rem;border-left:4px solid #e06c3a;background:var(--surface);border-radius:6px;margin:.85rem 0}
+.mt-question {padding:.85rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;line-height:1.55}
+.mt-link {display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:.55rem 1rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}

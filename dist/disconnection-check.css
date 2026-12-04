@@ -1,0 +1,13 @@
+.dc-tool {max-width:920px}
+.dc-tool [hidden] {display:none!important}
+.dc-checklist {display:grid;gap:.65rem;margin:.85rem 0 1rem;padding:0;list-style:none}
+.dc-check-item {display:flex;align-items:flex-start;gap:.65rem;padding:.7rem .85rem;border:1px solid var(--line);border-radius:8px;background:var(--surface);cursor:pointer}
+.dc-check-item input {width:auto;margin-top:.2rem;flex:0 0 auto}
+.dc-check-item span {display:grid;gap:.2rem}
+.dc-check-item small {color:var(--muted);font-weight:400}
+.dc-verdict {font-size:1.15rem;font-weight:700;padding:.85rem 1rem;border-left:4px solid var(--accent);background:var(--surface);border-radius:6px;margin:.5rem 0 1rem}
+.dc-verdict[data-state="unlawful-likely"], .dc-verdict[data-state="reconnection-overdue"] {border-left-color:#e06c3a}
+.dc-violations {padding-left:1.25rem}
+.dc-violations li {margin:.55rem 0;line-height:1.5}
+.dc-question {padding:.85rem 1rem;background:var(--surface);border:1px solid var(--line);border-radius:6px;white-space:pre-wrap;line-height:1.55}
+.dc-link {display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:.55rem 1rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}
