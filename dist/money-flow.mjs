@@ -47,6 +47,12 @@ const quickEntities = [
   ['kano', 'Kano (60.4%)'],
   ['kaduna', 'Kaduna (67.7% loss)'],
 ];
+try {
+  const pin = JSON.parse(localStorage.getItem('powerlens-home-feeder-v1') || 'null');
+  if (pin?.supplier && dataset.entities.some(e => e.slug === pin.supplier) && !quickEntities.some(([s]) => s === pin.supplier)) {
+    quickEntities.splice(1, 0, [pin.supplier, 'My DisCo: ' + (pin.supplierLabel || pin.supplier)]);
+  }
+} catch {}
 const chipBar = el('chips');
 const chipButtons = [];
 for (const [slug, label] of quickEntities) {

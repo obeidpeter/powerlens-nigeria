@@ -22,6 +22,7 @@ def atlas_nav(section, state=None, subpage=False):
         ('coverage', 'Survey coverage', '/atlas-coverage.html', ''),
         ('regulators', 'Find a regulator', '/regulators.html', ''),
         ('distributors', 'Find a distributor', '/distributors/', ''),
+        ('markets', 'State markets', '/state-markets.html', ''),
     ]
 
     def item(key, label, href, extra):

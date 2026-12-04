@@ -14,10 +14,21 @@ function initialise() {
   let editingQuery=false;
 
   function render(state, restore=false) {
+    const more = document.getElementById('ledger-more');
+    const hiddenActive = monitorFields.slice(2).filter(field => Boolean(state[field])).length;
     if (restore) {
       for (const field of monitorFields) form.elements[field].value=state[field];
-      const more = document.getElementById('ledger-more');
-      if (more) more.open = monitorFields.slice(2).some(field => Boolean(state[field]));
+      if (more) more.open = hiddenActive > 0;
+    }
+    const moreSummary = more?.querySelector('summary');
+    if (moreSummary) {
+      moreSummary.querySelector('.pl-filter-badge')?.remove();
+      if (hiddenActive > 0) {
+        const badge = document.createElement('span');
+        badge.className = 'pl-filter-badge';
+        badge.textContent = hiddenActive + ' active';
+        moreSummary.append(badge);
+      }
     }
     const shown=matchingMonitorIds(index,state);
     for (const record of records) record.hidden=!shown.has(record.id);

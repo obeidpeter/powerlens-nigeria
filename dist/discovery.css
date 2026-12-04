@@ -5,6 +5,9 @@
 .library-searchrow label {flex:1;min-width:0;display:grid;gap:.35rem;font-weight:600}
 .library-searchrow input {min-height:46px;width:100%;padding:.7rem;border:1px solid #889b91;border-radius:4px;background:white;font:inherit;color:var(--ink)}
 .library-form button,.library-pages button {cursor:pointer;font-family:inherit}
+.library-quick-chips {display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:.65rem 0 .2rem;font-size:.86rem;color:var(--muted)}
+.library-quick-chips a {display:inline-flex;align-items:center;min-height:32px;padding:.2rem .65rem;border:1px solid var(--line-subtle,var(--line));border-radius:var(--radius-pill,999px);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:550}
+.library-quick-chips a:hover,.library-quick-chips a:focus-visible {border-color:var(--accent);color:var(--accent);text-decoration:none}
 .library-filters {margin:1rem 0;border-block:1px solid var(--line)}
 .library-filters summary {font-weight:600;width:fit-content;padding:.7rem 0;cursor:pointer}
 .library-filters .pl-controls {border:0}

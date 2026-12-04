@@ -2,6 +2,43 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 34,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T11:20:00Z",
+      "summary": "Sitewide usability and navigation upgrade: plain-language symptom triage strip ('Start from your situation') on /tools.html, upgraded search intent routing and clickable starter query chips on /library.html covering all Edition 27–30 tools, Ctrl+K / '/' Quick-Jump command palette across 78 hubs, tools, DisCos and states, semantic breadcrumb trails on nested pages, State Markets added to the Atlas tools menu, visible Pinned Home Feeder switcher bar across connected consumer tools (including Follow the Naira), Previous/Next lesson pager and contextual tool links on /learn.html, searchable DisCo cards showing covered states on /distributors/, and inline active-filter count badges on /library.html, /monitor-ledger.html and /evidence-register.html.",
+      "evidenceFiles": [
+        "scripts/build-reader-edition.py",
+        "scripts/build-reading-pages.py",
+        "atlas/navigation.py",
+        "atlas/consumer_directory.py",
+        "dist/library.mjs",
+        "dist/shell.js",
+        "dist/reader-display.js",
+        "dist/learn-ui.mjs",
+        "dist/disco-compare.mjs",
+        "dist/money-flow.mjs",
+        "dist/monitor.js",
+        "dist/evidence-register.mjs",
+        "dist/style.css",
+        "dist/reader-edition.css",
+        "dist/discovery.css",
+        "dist/disco-compare.css",
+        "dist/model-pages.css"
+      ],
+      "readerChanges": [
+        [
+          "Start from your situation triage strip, Ctrl+K Quick-Jump palette & Pinned Home Feeder bar",
+          "/tools.html",
+          "Jump straight to the right tool from six plain-language electricity problems, press Ctrl+K (or '/') anywhere to jump across 78 pages, and switch tools seamlessly using your pinned feeder bar."
+        ],
+        [
+          "Smarter search routing, breadcrumbs, Previous/Next lessons & searchable DisCo cards",
+          "/distributors/",
+          "Search now routes disconnection, tamper, MAP/MAF, feeder, grid-collapse and Follow-the-Naira queries directly, nested pages show breadcrumbs, lessons advance sequentially, and /distributors/ filters all 11 DisCos by covered state."
+        ]
+      ]
+    },
+    {
       "edition": 33,
       "sourceRevisionDate": "2026-12-04",
       "sourceRevisionAt": "2026-12-04T10:45:00Z",

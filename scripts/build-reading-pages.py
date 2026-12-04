@@ -157,8 +157,21 @@ def library_shell(src, catalogue):
 </script>"""
     if preload not in src:
         src=src.replace('<script type="module" src="/library.mjs">',preload+'<script type="module" src="/library.mjs">',1)
+    starter_chips = [
+        ('Band A', 'Band A'),
+        ('unlawful disconnection', 'Unlawful disconnection'),
+        ('tamper lockout', 'Tamper / meter fault'),
+        ('get a meter', 'Get a meter (MAP / MAF)'),
+        ('Follow the Naira', 'Follow the Naira'),
+        ('national grid collapse', 'Grid collapses'),
+        ('Lagos vs Kano', 'Compare Lagos vs Kano'),
+    ]
+    chips_html = '<div class="library-quick-chips" aria-label="Popular searches"><span>Try:</span>' + ''.join(
+        f'<a href="/library.html?q={escaped(q.replace(" ", "+"))}">{escaped(lbl)}</a>' for q, lbl in starter_chips
+    ) + '</div>'
     form = """<form class="library-form" action="/library.html">
 <div class="library-searchrow"><label>What are you looking for?<input type="search" name="q" disabled placeholder="Try a figure, Abuja or a question about your bill"></label><button type="button" class="pl-secondary" data-search-reset disabled>Reset</button></div>
+""" + chips_html + """
 <details class="library-filters"><summary>Filter results</summary><div class="pl-controls"><p>Filters open when search is ready.</p></div></details></form>"""
     index = '<details class="reader-details library-index"><summary>Browse the full catalogue by type</summary>'+catalogue+'</details>'
     src=edit_element(src,'controls',form+index+'<noscript><p>Use the catalogue above to browse without JavaScript.</p></noscript>')

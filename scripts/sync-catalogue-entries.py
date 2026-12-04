@@ -19,13 +19,14 @@ def sync():
         url = entry["url"]
         if url not in by_url:
             by_url[url] = len(records)
-            records.append(entry)
+            records.append({"collection": "Electricity evidence", **entry})
 
     for path in sorted((DIST / "data").glob("*.csv")):
         url = "/data/" + path.name
         if url not in by_url:
             by_url[url] = len(records)
             records.append({
+                "collection": "Electricity evidence",
                 "title": path.stem.replace("-", " ").title(),
                 "topic": "State atlas" if "atlas" in path.name else "Sector research",
                 "type": "Dataset",
@@ -35,6 +36,10 @@ def sync():
                 "geography": "Nigeria",
                 "description": "Machine-readable source observations, classifications or coverage notes.",
             })
+
+    for row in records:
+        if not row.get("collection"):
+            row["collection"] = "Electricity evidence"
 
     data["records"] = records
     CATALOGUE.write_text(

@@ -14,3 +14,16 @@ th[aria-sort="descending"] .score-sort-btn::after {content:"↓";opacity:1;color
 .disco-h2h-controls label {display:grid;gap:.3rem;font-weight:600}
 .disco-h2h-controls select {min-height:42px}
 .disco-h2h-lead {font-weight:700;color:var(--accent)}
+.disco-dir-filter {display:flex;flex-wrap:wrap;align-items:end;gap:.6rem 1rem;margin:1rem 0 .85rem;padding:.8rem 1rem;border:1px solid var(--line-subtle,var(--line));border-radius:var(--radius-md,10px);background:var(--surface)}
+.disco-dir-filter label {flex:1 1 18rem;display:grid;gap:.3rem;font-weight:650;font-size:.9rem}
+.disco-dir-filter input {min-height:42px;padding:.45rem .75rem;border:1px solid var(--reader-edge,var(--line));border-radius:var(--radius-sm,6px);background:var(--paper);color:var(--ink)}
+.disco-dir-filter p {margin:0}
+.disco-dir-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,15.5rem),1fr));gap:.75rem;margin:.85rem 0 1.5rem}
+.disco-dir-card {display:flex;flex-direction:column;gap:.3rem;padding:.9rem 1rem;border:1px solid var(--line-subtle,var(--line));border-top:2px solid color-mix(in srgb,var(--accent) 42%,var(--line));border-radius:var(--radius-md,10px);background:var(--surface);box-shadow:var(--shadow-card);transition:border-color var(--ease,160ms ease),transform var(--ease,160ms ease)}
+.disco-dir-card:hover {border-color:var(--accent);transform:translateY(-2px)}
+.disco-dir-card[hidden] {display:none!important}
+.disco-dir-card h2 {margin:0;font:700 1.15rem/1.2 var(--sans);letter-spacing:-.01em}
+.disco-dir-card h2 a {text-decoration:none;color:var(--ink)}
+.disco-dir-card:hover h2 a {color:var(--accent)}
+.disco-dir-states {margin:0;font-size:.86rem;color:var(--muted);line-height:1.4}
+.disco-dir-links {margin:auto 0 0;padding-top:.35rem;font-size:.84rem;font-weight:600}
