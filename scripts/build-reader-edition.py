@@ -20,7 +20,8 @@ EDITION_LABEL = f"Public edition {CURRENT_EDITION['edition']}"
 MAIN = [('Learn','/learn.html'),('State atlas','/atlas.html'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Media','/media.html')]
 # Current location uses the same six destinations on wide and narrow screens.
 SECTION_ROUTES = {
-    '/learn.html': {'/investigation.html', '/stories.html', '/history.html', '/street-mystery.html', '/hydropower.html'},
+    '/learn.html': {'/investigation.html', '/stories.html', '/history.html', '/street-mystery.html', '/hydropower.html',
+                    '/blueprint.html', '/cases.html', '/future.html', '/gudu-diary.html', '/gudu-report.html'},
     '/atlas.html': {'/atlas-compare.html', '/night-lights.html', '/atlas-coverage.html', '/regulators.html', '/state-markets.html'},
     '/tools.html': {'/models.html', '/market.html', '/market-power-options.html', '/solutions.html', '/shared-meter.html',
                     '/before-you-rent.html','/solar-quotes.html','/cost-per-sale.html','/complaint-record.html','/gudu-week.html',
@@ -28,11 +29,13 @@ SECTION_ROUTES = {
                     '/feeder-finder.html','/get-a-meter.html','/household-power.html',
                     '/disconnection-check.html','/meter-trouble.html','/my-records.html'},
     '/check.html': {'/headlines.html','/chart.html','/data.html','/intelligence.html','/figure-revisions.html',
-                    '/evidence-register.html','/review-calendar.html','/source-archive-coverage.html','/grid-disturbances.html','/money-flow.html'},
+                    '/evidence-register.html','/review-calendar.html','/source-archive-coverage.html','/grid-disturbances.html','/money-flow.html',
+                    '/data-dictionary.html'},
     '/monitor-ledger.html': {'/tracker.html','/after-the-ribbon.html','/bayelsa-grant.html','/reform-effects.html','/right-of-reply.html'},
 }
 SECTION_PREFIXES = (('/states/','/atlas.html'),('/distributors/','/atlas.html'),('/media/','/media.html'),
-                    ('/history/','/learn.html'),('/stories/','/learn.html'),('/intelligence/','/check.html'))
+                    ('/history/','/learn.html'),('/stories/','/learn.html'),('/intelligence/','/check.html'),
+                    ('/reports/','/check.html'))
 
 def section_for(route):
     for section, children in SECTION_ROUTES.items():
@@ -253,8 +256,9 @@ def chrome(path):
     search_link=links([("Search","/library.html")],route)
     theme_switch='<button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button>'
     banner=f'''<!--reader-nav--><a class="pl-skip" href="#{target}">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav">{nav}</nav><div class="pl-utilities">{search_link}{theme_switch}<details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu">{nav}</nav></details></div></div></header><!--/reader-nav-->'''
-    foot=f'''<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · {EDITION_LABEL} · <time datetime="{EDITION_ISO}">{EDITION_DATE}</time></p><nav aria-label="Publication information">{links(FOOT)}</nav></div></footer><!--/reader-footer-->'''
+    foot=f'''<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><div class="pl-foot-meta"><strong class="pl-foot-brand">PowerLens Nigeria</strong><span class="pl-foot-edition">{EDITION_LABEL} · <time datetime="{EDITION_ISO}">{EDITION_DATE}</time></span></div><nav aria-label="Publication information">{links(FOOT)}</nav></div></footer><!--/reader-footer-->'''
     text=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+banner,text,count=1,flags=re.I).replace('</body>',foot+'</body>')
+    if 'src="/theme-init.js"' not in text:text=text.replace('</head>','<script src="/theme-init.js"></script></head>',1)
     if '/reader-edition.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="/reader-edition.css"></head>')
     if 'rel="manifest"' not in text:text=text.replace('</head>',APP_LINKS+'</head>',1)
     feeds=feed_links(route)

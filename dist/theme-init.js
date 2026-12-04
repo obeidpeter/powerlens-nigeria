@@ -1,0 +1,1 @@
+try{if(localStorage.getItem('powerlens-reading-theme')==='light'){document.documentElement.dataset.theme='light';var m=document.querySelector('meta[name="theme-color"]');if(m)m.content='#f4f7fb';}}catch(e){}

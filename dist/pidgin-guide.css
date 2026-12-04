@@ -1,16 +1,20 @@
-.pidgin-guide-bar {margin:1rem 0 1.25rem;padding:.85rem 1rem;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;background:var(--surface)}
+.pidgin-guide-bar {margin:1rem 0 1.25rem;padding:.9rem 1.05rem;border:1px solid var(--line-subtle,var(--line));border-left:4px solid var(--accent);border-radius:var(--radius-md,10px);background:var(--surface);box-shadow:var(--shadow-card)}
 .pidgin-guide-controls {display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .85rem}
-.pidgin-guide-toggle {min-height:43px;padding:.5rem .95rem;border:1px solid var(--accent);border-radius:6px;background:transparent;color:inherit;font-weight:600;cursor:pointer}
-.pidgin-guide-toggle[aria-expanded="true"] {background:var(--accent);color:#fff}
-.pidgin-lang-picker {display:inline-flex;flex-wrap:wrap;gap:.35rem}
-.pidgin-lang-btn {min-height:36px;padding:.3rem .65rem;border:1px solid var(--line);border-radius:5px;background:var(--paper);color:inherit;font-size:.88rem;cursor:pointer}
-.pidgin-lang-btn[aria-pressed="true"] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
+.pidgin-guide-toggle {min-height:43px;padding:.5rem .95rem;border:1px solid var(--accent);border-radius:var(--radius-sm,6px);background:transparent;color:inherit;font-weight:650;cursor:pointer}
+.pidgin-guide-toggle:hover {background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.pidgin-guide-toggle[aria-expanded="true"],:root[data-theme=light] .pidgin-guide-toggle[aria-expanded="true"] {background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pidgin-lang-picker {display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.2rem;border:1px solid var(--line-subtle,var(--line));border-radius:var(--radius-pill,999px);background:var(--paper)}
+.pidgin-lang-btn {min-height:36px;padding:.28rem .72rem;border:1px solid transparent;border-radius:var(--radius-pill,999px);background:transparent;color:var(--ink);font-size:.86rem;font-weight:550;cursor:pointer}
+.pidgin-lang-btn:hover {border-color:var(--line);color:var(--accent)}
+.pidgin-lang-btn[aria-pressed="true"],:root[data-theme=light] .pidgin-lang-btn[aria-pressed="true"] {background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:700}
+:root[data-theme=light] .pidgin-lang-btn:not([aria-pressed="true"]) {background:transparent;border-color:transparent;color:var(--ink)}
 .pidgin-guide-badge {font-size:.86rem;color:var(--muted)}
-.pidgin-guide-panel {margin-top:.85rem;padding-top:.8rem;border-top:1px solid var(--line);max-width:72ch}
+.pidgin-guide-panel {margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--line-subtle,var(--line));max-width:72ch}
 .pidgin-guide-panel h2 {font-size:1.15rem;margin:0 0 .45rem}
 .pidgin-guide-panel ol {padding-left:1.35rem;margin:.55rem 0}
 .pidgin-guide-panel li {margin:.35rem 0;line-height:1.5}
 .pidgin-guide-rights {margin:.65rem 0 0;line-height:1.5}
 .pidgin-guide-share {margin:.75rem 0 0}
-.pidgin-wa-link {display:inline-flex;align-items:center;min-height:38px;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:.9rem;font-weight:600}
+.pidgin-wa-link {display:inline-flex;align-items:center;min-height:38px;padding:.35rem .85rem;border:1px solid color-mix(in srgb,var(--wa-accent,#25d366) 50%,var(--line));border-radius:var(--radius-pill,999px);text-decoration:none;font-size:.9rem;font-weight:600}
+.pidgin-wa-link:hover {border-color:var(--wa-accent,#25d366);background:color-mix(in srgb,var(--wa-accent,#25d366) 10%,transparent);text-decoration:none}
 @media print {.pidgin-guide-bar {display:none!important}}
