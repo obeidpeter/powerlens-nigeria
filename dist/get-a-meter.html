@@ -40,10 +40,12 @@
 <label>Metering route<select id="meter-channel"><option value="unsure">Not sure which route applies</option><option value="maf">MAF (Meter Acquisition Fund — free rollout)</option><option value="map">MAP (Meter Asset Provider — customer-paid)</option></select></label>
 <label>Meter type<select id="meter-type"><option value="single">Single-phase meter</option><option value="three">Three-phase meter</option></select></label>
 <label>Date you paid for a MAP meter (optional)<input type="date" id="meter-paid-date"></label>
+<label>Nigerian public holidays in window (optional)<input type="number" id="meter-holidays" min="0" max="10" step="1" value="0"></label>
 <label>Distributor’s published MAP price (₦, optional)<input type="text" inputmode="decimal" id="meter-published" placeholder="From DisCo portal"></label>
 <label>Amount requested from you (₦, optional)<input type="text" inputmode="decimal" id="meter-quoted" placeholder="e.g. 140000"></label>
 </div>
-<div class="reader-actions"><button type="submit" class="reader-primary">Check my metering rules</button></div>
+<div class="reader-actions"><button type="submit" class="reader-primary">Check my metering rules</button><button type="button" id="meter-clear-saved">Clear saved tracker</button></div>
+<p class="reader-note">Your active MAP countdown and reimbursement tracker stay saved privately on this device (zero meter numbers or personal data stored) and back up via <a href="/my-records.html">My saved records</a>.</p>
 <p id="meter-error" role="alert"></p>
 </form>
 </section>
@@ -58,8 +60,31 @@
 <a id="meter-complaint" class="reader-primary" href="/complaint-record.html">Open in complaint record</a>
 <button type="button" id="meter-copy">Copy message</button>
 <a id="meter-whatsapp" class="meter-link" target="_blank" rel="noopener">Send on WhatsApp</a>
+<button type="button" id="meter-ics" hidden>Add 10-day deadline to calendar (.ics)</button>
 </div>
 <p id="meter-copy-status" role="status" aria-live="polite"></p>
+</section>
+<section class="reader-panel" id="meter-reimburse-panel" aria-labelledby="meter-reimburse-heading">
+<h2 id="meter-reimburse-heading">MAP energy-credit reimbursement tracker</h2>
+<p class="reader-note">Customers who pay upfront for a MAP meter are entitled to reimbursement over time through energy credits under NERC’s MAP Regulations. Enter what you paid and any credits reflected on your receipts so far — never enter your meter number or token.</p>
+<div class="reader-grid">
+<label>Official MAP price paid (₦)<input type="text" inputmode="decimal" id="meter-reimb-paid" placeholder="e.g. 135000"></label>
+<label>Your current tariff rate (₦/kWh, optional)<input type="text" inputmode="decimal" id="meter-reimb-rate" placeholder="Auto-filled from DisCo + Band"></label>
+<label>Energy credits received so far (₦, optional)<input type="text" inputmode="decimal" id="meter-reimb-naira" placeholder="e.g. 22500"></label>
+<label>Or energy credits received so far (kWh, optional)<input type="text" inputmode="decimal" id="meter-reimb-units" placeholder="e.g. 107.4"></label>
+<label>Months since meter installation (optional)<input type="number" id="meter-reimb-months" min="0" max="180" step="1" placeholder="e.g. 4"></label>
+</div>
+<p id="meter-reimb-error" role="alert"></p>
+<div id="meter-reimb-output" hidden>
+<div class="meter-progress-track" aria-hidden="true"><span id="meter-reimb-bar" class="meter-progress-bar"></span></div>
+<dl id="meter-reimb-metrics" class="meter-reimb-metrics"></dl>
+<p id="meter-reimb-alert" class="meter-verdict" hidden></p>
+<p id="meter-reimb-question" class="meter-question"></p>
+<div class="reader-actions">
+<a id="meter-reimb-complaint" class="reader-primary" href="/complaint-record.html">Log reimbursement follow-up in complaint record</a>
+<button type="button" id="meter-reimb-copy">Copy reimbursement question</button>
+</div>
+</div>
 </section>
 <section class="reader-panel" aria-labelledby="meter-maf-heading">
 <h2 id="meter-maf-heading">Meter Acquisition Fund (MAF) tranches</h2>
@@ -78,4 +103,4 @@
 <nav aria-label="Related tools"><a href="/estimated-bill.html">Check your estimated bill against the cap</a><a href="/feeder-finder.html">Find your feeder</a><a href="/complaint-record.html">Prepare a complaint record</a><a href="/media/metering-rollout.html">Watch the metering rollout explainer</a></nav>
 <p id="reader-offline" class="pl-source" role="status"></p>
 </main>
-<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 29 · <time datetime="2026-12-04">4 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>
+<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 30 · <time datetime="2026-12-04">4 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

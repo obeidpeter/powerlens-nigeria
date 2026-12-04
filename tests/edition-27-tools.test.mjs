@@ -78,7 +78,7 @@ test('Nigerian Pidgin plain-language guides cover the core consumer tools', () =
   const routes = [
     '/receipt-check.html', '/estimated-bill.html', '/supply-diary.html', '/complaint-record.html',
     '/feeder-finder.html', '/get-a-meter.html', '/household-power.html',
-    '/disconnection-check.html', '/meter-trouble.html',
+    '/disconnection-check.html', '/meter-trouble.html', '/money-flow.html',
   ];
   assert.deepEqual(Object.keys(pidginGuides).sort(), [...routes].sort());
   for (const route of routes) {

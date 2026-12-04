@@ -7,6 +7,7 @@ import {capFile, capMonth, consumedMonth, capsReviewed, energy} from './estimate
 import {currentTariff, federalVsStateComparison, serviceTerms, stateTariffCoverage, tariffBands} from './tariff-model.mjs';
 
 export {capMonth, consumedMonth, capsReviewed, energy};
+export const homeFeederKey = 'powerlens-home-feeder-v1';
 
 const squash = text => String(text ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const printedState = value => value === 'FCT' ? 'FCT' : value.toLowerCase().replace(/(^|[\s-])[a-z]/g, l => l.toUpperCase());
@@ -14,6 +15,74 @@ const stateKey = printed => String(printed).toLowerCase().replaceAll(' ', '-');
 
 export function totalFeeders() {
   return Object.values(caps.files).reduce((sum, file) => sum + file.groups.reduce((n, [, , list]) => n + list.length, 0), 0);
+}
+
+// Look up a single feeder directly by its canonical deep-link ID ("supplier:groupIndex:itemIndex").
+export function findFeederById(fullId) {
+  const parts = String(fullId || '').split(':');
+  if (parts.length !== 3) return null;
+  const [key, gRaw, iRaw] = parts;
+  if (!Object.hasOwn(caps.files, key)) return null;
+  const groupIndex = Number(gRaw);
+  const itemIndex = Number(iRaw);
+  if (!Number.isInteger(groupIndex) || !Number.isInteger(itemIndex) || groupIndex < 0 || itemIndex < 0) return null;
+  const file = caps.files[key];
+  const group = file.groups[groupIndex];
+  if (!group) return null;
+  const [rawState, unit, feeders] = group;
+  const entry = feeders[itemIndex];
+  if (!entry) return null;
+  const [feeder, page, ...values] = entry;
+  const info = directory.suppliers[key];
+  const sortedCaps = [...new Set(values)].sort((a, b) => a - b);
+  return {
+    id: key + ':' + groupIndex + ':' + itemIndex,
+    feederId: groupIndex + ':' + itemIndex,
+    supplier: key,
+    supplierLabel: info.label,
+    state: stateKey(rawState),
+    stateLabel: printedState(rawState),
+    unit,
+    feeder,
+    page,
+    caps: sortedCaps,
+    listings: values.length,
+  };
+}
+
+export function saveHomeFeeder(storage, row) {
+  if (!storage || !row?.id) return null;
+  const pin = {
+    version: 1,
+    id: String(row.id),
+    feederId: String(row.feederId || ''),
+    supplier: String(row.supplier || ''),
+    supplierLabel: String(row.supplierLabel || ''),
+    state: String(row.state || ''),
+    stateLabel: String(row.stateLabel || ''),
+    unit: String(row.unit || ''),
+    feeder: String(row.feeder || ''),
+  };
+  storage.setItem(homeFeederKey, JSON.stringify(pin));
+  return pin;
+}
+
+export function loadHomeFeeder(storage) {
+  if (!storage) return null;
+  try {
+    const raw = storage.getItem(homeFeederKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.id) return null;
+    return findFeederById(parsed.id) || parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function clearHomeFeeder(storage) {
+  if (!storage) return;
+  storage.removeItem(homeFeederKey);
 }
 
 // Search feeders across all 11 distributors, optionally filtered by state slug and/or distributor slug.
@@ -107,6 +176,9 @@ export function feederDetails(row) {
       estimatedBill: '/estimated-bill.html?' + billParams.toString(),
       receiptCheck: '/receipt-check.html?' + placeParams.toString(),
       supplyDiary: '/supply-diary.html?' + placeParams.toString(),
+      disconnectionCheck: '/disconnection-check.html?' + placeParams.toString(),
+      meterTrouble: '/meter-trouble.html?' + placeParams.toString(),
+      getAMeter: '/get-a-meter.html?' + placeParams.toString(),
       regulator: '/regulators.html#' + row.state,
       distributor: '/distributors/' + row.supplier + '.html#tariffs',
     },

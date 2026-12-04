@@ -62,6 +62,57 @@
 .mf-flow:hover path, .mf-flow:focus-visible path, .mf-flow.is-selected path {fill-opacity:.72}
 .mf-node:hover rect, .mf-node:focus-visible rect, .mf-node.is-selected rect {stroke:var(--ink);stroke-width:2.5}
 .mf-node:focus-visible, .mf-flow:focus-visible {outline:none}
+.mf-leader {stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2;opacity:.7}
+
+.mf-trend-panel {padding:.85rem 1.05rem}
+.mf-trend-head {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:.3rem 1rem;margin-bottom:.65rem}
+.mf-trend-head h2 {margin:0;font-size:1.1rem}
+.mf-trend-head p {margin:0}
+.mf-trend-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr));gap:.75rem}
+.mf-trend-card {padding:.7rem .85rem;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.mf-trend-card-head {display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-bottom:.25rem}
+.mf-trend-card-head strong {font-size:.88rem;color:var(--muted)}
+.mf-trend-card-head span {font-size:1.05rem;font-weight:750;font-variant-numeric:tabular-nums}
+.mf-trend-foot {display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:.2rem}
+.mf-spark {display:block;width:100%;height:auto}
+.mf-spark-line {stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mf-spark-target {stroke:var(--muted);stroke-width:1.2;opacity:.7}
+.mf-spark-dot {cursor:pointer}
+.mf-spark-dot circle {stroke:var(--paper);stroke-width:1.5;transition:r .12s}
+.mf-spark-dot.is-active circle {stroke:var(--ink);stroke-width:2}
+.mf-spark.mf-tone-loss .mf-spark-line {stroke:var(--mf-loss)}
+.mf-spark.mf-tone-loss .mf-spark-dot circle {fill:var(--mf-loss)}
+.mf-spark.mf-tone-cash .mf-spark-line {stroke:var(--mf-cash)}
+.mf-spark.mf-tone-cash .mf-spark-dot circle {fill:var(--mf-cash)}
+.mf-spark.mf-tone-upstream .mf-spark-line {stroke:var(--mf-upstream)}
+.mf-spark.mf-tone-upstream .mf-spark-dot circle {fill:var(--mf-upstream)}
+
+.mf-mobile-toggle {display:none;min-height:38px;padding:.35rem .75rem;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.mf-mobile-waterfall {display:none;gap:.85rem}
+.mf-wf-stage {padding:.7rem .85rem;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.mf-wf-stage h3 {margin:0 0 .5rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.mf-wf-list {display:grid;gap:.45rem}
+.mf-wf-item {display:grid;gap:.25rem;width:100%;text-align:left;padding:.55rem .65rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:inherit;cursor:pointer}
+.mf-wf-item.is-selected {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.mf-wf-head {display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;font-size:.9rem}
+.mf-wf-head strong {font-weight:700}
+.mf-wf-head span {font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.mf-wf-track {display:block;width:100%;height:8px;border-radius:999px;background:color-mix(in srgb,var(--line) 45%,transparent);overflow:hidden}
+.mf-wf-bar {display:block;height:100%;border-radius:999px}
+.mf-wf-item.mf-tone-value .mf-wf-bar {background:var(--mf-value)}
+.mf-wf-item.mf-tone-billed .mf-wf-bar {background:var(--mf-billed)}
+.mf-wf-item.mf-tone-cash .mf-wf-bar {background:var(--mf-cash)}
+.mf-wf-item.mf-tone-upstream .mf-wf-bar {background:var(--mf-upstream)}
+.mf-wf-item.mf-tone-loss .mf-wf-bar {background:var(--mf-loss)}
+.mf-wf-item.mf-tone-subsidy .mf-wf-bar {background:var(--mf-subsidy)}
+.mf-wf-item.mf-tone-residual .mf-wf-bar {background:var(--mf-residual)}
+.mf-wf-meta {font-size:.78rem;color:var(--muted)}
+
+@media (max-width:640px) {
+  .mf-mobile-toggle {display:inline-flex;align-items:center}
+  .mf-mobile-waterfall {display:grid;margin-bottom:.75rem}
+  .mf-svg-wrap:not(.is-mobile-open) {display:none}
+}
 
 .mf-tone-value rect, .mf-tone-value path {fill:var(--mf-value)}
 .mf-tone-billed rect, .mf-tone-billed path {fill:var(--mf-billed)}

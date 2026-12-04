@@ -7,12 +7,44 @@ const publicApiHeaders = {
   'Cache-Control': 'public, max-age=300',
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Accept',
+  'Access-Control-Allow-Headers': 'Content-Type, Accept, If-None-Match',
+  'Access-Control-Expose-Headers': 'ETag',
   'X-Content-Type-Options': 'nosniff',
 };
 
-function apiJson(body, status = 200) {
-  return new Response(JSON.stringify(body), {status, headers: publicApiHeaders});
+// Fast synchronous dual-32-bit FNV-1a ETag for JSON API responses (zero dependencies).
+function computeEtag(text) {
+  let h1 = 0x811c9dc5;
+  let h2 = 0x84222325;
+  for (let i = 0; i < text.length; i++) {
+    const c = text.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+    h2 = Math.imul(h2 ^ ((c + i) & 0xffff), 0x01000193) >>> 0;
+  }
+  return '"pl-' + h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0') + '"';
+}
+
+function etagMatches(headerValue, etag) {
+  if (!headerValue) return false;
+  const clean = tag => tag.trim().replace(/^W\//i, '');
+  const target = clean(etag);
+  return headerValue.split(',').some(part => {
+    const t = clean(part);
+    return t === '*' || t === target;
+  });
+}
+
+function apiJson(body, status = 200, request = null) {
+  const payload = JSON.stringify(body);
+  if (status === 200 && request && request.method === 'GET') {
+    const etag = computeEtag(payload);
+    const headers = {...publicApiHeaders, ETag: etag};
+    if (etagMatches(request.headers.get('If-None-Match'), etag)) {
+      return new Response(null, {status: 304, headers});
+    }
+    return new Response(payload, {status, headers});
+  }
+  return new Response(payload, {status, headers: publicApiHeaders});
 }
 
 function decodePublicText(files, href) {
@@ -235,18 +267,140 @@ function queryMoneyFlow(data, {quarter = '', entity = ''} = {}) {
   const mf = data.moneyFlow || {quarters: [], entities: [], records: [], reviewed: '', latestQuarter: ''};
   const qFilter = String(quarter || '').trim().toUpperCase();
   const eFilter = norm(entity).replaceAll(' ', '-');
-  const records = (mf.records || []).filter(item =>
-    (!qFilter || item.quarter.toUpperCase() === qFilter)
-    && (!eFilter || item.entity_slug === eFilter)
-  );
+  const qSources = mf.quarterSources || {};
+  const bTable = mf.basisTable || {};
+  const records = (mf.records || [])
+    .filter(item => (!qFilter || item.quarter.toUpperCase() === qFilter) && (!eFilter || item.entity_slug === eFilter))
+    .map(item => {
+      const qsrc = qSources[item.quarter] || {};
+      return {
+        ...item,
+        regulatory_value_basis: bTable[item.regulatory_value_basis] || item.regulatory_value_basis,
+        source_report: item.source_report || qsrc.report || '',
+        source_url: item.source_url || qsrc.url || '',
+        reviewed: item.reviewed || qsrc.reviewed || mf.reviewed || '',
+      };
+    });
   return {
     reviewed: mf.reviewed,
     latestQuarter: mf.latestQuarter,
     availableQuarters: (mf.quarters || []).map(q => q.id),
     total: records.length,
     cautions: mf.cautions || {},
+    citationTable: mf.citationTable || {},
     records,
     licence: 'CC BY 4.0 (PowerLens Nigeria compilation from NERC quarterly reports)',
+  };
+}
+
+function buildOpenApiSpec(origin) {
+  const jsonOk = desc => ({
+    '200': {description: desc, content: {'application/json': {schema: {type: 'object'}}}},
+    '304': {description: 'Not Modified (ETag matched If-None-Match header)'},
+  });
+  const qParam = (name, description, example) => ({
+    name, in: 'query', required: false, description, schema: {type: 'string', ...(example ? {example} : {})},
+  });
+  return {
+    openapi: '3.1.0',
+    info: {
+      title: 'PowerLens Nigeria Open Electricity Data API',
+      version: '1.0.0',
+      summary: 'Read-only verified Nigerian electricity tariff, feeder cap, state regulator, DisCo scorecard, money-flow and grid disturbance API.',
+      license: {name: 'CC BY 4.0', url: 'https://creativecommons.org/licenses/by/4.0/'},
+      contact: {name: 'PowerLens Nigeria', url: origin + '/contact.html'},
+    },
+    servers: [{url: origin, description: 'PowerLens Nigeria public edge endpoint'}],
+    paths: {
+      '/api/v1/': {
+        get: {operationId: 'getApiIndex', summary: 'API index and endpoint discovery', responses: jsonOk('API directory and MCP discovery metadata')},
+      },
+      '/api/v1/openapi.json': {
+        get: {operationId: 'getOpenApiSpec', summary: 'OpenAPI 3.1.0 machine-readable specification', responses: jsonOk('OpenAPI 3.1.0 JSON document')},
+      },
+      '/api/v1/feeders': {
+        get: {
+          operationId: 'lookupFeeders',
+          summary: 'Search NERC monthly unmetered energy caps across 2,309 feeders',
+          parameters: [
+            qParam('q', 'Feeder, area or business unit search text', 'garki'),
+            qParam('distributor', 'Distributor slug (abuja, eko, ikeja, kano, kaduna, etc.)', 'abuja'),
+            qParam('state', 'State name or FCT', 'FCT'),
+            qParam('limit', 'Maximum records returned (1–100, default 25)', '25'),
+          ],
+          responses: jsonOk('Matching feeder cap records with NERC PDF page citations'),
+        },
+      },
+      '/api/v1/states': {
+        get: {
+          operationId: 'getStateRegulatorsAndTariffs',
+          summary: 'Look up state electricity regulators, transfer status and verified state tariff orders',
+          parameters: [qParam('state', 'State name or slug', 'enugu')],
+          responses: jsonOk('State regulatory oversight and state tariff comparison records'),
+        },
+      },
+      '/api/v1/state-markets': {
+        get: {
+          operationId: 'getStateMarkets',
+          summary: 'Electricity Act 2023 state market transition milestones across all 37 jurisdictions',
+          parameters: [qParam('stage', 'Optional transition stage filter', 'transition')],
+          responses: jsonOk('State electricity market transition tracker records'),
+        },
+      },
+      '/api/v1/discos': {
+        get: {
+          operationId: 'getDiscoScorecards',
+          summary: 'Quarterly NERC DisCo billing, collection, ATC&C loss, metering and remittance scorecards',
+          parameters: [
+            qParam('slug', 'Distributor slug or "all"', 'abuja'),
+            qParam('quarter', 'Reporting quarter (2025-Q1 to 2026-Q2)', '2026-Q2'),
+          ],
+          responses: jsonOk('Verified quarterly DisCo performance records'),
+        },
+      },
+      '/api/v1/money-flow': {
+        get: {
+          operationId: 'getMoneyFlowLedger',
+          summary: 'Follow the Naira: verified NESI money, energy, NBET/MO remittance and federal tariff-shortfall ledger',
+          parameters: [
+            qParam('quarter', 'Reporting quarter (2025-Q1 to 2026-Q2)', '2026-Q2'),
+            qParam('entity', 'Entity slug ("all" or a DisCo slug)', 'all'),
+          ],
+          responses: jsonOk('Structured quarterly NESI money and energy flow rows with citations'),
+        },
+      },
+      '/api/v1/grid-disturbances': {
+        get: {
+          operationId: 'getGridDisturbances',
+          summary: 'NERC-sourced national grid total and partial system collapse ledger',
+          parameters: [
+            qParam('quarter', 'Optional quarter filter', '2026-Q1'),
+            qParam('classification', 'Total collapse or Partial collapse', 'Total collapse'),
+          ],
+          responses: jsonOk('Grid collapse incidents and quarterly summaries'),
+        },
+      },
+      '/api/v1/search': {
+        get: {
+          operationId: 'searchPowerLensEvidence',
+          summary: 'Full-text search across PowerLens articles, tools, datasets and source evidence',
+          parameters: [
+            qParam('q', 'Search keywords', 'metering'),
+            qParam('limit', 'Maximum results (1–50, default 15)', '15'),
+          ],
+          responses: jsonOk('Ranked catalogue search matches'),
+        },
+      },
+      '/api/v1/mcp': {
+        get: {operationId: 'discoverPublicMcp', summary: 'Public read-only MCP server metadata and tool list', responses: jsonOk('Public MCP discovery object')},
+        post: {
+          operationId: 'callPublicMcp',
+          summary: 'JSON-RPC 2.0 public read-only MCP endpoint (6 tools, no auth required)',
+          requestBody: {required: true, content: {'application/json': {schema: {type: 'object'}}}},
+          responses: {'200': {description: 'JSON-RPC 2.0 response', content: {'application/json': {schema: {type: 'object'}}}}},
+        },
+      },
+    },
   };
 }
 
@@ -412,7 +566,7 @@ export async function handlePublicApi(request, publicFiles = {}) {
         authentication: 'None (public read-only verified NERC & SERC datasets)',
         licence: 'CC BY 4.0',
         tools: publicMcpTools.map(t => ({name: t.name, description: t.description})),
-      });
+      }, 200, request);
     }
     return apiJson({error: 'Use GET for discovery or POST for JSON-RPC 2.0 MCP calls.'}, 405);
   }
@@ -424,8 +578,10 @@ export async function handlePublicApi(request, publicFiles = {}) {
       name: 'PowerLens Nigeria Open Electricity Data API',
       version: 'v1',
       licence: 'CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)',
+      openapi: origin + '/api/v1/openapi.json',
       mcpEndpoint: origin + '/api/v1/mcp',
       endpoints: {
+        openapi: origin + '/api/v1/openapi.json',
         feeders: origin + '/api/v1/feeders?q=garki&distributor=abuja&limit=25',
         states: origin + '/api/v1/states?state=enugu',
         stateMarkets: origin + '/api/v1/state-markets',
@@ -435,33 +591,37 @@ export async function handlePublicApi(request, publicFiles = {}) {
         search: origin + '/api/v1/search?q=metering&limit=15',
       },
       dataDictionary: origin + '/data-dictionary.html',
-    });
+    }, 200, request);
+  }
+
+  if (pathname === '/api/v1/openapi.json') {
+    return apiJson(buildOpenApiSpec(origin), 200, request);
   }
 
   const p = url.searchParams;
   if (pathname === '/api/v1/feeders') {
-    return apiJson(queryFeeders(data, {q: p.get('q') || '', distributor: p.get('distributor') || '', state: p.get('state') || '', limit: p.get('limit') || 25}));
+    return apiJson(queryFeeders(data, {q: p.get('q') || '', distributor: p.get('distributor') || '', state: p.get('state') || '', limit: p.get('limit') || 25}), 200, request);
   }
   if (pathname === '/api/v1/states') {
-    return apiJson(queryStateRegulatorAndTariffs(data, {state: p.get('state') || ''}));
+    return apiJson(queryStateRegulatorAndTariffs(data, {state: p.get('state') || ''}), 200, request);
   }
   if (pathname === '/api/v1/state-markets') {
     const sm = data.stateMarkets || {counts: {}, states: []};
     const stage = norm(p.get('stage') || '');
     const states = stage ? (sm.states || []).filter(s => norm(s.stage).includes(stage)) : (sm.states || []);
-    return apiJson({...sm, total: states.length, states});
+    return apiJson({...sm, total: states.length, states}, 200, request);
   }
   if (pathname === '/api/v1/discos') {
-    return apiJson(queryDiscoScorecard(data, {slug: p.get('slug') || '', quarter: p.get('quarter') || ''}));
+    return apiJson(queryDiscoScorecard(data, {slug: p.get('slug') || '', quarter: p.get('quarter') || ''}), 200, request);
   }
   if (pathname === '/api/v1/grid-disturbances') {
-    return apiJson(queryGridDisturbances(data, {quarter: p.get('quarter') || '', classification: p.get('classification') || ''}));
+    return apiJson(queryGridDisturbances(data, {quarter: p.get('quarter') || '', classification: p.get('classification') || ''}), 200, request);
   }
   if (pathname === '/api/v1/money-flow') {
-    return apiJson(queryMoneyFlow(data, {quarter: p.get('quarter') || '', entity: p.get('entity') || ''}));
+    return apiJson(queryMoneyFlow(data, {quarter: p.get('quarter') || '', entity: p.get('entity') || ''}), 200, request);
   }
   if (pathname === '/api/v1/search') {
-    return apiJson(queryCatalogueSearch(data, {q: p.get('q') || '', limit: p.get('limit') || 15}, origin));
+    return apiJson(queryCatalogueSearch(data, {q: p.get('q') || '', limit: p.get('limit') || 15}, origin), 200, request);
   }
   return apiJson({error: 'Unknown /api/v1 route.'}, 404);
 }

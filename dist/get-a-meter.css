@@ -5,3 +5,9 @@
 .meter-verdict {font-size:1.12rem;font-weight:700;padding:.85rem 1rem;border-left:4px solid var(--accent);background:var(--surface);border-radius:6px}
 .meter-question {white-space:pre-wrap;padding:.8rem .95rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
 .meter-link {display:inline-flex;align-items:center;min-height:43px;padding:.55rem .95rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}
+.meter-progress-track {width:100%;height:12px;border-radius:999px;background:color-mix(in srgb,var(--line) 45%,transparent);overflow:hidden;margin:.75rem 0}
+.meter-progress-bar {display:block;height:100%;background:var(--accent);border-radius:999px;transition:width .2s}
+.meter-reimb-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.65rem;margin:.75rem 0}
+.meter-reimb-metrics div {padding:.65rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.meter-reimb-metrics dt {font-size:.82rem;color:var(--muted)}
+.meter-reimb-metrics dd {margin:.2rem 0 0;font-weight:700;font-size:1.05rem}

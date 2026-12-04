@@ -395,9 +395,18 @@ const today = lagosNow();
 for (const key of ['change-date','total-date']) { id(key).value = today.slice(0,10); id(key).max = today.slice(0,10); }
 id('change-time').value = today.slice(11);
 const diaryParams = new URLSearchParams(location.search);
-const preState = diaryParams.get('state') || '';
+let preState = diaryParams.get('state') || '';
+let preSupplier = diaryParams.get('supplier') || '';
+if (!preState && !diary.state) {
+  try {
+    const home = JSON.parse(localStorage.getItem('powerlens-home-feeder-v1') || 'null');
+    if (home?.state && Object.hasOwn(directory.states, home.state)) {
+      preState = home.state;
+      preSupplier = home.supplier || '';
+    }
+  } catch {}
+}
 if (!diary.state && preState && Object.hasOwn(directory.states, preState)) {
-  const preSupplier = diaryParams.get('supplier') || '';
   const validSupplier = preSupplier && (directory.states[preState].suppliers.includes(preSupplier) || preSupplier === 'other') ? preSupplier : '';
   diary = {...diary, state: preState, supplier: validSupplier};
 }

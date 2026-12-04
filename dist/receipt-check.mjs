@@ -258,10 +258,20 @@ el('download').addEventListener('click',() => {
 el('print').addEventListener('click',() => { if (latestResult) window.print(); });
 form.reset();
 const receiptParams = new URLSearchParams(location.search);
-const preState = receiptParams.get('state') || '';
+let preState = receiptParams.get('state') || '';
+let preSupplier = receiptParams.get('supplier') || '';
+if (!preState) {
+  try {
+    const home = JSON.parse(localStorage.getItem('powerlens-home-feeder-v1') || 'null');
+    if (home?.state && Object.hasOwn(directory.states, home.state)) {
+      preState = home.state;
+      preSupplier = home.supplier || '';
+    }
+  } catch {}
+}
 if (preState && Object.hasOwn(directory.states, preState)) {
   form.elements.state.value = preState;
-  setSupplierChoices(preState, receiptParams.get('supplier') || '');
+  setSupplierChoices(preState, preSupplier);
 }
 updateMode();
 el('app').hidden=false;

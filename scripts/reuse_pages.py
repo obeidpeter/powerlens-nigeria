@@ -150,11 +150,33 @@ def follow_body(edition_label, edition_date):
         + ' can save every offline tool on your phone and add PowerLens to your home screen.</p></section>'
         '<section><h2>Reuse the data</h2><p>Every table offered for download is a CSV file. The '
         + anchor('data dictionary', '/data-dictionary.html') + ' explains each file and each column.</p><ul class="reader-records">' + downloads + '</ul></section>'
-        '<section><h2>Open JSON API and public MCP</h2><p>Civic-tech tools, journalists and AI assistants can query PowerLens’s verified NERC and state-regulator datasets directly with CORS enabled and no API key required:</p>'
+        '<section><h2>Open JSON API and public MCP</h2><p>Civic-tech tools, journalists and AI assistants can query PowerLens’s verified NERC and state-regulator datasets directly with CORS enabled, <code>ETag</code>/<code>304</code> caching, and no API key required:</p>'
         '<ul class="reader-feeds">'
         '<li><strong>JSON API discovery</strong> · Feeder caps, state regulators, state transition milestones, DisCo scorecards, NESI money &amp; subsidy flows, grid collapses and catalogue search.<br><a href="/api/v1/">' + escape(origin) + '/api/v1/</a></li>'
+        '<li><strong>OpenAPI 3.1.0 specification</strong> · Machine-readable schema for every endpoint and query parameter.<br><a href="/api/v1/openapi.json">' + escape(origin) + '/api/v1/openapi.json</a></li>'
         '<li><strong>Public read-only MCP endpoint</strong> · JSON-RPC 2.0 server exposing six read-only tools (<code>lookup_feeder_cap</code>, <code>get_state_regulator_and_tariffs</code>, <code>get_disco_scorecard</code>, <code>get_money_flow_ledger</code>, <code>get_grid_disturbances</code>, <code>search_powerlens_evidence</code>).<br><a href="/api/v1/mcp">' + escape(origin) + '/api/v1/mcp</a></li>'
-        '</ul></section>'
+        '</ul>'
+        '<details class="reader-details"><summary>Copy-pasteable <code>curl</code> examples</summary><pre><code>'
+        + escape(
+            '# 1. Search NERC unmetered feeder energy caps\n'
+            f'curl -s "{origin}/api/v1/feeders?q=garki&distributor=abuja&limit=5"\n\n'
+            '# 2. Compare Enugu state tariff order vs. NERC federal Band A\n'
+            f'curl -s "{origin}/api/v1/states?state=enugu"\n\n'
+            '# 3. Fetch Q2 2026 Follow the Naira national money & subsidy ledger\n'
+            f'curl -s "{origin}/api/v1/money-flow?quarter=2026-Q2&entity=all"'
+        )
+        + '</code></pre></details>'
+        '<details class="reader-details"><summary>Copy-pasteable MCP client configuration (JSON)</summary><pre><code>'
+        + escape(json.dumps({
+            'mcpServers': {
+                'powerlens-nigeria': {
+                    'url': origin + '/api/v1/mcp',
+                    'transport': 'http',
+                }
+            }
+        }, indent=2))
+        + '</code></pre></details>'
+        '</section>'
         '<section><h2>Cite PowerLens</h2><p>Name PowerLens Nigeria, the page or file, the edition and the address. For example:</p>'
         '<p class="pl-note">PowerLens Nigeria, “Who regulates electricity in each state”, ' + escape(edition_label) + ', ' + escape(edition_date) + ', '
         + escape(origin) + '/data/state-regulators.csv</p><p>Name the original publisher too when you quote a figure PowerLens took from one. '

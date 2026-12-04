@@ -3,6 +3,11 @@
 .hp-tool label {display:grid;gap:.3rem;font-weight:600;margin:.55rem 0}
 .hp-tool :where(input[type="number"],select) {width:100%;min-width:0}
 .hp-table input[type="number"] {width:5.5rem}
+.hp-table input[type="text"] {width:11rem;min-width:8rem}
+.hp-table input[type="checkbox"] {width:1.15rem;height:1.15rem}
+.hp-surge-select {width:5.2rem!important;margin-top:.25rem;font-size:.82rem}
+.hp-custom-bar {display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.75rem}
+.hp-remove-btn {min-height:34px;padding:.2rem .55rem;font-size:.82rem}
 .hp-surge-tag {display:inline-block;margin-left:.4rem;padding:.1rem .4rem;font-size:.78rem;border-radius:4px;border:1px solid var(--accent);color:var(--accent);font-weight:600}
 .hp-metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:.75rem;margin:1rem 0}
 .hp-metrics div {padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--surface)}

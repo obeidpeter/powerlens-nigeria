@@ -3,8 +3,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07111f"><title>Follow the Naira: Electricity money &amp; subsidy flows | PowerLens Nigeria</title>
 <meta name="description" content="Interactive Sankey explorer tracing Nigeria’s electricity money, energy losses, DisCo remittances and federal tariff-shortfall obligations across all 11 DisCos and six NERC quarters (2025 Q1 to 2026 Q2), plus a What-If policy sandbox.">
-<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/money-flow.css"><link rel="stylesheet" href="/fact-card.css">
-<script defer src="/shell.js"></script><script type="module" src="/money-flow.mjs"></script>
+<link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/reader-tools.css"><link rel="stylesheet" href="/money-flow.css"><link rel="stylesheet" href="/fact-card.css"><link rel="stylesheet" href="/pidgin-guide.css">
+<script defer src="/shell.js"></script><script type="module" src="/money-flow.mjs"></script><script type="module" src="/pidgin-guide.mjs"></script>
 <link rel="stylesheet" href="/reader-edition.css"><link rel="manifest" href="/app.webmanifest"><link rel="apple-touch-icon" href="/assets/app/apple-touch-icon.png"><link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script>
 <!--publication-preview-->
 <link rel="canonical" href="https://powerlens-nigeria.mossy-gleam-3974.chatgpt.site/money-flow.html">
@@ -84,14 +84,17 @@
 </section>
 
 <section class="reader-panel" id="mf-sandbox-controls" aria-labelledby="mf-sandbox-heading" hidden>
-<h2 id="mf-sandbox-heading">Test reform levers on Nigeria’s Q2 2026 baseline</h2>
+<h2 id="mf-sandbox-heading">Test reform levers on NERC’s Q2 2026 baseline</h2>
+<div class="mf-controls-grid">
+<label>Model baseline entity<select id="mf-sandbox-entity"></select></label>
+</div>
 <div class="mf-presets" id="mf-presets" role="group" aria-label="Policy scenario presets"></div>
 <p id="mf-preset-summary" class="reader-note"></p>
 <div class="mf-sliders">
 <div class="mf-slider-card">
-<label for="mf-s-meter">Close 4.85M unmetered customer gap <output id="mf-out-meter" for="mf-s-meter">0% of gap</output></label>
+<label for="mf-s-meter"><span id="mf-meter-label">Close unmetered customer gap</span> <output id="mf-out-meter" for="mf-s-meter">0% of gap</output></label>
 <input type="range" id="mf-s-meter" min="0" max="100" step="5" value="0">
-<small>Conservative rule: full metering recovers half the billing-efficiency gap toward a 96% ceiling (+8.67 pp max).</small>
+<small id="mf-meter-note">Conservative rule: full metering recovers half the billing-efficiency gap toward a 96% ceiling.</small>
 </div>
 <div class="mf-slider-card">
 <label for="mf-s-billing">Direct loss &amp; bypass reduction <output id="mf-out-billing" for="mf-s-billing">+0.0 pp</output></label>
@@ -100,15 +103,23 @@
 </div>
 <div class="mf-slider-card">
 <label for="mf-s-collect">Collection efficiency target <output id="mf-out-collect" for="mf-s-collect">81.1%</output></label>
-<input type="range" id="mf-s-collect" min="50" max="97" step="0.5" value="81.06">
-<small>Q2 2026 national actual was 81.06% (ranging from 47.74% in Kano to 92.68% in Benin).</small>
+<input type="range" id="mf-s-collect" min="35" max="97" step="0.5" value="81.06">
+<small id="mf-collect-note">Q2 2026 national actual was 81.06% (ranging from 47.74% in Kano to 92.68% in Benin).</small>
 </div>
 <div class="mf-slider-card">
 <label for="mf-s-tariff">Retail tariff shift vs. Q2 2026 <output id="mf-out-tariff" for="mf-s-tariff">0.0%</output></label>
 <input type="range" id="mf-s-tariff" min="-30" max="40" step="0.5" value="0">
-<small>Wholesale generation cost stays fixed (₦647.72bn/qtr). Cutting retail rates lowers bills but widens public subsidy obligation (e.g. Enugu EERC’s −23.4% Band A cut).</small>
+<small id="mf-tariff-note">Wholesale generation cost stays fixed (₦647.72bn/qtr). Cutting retail rates lowers bills but widens public subsidy obligation (e.g. Enugu EERC’s −23.4% Band A cut).</small>
 </div>
 </div>
+</section>
+
+<section class="reader-panel mf-trend-panel" id="mf-trend-section" aria-labelledby="mf-trend-heading">
+<div class="mf-trend-head">
+<h2 id="mf-trend-heading">Six-quarter trajectory (2025 Q1 → 2026 Q2)</h2>
+<p class="reader-note">Click any quarter point to jump directly to that reporting period.</p>
+</div>
+<div id="mf-trend-grid" class="mf-trend-grid"></div>
 </section>
 
 <dl id="mf-kpis" class="mf-kpi-grid" aria-label="Key flow figures"></dl>
@@ -116,8 +127,10 @@
 <section class="reader-panel mf-stage-panel" aria-labelledby="mf-stage-title">
 <div class="mf-stage-head">
 <h2 id="mf-stage-title">Follow the Naira</h2>
+<button type="button" id="mf-toggle-svg" class="mf-mobile-toggle" aria-expanded="false">Show wide Sankey diagram</button>
 </div>
 <p id="mf-stage-sub" class="mf-stage-sub"></p>
+<div id="mf-mobile-waterfall" class="mf-mobile-waterfall" aria-label="Stacked electricity flow stages"></div>
 <div id="mf-svg-wrap" class="mf-svg-wrap" role="region" aria-label="Interactive electricity money and energy flow diagram" tabindex="0"></div>
 <ul class="mf-legend" aria-label="Flow colour key">
 <li><span class="mf-dot" style="background:var(--mf-value)"></span>Energy / regulatory value</li>
@@ -158,4 +171,4 @@
 <nav aria-label="Related intelligence and tools"><a href="/intelligence/2026-q2.html">Q2 2026 quarterly finance brief</a><a href="/distributors/">Compare all 11 distributors</a><a href="/state-markets.html">State electricity market tracker</a><a href="/receipt-check.html">Check your prepaid receipt</a></nav>
 <p id="reader-offline" class="pl-source" role="status"></p>
 </main>
-<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 29 · <time datetime="2026-12-04">4 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>
+<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 30 · <time datetime="2026-12-04">4 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

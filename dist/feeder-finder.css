@@ -15,4 +15,10 @@
 .ff-state-card h3 {margin:0 0 .4rem;font-size:1.08rem}
 .ff-actions {margin-top:1rem;display:flex;flex-wrap:wrap;gap:.6rem}
 .ff-action-link {display:inline-flex;align-items:center;min-height:43px;padding:.55rem .9rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}
+.ff-home-banner {border-left:4px solid var(--accent);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.65rem 1rem}
+.ff-home-banner p {margin:0}
+.ff-home-actions {display:flex;flex-wrap:wrap;gap:.5rem}
+.ff-detail-head {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:.65rem 1rem}
+.ff-pin-bar {display:flex;flex-wrap:wrap;gap:.5rem}
+.ff-pin-btn[aria-pressed="true"] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:700}
 @media(max-width:600px) {.ff-result-btn {grid-template-columns:1fr}.ff-cap-pill {grid-column:1;grid-row:auto}}

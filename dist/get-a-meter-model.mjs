@@ -1,8 +1,12 @@
-// MAP & MAF meter acquisition rules, 10-working-day installation tracker and overcharge check.
+// MAP & MAF meter acquisition rules, 10-working-day installation tracker, overcharge check,
+// MAP upfront energy-credit reimbursement tracker, and local device persistence (zero PII).
 // Grounded strictly in NERC Order NERC/2024/040 (MAP price deregulation), MAP Regulations,
 // and NERC Order NERC/2026/121 (MAF Tranche C operationalisation, effective 2 November 2026).
 import directory from './data/complaint-routes.mjs';
 import {addWorkingDays, localDate, workingDaysBetween} from './complaint-record-model.mjs';
+import {currentTariff} from './tariff-model.mjs';
+
+export const storageKey = 'powerlens-meter-tracker-v1';
 
 export const sources = Object.freeze({
   mafTrancheC: {
@@ -36,6 +40,22 @@ function parseMoney(raw, label) {
   return val;
 }
 
+function parseNonNeg(raw, max, label) {
+  const text = String(raw ?? '').replaceAll(',', '').trim();
+  if (!text) return null;
+  if (!/^\d+(?:\.\d{1,2})?$/.test(text)) throw new Error('Enter ' + label + ' as a valid number.');
+  const val = Number(text);
+  if (!Number.isFinite(val) || val < 0 || val > max) throw new Error('Check ' + label + '.');
+  return val;
+}
+
+export function suggestedTariffRate(supplier, band) {
+  if (!supplier || !band) return null;
+  const tariff = currentTariff(supplier);
+  const rate = tariff?.rates?.[band];
+  return Number.isFinite(rate) ? rate : null;
+}
+
 export function evaluateMeterPath(input, today = localDate()) {
   const state = input.state || '';
   const place = directory.states[state] || null;
@@ -47,6 +67,7 @@ export function evaluateMeterPath(input, today = localDate()) {
   const publishedPrice = parseMoney(input.publishedPrice, 'the distributor’s published MAP price');
   const quotedPrice = parseMoney(input.quotedPrice, 'the amount requested from you');
   const paymentDate = (input.paymentDate || '').trim();
+  const holidayDays = Math.min(10, Math.max(0, Math.floor(Number(input.holidayDays) || 0)));
   if (paymentDate && !validDate(paymentDate)) throw new Error('Enter a valid payment date (YYYY-MM-DD).');
   if (paymentDate && paymentDate > today) throw new Error('The payment date cannot be in the future.');
 
@@ -88,18 +109,23 @@ export function evaluateMeterPath(input, today = localDate()) {
   }
 
   if (paymentDate) {
-    const workingElapsed = workingDaysBetween(paymentDate, today);
-    const dueDate = addWorkingDays(paymentDate, 10);
+    const rawWorking = workingDaysBetween(paymentDate, today);
+    const workingElapsed = Math.max(0, rawWorking - holidayDays);
+    const dueDate = addWorkingDays(paymentDate, 10 + holidayDays);
     const overdue = workingElapsed > 10;
+    const holidayNote = holidayDays > 0
+      ? ' (adjusted for ' + holidayDays + ' Nigerian public holiday' + (holidayDays === 1 ? '' : 's') + ')'
+      : ' (weekdays only — add any Nigerian public holidays that fell inside this window)';
     timeline = {
       paymentDate,
       dueDate,
       workingElapsed,
       workingRemaining: Math.max(0, 10 - workingElapsed),
+      holidayDays,
       overdue,
       summary: overdue
-        ? 'Overdue: ' + workingElapsed + ' working days have elapsed since ' + paymentDate + ' (10-working-day MAP installation window ended ' + dueDate + '). Log a formal complaint and request immediate installation.'
-        : workingElapsed + ' of 10 working days elapsed since ' + paymentDate + ' (expected installation deadline: ' + dueDate + ', ' + Math.max(0, 10 - workingElapsed) + ' working day' + (10 - workingElapsed === 1 ? '' : 's') + ' remaining).',
+        ? 'Overdue: ' + workingElapsed + ' working days have elapsed since ' + paymentDate + ' (10-working-day MAP installation window ended ' + dueDate + ')' + holidayNote + '. Log a formal complaint and request immediate installation.'
+        : workingElapsed + ' of 10 working days elapsed since ' + paymentDate + ' (expected installation deadline: ' + dueDate + ', ' + Math.max(0, 10 - workingElapsed) + ' working day' + (10 - workingElapsed === 1 ? '' : 's') + ' remaining)' + holidayNote + '.',
     };
     findings.push('MAP installation timeline: ' + timeline.summary);
     if (overdue) {
@@ -113,7 +139,7 @@ export function evaluateMeterPath(input, today = localDate()) {
   }
 
   actions.push('While awaiting installation without a meter, check your monthly estimated bill against NERC’s feeder energy cap so you are not overbilled.');
-  actions.push('Keep your official payment receipt (never share full account credentials publicly) and confirm how your upfront MAP payment will be reimbursed via energy credits.');
+  actions.push('Keep your official payment receipt (never share full account credentials publicly) and track how your upfront MAP payment is reimbursed via energy credits below.');
 
   const question = buildComplaintQuestion({place, supplierInfo, band, channel, meterType, publishedPrice, quotedPrice, overcharge, timeline});
 
@@ -134,6 +160,95 @@ export function evaluateMeterPath(input, today = localDate()) {
     actions,
     question,
   };
+}
+
+// Track upfront MAP payment reimbursement in energy credits (under NERC MAP & NMMP Regulations).
+export function evaluateMapReimbursement({
+  paidAmount,
+  tariffRate,
+  creditedNaira = '',
+  creditedUnits = '',
+  monthsSinceInstall = '',
+  supplier = '',
+} = {}) {
+  const paid = parseMoney(paidAmount, 'the official MAP price paid');
+  if (paid === null || paid <= 0) return null;
+  const rate = parseNonNeg(tariffRate, 2000, 'your tariff rate (₦/kWh)');
+  const recNairaRaw = parseMoney(creditedNaira, 'reimbursement credited so far (₦)');
+  const recUnitsRaw = parseNonNeg(creditedUnits, 1e6, 'reimbursement units credited so far (kWh)');
+  const months = parseNonNeg(monthsSinceInstall, 180, 'months since meter installation') ?? 0;
+
+  let recoveredNaira = recNairaRaw ?? 0;
+  if (recNairaRaw === null && recUnitsRaw !== null && rate && rate > 0) {
+    recoveredNaira = Number((recUnitsRaw * rate).toFixed(2));
+  }
+  const recoveredUnits = recUnitsRaw !== null
+    ? Number(recUnitsRaw.toFixed(2))
+    : (rate && rate > 0 ? Number((recoveredNaira / rate).toFixed(2)) : null);
+
+  const expectedTotalUnits = rate && rate > 0 ? Number((paid / rate).toFixed(1)) : null;
+  const remainingNaira = Number(Math.max(0, paid - recoveredNaira).toFixed(2));
+  const remainingUnits = rate && rate > 0 ? Number((remainingNaira / rate).toFixed(1)) : null;
+  const percentRecovered = Number(Math.min(100, (recoveredNaira / paid) * 100).toFixed(1));
+  const stalled = months >= 2 && recoveredNaira === 0;
+  const completed = remainingNaira <= 0;
+
+  const supplierLabel = supplier && directory.suppliers[supplier] ? directory.suppliers[supplier].label : 'my electricity distributor';
+  const followUpQuestion = stalled
+    ? 'I paid ₦' + paid.toLocaleString('en-NG', {minimumFractionDigits: 2}) + ' upfront for a MAP meter installed ' + months + ' months ago, and I have received ₦0.00 in MAP energy-credit reimbursements so far. Under NERC’s MAP Regulations, please confirm my amortisation schedule and when energy-credit refunds will begin on ' + supplierLabel + '.'
+    : 'I paid ₦' + paid.toLocaleString('en-NG', {minimumFractionDigits: 2}) + ' upfront for a MAP meter and have recorded ₦' + recoveredNaira.toLocaleString('en-NG', {minimumFractionDigits: 2}) + ' (' + percentRecovered + '%) in energy-credit reimbursements so far, leaving an estimated balance of ₦' + remainingNaira.toLocaleString('en-NG', {minimumFractionDigits: 2}) + '. Please provide my written MAP energy-credit reimbursement statement.';
+
+  return {
+    paidAmount: paid,
+    tariffRate: rate,
+    recoveredNaira,
+    recoveredUnits,
+    expectedTotalUnits,
+    remainingNaira,
+    remainingUnits,
+    percentRecovered,
+    monthsSinceInstall: months,
+    stalled,
+    completed,
+    followUpQuestion,
+  };
+}
+
+export function saveMeterTracker(storage, stateObj) {
+  if (!storage || !stateObj) return;
+  const clean = {
+    version: 1,
+    state: String(stateObj.state || ''),
+    supplier: String(stateObj.supplier || ''),
+    band: String(stateObj.band || ''),
+    channel: String(stateObj.channel || 'unsure'),
+    meterType: String(stateObj.meterType || 'single'),
+    publishedPrice: String(stateObj.publishedPrice || ''),
+    quotedPrice: String(stateObj.quotedPrice || ''),
+    paymentDate: String(stateObj.paymentDate || ''),
+    holidayDays: Number(stateObj.holidayDays) || 0,
+    reimburse: {
+      paidAmount: String(stateObj.reimburse?.paidAmount || ''),
+      tariffRate: String(stateObj.reimburse?.tariffRate || ''),
+      creditedNaira: String(stateObj.reimburse?.creditedNaira || ''),
+      creditedUnits: String(stateObj.reimburse?.creditedUnits || ''),
+      monthsSinceInstall: String(stateObj.reimburse?.monthsSinceInstall || ''),
+    },
+  };
+  storage.setItem(storageKey, JSON.stringify(clean));
+}
+
+export function loadMeterTracker(storage) {
+  if (!storage) return null;
+  try {
+    const raw = storage.getItem(storageKey);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || parsed.version !== 1) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
 }
 
 function buildComplaintQuestion({place, supplierInfo, band, channel, meterType, publishedPrice, quotedPrice, overcharge, timeline}) {
