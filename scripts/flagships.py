@@ -119,6 +119,9 @@ def library_entries():
         ('State electricity market transition tracker', '/state-markets.html', 'PowerLens Atlas', 'Dataset', 'Nigeria',
          'Track Nigeria’s 36 states and FCT across five verified Electricity Act 2023 decentralisation milestones: transfer orders, completed handovers, state sub-DisCos, public contacts and independent tariff orders.',
          ['state electricity markets', 'Electricity Act 2023', 'SERC tracker', 'state regulators', 'decentralisation']),
+        ('Follow the Naira: electricity money, energy & subsidy flows', '/money-flow.html', 'PowerLens Intelligence', 'Interactive model', 'Nigeria',
+         'Interactive Sankey explorer tracing six NERC quarters (2025 Q1–2026 Q2) across all 11 DisCos from generation and DisCo trading points through unbilled losses, collections, NBET/MO remittances and federal tariff-shortfall obligations, plus a What-If Policy Sandbox.',
+         ['follow the naira', 'money flow', 'Sankey', 'electricity subsidy', 'tariff shortfall', 'ATC&C losses', 'NBET remittance', 'what if policy sandbox']),
         ('Compare the electricity distributors', '/distributors/', 'PowerLens Intelligence', 'Dataset', 'Nigeria',
          'Compare the 11 distribution companies on metering, bills collected, energy billed, market payments and losses, quarter by quarter, from NERC’s reports. '
          'Each company’s page adds complaints, appeals and approved prices.',
@@ -134,7 +137,7 @@ def library_entries():
     ]:
         yield dict(title=title, url=url, topic=topic, type=kind, geography=geography,
                    description=description, aliases=aliases, organisation='PowerLens Nigeria',
-                   date='2026-12-04' if url in ('/disconnection-check.html','/meter-trouble.html','/my-records.html','/state-markets.html')
+                   date='2026-12-04' if url in ('/disconnection-check.html','/meter-trouble.html','/my-records.html','/state-markets.html','/money-flow.html')
                    else '2026-12-03' if url in ('/complaint-record.html','/shared-meter.html','/solar-quotes.html','/service-window.html','/supply-diary.html',
                                               '/estimated-bill.html','/feeder-finder.html','/get-a-meter.html','/household-power.html','/grid-disturbances.html',
                                               '/right-of-reply.html','/distributors/','/follow.html','/data-dictionary.html') else '2026-12-02')

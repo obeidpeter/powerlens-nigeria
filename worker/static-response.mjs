@@ -79,7 +79,8 @@ export function servePowerLensAsset(request, files, env = {}) {
     '/feeder':'/feeder-finder.html','/meter':'/get-a-meter.html','/surge':'/household-power.html',
     '/grid':'/grid-disturbances.html','/replies':'/right-of-reply.html',
     '/disconnection':'/disconnection-check.html','/trouble':'/meter-trouble.html',
-    '/records':'/my-records.html','/markets':'/state-markets.html'
+    '/records':'/my-records.html','/markets':'/state-markets.html',
+    '/naira':'/money-flow.html','/money-flow':'/money-flow.html'
   };
   if (Object.hasOwn(shortcuts,pathname) && Object.hasOwn(files,shortcuts[pathname]) && ['GET','HEAD'].includes(request.method)) {
     url.pathname=shortcuts[pathname];

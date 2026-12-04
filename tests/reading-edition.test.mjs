@@ -37,7 +37,7 @@ test('interactive graphics need a reader action; standalone and embedded charts 
 test('the offline caches contain local published resources only and the models each tool calculates with', () => {
   const tools=manifest.POWERLENS_OFFLINE_TOOLS;
   assert.deepEqual(Object.keys(tools).sort(),['/before-you-rent.html','/complaint-record.html','/cost-per-sale.html','/disconnection-check.html','/estimated-bill.html',
-    '/feeder-finder.html','/get-a-meter.html','/household-power.html','/market-power-options.html','/meter-trouble.html','/my-records.html','/receipt-check.html','/service-window.html',
+    '/feeder-finder.html','/get-a-meter.html','/household-power.html','/market-power-options.html','/meter-trouble.html','/money-flow.html','/my-records.html','/receipt-check.html','/service-window.html',
     '/shared-meter.html','/solar-quotes.html','/supply-diary.html','/tools.html']);
   for (const [page,entry] of Object.entries(tools)) {
     assert.ok(entry.assets.includes(page));

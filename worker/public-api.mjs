@@ -83,6 +83,7 @@ function loadDatasets(files) {
     get discoQuarterly() { return this._discoQuarterly ??= csvOf('/data/disco-quarterly.csv'); },
     get discoTariffs() { return this._discoTariffs ??= csvOf('/data/distributor-tariffs.csv'); },
     get gridDisturbances() { return this._gridDisturbances ??= jsonOf('/data/grid-disturbances.json'); },
+    get moneyFlow() { return this._moneyFlow ??= jsonOf('/data/money-flow.json'); },
     get catalogue() { return this._catalogue ??= jsonOf('/data/catalogue.json'); },
   };
   datasetCache.set(files, cache);
@@ -230,6 +231,25 @@ function queryGridDisturbances(data, {quarter = '', classification = ''} = {}) {
   };
 }
 
+function queryMoneyFlow(data, {quarter = '', entity = ''} = {}) {
+  const mf = data.moneyFlow || {quarters: [], entities: [], records: [], reviewed: '', latestQuarter: ''};
+  const qFilter = String(quarter || '').trim().toUpperCase();
+  const eFilter = norm(entity).replaceAll(' ', '-');
+  const records = (mf.records || []).filter(item =>
+    (!qFilter || item.quarter.toUpperCase() === qFilter)
+    && (!eFilter || item.entity_slug === eFilter)
+  );
+  return {
+    reviewed: mf.reviewed,
+    latestQuarter: mf.latestQuarter,
+    availableQuarters: (mf.quarters || []).map(q => q.id),
+    total: records.length,
+    cautions: mf.cautions || {},
+    records,
+    licence: 'CC BY 4.0 (PowerLens Nigeria compilation from NERC quarterly reports)',
+  };
+}
+
 function queryCatalogueSearch(data, {q = '', limit = 15} = {}, origin = '') {
   const words = norm(q).split(' ').filter(Boolean);
   const max = clampLimit(limit, 15, 50);
@@ -323,6 +343,18 @@ const publicMcpTools = [
       required: ['q'],
     },
   },
+  {
+    name: 'get_money_flow_ledger',
+    description: 'Retrieve verified NESI electricity money, energy, DisCo remittance, escrow residual and federal tariff-shortfall flows across all 11 DisCos and national totals (2025-Q1 to 2026-Q2).',
+    annotations: {readOnlyHint: true, openWorldHint: false},
+    inputSchema: {
+      type: 'object', additionalProperties: false,
+      properties: {
+        quarter: {type: 'string', description: 'Optional quarter (e.g. 2026-Q2, 2026-Q1, 2025-Q4).'},
+        entity: {type: 'string', description: 'Optional entity slug ("all" or a DisCo slug such as abuja, eko, ikeja, kaduna).'},
+      },
+    },
+  },
 ];
 
 async function handlePublicMcp(request, data, origin) {
@@ -353,6 +385,7 @@ async function handlePublicMcp(request, data, origin) {
   else if (name === 'get_disco_scorecard') output = queryDiscoScorecard(data, args);
   else if (name === 'get_grid_disturbances') output = queryGridDisturbances(data, args);
   else if (name === 'search_powerlens_evidence') output = queryCatalogueSearch(data, args, origin);
+  else if (name === 'get_money_flow_ledger') output = queryMoneyFlow(data, args);
   else return err(-32602, 'Unknown tool: ' + String(name));
 
   return ok({content: [{type: 'text', text: JSON.stringify(output)}], isError: false});
@@ -397,6 +430,7 @@ export async function handlePublicApi(request, publicFiles = {}) {
         states: origin + '/api/v1/states?state=enugu',
         stateMarkets: origin + '/api/v1/state-markets',
         discos: origin + '/api/v1/discos?slug=abuja&quarter=2026-Q2',
+        moneyFlow: origin + '/api/v1/money-flow?quarter=2026-Q2&entity=all',
         gridDisturbances: origin + '/api/v1/grid-disturbances',
         search: origin + '/api/v1/search?q=metering&limit=15',
       },
@@ -422,6 +456,9 @@ export async function handlePublicApi(request, publicFiles = {}) {
   }
   if (pathname === '/api/v1/grid-disturbances') {
     return apiJson(queryGridDisturbances(data, {quarter: p.get('quarter') || '', classification: p.get('classification') || ''}));
+  }
+  if (pathname === '/api/v1/money-flow') {
+    return apiJson(queryMoneyFlow(data, {quarter: p.get('quarter') || '', entity: p.get('entity') || ''}));
   }
   if (pathname === '/api/v1/search') {
     return apiJson(queryCatalogueSearch(data, {q: p.get('q') || '', limit: p.get('limit') || 15}, origin));

@@ -19,6 +19,7 @@ const pyEnv = pythonEnv();
 for (const command of [
   ['atlas/state_tariffs.py'],
   ['scripts/build-state-markets.py'],
+  ['scripts/build-money-flow.py'],
   ['scripts/build-grid-disturbances.py'],
   ['scripts/build-right-of-reply.py'],
   ['scripts/build-evidence-register.py'],

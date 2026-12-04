@@ -1239,6 +1239,72 @@
     ["source_url", "Direct HTTPS link to the primary NERC transfer order or directory record."],
     ["reviewed", "Date PowerLens last verified the underlying regulatory register, as YYYY-MM-DD."]
    ]
+  },
+  {
+   "file": "money-flow.csv",
+   "title": "Follow the Naira: NESI quarterly money, energy and subsidy flows",
+   "summary": "Reconciled quarterly financial and physical energy waterfall across Nigeria’s 11 successor distribution companies and national totals (2025 Q1 to 2026 Q2), pairing NERC’s DisCo quarterly tables with Q1–Q2 2026 NBET, Market Operator and federal tariff-shortfall obligations.",
+   "row": "One row per reporting quarter and entity (6 quarters × 12 entities = 72 rows).",
+   "page": "/money-flow.html",
+   "coverage": "All 11 Nigerian successor DisCos and national aggregate across 2025 Q1 through 2026 Q2.",
+   "temporalCoverage": "2025-01-01/2026-06-30",
+   "sources": [
+    [
+     "NERC Second-Quarter 2026 Report",
+     "https://nerc.gov.ng/wp-content/uploads/2026/09/2026_Q2_Report.pdf"
+    ],
+    [
+     "PowerLens quarterly DisCo scorecards dataset",
+     "/data/disco-quarterly.csv"
+    ],
+    [
+     "PowerLens Q2 2026 quarterly finance brief",
+     "/intelligence/2026-q2.html"
+    ]
+   ],
+   "upstreamTerms": "PowerLens Nigeria compiled ledger under CC BY 4.0. Underlying electricity figures are published by NERC.",
+   "columns": [
+    ["quarter", "Reporting quarter identifier (YYYY-Q1 to YYYY-Q4)."],
+    ["period_start", "First calendar date of the reporting quarter (YYYY-MM-DD)."],
+    ["period_end", "Last calendar date of the reporting quarter (YYYY-MM-DD)."],
+    ["entity_slug", "Lowercase PowerLens entity identifier (all or one of the eleven DisCo slugs)."],
+    ["entity_name", "Full name of the distribution company or All 11 distribution companies."],
+    ["energy_generated_gwh", "Total national grid energy generated in GWh where published in national indicators, or blank."],
+    ["transmission_loss_pct", "NERC transmission loss factor as a percentage of injected energy where published, or blank."],
+    ["energy_offtake_gwh", "Grid electricity received at distribution company trading points in GWh."],
+    ["energy_billed_gwh", "Electricity stated on customer bills in GWh, including estimated billing."],
+    ["energy_unbilled_gwh", "Difference between energy received at trading points and energy billed to customers in GWh."],
+    ["energy_accounting_efficiency_pct", "Share of received energy billed to customers in percent."],
+    ["regulatory_value_ngn_billion", "Regulatory value of energy received at approved tariffs in billion naira, or blank for Q1 2025."],
+    ["regulatory_value_basis", "How the regulatory value figure was obtained (printed directly by NERC or derived from printed billings and naira billing efficiency)."],
+    ["total_billings_ngn_billion", "Total amount billed to customers during the quarter in billion naira."],
+    ["unbilled_value_gap_ngn_billion", "Difference between regulatory value of energy received and total customer billings in billion naira, or blank."],
+    ["billing_efficiency_pct", "NERC billing efficiency in naira in percent (reported from Q2 2025 onward)."],
+    ["revenue_collected_ngn_billion", "Total customer cash collected during the quarter in billion naira."],
+    ["uncollected_bills_gap_ngn_billion", "Difference between customer bills issued and customer cash collected in billion naira."],
+    ["collection_efficiency_pct", "Share of customer bills collected in cash during the quarter in percent."],
+    ["atcc_loss_pct", "Aggregate Technical, Commercial and Collection (ATC&C) loss in percent."],
+    ["atcc_loss_target_pct", "NERC allowed ATC&C loss target for the year in percent."],
+    ["atcc_loss_gap_pp", "Excess ATC&C loss above NERC’s allowed target in percentage points."],
+    ["excess_loss_above_target_ngn_billion", "Calculated value of commercial loss above NERC’s allowed ATC&C target in billion naira, or blank."],
+    ["market_invoice_ngn_billion", "Adjusted wholesale market invoice payable by the distributor to NBET and the Market Operator in billion naira."],
+    ["market_remittance_ngn_billion", "Actual cash remitted by the distributor against wholesale market invoices in billion naira."],
+    ["unpaid_market_invoice_ngn_billion", "Outstanding unpaid portion of the adjusted wholesale market invoice in billion naira."],
+    ["market_remittance_performance_pct", "Share of adjusted wholesale market invoices remitted in percent."],
+    ["retained_escrow_residual_ngn_billion", "Arithmetic difference between customer cash collected and upstream remittance in billion naira (before escrow debt service and opex; not profit)."],
+    ["nbet_invoice_ngn_billion", "Generation invoice payable by distributors to NBET after tariff-shortfall adjustment in billion naira (national Q1–Q2 2026 only)."],
+    ["nbet_paid_ngn_billion", "Distributor cash remitted to NBET for generation in billion naira (national Q1–Q2 2026 only)."],
+    ["mo_invoice_ngn_billion", "Market Operator invoice for transmission and administrative services in billion naira (national Q1–Q2 2026 only)."],
+    ["mo_paid_ngn_billion", "Distributor cash remitted to the Market Operator in billion naira (national Q1–Q2 2026 only)."],
+    ["federal_subsidy_obligation_ngn_billion", "Federal tariff-shortfall obligation assigned to generation invoices in billion naira (national Q1–Q2 2026 only)."],
+    ["federal_subsidy_cash_status", "Verification status of actual federal cash settlement for the tariff-shortfall obligation (Unverified where NERC reports obligation only)."],
+    ["active_registered_customers", "Count of active registered electricity customer accounts (reported from Q2 2025 onward)."],
+    ["metered_active_customers", "Count of active electricity customer accounts with a meter (reported from Q2 2025 onward)."],
+    ["metering_rate_pct", "Share of active customer accounts with a meter in percent (reported from Q2 2025 onward)."],
+    ["source_report", "Newest NERC quarterly report printing the settled figures for this row."],
+    ["source_url", "Direct HTTPS link to the cited NERC quarterly report PDF."],
+    ["reviewed", "Date PowerLens verified the underlying NERC figures, as YYYY-MM-DD."]
+   ]
   }
  ]
 }
