@@ -2,6 +2,43 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 33,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T10:45:00Z",
+      "summary": "Zero-flash Light Mode theme initialization (/theme-init.js), Light/Dark contrast fixes across all remaining tools and features (multilingual guide toggle, fact-card hover buttons, homepage timeline cover, Solar Quotes, Service Window, Quarterly Intelligence table headers, Monitor trail cards, Before You Rent errors, Model Pages, Shared Meter, and story/market discovery callouts), sticky-header scroll offsets on Models, Atlas and Headlines, homepage shortcut and spotlight card polish, mobile drawer hamburger/close toggle with nested-route active wayfinding, segmented multilingual language pills, and a two-tier editorial footer.",
+      "evidenceFiles": [
+        "dist/theme-init.js",
+        "scripts/build-reader-edition.py",
+        "scripts/build-reading-pages.py",
+        "dist/pidgin-guide.css",
+        "dist/fact-card.css",
+        "dist/discovery.css",
+        "dist/solar-quotes.css",
+        "dist/service-window.css",
+        "dist/intelligence.css",
+        "dist/monitor.css",
+        "dist/before-you-rent.css",
+        "dist/shared-meter.css",
+        "dist/model-pages.css",
+        "dist/atlas-place.css",
+        "dist/headlines.css",
+        "dist/style.css",
+        "dist/reader-edition.css"
+      ],
+      "readerChanges": [
+        [
+          "Zero-flash Light Mode and consistent Light/Dark contrast across every tool",
+          "/solar-quotes.html",
+          "Added synchronous /theme-init.js to stop dark-to-light page-load flashes and fixed contrast across multilingual guides, fact cards, Solar Quotes, Service Window, Intelligence tables, Monitor trail cards and homepage cards."
+        ],
+        [
+          "Upgraded mobile navigation drawer, nested-route wayfinding and two-tier editorial footer",
+          "/",
+          "Added ☰/✕ mobile drawer controls with active-section highlighting across nested guides and reports, segmented Pidgin/Hausa/Yorùbá/Igbo pills, and a two-tier footer with edition badge."
+        ]
+      ]
+    },
+    {
       "edition": 32,
       "sourceRevisionDate": "2026-12-04",
       "sourceRevisionAt": "2026-12-04T09:30:00Z",

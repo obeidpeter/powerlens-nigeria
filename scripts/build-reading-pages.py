@@ -390,6 +390,8 @@ def rebuild():
             src=edit_element(src,'result-count',escaped(str(len(register))+' records in the current edition'))
         if name in OFFLINE_TOOLS and 'id="reader-offline"' not in src:
             src=src.replace('</main>','<p id="reader-offline" class="pl-source" role="status"></p></main>',1)
+        if 'src="/theme-init.js"' not in src:
+            src=src.replace('</head>','<script src="/theme-init.js"></script></head>',1)
         if 'src="/reader-display.js"' not in src:
             src=src.replace('</head>','<link rel="stylesheet" href="/reader-display.css"><script src="/reader-display.js" defer></script></head>',1)
         if 'data-theme-switch' not in src:

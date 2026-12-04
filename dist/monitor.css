@@ -65,7 +65,7 @@
 .trail-choice[aria-selected="true"] .trail-stage-title { color: var(--accent); }
 .trail-subtitle { margin-top: .35rem; font-size: 1rem; color: var(--muted); }
 .trail-choice[data-stage="site"] .trail-subtitle { border: 1px solid var(--orange); border-radius: .25rem; padding: .15rem .5rem; color: var(--orange); font-size: .875rem; font-weight: 650; }
-.trail-card { overflow: hidden; border: 1px solid #3c596d; background: linear-gradient(135deg, #102637, var(--surface)); border-radius: .53rem; }
+.trail-card { overflow: hidden; border: 1px solid var(--line-subtle, var(--line)); background: linear-gradient(135deg, var(--surface-raised), var(--surface)); border-radius: var(--radius-md, .53rem); box-shadow: var(--shadow-card); }
 .trail-image { position: relative; margin: 0; }
 .trail-image img { width: 100%; height: auto; display: block; aspect-ratio: 2.5; object-fit: cover; }
 .trail-image figcaption { position: absolute; bottom: .55rem; right: .55rem; padding: .12rem .45rem; border: 1px solid rgb(225 241 251 / 48%); border-radius: .2rem; background: rgb(6 20 31 / 90%); color: #e3edf5; font: 500 .75rem/1.3 var(--sans); }

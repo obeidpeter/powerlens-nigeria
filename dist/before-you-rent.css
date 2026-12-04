@@ -17,8 +17,8 @@
 .rent-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.95rem 1.25rem;margin-bottom:1.25rem}
 .rent-tool label{display:block;font-size:1rem}
 .rent-tool select,.rent-tool input,.rent-tool textarea{display:block;width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:.52rem .6rem;margin-top:.3rem}
-.rent-field-error{display:block;color:#ffc49c;font-size:.94rem;margin-top:.3rem}
-.rent-tool [aria-invalid=true]{border-color:#ffc49c}
+.rent-field-error{display:block;color:var(--status-danger,#f97316);font-size:.94rem;font-weight:600;margin-top:.3rem}
+.rent-tool [aria-invalid=true]{border-color:var(--status-danger,#f97316)}
 .rent-device{border-top:1px solid var(--line);margin-top:.6rem;padding-top:1.05rem}
 .rent-device>p{max-width:49rem;margin:.4rem 0 1rem}
 .rent-tool p[role=status]:empty{margin:0}

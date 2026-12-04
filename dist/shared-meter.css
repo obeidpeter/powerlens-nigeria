@@ -5,7 +5,7 @@
 .split-tool h2 {margin:.1rem 0 .8rem}
 .split-tool h3 {font-size:1.45rem;margin:1.1rem 0 .4rem}
 .split-tool label {display:grid;gap:.28rem;align-content:start;font-size:1rem;min-width:0}
-.split-tool input,.split-tool select,.split-tool textarea {width:100%;min-width:0;box-sizing:border-box;color-scheme:dark}
+.split-tool input,.split-tool select,.split-tool textarea {width:100%;min-width:0;box-sizing:border-box}
 .split-tool .split-check {margin-top:.8rem;display:flex;gap:.65rem;align-items:center;min-height:44px}
 .split-check input {width:1.2rem;height:1.2rem;margin:0;accent-color:var(--accent)}
 .split-tool :where(a,button,input,select,summary,textarea):focus-visible {outline:3px solid var(--accent);outline-offset:3px}

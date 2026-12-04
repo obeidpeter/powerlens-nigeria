@@ -60,7 +60,7 @@
 @media(max-width:33rem) {.flagship-entries{grid-template-columns:1fr;gap:1rem}.flagship-entries article{display:grid;grid-template-columns:1fr;gap:.2rem}.flagship-entries p{margin:.15rem 0}}
 
 /* The public front page uses the blue-hour transmission image as its masthead. */
-body[data-page="index"] { background: #081321; }
+body[data-page="index"] { background: var(--paper); }
 body[data-page="index"] .pl-wrap { width: min(100%, 1700px); }
 body[data-page="index"] main > section:not(.grid-lead),
 body[data-page="index"] .grid-shortcuts {
@@ -122,7 +122,7 @@ body[data-page="index"] .grid-shortcuts {
   display: grid;
   grid-template-columns: repeat(3,minmax(0,1fr));
   padding-block: 1.3rem 1.6rem;
-  border-top: 2px solid #50e6f2;
+  border-top: 2px solid var(--accent);
 }
 .grid-shortcuts > a {
   display: grid;
@@ -130,15 +130,16 @@ body[data-page="index"] .grid-shortcuts {
   gap: .55rem;
   min-width: 0;
   padding-inline: clamp(.75rem,2vw,2rem);
-  color: #f2f7ff;
+  color: var(--ink);
   text-decoration: none;
 }
 .grid-shortcuts > a:first-child { padding-left: 0; }
 .grid-shortcuts > a:last-child { padding-right: 0; }
-.grid-shortcuts > a + a { border-left: 1px solid #33495e; }
-.grid-shortcuts a:hover strong, .grid-shortcuts a:focus-visible strong { color: #55e6f1; text-decoration: underline; }
+.grid-shortcuts > a + a { border-left: 1px solid var(--line-subtle, var(--line)); }
+.grid-shortcuts a:hover strong, .grid-shortcuts a:focus-visible strong { color: var(--accent); text-decoration: underline; }
 .grid-shortcuts strong { font: 700 clamp(1.25rem,2.2vw,2.1rem)/1.1 var(--sans); letter-spacing: -.035em; }
-.grid-shortcuts img, .grid-shortcut-map { display: block; width: 100%; height: clamp(6rem,11vw,10rem); object-fit: cover; }
+.grid-shortcuts img, .grid-shortcut-map { display: block; width: 100%; height: clamp(6rem,11vw,10rem); object-fit: cover; border-radius: var(--radius-sm, 6px); border: 1px solid var(--line-subtle, var(--line)); transition: border-color var(--ease, 160ms ease), transform var(--ease, 160ms ease); }
+.grid-shortcuts a:is(:hover, :focus-visible) :is(img, .grid-shortcut-map) { border-color: var(--accent); transform: translateY(-2px); }
 .grid-shortcut-map {
   background-color: #11263a;
   background-image: linear-gradient(#203447 1px,transparent 1px),linear-gradient(90deg,#203447 1px,transparent 1px);
@@ -203,6 +204,8 @@ body[data-page="index"] .market-reading, body[data-page="index"] .market-reading
   height: auto;
   margin: 0 0 .65rem 1rem;
   object-fit: cover;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid var(--line-subtle, var(--line));
 }
 @media(max-width:400px) { .grid-editorial-thumb { width: 26%; } }
 @media print {
@@ -212,21 +215,23 @@ body[data-page="index"] .market-reading, body[data-page="index"] .market-reading
   .grid-lead-visual { display: none; }
 }
 
-.reader-feature { display:grid; grid-template-columns:minmax(200px,.88fr) minmax(250px,1.15fr) minmax(210px,.75fr); gap:clamp(1.25rem,3vw,2.8rem); align-items:center; padding:clamp(1rem,3vw,2.2rem); margin:1rem 0 2rem; background:linear-gradient(115deg,#132838,#0c1c2b 75%); border-block:1px solid #426073; }
+.reader-feature { display:grid; grid-template-columns:minmax(200px,.88fr) minmax(250px,1.15fr) minmax(210px,.75fr); gap:clamp(1.25rem,3vw,2.8rem); align-items:center; padding:clamp(1.1rem,3vw,2.2rem); margin:1rem 0 2rem; background:linear-gradient(115deg,var(--surface-raised),var(--surface) 75%); border:1px solid var(--line-subtle,var(--line)); border-radius:var(--radius-md,10px); box-shadow:var(--shadow-card); }
 .reader-feature figure { margin:0; position:relative; min-width:0; }
-.reader-feature img { display:block; width:100%; height:clamp(170px,17vw,240px); object-fit:cover; border-radius:4px; }
-.reader-feature figcaption { position:absolute; bottom:.45rem; left:.45rem; padding:.13rem .4rem; font-size:.75rem; background:#07111fe8; color:#d1e0ed; }
+.reader-feature img { display:block; width:100%; height:clamp(170px,17vw,240px); object-fit:cover; border-radius:var(--radius-sm,6px); }
+.reader-feature figcaption { position:absolute; bottom:.45rem; left:.45rem; padding:.13rem .4rem; font-size:.75rem; background:#07111fe8; color:#d1e0ed; border-radius:3px; }
 .reader-feature h2 { font:700 clamp(1.8rem,3.1vw,2.8rem)/1.02 var(--display); letter-spacing:-.015em; margin:.35rem 0 .65rem; }
 .reader-feature p { color:var(--muted); max-width:50ch; margin:.5rem 0 1rem; }
-.reader-feature nav { border-left:1px solid var(--line); padding-left:clamp(1rem,2vw,2rem); }
+.reader-feature nav { border-left:1px solid var(--line-subtle,var(--line)); padding-left:clamp(1rem,2vw,2rem); }
 .reader-feature nav a { display:block; padding:.6rem 0; font-weight:600; text-underline-offset:4px; }
-@media(max-width:850px){.reader-feature{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.reader-feature nav{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:.35rem 0 0;display:flex;flex-wrap:wrap;gap:0 1.25rem}}
+@media(max-width:850px){.reader-feature{grid-template-columns:minmax(0,.85fr) minmax(0,1fr)}.reader-feature nav{grid-column:1/-1;border-left:0;border-top:1px solid var(--line-subtle,var(--line));padding:.35rem 0 0;display:flex;flex-wrap:wrap;gap:0 1.25rem}}
 @media(max-width:580px){.reader-feature{grid-template-columns:minmax(0,1fr)}.reader-feature img{height:170px}.reader-feature nav{display:block}}
 
 .library-index {margin-block:1rem}
 .library-index > summary {width:fit-content;min-height:2.75rem;padding:.55rem 0;font-weight:600}
 body[data-page="library"] #results[aria-busy="true"] {min-block-size:min(55vh,25rem)}
 
-/* These labels sit on dark artwork in both themes. */
+/* These labels sit on dark artwork or light surfaces in light theme. */
 :root[data-theme=light] .reader-feature figcaption {background:#102031;color:#edf5ff}
-:root[data-theme=light] .pl-timecov span {color:#d4e6f5}
+:root[data-theme=light] .pl-timecov span {color:#102a3d}
+:root[data-theme=light] .pl-timecov i {border-top-color:#61788c}
+:root[data-theme=light] .pl-timecov i::before,:root[data-theme=light] .pl-timecov i::after {background:#61788c}
