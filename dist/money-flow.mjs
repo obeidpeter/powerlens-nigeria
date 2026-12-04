@@ -322,25 +322,50 @@ function renderTable(graph) {
 
 let activeGraph = null;
 
+function applySelectionClasses() {
+  const svg = el('svg-wrap')?.querySelector('.mf-svg');
+  if (svg) svg.classList.toggle('has-selection', Boolean(state.selectedId));
+  for (const scope of [el('svg-wrap'), el('mobile-waterfall')]) {
+    if (!scope) continue;
+    for (const other of scope.querySelectorAll('.is-selected, .is-connected')) {
+      other.classList.remove('is-selected', 'is-connected');
+    }
+    for (const btn of scope.querySelectorAll('button[aria-pressed]')) btn.setAttribute('aria-pressed', 'false');
+    if (!state.selectedId) continue;
+    for (const match of scope.querySelectorAll(`[data-node-id="${state.selectedId}"], [data-flow-id="${state.selectedId}"]`)) {
+      match.classList.add('is-selected');
+      if (match.tagName === 'BUTTON') match.setAttribute('aria-pressed', 'true');
+    }
+    for (const flowEl of scope.querySelectorAll(`.mf-flow[data-from="${state.selectedId}"], .mf-flow[data-to="${state.selectedId}"]`)) {
+      flowEl.classList.add('is-connected');
+    }
+  }
+}
+
 function bindSelectableNodes(container, graph) {
   for (const elem of container.querySelectorAll('[data-node-id], [data-flow-id]')) {
-    const select = () => {
-      state.selectedId = elem.dataset.nodeId || elem.dataset.flowId || '';
+    const select = e => {
+      e?.stopPropagation?.();
+      const id = elem.dataset.nodeId || elem.dataset.flowId || '';
+      state.selectedId = state.selectedId === id ? '' : id;
       renderInspector(graph);
-      for (const scope of [el('svg-wrap'), el('mobile-waterfall')]) {
-        for (const other of scope.querySelectorAll('.is-selected')) other.classList.remove('is-selected');
-        for (const btn of scope.querySelectorAll('button[aria-pressed]')) btn.setAttribute('aria-pressed', 'false');
-        for (const match of scope.querySelectorAll(`[data-node-id="${state.selectedId}"], [data-flow-id="${state.selectedId}"]`)) {
-          match.classList.add('is-selected');
-          if (match.tagName === 'BUTTON') match.setAttribute('aria-pressed', 'true');
-        }
-      }
+      applySelectionClasses();
     };
     elem.addEventListener('click', select);
     elem.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(e); }
     });
   }
+  const svg = container.querySelector('.mf-svg');
+  if (svg) {
+    svg.addEventListener('click', () => {
+      if (!state.selectedId) return;
+      state.selectedId = '';
+      renderInspector(graph);
+      applySelectionClasses();
+    });
+  }
+  applySelectionClasses();
 }
 
 function render() {

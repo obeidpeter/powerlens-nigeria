@@ -144,14 +144,14 @@ def write(records):
         rows_html.append(
             f'<tr data-stage="{filter_key}" data-missing-contact="{missing_contact}" data-search="{escape((r["jurisdiction"] + " " + r["zone"] + " " + r["regulator"] + " " + r["state_licensees"]).lower(), quote=True)}">'
             f'<th scope="row"><a href="/states/{escape(r["state_slug"], quote=True)}.html#your-electricity">{escape(r["jurisdiction"])}</a><small>{escape(r["zone"])}</small></th>'
-            f'<td>{escape(r["stage"])}<small>{escape(when)}</small></td>'
+            f'<td><span class="sm-stage sm-stage-{filter_key}">{escape(r["stage"])}</span><small>{escape(when)}</small></td>'
             f'<td>{escape(r["regulator"])}</td>'
             f'<td>{badge(r["transfer_order_issued"])}</td>'
             f'<td>{badge(r["oversight_completed"])}</td>'
             f'<td>{badge(r["state_sub_discos_licensed"])}' + (f'<small>{escape(r["state_licensees"])}</small>' if r["state_licensees"] else '') + '</td>'
             f'<td>{badge(r["public_contact_published"])}</td>'
             f'<td>{badge(r["independent_tariff_order_verified"])}' + (f'<small>{escape(r["tariff_order_number"])}</small>' if r["tariff_order_number"] else '') + '</td>'
-            f'<td><strong>{r["milestones_met"]}/5</strong></td>'
+            f'<td><strong>{r["milestones_met"]}/5</strong><span class="sm-meter" aria-hidden="true"><span class="sm-meter-fill" style="width:{r["milestones_met"] * 20}%"></span></span></td>'
             f'<td><a href="{escape(r["source_url"], quote=True)}">Source</a></td></tr>'
         )
 

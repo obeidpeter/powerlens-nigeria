@@ -92,12 +92,28 @@ def article(file,title,lead,body,head=''):
 def section(title,body):
     return '<section><h2>'+escape(title)+'</h2>'+body+'</section>'
 OFFLINE_ROUTES = {'/'+name+'.html' for name in OFFLINE_TOOLS}
+MULTILINGUAL_ROUTES = {
+    '/receipt-check.html', '/estimated-bill.html', '/supply-diary.html', '/complaint-record.html',
+    '/feeder-finder.html', '/get-a-meter.html', '/household-power.html',
+    '/disconnection-check.html', '/meter-trouble.html', '/money-flow.html',
+}
 def cards(options, mark_offline=False):
-    def note(url):
-        return '<p class="reader-offline-note">Opens offline once saved</p>' if mark_offline and url in OFFLINE_ROUTES else ''
-    return '<div class="reader-task-grid">'+''.join(f'<article><h3><a href="{url}">{escape(label)}</a></h3><p>{escape(detail)}</p>{note(url)}</article>' for label,url,detail in options)+'</div>'
+    def badges(url):
+        if not mark_offline:
+            return ''
+        parts = []
+        if url in OFFLINE_ROUTES:
+            parts.append('<p class="reader-offline-note">Offline ready</p>')
+        if url in MULTILINGUAL_ROUTES:
+            parts.append('<p class="reader-badge reader-badge-lang">Pidgin · HA · YO · IG</p>')
+        return ''.join(parts)
+    return '<div class="reader-task-grid">'+''.join(
+        f'<article><h3><a href="{url}">{escape(label)}</a></h3><p>{escape(detail)}</p>{badges(url)}</article>'
+        for label,url,detail in options
+    )+'</div>'
 def home():
     path=DIST/'index.html';text=path.read_text()
+    text = text.replace('<meta name="theme-color" content="#173f34">', '<meta name="theme-color" content="#07111f">')
     headline = '<h1 class="lead-headline"><a href="/investigation.html">Why do the <span>lights go</span> out?</a></h1>'
     text = re.sub(r'(<div class="grid-lead-copy">)\s*<h1 class="lead-headline">.*?</h1>', lambda m: m[1] + headline, text, count=1, flags=re.S)
     actions = [('Read the explainer', '/investigation.html')]
@@ -106,9 +122,19 @@ def home():
     text = text.replace('>State atlas</strong>', '>Open the state map</strong>').replace('>Electricity costs</strong>', '>Compare power costs</strong>').replace('>Monitor</strong>', '>Track electricity promises</strong>')
     text = re.sub(r'<a href="/atlas.html"><strong>(?:Find my state|Open the state map)</strong>', '<a href="/atlas.html#national-map"><strong>Open the state map</strong>', text)
     text = text.replace('<a href="/states/">Find my state</a>', '<a href="/states/">Browse state profiles</a>')
+    text = text.replace('href="/learn.html?lesson=money"', 'href="/money-flow.html"')
+    text = text.replace(
+        'NERC · September 2026. Trace the value of energy received, billed and collected.',
+        'Trace verified NERC energy, billing, collection, NBET/MO and federal tariff-shortfall flows, or test reforms in the Policy Sandbox.'
+    )
     hero = '<div class="pl-actions reader-actions">' + links(actions) + '</div>'
     text=re.sub(r'(<div class="grid-lead-copy">.*?)<div class="pl-actions[^"]*">.*?</div>',lambda m:m[1]+hero,text,count=1,flags=re.S)
-    extras='<section class="pl-section" aria-label="Household and business tools"><h2>Tools for your electricity</h2>'+cards([TOOLS[1],TOOLS[2],TOOLS[3],TOOLS[4]])+'</section>'
+    extras = (
+        '<section class="pl-section" aria-label="Household and business tools">'
+        '<div class="pl-sechead"><h2>Tools for your electricity</h2><a class="pl-textlink" href="/tools.html">Browse all tools →</a></div>'
+        + cards([TOOLS[11], TOOLS[10], TOOLS[14], TOOLS[12], TOOLS[13], TOOLS[1]], mark_offline=True)
+        + '</section>'
+    )
     text=re.sub(r'<section (?:class="market-discovery"[^>]*|class="pl-section" aria-label="Household and business tools")>.*?</section>',lambda _:extras,text,count=1,flags=re.S)
     text = text.replace('Check an Abuja prepaid receipt line by line.', 'Trace a prepaid purchase line by line. Check the approved rate for your distribution company where NERC’s tariff order names your state.')
     text=text.replace('/models.html?model=sme','/cost-per-sale.html')
@@ -133,8 +159,25 @@ def phone_box():
             '<p id="tools-ios" hidden>On an iPhone or iPad, open the Share menu in Safari and choose Add to Home Screen.</p>'
             '<p id="tools-phone-status" class="pl-source" role="status"></p></section>')
 def catalogue(indicators):
-    groups = ''.join(section(title, cards(items, mark_offline=True)) for title,items in TOOL_GROUPS)
-    page('tools.html','Electricity tools','Check a bill, log your supply, compare power costs or test an energy decision.',phone_box()+groups,
+    group_ids = ['tools-bills', 'tools-shops', 'tools-rights', 'tools-policy']
+    jump_nav = (
+        '<nav class="tools-jump-pills" aria-label="Tool categories">'
+        + ''.join(
+            f'<a href="#{gid}">{escape(title)} <span>({len(items)})</span></a>'
+            for gid, (title, items) in zip(group_ids, TOOL_GROUPS)
+        )
+        + '</nav>'
+        + '<div class="tools-filter-bar" id="tools-filter-bar" hidden>'
+        + '<label for="tools-search">Filter tools<input type="search" id="tools-search" placeholder="Search by need (e.g. feeder, bill, meter, solar, disconnection, naira)" autocomplete="off"></label>'
+        + '<button type="button" id="tools-search-clear" hidden>Clear</button>'
+        + '<p id="tools-match-count" class="reader-note" role="status" aria-live="polite"></p>'
+        + '</div>'
+    )
+    groups = ''.join(
+        f'<section id="{gid}" data-tool-group><h2>{escape(title)}</h2>{cards(items, mark_offline=True)}</section>'
+        for gid, (title, items) in zip(group_ids, TOOL_GROUPS)
+    )
+    page('tools.html','Electricity tools','Check a bill, log your supply, compare power costs or test an energy decision.',phone_box()+jump_nav+groups,
          head='<script type="module" src="/tools-install.mjs"></script>')
     records=json.loads((DIST/'data/monitor-ledger.json').read_text())['records']
     promise_list='<ul class="reader-records">'+''.join(f'<li><a href="/monitor-ledger.html#{escape(r["id"])}">{escape(r["title"])}</a> · {escape(r["geography"])}</li>' for r in records)+'</ul>'

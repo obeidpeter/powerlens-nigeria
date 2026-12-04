@@ -21,7 +21,7 @@
 .complaint-case-btn {display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .8rem;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:inherit;cursor:pointer;text-align:left;font-size:.92rem}
 .complaint-case-btn[aria-current="true"] {border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);font-weight:600}
 .complaint-countdown {margin-top:.9rem;padding:.75rem .9rem;border-left:3px solid var(--accent);background:var(--surface);border-radius:4px}
-.complaint-countdown[data-state="ready"] {border-left-color:#e06c3a}
+.complaint-countdown[data-state="ready"] {border-left-color:var(--status-danger,#e06c3a);background:color-mix(in srgb,var(--status-danger,#e06c3a) 10%,var(--surface))}
 .complaint-countdown p {margin:.25rem 0}
 .complaint-countdown a {font-size:.9rem}
 .complaint-wa-link {display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:.55rem 1rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-weight:600}

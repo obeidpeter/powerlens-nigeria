@@ -96,5 +96,46 @@ function mount(box) {
   }
 }
 
+// Pure filter matcher for the 24-tool directory search bar.
+export function matchesToolQuery(cardText, query) {
+  const words = String(query || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  const hay = String(cardText || '').toLowerCase();
+  return words.every(word => hay.includes(word));
+}
+
+function mountFilter() {
+  const bar = document.getElementById('tools-filter-bar');
+  const input = document.getElementById('tools-search');
+  const clearBtn = document.getElementById('tools-search-clear');
+  const countEl = document.getElementById('tools-match-count');
+  const groups = [...document.querySelectorAll('[data-tool-group]')];
+  if (!bar || !input || !groups.length) return;
+
+  const cards = [...document.querySelectorAll('[data-tool-group] .reader-task-grid > article')];
+  function apply() {
+    const q = input.value;
+    let shown = 0;
+    for (const card of cards) {
+      const ok = matchesToolQuery(card.textContent, q);
+      card.hidden = !ok;
+      if (ok) shown++;
+    }
+    for (const sec of groups) {
+      const anyVisible = [...sec.querySelectorAll('.reader-task-grid > article')].some(c => !c.hidden);
+      sec.hidden = !anyVisible;
+    }
+    clearBtn.hidden = !q.trim();
+    countEl.textContent = q.trim()
+      ? 'Showing ' + shown + ' of ' + cards.length + ' tools matching “' + q.trim() + '”.'
+      : 'Browse all ' + cards.length + ' electricity tools or filter by keyword.';
+  }
+  input.addEventListener('input', apply);
+  clearBtn.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });
+  bar.hidden = false;
+  apply();
+}
+
 const box = typeof document === 'undefined' ? null : document.getElementById('tools-phone');
 if (box && 'serviceWorker' in navigator) mount(box);
+if (typeof document !== 'undefined') mountFilter();

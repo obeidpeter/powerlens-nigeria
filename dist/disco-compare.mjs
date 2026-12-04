@@ -17,14 +17,32 @@ if (section && table) {
     return m ? Number(m[0]) : null;
   };
 
+  const attachMeter = (td, val, tone) => {
+    if (!td || val === null || !Number.isFinite(val)) return;
+    const clamped = Math.max(0, Math.min(100, val));
+    const track = document.createElement('span');
+    track.className = 'score-bar-track';
+    track.setAttribute('aria-hidden', 'true');
+    const fill = document.createElement('span');
+    fill.className = 'score-bar-fill score-bar-' + tone;
+    fill.style.width = clamped.toFixed(1) + '%';
+    track.append(fill);
+    td.append(track);
+  };
+
   const records = companyTrs.map(tr => {
     const link = tr.querySelector('th a');
     const tds = [...tr.querySelectorAll('td')];
     const company = (link?.textContent || tr.querySelector('th')?.textContent || '').trim();
     const slug = (link?.getAttribute('href') || '').replace(/^\/distributors\/|\.html$/g, '');
+    const metering = readNum(tds[0]);
+    const collection = readNum(tds[1]);
     const loss = readNum(tds[4]);
     const target = readNum(tds[5]);
     const gap = lossGap(loss, target);
+    attachMeter(tds[0], metering, metering >= 70 ? 'good' : 'mid');
+    attachMeter(tds[1], collection, collection >= 80 ? 'good' : collection >= 65 ? 'mid' : 'warn');
+    attachMeter(tds[4], loss, loss <= 28 ? 'good' : loss <= 45 ? 'mid' : 'warn');
     const gapTd = document.createElement('td');
     gapTd.textContent = gap === null ? '–' : (gap > 0 ? '+' : '') + gap.toFixed(2);
     if (gap !== null && gap >= 20) gapTd.className = 'score-gap-high';
@@ -33,8 +51,8 @@ if (section && table) {
       tr,
       slug,
       company,
-      metering: readNum(tds[0]),
-      collection: readNum(tds[1]),
+      metering,
+      collection,
       billed: readNum(tds[2]),
       remittance: readNum(tds[3]),
       loss,
