@@ -225,43 +225,63 @@ def complaint_route(state, row):
 
 
 def everyday_tools():
-    return [link("Log your supply hours", "/supply-diary.html"), link("Check an estimated bill", "/estimated-bill.html"),
-            link("Split a shared-meter payment", "/shared-meter.html"), link("Compare rental electricity costs", "/before-you-rent.html"),
-            link("Plan a shop’s power", "/service-window.html")]
+    return [link("Log your supply hours", "/supply-diary.html"), link("Split a shared-meter payment", "/shared-meter.html"),
+            link("Compare rental electricity costs", "/before-you-rent.html"), link("Plan a shop’s power", "/service-window.html")]
+
+
+def format_tool_block(primary, secondary):
+    head = '<p class="atlas-tools-primary">' + ' · '.join(primary) + '</p>'
+    if not secondary:
+        return head
+    return (
+        head
+        + f'<details class="atlas-more-tools"><summary>More tools for this place ({len(secondary)})</summary>'
+        + '<p>' + ' · '.join(secondary) + '</p></details>'
+    )
 
 
 def tools_for_state(key):
-    """The receipt check is offered wherever a NERC tariff order names the state."""
+    """Show the four highest-intent tools upfront and fold the rest into a clean drawer."""
     codes = [row["code"] for row in TARIFFS["distributors"] if key in row["orders"][-1]["scope"]["states"]]
-    entries = [link("Find my feeder, cap & tariff", f"/feeder-finder.html?state={key}")]
+    primary = [link("Find my feeder, cap & tariff", f"/feeder-finder.html?state={key}")]
     if key == "fct":
-        entries.append(link("Check an Abuja prepaid receipt", "/receipt-check.html"))
+        primary.append(link("Check an Abuja prepaid receipt", "/receipt-check.html"))
     elif len(codes) == 1:
-        entries.append(link(("Check an " if codes[0][0] in "AEIO" else "Check a ") + codes[0] + " prepaid receipt", "/receipt-check.html"))
+        primary.append(link(("Check an " if codes[0][0] in "AEIO" else "Check a ") + codes[0] + " prepaid receipt", "/receipt-check.html"))
     elif codes:
-        entries.append(link("Check a prepaid receipt", "/receipt-check.html"))
-    entries.extend([
-        link("Was my disconnection unlawful?", f"/disconnection-check.html?state={key}"),
+        primary.append(link("Check a prepaid receipt", "/receipt-check.html"))
+    primary.append(link("Check an estimated bill", "/estimated-bill.html"))
+    primary.append(link("Was my disconnection unlawful?", f"/disconnection-check.html?state={key}"))
+    extra = everyday_tools()
+    if len(primary) < 4:
+        primary.append(extra.pop(0))
+    secondary = [
         link("Prepaid meter trouble & debt", f"/meter-trouble.html?state={key}"),
         link("How to get a meter (MAP / MAF)", f"/get-a-meter.html?state={key}"),
         link("Generator vs. solar household check", f"/household-power.html?state={key}"),
+        *extra,
         link("State electricity market status", "/state-markets.html"),
-    ])
-    return ' · '.join(entries + everyday_tools())
+    ]
+    return format_tool_block(primary, secondary)
 
 
 def tools_for_distributor(slug):
-    entries = [link("Find my feeder, cap & tariff", f"/feeder-finder.html?supplier={slug}")]
+    primary = [link("Find my feeder, cap & tariff", f"/feeder-finder.html?supplier={slug}")]
     if slug in PRICED:
         name = PRICED[slug]["name"]
-        entries.append(link(("Check an " if name[0] in "AEIO" else "Check a ") + name + " prepaid receipt", "/receipt-check.html"))
-    entries.extend([
-        link("Was my disconnection unlawful?", f"/disconnection-check.html?supplier={slug}"),
+        primary.append(link(("Check an " if name[0] in "AEIO" else "Check a ") + name + " prepaid receipt", "/receipt-check.html"))
+    primary.append(link("Check an estimated bill", "/estimated-bill.html"))
+    primary.append(link("Was my disconnection unlawful?", f"/disconnection-check.html?supplier={slug}"))
+    extra = everyday_tools()
+    if len(primary) < 4:
+        primary.append(extra.pop(0))
+    secondary = [
         link("Prepaid meter trouble & debt", f"/meter-trouble.html?supplier={slug}"),
         link("How to get a meter (MAP / MAF)", f"/get-a-meter.html?supplier={slug}"),
         link("Generator vs. solar household check", "/household-power.html"),
-    ])
-    return ' · '.join(entries + everyday_tools())
+        *extra,
+    ]
+    return format_tool_block(primary, secondary)
 
 
 def tariff_block(slug, areas):
@@ -293,7 +313,7 @@ def service_block(state, sources):
         text += '<p>Use the federal route for unresolved complaints unless the supplier identifies a later state transfer order for your service area.</p>'
     text += f'''<h3>How to complain</h3>{complaint_route(state, row)}
 <p>{link("Make a printable complaint record", "/complaint-record.html")} · {link("Official complaint procedure", route_guide)} · {link("Look up another state", "/regulators.html")}</p>
-<h3>Tools you can use here</h3><p>{tools_for_state(key)}</p>
+<h3>Tools you can use here</h3>{tools_for_state(key)}
 <p class="atlas-meta">Consumer routes checked {pretty_date(REVIEWED)}.</p></section>'''
     return text
 
@@ -407,7 +427,7 @@ def render_directories(states, layout, sources):
         body = f'''<div class="atlas-intro"><div><div class="pl-eyebrow">Electricity distributors</div><h1>{escape(title)}</h1></div></div><h2>Where the network operates</h2><p>{profiles}</p><p>Select your place for your regulator and escalation route. A state can contain several operators. Check the supplier or local subsidiary on your bill. {link("Source for operating areas", sources["distribution"]["url"])}</p>{licensed}
 <h2>Contact customer care</h2><p>Report the billing or supply issue to the operator on your bill and keep the reference for follow-up. {link(title + " customer care", company["contact"])} · {link("Check your regulator", "/regulators.html")} · {link("Keep a complaint record", "/complaint-record.html")}</p>{caution}
 {tariff_block(slug, areas)}
-<h2>Tools for customers</h2><p>{tools_for_distributor(slug)}</p>
+<h2>Tools for customers</h2>{tools_for_distributor(slug)}
 {scorecards.section(results, slug, [s["name"] for s in areas])}
 <p>{link("Trace " + title + " money & energy flows", "/money-flow.html?entity=" + slug)} · {link("Data brief: bills and collections, April–June 2026", "/intelligence/2026-q2.html#distributors")} · {link("Distributor directory", "/distributors/")}</p>'''
         (DIST / distro_path(key).lstrip("/")).write_text(layout(title + " customer guide", "Customer care, supply areas, prices, tools and quarterly results for " + title + ".", body, "distributors", subpage=True))

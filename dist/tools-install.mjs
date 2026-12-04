@@ -124,11 +124,20 @@ function mountFilter() {
     for (const sec of groups) {
       const anyVisible = [...sec.querySelectorAll('.reader-task-grid > article')].some(c => !c.hidden);
       sec.hidden = !anyVisible;
+      if (sec.tagName === 'DETAILS') {
+        sec.open = Boolean(q.trim()) && anyVisible;
+      }
     }
     clearBtn.hidden = !q.trim();
     countEl.textContent = q.trim()
       ? 'Showing ' + shown + ' of ' + cards.length + ' tools matching “' + q.trim() + '”.'
       : 'Browse all ' + cards.length + ' electricity tools or filter by keyword.';
+  }
+  for (const jumpLink of document.querySelectorAll('.tools-jump-pills a[href^="#"]')) {
+    jumpLink.addEventListener('click', () => {
+      const target = document.getElementById(jumpLink.getAttribute('href').slice(1));
+      if (target && target.tagName === 'DETAILS') target.open = true;
+    });
   }
   input.addEventListener('input', apply);
   clearBtn.addEventListener('click', () => { input.value = ''; apply(); input.focus(); });

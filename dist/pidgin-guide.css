@@ -1,4 +1,7 @@
 .pidgin-guide-bar {margin:1rem 0 1.25rem;padding:.9rem 1.05rem;border:1px solid var(--line-subtle,var(--line));border-left:4px solid var(--accent);border-radius:var(--radius-md,10px);background:var(--surface);box-shadow:var(--shadow-card)}
+.pidgin-guide-bar[data-open="false"] {margin:.65rem 0 1rem;padding:.35rem .55rem;border-left-width:3px;box-shadow:none;width:fit-content;max-width:100%}
+.pidgin-guide-bar[data-open="false"] .pidgin-guide-toggle {min-height:38px;padding:.32rem .75rem;border-color:transparent;font-size:.9rem}
+.pidgin-guide-bar[data-open="false"] .pidgin-guide-toggle:hover {border-color:var(--accent)}
 .pidgin-guide-controls {display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .85rem}
 .pidgin-guide-toggle {min-height:43px;padding:.5rem .95rem;border:1px solid var(--accent);border-radius:var(--radius-sm,6px);background:transparent;color:inherit;font-weight:650;cursor:pointer}
 .pidgin-guide-toggle:hover {background:color-mix(in srgb,var(--accent) 12%,transparent)}

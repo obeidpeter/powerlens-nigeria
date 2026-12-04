@@ -2,6 +2,53 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 37,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T13:05:00Z",
+      "summary": "Sitewide simplification and six-area navigation redesign: primary menu reorganised around the six PowerLens areas (Atlas, History, Intelligence, Solutions Lab, Monitor, Media) with displaced destinations (Learn, Published Numbers, Data Centre, Source Register, Regulators, My Saved Records) surfaced via the streamlined 4-band homepage, History basics bar, Intelligence numbers hub, Monitor accountability spotlight, shared Footer Quick Access bar and unified Search/Quick-Jump modal; global chrome decluttered (single Search + Quick-Jump trigger, 1-line pinned-feeder switcher chip, compact collapsed Pidgin/Hausa/Yorùbá/Igbo guide toggle); Solutions Lab collapses policy simulators into a searchable drawer while /check.html drops the duplicate promise tracker; /learn.html fixes duplicate fallback flash and scroll jump with a collapsed glossary; /distributors/ groups scorecards into three accessible tabs; all 37 state and 11 DisCo profiles show four primary tools upfront plus a drawer; and progressive disclosure streamlines Receipt Check (real checker first, worked example & methodology collapsed), Household Power (advanced fuel/battery drawer), Supply Diary (empty-state hiding & export drawer), Feeder Finder (bill-estimator, cap-timeline & share drawers) and Complaint Record (Step 3 formal petition drawer auto-opening when escalation window arrives).",
+      "evidenceFiles": [
+        "scripts/build-reader-edition.py",
+        "scripts/build-history.py",
+        "scripts/render-intelligence.py",
+        "scripts/build-monitor.py",
+        "atlas/consumer_directory.py",
+        "dist/shell.js",
+        "dist/reader-display.js",
+        "dist/pidgin-guide.mjs",
+        "dist/pidgin-guide.css",
+        "dist/home.js",
+        "dist/tools-install.mjs",
+        "dist/learn-ui.mjs",
+        "dist/learn.html",
+        "dist/disco-compare.mjs",
+        "dist/disco-compare.css",
+        "dist/receipt-check.html",
+        "dist/receipt-check.css",
+        "dist/household-power.html",
+        "dist/household-power.mjs",
+        "dist/supply-diary.html",
+        "dist/supply-diary.mjs",
+        "dist/feeder-finder.mjs",
+        "dist/complaint-record.html",
+        "dist/complaint-record.mjs",
+        "dist/style.css",
+        "dist/reader-edition.css",
+        "dist/reader-display.css"
+      ],
+      "readerChanges": [
+        [
+          "Six-area navigation (Atlas, History, Intelligence, Solutions Lab, Monitor, Media) & streamlined 4-band homepage",
+          "/",
+          "Top navigation now reflects the six areas of PowerLens, while Learn lessons, Published Numbers, 26 indicators and saved records stay one tap away on the homepage, section hubs, footer Quick Access row and unified Search modal."
+        ],
+        [
+          "Cleaner hubs, tabbed DisCo scorecards & progressive disclosure across five core calculators",
+          "/tools.html",
+          "Solutions Lab folds policy simulators into a drawer, Distributors switches cleanly across three tabs, State/DisCo pages surface four core tools first, and Receipt Check, Household Power, Supply Diary, Feeder Finder and Complaint Record put primary actions ahead of advanced controls."
+        ]
+      ]
+    },
+    {
       "edition": 36,
       "sourceRevisionDate": "2026-12-04",
       "sourceRevisionAt": "2026-12-04T12:10:00Z",

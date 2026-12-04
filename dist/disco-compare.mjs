@@ -158,6 +158,7 @@ if (section && table) {
   controls.append(leftPick.wrap, rightPick.wrap);
 
   const params = new URLSearchParams(location.search);
+  const hadPairParams = params.has('a') || params.has('b');
   const bySlug = Object.fromEntries(records.map(r => [r.slug, r]));
   leftPick.sel.value = bySlug[params.get('a')] ? params.get('a') : 'abuja';
   rightPick.sel.value = bySlug[params.get('b')] ? params.get('b') : 'ikeja';
@@ -175,16 +176,18 @@ if (section && table) {
     if (rawJson) trendsData = JSON.parse(rawJson);
   } catch {}
 
-  function renderH2H() {
+  function renderH2H(syncUrl = false) {
     const a = bySlug[leftPick.sel.value];
     const b = bySlug[rightPick.sel.value];
     const cmp = compareTwoDiscos(a, b);
     if (!cmp) return;
 
-    const url = new URL(location.href);
-    url.searchParams.set('a', a.slug);
-    url.searchParams.set('b', b.slug);
-    history.replaceState(null, '', url.toString());
+    if (syncUrl) {
+      const url = new URL(location.href);
+      url.searchParams.set('a', a.slug);
+      url.searchParams.set('b', b.slug);
+      history.replaceState(null, '', url.toString());
+    }
 
     const tbl = document.createElement('table');
     tbl.className = 'atlas-register-table';
@@ -308,16 +311,17 @@ if (section && table) {
     cardBar.replaceChildren(pngBtn, svgBtn, copyLinkBtn, status);
   }
 
-  leftPick.sel.addEventListener('change', renderH2H);
-  rightPick.sel.addEventListener('change', renderH2H);
+  leftPick.sel.addEventListener('change', () => renderH2H(true));
+  rightPick.sel.addEventListener('change', () => renderH2H(true));
   panel.append(h2, intro, controls, resultWrap, trendWrap, cardBar);
   section.insertAdjacentElement('afterend', panel);
-  renderH2H();
+  renderH2H(false);
 
   // Build Metering-Gap Pace & Customer Complaints / Forum Appeals explorer right below Head-to-Head.
+  let pacePanel = null;
   if (trendsData?.discos) {
     const paceRows = meteringPaceRows(trendsData);
-    const pacePanel = document.createElement('section');
+    pacePanel = document.createElement('section');
     pacePanel.id = 'disco-pace-panel';
     pacePanel.className = 'disco-h2h';
     pacePanel.setAttribute('aria-labelledby', 'disco-pace-heading');
@@ -420,4 +424,57 @@ if (section && table) {
     panel.insertAdjacentElement('afterend', pacePanel);
     renderPaceBody();
   }
+
+  // Group the three scorecard views behind an accessible segmented tab bar so only one view renders at a time.
+  const tabDefs = [
+    {id: 'disco-tab-all', label: 'All 11 DisCos (Q2 2026)', panel: section},
+    {id: 'disco-tab-h2h', label: 'Compare 2 DisCos + 6Q trends', panel: panel},
+    ...(pacePanel ? [{id: 'disco-tab-pace', label: 'Metering pace & complaints', panel: pacePanel}] : []),
+  ];
+  const tabBar = document.createElement('div');
+  tabBar.className = 'disco-tabs';
+  tabBar.setAttribute('role', 'tablist');
+  tabBar.setAttribute('aria-label', 'Distributor scorecard views');
+  const tabButtons = [];
+  let activeTab = hadPairParams || location.hash === '#compare-interactive'
+    ? 'disco-tab-h2h'
+    : (location.hash === '#disco-pace-panel' && pacePanel ? 'disco-tab-pace' : 'disco-tab-all');
+
+  function activateTab(tabId, focusTab = false) {
+    activeTab = tabId;
+    tabDefs.forEach((def, idx) => {
+      const selected = def.id === activeTab;
+      const btn = tabButtons[idx];
+      btn.setAttribute('aria-selected', String(selected));
+      btn.tabIndex = selected ? 0 : -1;
+      def.panel.hidden = !selected;
+      if (selected && focusTab) btn.focus();
+    });
+  }
+
+  tabDefs.forEach((def, idx) => {
+    def.panel.setAttribute('role', 'tabpanel');
+    def.panel.setAttribute('aria-labelledby', def.id);
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = def.id;
+    btn.className = 'disco-tab';
+    btn.setAttribute('role', 'tab');
+    btn.setAttribute('aria-controls', def.panel.id);
+    btn.textContent = def.label;
+    btn.addEventListener('click', () => activateTab(def.id, false));
+    btn.addEventListener('keydown', event => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        activateTab(tabDefs[(idx + 1) % tabDefs.length].id, true);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        activateTab(tabDefs[(idx - 1 + tabDefs.length) % tabDefs.length].id, true);
+      }
+    });
+    tabButtons.push(btn);
+    tabBar.append(btn);
+  });
+  section.insertAdjacentElement('beforebegin', tabBar);
+  activateTab(activeTab, false);
 }

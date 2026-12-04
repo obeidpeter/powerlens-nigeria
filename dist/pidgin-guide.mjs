@@ -796,8 +796,11 @@ function mountGuide() {
   const sync = () => {
     const guide = guideForPathAndLanguage(location.pathname, lang);
     const activeInfo = supportedLanguages.find(item => item.code === lang) || supportedLanguages[0];
+    bar.dataset.open = open ? 'true' : 'false';
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Hide ' + activeInfo.label + ' guide' : 'Read guide in Pidgin / Hausa / Yorùbá / Igbo';
+    toggle.textContent = open ? 'Hide ' + activeInfo.label + ' guide' : 'Plain-language guide: Pidgin · Hausa · Yorùbá · Igbo';
+    pickerWrap.hidden = !open;
+    badge.hidden = !open;
     panel.hidden = !open;
     panel.lang = activeInfo.code;
     for (const btn of langButtons) {

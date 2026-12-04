@@ -41,9 +41,9 @@ test('State and DisCo profiles include all Edition 27–28 consumer tools with p
   }
 });
 
-test('Quick-Jump adds clickable header button & recent pages; reader-display adds offline strip', () => {
+test('Quick-Jump adds unified header Search trigger & recent pages; reader-display adds offline strip', () => {
   const shellJs = readDist('shell.js');
-  assert.ok(shellJs.includes('pl-jump-btn'));
+  assert.ok(shellJs.includes('quickjumpTrigger'));
   assert.ok(shellJs.includes('powerlens-recent-pages-v1'));
   assert.ok(shellJs.includes('Recently visited'));
   assert.ok(shellJs.includes('#reports-search'));

@@ -257,6 +257,12 @@ function update() {
   el('error').textContent = '';
   el('fuel-price-out').textContent = '₦' + Number(el('fuel-price').value).toLocaleString('en-NG') + '/litre';
   el('grid-hours-out').textContent = el('grid-hours').value + ' hours/day';
+  const advSummary = el('advanced-summary');
+  if (advSummary) {
+    const fuelLbl = el('fuel-type').value === 'diesel' ? 'Diesel' : 'Petrol';
+    const batLbl = el('battery-type').value === 'tubular' ? 'Tubular' : 'LiFePO4';
+    advSummary.textContent = 'Fuel, generator & battery assumptions (' + fuelLbl + ' ₦' + Number(el('fuel-price').value).toLocaleString('en-NG') + '/L · ' + batLbl + ' ' + el('battery-life').value + ' yr)';
+  }
   try {
     const appliances = collectAppliances();
     const fuelType = el('fuel-type').value;

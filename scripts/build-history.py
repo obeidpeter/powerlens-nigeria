@@ -212,7 +212,8 @@ def update_hub(data):
             entries.append(f'<li><strong>{escape(ch["name"])}</strong><ul>{links}</ul></li>')
         tracks.append(f'<details name="hy-theme"><summary>{track}</summary><ol>{"".join(entries)}</ol></details>')
     panel = f'''<!--history-chapters:start--><header class="hy-archive-intro"><p class="pl-eyebrow">PowerLens History</p>
-<h1>Nigeria’s electricity history since 1999</h1><p class="pl-deck">Choose a presidency to see what changed in electricity policy, funding, infrastructure and access.</p></header>
+<h1>Nigeria’s electricity history since 1999</h1><p class="pl-deck">Choose a presidency to see what changed in electricity policy, funding, infrastructure and access — or start with plain-language lessons on how the grid works.</p></header>
+<aside class="hy-learn-bar" aria-labelledby="hy-learn-heading"><div class="hy-learn-bar-head"><div><h2 id="hy-learn-heading">New to Nigeria’s power sector? Learn the basics</h2><p>Start with eight short lessons or follow the national grid from power station to street transformer.</p></div></div><nav class="hy-learn-links" aria-label="Learning guides and explainers"><a href="/learn.html">8 plain-language lessons →</a><a href="/investigation.html">Why do the lights go out?</a><a href="/stories.html">3D interactive stories</a><a href="/street-mystery.html">Street mystery</a></nav></aside>
 <section class="hy-hub" aria-labelledby="hy-chapter-title"><h2 id="hy-chapter-title">Choose a presidency</h2>
 {chapter_nav(data["chapters"])}
 <nav class="hy-archive-links" aria-label="More ways to explore electricity history"><a href="#hy-timeline">Browse the timeline</a><a href="#hy-themes">Explore by topic</a><a href="{project["url"]}">Follow the Zungeru project</a></nav></section>

@@ -107,7 +107,7 @@
     syncOnline();
   }
 
-  // Show a persistent "Pinned home feeder" cross-tool switcher bar on consumer tools when a feeder is pinned.
+  // Show a compact 1-line "Pinned home feeder" switcher chip on consumer tools when a feeder is pinned.
   const toolHost = document.querySelector('main.reader-tool, main.receipt-tool, main.diary-tool, main.bill-tool, main.vault-tool, main:has(#mf-app)');
   if (toolHost && root.dataset.embedded !== 'true') {
     let pin = null;
@@ -123,6 +123,12 @@
       const detail = document.createElement('span');
       detail.textContent = [pin.feeder, pin.supplierLabel || pin.supplier, pin.stateLabel].filter(Boolean).join(' · ');
       meta.append(strong, detail);
+      const actions = document.createElement('div');
+      actions.className = 'pl-pinned-actions';
+      const menu = document.createElement('details');
+      menu.className = 'pl-pinned-menu';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Switch tool';
       const linksWrap = document.createElement('div');
       linksWrap.className = 'pl-pinned-links';
       const quickTools = [
@@ -144,18 +150,23 @@
       if (location.pathname !== '/feeder-finder.html') {
         const change = document.createElement('a');
         change.href = '/feeder-finder.html?feeder=' + encodeURIComponent(pin.id || '');
-        change.textContent = 'Change';
+        change.textContent = 'Change feeder';
         linksWrap.append(change);
       }
+      menu.append(summary, linksWrap);
+      document.addEventListener('pointerdown', event => {
+        if (menu.open && !menu.contains(event.target)) menu.open = false;
+      });
       const unpin = document.createElement('button');
       unpin.type = 'button';
+      unpin.className = 'pl-pinned-unpin';
       unpin.textContent = 'Unpin';
       unpin.addEventListener('click', () => {
         try { localStorage.removeItem('powerlens-home-feeder-v1'); } catch {}
         bar.remove();
       });
-      linksWrap.append(unpin);
-      bar.append(meta, linksWrap);
+      actions.append(menu, unpin);
+      bar.append(meta, actions);
       const anchor = toolHost.querySelector('.pl-breadcrumb');
       if (anchor) anchor.after(bar);
       else toolHost.prepend(bar);

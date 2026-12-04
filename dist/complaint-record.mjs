@@ -164,6 +164,8 @@ function renderCountdown() {
   box.append(ref);
   const icsBtn = id('complaint-ics');
   if (icsBtn) icsBtn.hidden = !info.started || info.status === 'resolved' || info.status === 'escalated';
+  const petitionDrawer = id('complaint-petition-drawer');
+  if (petitionDrawer && (info.status === 'ready' || info.status === 'extended')) petitionDrawer.open = true;
 }
 
 function renderLog() {

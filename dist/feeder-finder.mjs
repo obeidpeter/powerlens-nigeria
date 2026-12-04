@@ -201,11 +201,21 @@ function renderDetail(row, {scroll = true} = {}) {
   tableWrap.append(table);
   box.append(tableWrap);
 
-  // Interactive Tariff Band "What-If" Budget & Bill-Shock Estimator.
+  // Primary next-step actions stay directly visible below the approved Band A–E tariff table.
+  const primaryActions = node('div', undefined, 'reader-actions ff-actions');
+  primaryActions.append(
+    link('Check an estimated bill on this feeder', info.handoffs.estimatedBill, 'reader-primary'),
+    link('Check a prepaid receipt', info.handoffs.receiptCheck, 'ff-action-link'),
+    link('Log supply hours in this area', info.handoffs.supplyDiary, 'ff-action-link')
+  );
+  box.append(primaryActions);
+
+  // Interactive Tariff Band "What-If" Budget & Bill-Shock Estimator (collapsed drawer until needed).
   if (info.bands.some(b => b.nercRate !== null)) {
+    const calcDrawer = node('details', undefined, 'reader-advanced ff-drawer');
+    calcDrawer.append(node('summary', 'What-if monthly bill & Band-migration estimator'));
     const calc = node('section', undefined, 'ff-budget-calc');
     calc.setAttribute('aria-label', 'Monthly tariff band cost and budget estimator');
-    calc.append(node('h3', 'What-if monthly bill & Band-migration check'));
     const controlsRow = node('div', undefined, 'ff-calc-controls');
     const modeLabel = node('label', 'Calculate by');
     const modeSel = document.createElement('select');
@@ -294,11 +304,13 @@ function renderDetail(row, {scroll = true} = {}) {
     vatCb.addEventListener('change', renderCalc);
     calc.append(controlsRow, shockNote, calcOut);
     renderCalc();
-    box.append(calc);
+    calcDrawer.append(calc);
+    box.append(calcDrawer);
   }
 
+  const histDrawer = node('details', undefined, 'reader-advanced ff-drawer');
+  histDrawer.append(node('summary', 'Monthly energy-cap timeline & change check'));
   const histSection = node('div', undefined, 'ff-history');
-  histSection.append(node('h3', 'Monthly energy-cap timeline & change check'));
   if (info.historyDiffs.length > 1) {
     const hTableWrap = node('div', undefined, 'pl-report-table');
     const hTable = node('table');
@@ -328,7 +340,11 @@ function renderDetail(row, {scroll = true} = {}) {
   } else {
     histSection.append(node('p', 'Current verified baseline: ' + capMonth + ' (covering electricity consumed in ' + consumedMonth + ') — ' + row.caps.map(energy).join(' / ') + '. Month-over-month cap deltas and spike alerts populate here automatically as additional NERC monthly cap PDFs are archived.', 'reader-note'));
   }
-  box.append(histSection);
+  histDrawer.append(histSection);
+  box.append(histDrawer);
+
+  const moreDrawer = node('details', undefined, 'reader-advanced ff-drawer');
+  moreDrawer.append(node('summary', 'Share feeder fact card & more tools for this feeder'));
 
   const cardBar = node('div', undefined, 'fact-card-bar');
   const cardData = {
@@ -364,27 +380,26 @@ function renderDetail(row, {scroll = true} = {}) {
   copyLinkBtn.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(location.href);
+      copyLinkBtn.textContent = 'Link copied ✓';
+      window.setTimeout(() => { copyLinkBtn.textContent = 'Copy feeder link'; }, 1800);
       cardNote.textContent = 'Copied direct link to ' + row.feeder + '.';
     } catch {
       cardNote.textContent = 'Copy the browser address bar to share this feeder directly.';
     }
   });
   cardBar.append(pngBtn, svgBtn, cardNote);
-  box.append(cardBar);
 
-  const actions = node('div', undefined, 'reader-actions ff-actions');
-  actions.append(
-    link('Check an estimated bill on this feeder', info.handoffs.estimatedBill, 'reader-primary'),
-    link('Check a prepaid receipt', info.handoffs.receiptCheck, 'ff-action-link'),
-    link('Log supply hours in this area', info.handoffs.supplyDiary, 'ff-action-link'),
+  const moreActions = node('div', undefined, 'reader-actions ff-actions');
+  moreActions.append(
     link('Check unlawful disconnection', info.handoffs.disconnectionCheck, 'ff-action-link'),
     link('Prepaid meter trouble check', info.handoffs.meterTrouble, 'ff-action-link'),
     link('Get a meter (MAP / MAF)', info.handoffs.getAMeter, 'ff-action-link'),
     link('Distributor tariffs & scorecard', info.handoffs.distributor, 'ff-action-link'),
     link('Regulator & complaint route', info.handoffs.regulator, 'ff-action-link')
   );
-  if (info.capPageUrl) actions.append(link('Open NERC cap PDF (page ' + row.page + ')', info.capPageUrl, 'ff-action-link'));
-  box.append(actions);
+  if (info.capPageUrl) moreActions.append(link('Open NERC cap PDF (page ' + row.page + ')', info.capPageUrl, 'ff-action-link'));
+  moreDrawer.append(cardBar, moreActions);
+  box.append(moreDrawer);
 
   box.hidden = false;
   for (const btn of el('results').querySelectorAll('button')) {
