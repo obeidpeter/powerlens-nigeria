@@ -143,12 +143,37 @@ def build():
             }
 
     entity_order = ["all"] + sorted(k for k in entities if k != "all")
+    quarter_sources = {}
+    citation_table = {}
+    citation_lookup = {}
+
+    def intern_citation(cit):
+        if not cit:
+            return None
+        key_tuple = tuple(sorted(cit.items()))
+        if key_tuple not in citation_lookup:
+            cid = f"c{len(citation_lookup) + 1}"
+            citation_lookup[key_tuple] = cid
+            citation_table[cid] = cit
+        return citation_lookup[key_tuple]
+
+    basis_table = {
+        "printed": "Printed directly in NERC Q2 2026 Report (Table 5)",
+        "derived": "Derived from NERC printed billings ÷ NERC printed naira billing efficiency",
+        "energy_q1": "Not published on naira basis (Q1 2025 measured billing efficiency in energy)",
+    }
+
     records = []
     for quarter in quarters_seen:
         for slug in entity_order:
             item = grouped.get((quarter, slug))
             if not item:
                 continue
+            quarter_sources.setdefault(quarter, {
+                "report": item["source_report"],
+                "url": item["source_url"],
+                "reviewed": item["reviewed"],
+            })
             m = item["measures"]
             ext = extras.get(quarter, {"metrics": {}, "sources": {}}) if slug == "all" else {"metrics": {}, "sources": {}}
             em = ext["metrics"]
@@ -170,13 +195,13 @@ def build():
             # total billings / printed naira billing efficiency (Q2 2025 onward only; never invent for Q1 2025).
             if "regulatory_value_ngn_billion" in em:
                 reg_val = em["regulatory_value_ngn_billion"]
-                reg_basis = "Printed directly in NERC Q2 2026 Report (Table 5)"
+                reg_basis_key = "printed"
             elif billed is not None and bill_eff is not None and bill_eff > 0:
                 reg_val = (billed * Decimal("100") / bill_eff).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
-                reg_basis = "Derived from NERC printed billings ÷ NERC printed naira billing efficiency"
+                reg_basis_key = "derived"
             else:
                 reg_val = None
-                reg_basis = "Not published on naira basis (Q1 2025 measured billing efficiency in energy)"
+                reg_basis_key = "energy_q1"
 
             unbilled_val = (reg_val - billed) if (reg_val is not None and billed is not None) else None
             uncollected = (billed - collected) if (billed is not None and collected is not None) else None
@@ -196,16 +221,18 @@ def build():
             meter_pct = m.get("metering_rate_pct")
 
             citations = {
-                "energy": item["citations"].get("energy_offtake_gwh"),
-                "billingEfficiency": item["citations"].get("billing_efficiency_pct"),
-                "billings": item["citations"].get("total_billings_ngn_billion"),
-                "collections": item["citations"].get("revenue_collected_ngn_billion"),
-                "atcc": item["citations"].get("atcc_loss_pct"),
-                "market": item["citations"].get("market_invoice_ngn_billion"),
-                "metering": item["citations"].get("metering_rate_pct"),
+                "energy": intern_citation(item["citations"].get("energy_offtake_gwh")),
+                "billingEfficiency": intern_citation(item["citations"].get("billing_efficiency_pct")),
+                "billings": intern_citation(item["citations"].get("total_billings_ngn_billion")),
+                "collections": intern_citation(item["citations"].get("revenue_collected_ngn_billion")),
+                "atcc": intern_citation(item["citations"].get("atcc_loss_pct")),
+                "market": intern_citation(item["citations"].get("market_invoice_ngn_billion")),
+                "metering": intern_citation(item["citations"].get("metering_rate_pct")),
             }
             if ext["sources"]:
-                citations["wholesaleDetail"] = ext["sources"]
+                citations["wholesaleDetail"] = {
+                    k: intern_citation(v) for k, v in ext["sources"].items()
+                }
 
             records.append({
                 "quarter": quarter,
@@ -221,7 +248,7 @@ def build():
                 "energy_unbilled_gwh": q2(eunbilled),
                 "energy_accounting_efficiency_pct": q2(ea_eff),
                 "regulatory_value_ngn_billion": q2(reg_val),
-                "regulatory_value_basis": reg_basis,
+                "regulatory_value_basis": reg_basis_key,
                 "total_billings_ngn_billion": q2(billed),
                 "unbilled_value_gap_ngn_billion": q2(unbilled_val),
                 "billing_efficiency_pct": q2(bill_eff),
@@ -246,9 +273,6 @@ def build():
                 "active_registered_customers": int(active_cust) if active_cust is not None else None,
                 "metered_active_customers": int(metered_cust) if metered_cust is not None else None,
                 "metering_rate_pct": q2(meter_pct),
-                "source_report": item["source_report"],
-                "source_url": item["source_url"],
-                "reviewed": item["reviewed"],
                 "citations": citations,
             })
 
@@ -265,6 +289,9 @@ def build():
         "latestQuarter": quarters_seen[-1],
         "quarters": [{"id": q, "label": QUARTER_LABELS.get(q, q)} for q in quarters_seen],
         "entities": [{"slug": slug, "name": entities[slug]} for slug in entity_order],
+        "quarterSources": quarter_sources,
+        "basisTable": basis_table,
+        "citationTable": citation_table,
         "benchmarks": {
             "enuguStateBandACutPct": enugu_cut_pct,
             "enuguOrderNumber": enugu_order["order_number"] if enugu_order else "EERC/ORDER/2025/004",
@@ -282,22 +309,31 @@ def build():
 
 
 def write(payload):
+    compact = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     (DIST / "data/money-flow.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+        compact + "\n",
         encoding="utf-8",
         newline="\n",
     )
     (DIST / "data/money-flow.mjs").write_text(
         "// Generated by scripts/build-money-flow.py from verified NERC quarterly ledgers.\nexport default "
-        + json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + ";\n",
+        + compact + ";\n",
         encoding="utf-8",
         newline="\n",
     )
+    q_sources = payload["quarterSources"]
+    b_table = payload["basisTable"]
     with (DIST / "data/money-flow.csv").open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS, lineterminator="\n")
         writer.writeheader()
         for rec in payload["records"]:
-            writer.writerow({field: ("" if rec.get(field) is None else rec[field]) for field in CSV_FIELDS})
+            qsrc = q_sources[rec["quarter"]]
+            row = {field: ("" if rec.get(field) is None else rec[field]) for field in CSV_FIELDS}
+            row["regulatory_value_basis"] = b_table.get(rec["regulatory_value_basis"], rec["regulatory_value_basis"])
+            row["source_report"] = qsrc["report"]
+            row["source_url"] = qsrc["url"]
+            row["reviewed"] = qsrc["reviewed"]
+            writer.writerow(row)
 
 
 if __name__ == "__main__":

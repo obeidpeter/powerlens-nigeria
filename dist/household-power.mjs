@@ -1,4 +1,7 @@
-import {defaultAssumptions, evaluateHouseholdPower, householdSummary, naira, presets} from './household-power-model.mjs';
+import {
+  defaultAssumptions, defaultBatteryLife, defaultBatteryReplacementCost, evaluateHouseholdPower,
+  householdSummary, loadHouseholdPlan, naira, presets, saveHouseholdPlan, solarYields,
+} from './household-power-model.mjs';
 
 const el = id => document.getElementById('hp-' + id);
 
@@ -9,75 +12,231 @@ function node(tag, text, className) {
   return n;
 }
 
-const rows = presets.map(preset => {
+for (const [slug, info] of Object.entries(solarYields.states)) {
+  el('state').add(new Option(info.name + ' (' + info.pvoutYear + ' kWh/kWp/yr)', slug));
+}
+
+let rows = [];
+let customCounter = 0;
+
+function makeNumberInput(value, min, max, step, ariaLabel) {
+  const input = node('input');
+  input.type = 'number';
+  input.min = String(min);
+  input.max = String(max);
+  input.step = String(step);
+  input.value = String(value);
+  input.setAttribute('aria-label', ariaLabel);
+  return input;
+}
+
+function addApplianceRow(item, isCustom = false) {
   const tr = node('tr');
-  const nameCell = node('th', preset.label);
+  const nameCell = node('th');
   nameCell.scope = 'row';
-  if (preset.surge >= 3) nameCell.append(' ', node('span', preset.surge + '× surge', 'hp-surge-tag'));
 
-  const makeInput = (value, min, max, step, label) => {
-    const input = node('input');
-    input.type = 'number';
-    input.min = String(min);
-    input.max = String(max);
-    input.step = String(step);
-    input.value = String(value);
-    input.setAttribute('aria-label', preset.label + ' ' + label);
-    return input;
+  let labelInput = null;
+  let surgeSelect = null;
+  if (isCustom) {
+    labelInput = node('input');
+    labelInput.type = 'text';
+    labelInput.maxLength = 80;
+    labelInput.value = item.label || 'Custom appliance';
+    labelInput.placeholder = 'e.g. POS terminal, Microwave';
+    labelInput.setAttribute('aria-label', 'Custom appliance name');
+
+    surgeSelect = node('select', undefined, 'hp-surge-select');
+    surgeSelect.setAttribute('aria-label', 'Startup surge type');
+    for (const [val, txt] of [['1', '1.0× (electronic/resistive)'], ['1.5', '1.5× (light motor)'], ['3', '3.0× (compressor/pump)']]) {
+      surgeSelect.add(new Option(txt, val));
+    }
+    surgeSelect.value = String(item.surge >= 2.5 ? 3 : item.surge > 1.1 ? 1.5 : 1);
+    nameCell.append(labelInput, surgeSelect);
+  } else {
+    nameCell.textContent = item.label;
+    if (item.surge >= 3) nameCell.append(' ', node('span', item.surge + '× surge', 'hp-surge-tag'));
+  }
+
+  const count = makeNumberInput(item.count, 0, 50, 1, (item.label || 'Custom appliance') + ' quantity');
+  const watts = makeNumberInput(item.watts, 1, 20000, 1, (item.label || 'Custom appliance') + ' running watts');
+  const hours = makeNumberInput(item.hours, 0, 24, 0.5, (item.label || 'Custom appliance') + ' hours per day');
+
+  const stagger = node('input');
+  stagger.type = 'checkbox';
+  stagger.checked = Boolean(item.staggered);
+  stagger.setAttribute('aria-label', 'Run ' + (item.label || 'custom appliance') + ' staggered (non-simultaneous)');
+
+  const actionTd = node('td');
+  const rowObj = {
+    id: item.id || ('custom-' + (++customCounter)),
+    preset: item,
+    custom: isCustom,
+    labelInput,
+    surgeSelect,
+    count,
+    watts,
+    hours,
+    stagger,
+    tr,
   };
-  const count = makeInput(preset.count, 0, 20, 1, 'quantity');
-  const watts = makeInput(preset.watts, 1, 15000, 1, 'running watts');
-  const hours = makeInput(preset.hours, 0, 24, 0.5, 'hours per day');
 
-  for (const input of [count, watts, hours]) {
+  if (isCustom) {
+    const rm = node('button', 'Remove', 'hp-remove-btn');
+    rm.type = 'button';
+    rm.addEventListener('click', () => {
+      rows = rows.filter(r => r !== rowObj);
+      tr.remove();
+      update();
+    });
+    actionTd.append(rm);
+  } else {
+    actionTd.textContent = '—';
+  }
+
+  tr.append(nameCell);
+  for (const ctrl of [count, watts, hours, stagger]) {
     const td = node('td');
-    td.append(input);
+    td.append(ctrl);
     tr.append(td);
   }
-  tr.prepend(nameCell);
+  tr.append(actionTd);
   el('appliances').append(tr);
-  return {preset, count, watts, hours};
-});
+  rows.push(rowObj);
+}
 
-el('inverter').value = String(defaultAssumptions.inverterKva);
-el('battery-type').value = defaultAssumptions.batteryType;
-el('grid-hours').value = String(defaultAssumptions.gridHoursPerDay);
-el('fuel-type').value = defaultAssumptions.fuelType;
-el('fuel-price').value = String(defaultAssumptions.petrolPrice);
-el('gen-maint').value = String(defaultAssumptions.genMonthlyMaint);
-el('solar-quote').value = String(defaultAssumptions.solarQuote);
+function loadDefaults() {
+  rows = [];
+  el('appliances').replaceChildren();
+  for (const preset of presets) addApplianceRow(preset, false);
+  el('state').value = defaultAssumptions.state;
+  el('inverter').value = String(defaultAssumptions.inverterKva);
+  el('battery-type').value = defaultAssumptions.batteryType;
+  el('battery-life').value = String(defaultBatteryLife(defaultAssumptions.batteryType));
+  el('battery-cost').value = String(defaultBatteryReplacementCost(defaultAssumptions.solarQuote));
+  el('grid-hours').value = String(defaultAssumptions.gridHoursPerDay);
+  el('fuel-type').value = defaultAssumptions.fuelType;
+  el('fuel-price').value = String(defaultAssumptions.petrolPrice);
+  el('gen-maint').value = String(defaultAssumptions.genMonthlyMaint);
+  el('solar-quote').value = String(defaultAssumptions.solarQuote);
+}
+
+function restoreSavedOrDefaults() {
+  let saved = null;
+  try { saved = loadHouseholdPlan(localStorage); } catch {}
+  if (!saved || !saved.appliances?.length) {
+    loadDefaults();
+    // Respect home feeder state if pinned and no saved household plan exists yet.
+    try {
+      const home = JSON.parse(localStorage.getItem('powerlens-home-feeder-v1') || 'null');
+      if (home?.state && Object.hasOwn(solarYields.states, home.state)) el('state').value = home.state;
+    } catch {}
+    return;
+  }
+  rows = [];
+  el('appliances').replaceChildren();
+  const byId = new Map(saved.appliances.map(item => [item.id, item]));
+  for (const preset of presets) {
+    const match = byId.get(preset.id);
+    addApplianceRow(match ? {...preset, count: match.count, watts: match.watts, hours: match.hours, staggered: match.staggered} : preset, false);
+  }
+  for (const item of saved.appliances.filter(i => i.custom)) {
+    addApplianceRow(item, true);
+  }
+  const a = saved.assumptions || {};
+  el('state').value = a.state && Object.hasOwn(solarYields.states, a.state) ? a.state : '';
+  el('inverter').value = String(a.inverterKva || defaultAssumptions.inverterKva);
+  el('battery-type').value = a.batteryType === 'tubular' ? 'tubular' : 'lifepo4';
+  el('battery-life').value = String(a.batteryLifeYears || defaultBatteryLife(el('battery-type').value));
+  el('solar-quote').value = String(a.solarQuote || defaultAssumptions.solarQuote);
+  el('battery-cost').value = String(a.batteryReplacementCost ?? defaultBatteryReplacementCost(el('solar-quote').value));
+  el('grid-hours').value = String(a.gridHoursPerDay ?? defaultAssumptions.gridHoursPerDay);
+  el('fuel-type').value = a.fuelType === 'diesel' ? 'diesel' : 'petrol';
+  el('fuel-price').value = String(a.fuelPrice || defaultAssumptions.petrolPrice);
+  el('gen-maint').value = String(a.genMonthlyMaint ?? defaultAssumptions.genMonthlyMaint);
+}
 
 el('fuel-type').addEventListener('change', () => {
   el('fuel-price').value = String(el('fuel-type').value === 'diesel' ? defaultAssumptions.dieselPrice : defaultAssumptions.petrolPrice);
   update();
 });
+el('battery-type').addEventListener('change', () => {
+  el('battery-life').value = String(defaultBatteryLife(el('battery-type').value));
+  update();
+});
+el('solar-quote').addEventListener('change', () => {
+  const quote = Number(el('solar-quote').value);
+  if (Number.isFinite(quote) && quote >= 100000) {
+    el('battery-cost').value = String(defaultBatteryReplacementCost(quote));
+  }
+  update();
+});
+el('add-custom').addEventListener('click', () => {
+  addApplianceRow({label: 'POS terminal / Microwave', count: 1, watts: 500, surge: 1.0, hours: 1, staggered: true}, true);
+  update();
+});
+el('reset').addEventListener('click', () => {
+  try { localStorage.removeItem('powerlens-household-power-v1'); } catch {}
+  loadDefaults();
+  update();
+});
 
 let latest = null;
+
+function collectAppliances() {
+  return rows.map(r => ({
+    id: r.id,
+    label: r.custom ? (r.labelInput.value.trim() || 'Custom appliance') : r.preset.label,
+    watts: Number(r.watts.value),
+    surge: r.custom ? Number(r.surgeSelect.value) : r.preset.surge,
+    count: Number(r.count.value),
+    hours: Number(r.hours.value),
+    inductive: r.custom ? Number(r.surgeSelect.value) > 1.05 : r.preset.inductive,
+    staggered: r.stagger.checked,
+    custom: r.custom,
+  }));
+}
 
 function update() {
   el('error').textContent = '';
   el('fuel-price-out').textContent = '₦' + Number(el('fuel-price').value).toLocaleString('en-NG') + '/litre';
   el('grid-hours-out').textContent = el('grid-hours').value + ' hours/day';
   try {
-    const appliances = rows.map(r => ({
-      ...r.preset,
-      count: Number(r.count.value),
-      watts: Number(r.watts.value),
-      hours: Number(r.hours.value),
-    }));
+    const appliances = collectAppliances();
     const fuelType = el('fuel-type').value;
     const fuelPrice = Number(el('fuel-price').value);
-    const res = evaluateHouseholdPower(appliances, {
+    const assumptions = {
+      state: el('state').value,
       inverterKva: Number(el('inverter').value),
       batteryType: el('battery-type').value,
+      batteryLifeYears: Number(el('battery-life').value),
+      batteryReplacementCost: Number(el('battery-cost').value),
       gridHoursPerDay: Number(el('grid-hours').value),
       fuelType,
       petrolPrice: fuelType === 'petrol' ? fuelPrice : defaultAssumptions.petrolPrice,
       dieselPrice: fuelType === 'diesel' ? fuelPrice : defaultAssumptions.dieselPrice,
       genMonthlyMaint: Number(el('gen-maint').value),
       solarQuote: Number(el('solar-quote').value),
-    });
+    };
+    const res = evaluateHouseholdPower(appliances, assumptions);
     latest = res;
+
+    try {
+      saveHouseholdPlan(localStorage, {appliances, assumptions: {...assumptions, fuelPrice}});
+    } catch {}
+
+    const srcEl = el('solar-source');
+    if (res.stateSolar) {
+      srcEl.replaceChildren(
+        'Verified state solar resource: ' + res.stateSolar.name + ' averages ' + res.stateSolar.pvoutYear.toLocaleString('en-NG')
+        + ' kWh/kWp/year (' + res.stateSolar.optimalDailyKwhPerKwp + ' optimal kWh/day → ' + res.stateSolar.usableDailyKwhPerKwp
+        + ' usable kWh/kWp/day after 15% rooftop/battery derate). Source: '
+      );
+      const a = node('a', res.stateSolar.sourceTitle + ' (' + res.stateSolar.sourceOrg + ')');
+      a.href = res.stateSolar.sourceUrl;
+      srcEl.append(a, '.');
+    } else {
+      srcEl.textContent = 'Using national default 4.2 peak sun hours/day (~3.28 usable kWh/kWp/day). Choose your state above for verified Global Solar Atlas 2.0 state yield.';
+    }
 
     const metrics = el('metrics');
     metrics.replaceChildren();
@@ -87,19 +246,39 @@ function update() {
       if (note) box.append(node('dd', note, 'hp-note'));
       metrics.append(box);
     };
-    add('Continuous running load', res.runningWatts.toLocaleString('en-NG') + ' W', 'Proposed ' + res.inverterKva + ' kVA ≈ ' + res.inverterContinuousW.toLocaleString('en-NG') + ' W max');
+    add(
+      'Simultaneous running load',
+      res.runningWatts.toLocaleString('en-NG') + ' W',
+      res.staggeredSavingsWatts > 0
+        ? 'Staggering saves ' + res.staggeredSavingsWatts.toLocaleString('en-NG') + ' W (vs. ' + res.unStaggeredWatts.toLocaleString('en-NG') + ' W all-on) · ' + res.inverterKva + ' kVA ≈ ' + res.inverterContinuousW.toLocaleString('en-NG') + ' W max'
+        : 'Proposed ' + res.inverterKva + ' kVA ≈ ' + res.inverterContinuousW.toLocaleString('en-NG') + ' W max'
+    );
     add('Peak motor startup surge', res.peakSurgeWatts.toLocaleString('en-NG') + ' W', 'Proposed ' + res.inverterKva + ' kVA ≈ ' + res.inverterSurgeW.toLocaleString('en-NG') + ' W surge');
     add('Minimum safe inverter', res.recommendedInverterKva.toFixed(1) + ' kVA', 'Includes 25% continuous headroom');
     add('Daily backup energy', res.backupDailyKwh + ' kWh/day', 'Total household demand: ' + res.dailyKwh + ' kWh/day');
     add('Suggested battery bank', res.nominalBatteryKwh + ' kWh nominal', res.usableBatteryKwh + ' kWh usable (' + (res.batteryType === 'tubular' ? 'tubular 50% DoD' : 'LiFePO4 80% DoD') + ')');
-    add('Suggested solar array', res.recommendedSolarKw + ' kWp', 'At 4.2 peak sun hours/day');
+    add(
+      'Suggested solar array',
+      res.recommendedSolarKw + ' kWp',
+      res.stateSolar ? res.stateSolar.name + ' yield (' + res.usableDailyKwhPerKwp + ' usable kWh/kWp/day)' : 'At 4.2 peak sun hours/day default'
+    );
     add('Monthly ' + res.fuelType + ' generator cost', naira(res.monthlyGenCost) + '/mo', res.monthlyFuelLitres + ' L/mo + maintenance (' + naira(res.annualGenCost) + '/yr)');
-    add('Simple payback on solar quote', res.simplePaybackMonths !== null ? res.simplePaybackMonths + ' months' : 'N/A (no backup needed)', 'Before battery replacement & financing');
+    add(
+      '5-year TCO (solar vs. generator)',
+      naira(res.fiveYearSolarTco) + ' vs. ' + naira(res.fiveYearGenCost),
+      (res.fiveYearNetSavings >= 0 ? 'Net 5-yr saving: ' + naira(res.fiveYearNetSavings) : '5-yr extra cost: ' + naira(Math.abs(res.fiveYearNetSavings)))
+      + ' · ' + res.batteryReplacementsIn5Years + ' battery replacement' + (res.batteryReplacementsIn5Years === 1 ? '' : 's')
+    );
+    add(
+      'Payback on solar quote',
+      res.simplePaybackMonths !== null ? res.simplePaybackMonths + ' mo simple' : 'N/A (no backup needed)',
+      res.tcoPaybackMonths !== null ? '~' + res.tcoPaybackMonths + ' months including battery cycles' : 'Beyond 10 years with current assumptions'
+    );
 
     const warnBox = el('warnings');
     warnBox.replaceChildren();
     if (res.warnings.length) {
-      warnBox.append(node('h3', 'Surge & sizing warnings'));
+      warnBox.append(node('h3', 'Surge, sizing & battery warnings'));
       const ul = node('ul');
       for (const w of res.warnings) ul.append(node('li', w));
       warnBox.append(ul);
@@ -133,5 +312,6 @@ el('copy').addEventListener('click', async () => {
   }
 });
 
+restoreSavedOrDefaults();
 el('app').hidden = false;
 update();

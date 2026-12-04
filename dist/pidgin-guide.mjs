@@ -110,6 +110,17 @@ export const pidginGuides = Object.freeze({
       'Send di written request via WhatsApp or open Complaint Record.'
     ],
     rights: 'Never pay cash to clear tamper code or wipe debt informally. For replaced meters, photograph remaining kWh units before removal so DisCo transfer your unused credit.'
+  },
+  '/money-flow.html': {
+    title: 'Nigerian Pidgin guide: Where your NEPA / DisCo money dey go?',
+    intro: 'Dis chart dey follow every billion naira from power station reach DisCo hand, show how much light lost or no get paid, and how much go back to GenCos, NBET, and TCN.',
+    steps: [
+      'Pick any DisCo (like Eko, Ikeja, Abuja, Kano, or Kaduna) or “All 11 distribution companies”, and pick any quarter from 2025 Q1 to 2026 Q2.',
+      'Switch between Naira money (₦ billion) and Physical electricity (GWh) to see both money loss and light loss.',
+      'Tap any bar or coloured line inside di diagram to see di exact NERC report table and PDF page where di figure come from.',
+      'Switch to “What-If policy sandbox” to slide metering, loss reduction, collections, and tariff buttons — modelled figures always carry clear warning badge.'
+    ],
+    rights: 'Every actual number here come straight from NERC quarterly reports. Money wey remain after upstream payment no be automatic DisCo profit — e still get escrow debt, network running cost, and taxes.'
   }
 });
 
@@ -213,6 +224,17 @@ const regionalGuides = Object.freeze({
         'Buɗe rubutaccen ƙorafi ko aika ta WhatsApp.'
       ],
       rights: 'Kada ka biya kuɗin hannu ba tare da rasidin hukuma ba. Kafin a cire tsohuwar mita, ɗauki hoton sauran units (kWh) don a mayar maka.'
+    },
+    '/money-flow.html': {
+      title: 'Jagoran Hausa: Ina kuɗin wutar lantarki suke tafiya?',
+      intro: 'Wannan zane yana bin duk biliyan naira daga tashoshin wuta zuwa kamfanonin DisCo, yana nuna asarar wuta, kuɗin da ba a tara ba, da tallafin gwamnati.',
+      steps: [
+        'Zaɓi kamfanin DisCo (kamar Abuja, Kano, Kaduna, Eko ko Ikeja) da kwata daga 2025 Q1 zuwa 2026 Q2.',
+        'Canja tsakanin kuɗi (₦ billion) da makamashin wuta (GWh) don ganin yadda asara ke faruwa.',
+        'Danna kowane layi ko akwati a cikin zanen don duba ainihin shafin rahoton NERC.',
+        'Yi amfani da “What-If policy sandbox” don gwada tasirin raba mita, rage asara, da sauyin farashi.'
+      ],
+      rights: 'Dukkan alkaluman da aka tabbatar sun fito ne daga rahotannin kwata-kwata na NERC. Ragowar kuɗi bayan biyan NBET da MO ba ribar DisCo kai tsaye ba ce.'
     }
   },
   yo: {
@@ -314,6 +336,17 @@ const regionalGuides = Object.freeze({
         'Fi ìbéèrè kíkọ ránṣẹ́ lórí WhatsApp tàbí Complaint Record.'
       ],
       rights: 'Má san owó ọwọ́ láìsí ìwé-ẹ̀rí DisCo fún tamper tàbí yíyọ gbèsè. Ya fọ́tò units tó kù kí wọ́n tó yọ míítà àtijọ́.'
+    },
+    '/money-flow.html': {
+      title: 'Ìtọ́sọ́nà Yorùbá: Níbo ni owó iná mànàmáná ń lọ?',
+      intro: 'Àwòrán yìí ń tọpa gbogbo bílíọ̀nù náírà láti ilé-iṣẹ́ agbára iná dé ọwọ́ DisCo, ó sì fi bí iná ṣe ń ṣòfò, owó tí a gbà, àti ìrànwọ́ ìjọba hàn.',
+      steps: [
+        'Yan ilé-iṣẹ́ DisCo rẹ (bíi Eko, Ikeja, Abuja, Kano tàbí Kaduna) àti ìdámẹ́rin ọdún láti 2025 Q1 dé 2026 Q2.',
+        'Yí padà láàárín owó Náírà (₦ billion) àti agbára iná (GWh).',
+        'Tẹ ìlà tàbí àpótí èyíkéyìí láti rí ojú-ìwé ìròyìn NERC gangan.',
+        'Lo “What-If policy sandbox” láti dán ipa pínpín míítà, dídín àdánù kù àti ìyípadà owó iná wò.'
+      ],
+      rights: 'Gbogbo nọ́mbà gidi wá tààrà láti ìròyìn NERC. Owó tó kù lẹ́yìn sísan NBET àti MO kì í ṣe èrè tààrà fún DisCo.'
     }
   },
   ig: {
@@ -415,6 +448,17 @@ const regionalGuides = Object.freeze({
         'Zipu arịrịọ edere ede site na WhatsApp ma ọ bụ Complaint Record.'
       ],
       rights: 'Ekwela ịkwụ ego n’aka n’enweghị akwụkwọ nnata DisCo maka tamper ma ọ bụ iwepụ ụgwọ. See foto units fọdụrụ tupu e wepụ mita ochie.'
+    },
+    '/money-flow.html': {
+      title: 'Ntụziaka Igbo: Ebee ka ego ọkụ eletrik na-aga?',
+      intro: 'Chaatị a na-esochi ijeri naira ọ bụla site n’ụlọ ọrụ mmepụta ọkụ ruo n’aka DisCo, na-egosi mfu ọkụ, ego a na-anataghị, na enyemaka gọọmentị.',
+      steps: [
+        'Họrọ DisCo (dịka Enugu, Eko, Ikeja, Abuja ma ọ bụ Kaduna) na nkeji iri na abụọ site na 2025 Q1 ruo 2026 Q2.',
+        'Gbanwee n’etiti ego Naira (₦ billion) na ike ọkụ (GWh).',
+        'Pịa akara ma ọ bụ eriri ọ bụla iji hụ kpọmkwem ibe akụkọ NERC ebe ọnụ ọgụgụ ahụ si bịa.',
+        'Jiri “What-If policy sandbox” nwalee mmetụta itinye mita, ibelata mfu ọkụ na mgbanwe ọnụ ahịa.'
+      ],
+      rights: 'Ọnụ ọgụgụ niile a kwadoro sitere kpọmkwem n’akụkọ NERC. Ego fọdụrụ mgbe e kwụsịrị NBET na MO abụghị uru DisCo kpọmkwem.'
     }
   }
 });
@@ -433,6 +477,22 @@ export function guideForPath(pathname) {
 export function guideForPathAndLanguage(pathname, lang = 'pcm') {
   const table = Object.hasOwn(languageGuides, lang) ? languageGuides[lang] : pidginGuides;
   return Object.hasOwn(table, pathname) ? table[pathname] : guideForPath(pathname);
+}
+
+export function guideWhatsappText(pathname, lang = 'pcm', pageUrl = '') {
+  const guide = guideForPathAndLanguage(pathname, lang);
+  if (!guide) return '';
+  const lines = [
+    '*' + guide.title + '*',
+    '',
+    guide.intro,
+    '',
+    ...guide.steps.map((step, i) => (i + 1) + '. ' + step),
+    '',
+    '*Your rights:* ' + guide.rights,
+    pageUrl ? '\nOpen tool: ' + pageUrl : '',
+  ].filter((line, idx, arr) => line !== '' || (idx > 0 && arr[idx - 1] !== ''));
+  return lines.join('\n');
 }
 
 function mountGuide() {
@@ -503,7 +563,15 @@ function mountGuide() {
   const list = document.createElement('ol');
   const rights = document.createElement('p');
   rights.className = 'pidgin-guide-rights';
-  panel.append(h2, intro, list, rights);
+  const shareRow = document.createElement('p');
+  shareRow.className = 'pidgin-guide-share';
+  const waLink = document.createElement('a');
+  waLink.id = 'pidgin-guide-whatsapp';
+  waLink.className = 'pidgin-wa-link';
+  waLink.target = '_blank';
+  waLink.rel = 'noopener';
+  shareRow.append(waLink);
+  panel.append(h2, intro, list, rights, shareRow);
 
   const sync = () => {
     const guide = guideForPathAndLanguage(location.pathname, lang);
@@ -511,6 +579,7 @@ function mountGuide() {
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'Hide ' + activeInfo.label + ' guide' : 'Read guide in Pidgin / Hausa / Yorùbá / Igbo';
     panel.hidden = !open;
+    panel.lang = activeInfo.code;
     for (const btn of langButtons) {
       btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
     }
@@ -527,6 +596,9 @@ function mountGuide() {
       const strong = document.createElement('strong');
       strong.textContent = 'Your rights: ';
       rights.append(strong, guide.rights);
+      const msg = guideWhatsappText(location.pathname, lang, location.origin + location.pathname);
+      waLink.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      waLink.textContent = 'Share ' + activeInfo.native + ' guide on WhatsApp';
     }
   };
   toggle.addEventListener('click', () => {

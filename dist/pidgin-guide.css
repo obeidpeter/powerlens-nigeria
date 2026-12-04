@@ -11,4 +11,6 @@
 .pidgin-guide-panel ol {padding-left:1.35rem;margin:.55rem 0}
 .pidgin-guide-panel li {margin:.35rem 0;line-height:1.5}
 .pidgin-guide-rights {margin:.65rem 0 0;line-height:1.5}
+.pidgin-guide-share {margin:.75rem 0 0}
+.pidgin-wa-link {display:inline-flex;align-items:center;min-height:38px;padding:.35rem .8rem;border:1px solid var(--line);border-radius:6px;text-decoration:none;font-size:.9rem;font-weight:600}
 @media print {.pidgin-guide-bar {display:none!important}}

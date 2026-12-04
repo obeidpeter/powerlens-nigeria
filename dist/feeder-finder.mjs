@@ -1,5 +1,8 @@
 import directory from './data/complaint-routes.mjs';
-import {capMonth, consumedMonth, capsReviewed, energy, feederDetails, searchFeeders, totalFeeders} from './feeder-finder-model.mjs';
+import {
+  capMonth, clearHomeFeeder, consumedMonth, capsReviewed, energy, feederDetails,
+  findFeederById, loadHomeFeeder, saveHomeFeeder, searchFeeders, totalFeeders,
+} from './feeder-finder-model.mjs';
 import {allStateTariffOrders, tariffDistributors} from './tariff-model.mjs';
 import {buildFactCardSvg, downloadPngCard, downloadSvgCard} from './fact-card.mjs';
 
@@ -51,18 +54,88 @@ if (stateOrders.length) {
 el('intro-note').textContent = 'Search ' + totalFeeders().toLocaleString('en-NG') + ' feeders from NERC’s ' + capMonth + ' energy-cap tables (for electricity consumed in ' + consumedMonth + ', reviewed ' + capsReviewed + ').';
 
 let selectedId = '';
+let selectedRow = null;
 
-function renderDetail(row) {
+function syncUrl(feederId = selectedId) {
+  try {
+    const url = new URL(location.href);
+    url.search = '';
+    if (el('state').value) url.searchParams.set('state', el('state').value);
+    if (el('supplier').value) url.searchParams.set('supplier', el('supplier').value);
+    if (el('query').value.trim()) url.searchParams.set('q', el('query').value.trim());
+    if (feederId) url.searchParams.set('feeder', feederId);
+    history.replaceState(null, '', url.toString());
+  } catch {}
+}
+
+function renderHomeBanner() {
+  const banner = el('home-banner');
+  if (!banner) return;
+  let pin = null;
+  try { pin = loadHomeFeeder(localStorage); } catch {}
+  banner.replaceChildren();
+  if (!pin) {
+    banner.hidden = true;
+    return;
+  }
+  const copy = node('p');
+  copy.append(
+    node('strong', 'My Home Feeder: '),
+    pin.feeder + ' (' + pin.supplierLabel + ' · ' + pin.unit + ' · ' + pin.stateLabel + ') — pre-fills Estimated Bill, Receipt Check, Supply Diary and meter tools automatically.'
+  );
+  const btns = node('div', undefined, 'ff-home-actions');
+  const openBtn = node('button', 'Open feeder details', 'reader-primary');
+  openBtn.type = 'button';
+  openBtn.addEventListener('click', () => {
+    const fresh = findFeederById(pin.id);
+    if (fresh) renderDetail(fresh);
+  });
+  const unpinBtn = node('button', 'Unpin');
+  unpinBtn.type = 'button';
+  unpinBtn.addEventListener('click', () => {
+    try { clearHomeFeeder(localStorage); } catch {}
+    renderHomeBanner();
+    if (selectedRow) renderDetail(selectedRow, {scroll: false});
+  });
+  btns.append(openBtn, unpinBtn);
+  banner.append(copy, btns);
+  banner.hidden = false;
+}
+
+function renderDetail(row, {scroll = true} = {}) {
   selectedId = row.id;
+  selectedRow = row;
+  syncUrl(row.id);
   const info = feederDetails(row);
   const box = el('detail');
   box.replaceChildren();
 
+  let currentPin = null;
+  try { currentPin = loadHomeFeeder(localStorage); } catch {}
+  const isPinned = currentPin?.id === row.id;
+
   const header = node('div', undefined, 'ff-detail-head');
-  header.append(
+  const titleWrap = node('div');
+  titleWrap.append(
     node('h2', row.feeder),
     node('p', row.supplierLabel + ' · Business unit: ' + row.unit + ' · Listed under ' + row.stateLabel)
   );
+  const pinBar = node('div', undefined, 'ff-pin-bar');
+  const pinBtn = node('button', isPinned ? 'Pinned as my home feeder' : 'Pin as my home feeder', 'ff-pin-btn');
+  pinBtn.type = 'button';
+  pinBtn.setAttribute('aria-pressed', String(isPinned));
+  pinBtn.addEventListener('click', () => {
+    try {
+      if (isPinned) clearHomeFeeder(localStorage);
+      else saveHomeFeeder(localStorage, row);
+    } catch {}
+    renderHomeBanner();
+    renderDetail(row, {scroll: false});
+  });
+  const copyLinkBtn = node('button', 'Copy feeder link');
+  copyLinkBtn.type = 'button';
+  pinBar.append(pinBtn, copyLinkBtn);
+  header.append(titleWrap, pinBar);
   box.append(header);
 
   const summary = node('dl', undefined, 'ff-metrics');
@@ -192,6 +265,14 @@ function renderDetail(row) {
       cardNote.textContent = 'PNG export unavailable in this browser; downloaded crisp SVG share card instead.';
     }
   });
+  copyLinkBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      cardNote.textContent = 'Copied direct link to ' + row.feeder + '.';
+    } catch {
+      cardNote.textContent = 'Copy the browser address bar to share this feeder directly.';
+    }
+  });
   cardBar.append(pngBtn, svgBtn, cardNote);
   box.append(cardBar);
 
@@ -200,6 +281,9 @@ function renderDetail(row) {
     link('Check an estimated bill on this feeder', info.handoffs.estimatedBill, 'reader-primary'),
     link('Check a prepaid receipt', info.handoffs.receiptCheck, 'ff-action-link'),
     link('Log supply hours in this area', info.handoffs.supplyDiary, 'ff-action-link'),
+    link('Check unlawful disconnection', info.handoffs.disconnectionCheck, 'ff-action-link'),
+    link('Prepaid meter trouble check', info.handoffs.meterTrouble, 'ff-action-link'),
+    link('Get a meter (MAP / MAF)', info.handoffs.getAMeter, 'ff-action-link'),
     link('Distributor tariffs & scorecard', info.handoffs.distributor, 'ff-action-link'),
     link('Regulator & complaint route', info.handoffs.regulator, 'ff-action-link')
   );
@@ -210,7 +294,7 @@ function renderDetail(row) {
   for (const btn of el('results').querySelectorAll('button')) {
     btn.setAttribute('aria-pressed', String(btn.dataset.id === selectedId));
   }
-  box.scrollIntoView({block: 'nearest'});
+  if (scroll) box.scrollIntoView({block: 'nearest'});
 }
 
 function renderResults() {
@@ -248,14 +332,21 @@ function renderResults() {
   }
 }
 
-el('state').addEventListener('change', renderResults);
-el('supplier').addEventListener('change', renderResults);
-el('query').addEventListener('input', renderResults);
+el('state').addEventListener('change', () => { renderResults(); syncUrl(); });
+el('supplier').addEventListener('change', () => { renderResults(); syncUrl(); });
+el('query').addEventListener('input', () => { renderResults(); syncUrl(); });
 
 const params = new URLSearchParams(location.search);
 if (params.get('state') && directory.states[params.get('state')]) el('state').value = params.get('state');
 if (params.get('supplier')) el('supplier').value = params.get('supplier');
 if (params.get('q')) el('query').value = params.get('q');
 
+renderHomeBanner();
 renderResults();
+
+const deepFeeder = params.get('feeder');
+if (deepFeeder) {
+  const matched = findFeederById(deepFeeder);
+  if (matched) renderDetail(matched, {scroll: false});
+}
 el('app').hidden = false;

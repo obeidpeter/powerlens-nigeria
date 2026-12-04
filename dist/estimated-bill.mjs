@@ -223,18 +223,28 @@ id('about').replaceChildren(
     + consumedMonth + '. For a bill that covers another month, open NERC’s file for that month.'),
   element('p','Each row gives a state, a business unit, a feeder and a cap in kWh. PowerLens read the files on ' + longDate(capsReviewed) + ' and keeps every row as printed.'));
 const incoming = new URLSearchParams(location.search);
-const initState = incoming.get('state') || '';
+let initState = incoming.get('state') || '';
+let initSupplier = incoming.get('supplier') || '';
+let initFeeder = incoming.get('feeder') || '';
+if (!initState) {
+  try {
+    const home = JSON.parse(localStorage.getItem('powerlens-home-feeder-v1') || 'null');
+    if (home?.state && Object.hasOwn(directory.states, home.state)) {
+      initState = home.state;
+      initSupplier = home.supplier || '';
+      initFeeder = home.feederId || '';
+    }
+  } catch {}
+}
 if (initState && Object.hasOwn(directory.states, initState)) {
   place = initState;
   id('state').value = place;
   supplierChoices();
-  const initSupplier = incoming.get('supplier') || '';
   if (initSupplier && (directory.states[place].suppliers.includes(initSupplier) || initSupplier === 'other')) {
     supplier = initSupplier;
     id('supplier').value = supplier;
   }
   renderPlace();
-  const initFeeder = incoming.get('feeder');
   if (initFeeder) {
     const matched = feederById(applied(), initFeeder);
     if (matched) choose(matched);

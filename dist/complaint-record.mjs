@@ -1,7 +1,8 @@
 import directory from './data/complaint-routes.mjs';
-import {savedKey, casesKey, issues, events, blankRecord, localDate, validatedEntry, checkRecord, takeReceiptDraft, draftOrigin,
-  loadCases, saveCase, deleteCase, caseLabel, escalationTimeline, whatsappText, whatsappLink, chronological, complaintRoute, nextStep, recordText,
+import {savedKey, casesKey, autosaveKey, issues, events, blankRecord, localDate, validatedEntry, checkRecord, takeReceiptDraft, draftOrigin,
+  loadCases, saveCase, deleteCase, caseLabel, escalationTimeline, complaintDeadlineEvents, whatsappText, whatsappLink, chronological, complaintRoute, nextStep, recordText,
   petitionRemedies, petitionText} from './complaint-record-model.mjs';
+import {buildCalendarIcs, downloadCalendarIcs} from './calendar-ics.mjs';
 
 const id = key => document.getElementById(key);
 const controls = {state:id('complaint-state'),supplier:id('complaint-supplier'),otherSupplier:id('other-supplier'),
@@ -12,6 +13,30 @@ let activeCaseId = null;
 let record = blankRecord();
 let draft = null;
 let storageChanged = false;
+let dirty = false;
+
+function writeAutosave() {
+  try {
+    sessionStorage.setItem(autosaveKey, JSON.stringify({activeCaseId, record}));
+  } catch {}
+}
+function clearAutosave() {
+  dirty = false;
+  try { sessionStorage.removeItem(autosaveKey); } catch {}
+}
+function markDirty() {
+  dirty = true;
+  writeAutosave();
+}
+function hasUnsavedEntryText() {
+  return Boolean(id('entry-note')?.value.trim() || id('entry-channel')?.value.trim());
+}
+window.addEventListener('beforeunload', event => {
+  if (!dirty && !hasUnsavedEntryText()) return;
+  event.preventDefault();
+  event.returnValue = '';
+});
+
 try {
   draft = takeReceiptDraft(window.sessionStorage);
 } catch {
@@ -30,12 +55,29 @@ if (draft) {
   if (!cases.length) {
     record = draft;
     draft = null;
+    markDirty();
     status('The question from your ' + draftOrigin(record) + ' is ready. Edit it before contacting customer care.');
   } else {
     id('draft-title').textContent = 'Question from your ' + draftOrigin(draft);
     id('draft-preview').textContent = draft.question;
     id('draft-choice').hidden = false;
   }
+} else {
+  // Recover an unsaved tab auto-draft after an accidental browser refresh.
+  try {
+    const rawAuto = sessionStorage.getItem(autosaveKey);
+    if (rawAuto) {
+      const parsed = JSON.parse(rawAuto);
+      const recovered = checkRecord(parsed?.record);
+      const hasContent = Boolean(recovered.state || recovered.question || recovered.reference || recovered.entries.length);
+      if (hasContent) {
+        activeCaseId = parsed.activeCaseId && cases.some(c => c.id === parsed.activeCaseId) ? parsed.activeCaseId : null;
+        record = recovered;
+        dirty = true;
+        status('Recovered your unsaved notes from this browser tab. Choose “Save on this device” when ready.');
+      }
+    }
+  } catch {}
 }
 
 function element(tag, content, className) {
@@ -75,6 +117,7 @@ function renderCases() {
       activeCaseId = item.id;
       record = checkRecord(item.record);
       storageChanged = false;
+      clearAutosave();
       resetEntry();
       render();
       status('Opened saved case: ' + caseLabel(record) + '.');
@@ -119,6 +162,8 @@ function renderCountdown() {
   const ref = element('a','NERC Customer Protection Regulations 2023 (Section 43)');
   ref.href = info.source;
   box.append(ref);
+  const icsBtn = id('complaint-ics');
+  if (icsBtn) icsBtn.hidden = !info.started || info.status === 'resolved' || info.status === 'escalated';
 }
 
 function renderLog() {
@@ -134,6 +179,7 @@ function renderLog() {
     remove.setAttribute('aria-label','Remove ' + events[entry.kind] + ' entry dated ' + entry.date);
     remove.addEventListener('click',()=>{
       record.entries.splice(index,1);
+      markDirty();
       renderLog();
       updateSummary();
       status('Entry removed from this tab. Choose Save to update the device copy.');
@@ -188,6 +234,7 @@ for (const [key,control] of Object.entries(controls)) {
     }
     if (key === 'supplier' || key === 'state') renderRoute();
     if (key === 'state' || key === 'issue') renderCountdown();
+    markDirty();
     updateSummary();
     status('');
   });
@@ -196,6 +243,7 @@ id('complaint-new-case')?.addEventListener('click',()=>{
   activeCaseId = null;
   record = blankRecord();
   storageChanged = false;
+  clearAutosave();
   resetEntry();
   render();
   status('Started a new blank complaint in this tab. Your previously saved cases remain intact.');
@@ -206,6 +254,7 @@ id('use-draft').addEventListener('click',()=>{
   record = draft;
   draft = null;
   id('draft-choice').hidden = true;
+  markDirty();
   render();
   status('Started a new case with the question from your ' + draftOrigin(record) + '. Your earlier saved cases remain intact.');
 });
@@ -223,6 +272,7 @@ id('entry-form').addEventListener('submit',event=>{
   try {
     const entry = validatedEntry({date:id('entry-date').value,kind:id('entry-kind').value,channel:id('entry-channel').value,note:id('entry-note').value});
     record.entries.push(entry);
+    markDirty();
     renderLog();
     updateSummary();
     resetEntry();
@@ -230,6 +280,13 @@ id('entry-form').addEventListener('submit',event=>{
   } catch (error) {
     status(error.message);
   }
+});
+id('complaint-ics')?.addEventListener('click', () => {
+  const calEvents = complaintDeadlineEvents(record, localDate(), {origin: location.origin});
+  if (!calEvents.length) return;
+  const ics = buildCalendarIcs(calEvents, {calendarName: 'PowerLens Complaint Escalation Deadlines'});
+  downloadCalendarIcs(ics, 'powerlens-complaint-deadlines-' + localDate() + '.ics');
+  status('Downloaded .ics calendar file with 15-working-day CCU and 30-day escalation reminders.');
 });
 function ready() {
   if (id('entry-note').value.trim() || id('entry-channel').value.trim()) {
@@ -253,6 +310,7 @@ id('complaint-save').addEventListener('click',()=>{
     activeCaseId = savedResult.id;
     cases = savedResult.cases;
     storageChanged = false;
+    clearAutosave();
     renderCases();
     updateSummary();
     status('Saved on this device (' + cases.length + (cases.length === 1 ? ' case stored' : ' cases stored') + ').');
@@ -268,6 +326,7 @@ id('complaint-reopen').addEventListener('click',()=>{
     activeCaseId = found ? found.id : null;
     record = found ? checkRecord(found.record) : blankRecord();
     storageChanged = false;
+    clearAutosave();
     resetEntry();
     render();
     status(found ? 'Opened the saved case.' : 'No saved cases remain on this device.');
@@ -284,6 +343,7 @@ id('complaint-delete').addEventListener('click',()=>{
     activeCaseId = next ? next.id : null;
     record = next ? checkRecord(next.record) : blankRecord();
     storageChanged = false;
+    clearAutosave();
     resetEntry();
     render();
     status('Saved case deleted.');
@@ -295,6 +355,7 @@ id('complaint-clear').addEventListener('click',()=>{
   if (!window.confirm('Clear the complaint and unfinished entries in this tab? Any saved cases will remain.')) return;
   activeCaseId = null;
   record = blankRecord();
+  clearAutosave();
   resetEntry();
   render();
   status('This tab has been cleared.');

@@ -2,6 +2,47 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 30,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T09:05:00Z",
+      "summary": "Upgrade Follow the Naira with a mobile stacked waterfall, SVG label anti-collision, 6-quarter trend sparklines, per-DisCo What-If Policy Sandbox, plain-language guides and a 56% smaller deduplicated dataset; upgrade Household Power with staggered-load toggles, custom appliances, state-verified Global Solar Atlas 2.0 PVOUT yields, 5-year battery-cycle TCO and Vault persistence; add MAP energy-credit reimbursement tracking, deep-linkable & pinned Home Feeders across tools, one-click .ics calendar deadline alerts, complaint unsaved-edit guards, accessible lang attributes and WhatsApp guide sharing, OpenAPI 3.1 + ETag/304 caching, and LF-normalized CSV builders.",
+      "evidenceFiles": [
+        "scripts/build-money-flow.py",
+        "scripts/build-state-solar-yield.py",
+        "dist/money-flow-model.mjs",
+        "dist/household-power-model.mjs",
+        "dist/get-a-meter-model.mjs",
+        "dist/feeder-finder-model.mjs",
+        "dist/calendar-ics.mjs",
+        "dist/complaint-record-model.mjs",
+        "dist/pidgin-guide.mjs",
+        "dist/local-vault-model.mjs",
+        "worker/public-api.mjs"
+      ],
+      "readerChanges": [
+        [
+          "Follow the Naira: per-DisCo Policy Sandbox, 6-quarter trend strip & mobile waterfall",
+          "/money-flow.html",
+          "Model reforms for any individual DisCo, click 6-quarter sparklines to jump periods, read flows without horizontal scrolling on phones, and open plain-language guides in Pidgin, Hausa, Yorùbá or Igbo."
+        ],
+        [
+          "Household Power: staggered loads, custom appliances, state solar PVOUT & 5-year TCO",
+          "/household-power.html",
+          "Toggle non-simultaneous heavy loads, add custom appliances, size solar panels using verified Global Solar Atlas 2.0 yields for your state, and compare 5-year total costs including battery replacement cycles."
+        ],
+        [
+          "Pin My Home Feeder, MAP credit reimbursement tracker & one-click .ics deadline reminders",
+          "/feeder-finder.html",
+          "Bookmark or pin your home feeder to pre-fill PowerLens tools automatically, track upfront MAP energy-credit reimbursements, and download .ics calendar reminders for 10-day MAP, 15-working-day CCU and 30-day escalation deadlines."
+        ],
+        [
+          "OpenAPI 3.1 specification, ETag/304 caching & developer quickstart snippets",
+          "/follow.html",
+          "Query /api/v1/openapi.json for machine-readable API schemas, leverage conditional ETag caching across all /api/v1/* endpoints, and copy ready-to-run curl and MCP client snippets."
+        ]
+      ]
+    },
+    {
       "edition": 29,
       "sourceRevisionDate": "2026-12-04",
       "sourceRevisionAt": "2026-12-04T08:35:00Z",

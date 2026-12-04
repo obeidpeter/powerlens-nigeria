@@ -62,14 +62,98 @@ export function computePer100(record) {
   };
 }
 
-function citeText(cit) {
+export function resolveCitation(dataset, ref) {
+  if (!ref) return null;
+  if (typeof ref === 'string') return dataset?.citationTable?.[ref] || null;
+  return ref;
+}
+
+export function recordSourceUrl(dataset, rec) {
+  return rec?.source_url || dataset?.quarterSources?.[rec?.quarter]?.url || '';
+}
+
+export function recordBasisText(dataset, rec) {
+  const key = rec?.regulatory_value_basis || '';
+  return dataset?.basisTable?.[key] || key;
+}
+
+function citeText(dataset, ref) {
+  const cit = resolveCitation(dataset, ref);
   if (!cit) return '';
   if (cit.locator) return cit.locator;
   return 'NERC ' + cit.report + ' Report, ' + cit.table + ', printed p. ' + cit.printedPage;
 }
 
-function citeUrl(cit, fallback) {
+function citeUrl(dataset, ref, fallback) {
+  const cit = resolveCitation(dataset, ref);
   return cit?.url || fallback || '';
+}
+
+// Build 6-quarter historical trend series for any entity (national or single DisCo).
+export function buildQuarterTrend(dataset, entity = 'all') {
+  const slug = entity || 'all';
+  return dataset.quarters.map(q => {
+    const rec = dataset.records.find(r => r.quarter === q.id && r.entity_slug === slug) || null;
+    return {
+      quarter: q.id,
+      label: q.label,
+      shortLabel: q.id.replace('20', ''),
+      atccLossPct: rec?.atcc_loss_pct ?? null,
+      atccTargetPct: rec?.atcc_loss_target_pct ?? null,
+      revenueCollectedBn: rec?.revenue_collected_ngn_billion ?? null,
+      remittancePct: rec?.market_remittance_performance_pct ?? null,
+      meteringPct: rec?.metering_rate_pct ?? null,
+    };
+  });
+}
+
+// Zero-dependency SVG sparkline with clickable quarter points for the 6-quarter trend strip.
+export function renderTrendSparklineSvg(points, {
+  metric,
+  activeQuarter = '',
+  targetValue = null,
+  tone = 'cash',
+  label = 'Trend',
+  unit = '',
+  width = 240,
+  height = 68,
+} = {}) {
+  const valid = points.map((p, idx) => ({p, idx, v: p[metric]})).filter(item => item.v !== null && item.v !== undefined && Number.isFinite(Number(item.v)));
+  if (!valid.length) return '';
+  const padX = 14;
+  const padY = 12;
+  const usableW = width - padX * 2;
+  const usableH = height - padY * 2;
+  const values = valid.map(item => Number(item.v));
+  if (targetValue !== null && Number.isFinite(Number(targetValue))) values.push(Number(targetValue));
+  let minV = Math.min(...values);
+  let maxV = Math.max(...values);
+  if (maxV - minV < 1) { minV = Math.max(0, minV - 2); maxV += 2; }
+  const margin = (maxV - minV) * 0.14;
+  minV = Math.max(0, minV - margin);
+  maxV += margin;
+
+  const xAt = idx => points.length <= 1 ? padX : Math.round((padX + (usableW * idx) / (points.length - 1)) * 10) / 10;
+  const yAt = val => Math.round((padY + usableH - ((Number(val) - minV) / (maxV - minV)) * usableH) * 10) / 10;
+
+  const coords = valid.map(item => ({...item, x: xAt(item.idx), y: yAt(item.v)}));
+  const poly = coords.map(c => `${c.x},${c.y}`).join(' ');
+  const targetLine = targetValue !== null && Number.isFinite(Number(targetValue))
+    ? `<line class="mf-spark-target" x1="${padX}" y1="${yAt(targetValue)}" x2="${width - padX}" y2="${yAt(targetValue)}" stroke-dasharray="3 3"/>`
+    : '';
+  const dots = coords.map(c => {
+    const active = c.p.quarter === activeQuarter ? ' is-active' : '';
+    const aria = `${label} in ${c.p.quarter}: ${Number(c.v).toFixed(1)}${unit}`;
+    return `<g class="mf-spark-dot${active}" data-quarter="${escXml(c.p.quarter)}" tabindex="0" role="button" aria-label="${escXml(aria)}">`
+      + `<circle cx="${c.x}" cy="${c.y}" r="${c.p.quarter === activeQuarter ? 5 : 3.5}"/>`
+      + `<title>${escXml(aria)}</title></g>`;
+  }).join('');
+
+  return `<svg class="mf-spark mf-tone-${escXml(tone)}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escXml(label + ' across six quarters')}">`
+    + targetLine
+    + `<polyline class="mf-spark-line" fill="none" points="${poly}"/>`
+    + dots
+    + `</svg>`;
 }
 
 // Build a verified actuals Sankey graph for a selected (quarter, entity, lens).
@@ -77,7 +161,7 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
   const rec = findRecord(dataset, quarter, entity);
   const prev = previousQuarterRecord(dataset, rec.quarter, rec.entity_slug);
   const c = rec.citations || {};
-  const fallbackUrl = rec.source_url;
+  const fallbackUrl = recordSourceUrl(dataset, rec);
 
   if (lens === 'energy') {
     const nodes = [];
@@ -95,7 +179,7 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
         {
           id: 'disco_in', col: 1, label: 'Received by 11 DisCos', value: rec.energy_offtake_gwh, unit: 'GWh', tone: 'billed',
           detail: 'Energy delivered at successor DisCo trading points (' + round1(rec.energy_offtake_gwh / rec.energy_generated_gwh * 100) + '% of national generation).',
-          citation: citeText(c.energy), sourceUrl: citeUrl(c.energy, fallbackUrl),
+          citation: citeText(dataset, c.energy), sourceUrl: citeUrl(dataset, c.energy, fallbackUrl),
         },
         {
           id: 'tx_loss', col: 1, label: 'Transmission loss (' + rec.transmission_loss_pct + '%)', value: txLossGwh, unit: 'GWh', tone: 'loss',
@@ -110,12 +194,12 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
         {
           id: 'energy_billed', col: 2, label: 'Energy billed to customers', value: rec.energy_billed_gwh, unit: 'GWh', tone: 'cash',
           detail: 'Energy stated on customer bills (' + formatPct(rec.energy_accounting_efficiency_pct) + ' of DisCo offtake). Includes estimated billing.',
-          citation: citeText(c.energy), sourceUrl: citeUrl(c.energy, fallbackUrl),
+          citation: citeText(dataset, c.energy), sourceUrl: citeUrl(dataset, c.energy, fallbackUrl),
         },
         {
           id: 'energy_unbilled', col: 2, label: 'Unbilled distribution gap', value: rec.energy_unbilled_gwh, unit: 'GWh', tone: 'loss',
           detail: 'Energy received by DisCos that did not appear on customer bills (technical distribution losses, unmetered consumption and energy theft).',
-          citation: citeText(c.energy), sourceUrl: citeUrl(c.energy, fallbackUrl),
+          citation: citeText(dataset, c.energy), sourceUrl: citeUrl(dataset, c.energy, fallbackUrl),
         }
       );
       flows.push(
@@ -130,17 +214,17 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
         {
           id: 'disco_in', col: 0, label: 'Energy received at trading points', value: rec.energy_offtake_gwh, unit: 'GWh', tone: 'value',
           detail: 'Total grid electricity received by ' + rec.entity_name + ' in ' + rec.quarterLabel + '.',
-          citation: citeText(c.energy), sourceUrl: citeUrl(c.energy, fallbackUrl),
+          citation: citeText(dataset, c.energy), sourceUrl: citeUrl(dataset, c.energy, fallbackUrl),
         },
         {
           id: 'energy_billed', col: 1, label: 'Energy billed to customers', value: rec.energy_billed_gwh, unit: 'GWh', tone: 'cash',
           detail: formatPct(rec.energy_accounting_efficiency_pct) + ' of received energy appeared on customer bills (including estimated bills).',
-          citation: citeText(c.energy), sourceUrl: citeUrl(c.energy, fallbackUrl),
+          citation: citeText(dataset, c.energy), sourceUrl: citeUrl(dataset, c.energy, fallbackUrl),
         },
         {
           id: 'energy_unbilled', col: 1, label: 'Unbilled distribution energy', value: rec.energy_unbilled_gwh, unit: 'GWh', tone: 'loss',
           detail: 'Technical line losses, unmetered energy not billed, and bypass/theft across the distribution network.',
-          citation: citeText(c.energy), sourceUrl: citeUrl(c.energy, fallbackUrl),
+          citation: citeText(dataset, c.energy), sourceUrl: citeUrl(dataset, c.energy, fallbackUrl),
         }
       );
       flows.push(
@@ -183,9 +267,9 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
   if (hasRegVal) {
     nodes.push({
       id: 'reg_value', col: 0, label: 'Regulatory value of energy', value: rec.regulatory_value_ngn_billion, unit: '₦bn', tone: 'value',
-      detail: rec.regulatory_value_basis + '. Distinct from wholesale supplier invoices.',
-      citation: citeText(c.wholesaleDetail?.regulatory_value || c.billingEfficiency),
-      sourceUrl: citeUrl(c.wholesaleDetail?.regulatory_value || c.billingEfficiency, fallbackUrl),
+      detail: recordBasisText(dataset, rec) + '. Distinct from wholesale supplier invoices.',
+      citation: citeText(dataset, c.wholesaleDetail?.regulatory_value || c.billingEfficiency),
+      sourceUrl: citeUrl(dataset, c.wholesaleDetail?.regulatory_value || c.billingEfficiency, fallbackUrl),
     });
   }
 
@@ -194,14 +278,14 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
     detail: hasRegVal
       ? formatPct(rec.billing_efficiency_pct) + ' of the regulatory value of energy received was billed to customers.'
       : 'Total naira billed to customers in ' + rec.quarterLabel + '.',
-    citation: citeText(c.billings), sourceUrl: citeUrl(c.billings, fallbackUrl),
+    citation: citeText(dataset, c.billings), sourceUrl: citeUrl(dataset, c.billings, fallbackUrl),
   });
 
   if (hasRegVal && rec.unbilled_value_gap_ngn_billion > 0) {
     nodes.push({
       id: 'unbilled', col: colOffset, label: 'Unbilled value gap', value: rec.unbilled_value_gap_ngn_billion, unit: '₦bn', tone: 'loss',
       detail: 'Difference between regulatory value of energy received and bills issued (technical losses, unmetered consumption and energy theft).',
-      citation: citeText(c.billingEfficiency), sourceUrl: citeUrl(c.billingEfficiency, fallbackUrl),
+      citation: citeText(dataset, c.billingEfficiency), sourceUrl: citeUrl(dataset, c.billingEfficiency, fallbackUrl),
     });
     flows.push(
       {id: 'f_reg_billed', from: 'reg_value', to: 'billed', value: rec.total_billings_ngn_billion, tone: 'billed', label: 'Billed to customers'},
@@ -217,7 +301,7 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
   nodes.push({
     id: 'collected', col: colOffset + 1, label: 'Customer cash collected', value: rec.revenue_collected_ngn_billion, unit: '₦bn', tone: 'cash',
     detail: 'Cash received from customers during ' + rec.quarterLabel + ' (' + formatPct(rec.collection_efficiency_pct) + ' collection efficiency; receipts can settle older balances).',
-    citation: citeText(c.collections), sourceUrl: citeUrl(c.collections, fallbackUrl),
+    citation: citeText(dataset, c.collections), sourceUrl: citeUrl(dataset, c.collections, fallbackUrl),
   });
   flows.push({id: 'f_billed_coll', from: 'billed', to: 'collected', value: collectedFlow, tone: 'cash', label: 'Cash collected from customers'});
 
@@ -225,7 +309,7 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
     nodes.push({
       id: 'uncollected', col: colOffset + 1, label: 'Uncollected bills gap', value: uncollectedGap, unit: '₦bn', tone: 'loss',
       detail: 'Difference between bills issued and cash collected in the quarter (unpaid residential, commercial and MDA/government bills).',
-      citation: citeText(c.collections), sourceUrl: citeUrl(c.collections, fallbackUrl),
+      citation: citeText(dataset, c.collections), sourceUrl: citeUrl(dataset, c.collections, fallbackUrl),
     });
     flows.push({id: 'f_billed_uncoll', from: 'billed', to: 'uncollected', value: uncollectedGap, tone: 'loss', label: 'Uncollected bills'});
   }
@@ -239,26 +323,26 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
       {
         id: 'fed_subsidy', col: 0, label: 'Federal tariff shortfall (separate debtor)', value: rec.federal_subsidy_obligation_ngn_billion, unit: '₦bn', tone: 'subsidy',
         detail: 'Federal government obligation assigned to NBET generation invoices because allowed retail tariffs are below cost-reflective levels. Actual federal cash payment for this quarter is UNVERIFIED in NERC’s report.',
-        citation: citeText(c.wholesaleDetail?.subsidy_due), sourceUrl: citeUrl(c.wholesaleDetail?.subsidy_due, fallbackUrl),
+        citation: citeText(dataset, c.wholesaleDetail?.subsidy_due), sourceUrl: citeUrl(dataset, c.wholesaleDetail?.subsidy_due, fallbackUrl),
       },
       {
         id: 'nbet_pool', col: lastCol, label: 'Generation (NBET: DisCo cash + Fed obligation)', value: totalGenFlow, unit: '₦bn', tone: 'upstream',
         detail: 'Combines ' + formatNairaBn(rec.nbet_paid_ngn_billion) + ' actually paid by DisCos against ' + formatNairaBn(rec.nbet_invoice_ngn_billion)
           + ' NBET invoices (₦' + round2(rec.nbet_invoice_ngn_billion - rec.nbet_paid_ngn_billion).toFixed(2) + 'bn unpaid by DisCos) plus '
           + formatNairaBn(rec.federal_subsidy_obligation_ngn_billion) + ' federal tariff-shortfall obligation (cash status unverified).',
-        citation: citeText(c.wholesaleDetail?.nbet_paid), sourceUrl: citeUrl(c.wholesaleDetail?.nbet_paid, fallbackUrl),
+        citation: citeText(dataset, c.wholesaleDetail?.nbet_paid), sourceUrl: citeUrl(dataset, c.wholesaleDetail?.nbet_paid, fallbackUrl),
       },
       {
         id: 'mo_paid', col: lastCol, label: 'Transmission & Market Operator', value: rec.mo_paid_ngn_billion, unit: '₦bn', tone: 'upstream',
         detail: 'Remitted by DisCos against ' + formatNairaBn(rec.mo_invoice_ngn_billion) + ' in Market Operator / transmission service invoices ('
           + formatNairaBn(round2(rec.mo_invoice_ngn_billion - rec.mo_paid_ngn_billion)) + ' unpaid).',
-        citation: citeText(c.wholesaleDetail?.mo_paid), sourceUrl: citeUrl(c.wholesaleDetail?.mo_paid, fallbackUrl),
+        citation: citeText(dataset, c.wholesaleDetail?.mo_paid), sourceUrl: citeUrl(dataset, c.wholesaleDetail?.mo_paid, fallbackUrl),
       },
       {
         id: 'retained', col: lastCol, label: 'Retained / escrow residual (not profit)', value: retained, unit: '₦bn', tone: 'residual',
         detail: dataset.cautions.retainedNotProfit,
         citation: 'Derived: Collected (' + formatNairaBn(rec.revenue_collected_ngn_billion) + ') − Upstream paid (' + formatNairaBn(rec.market_remittance_ngn_billion) + ')',
-        sourceUrl: citeUrl(c.market, fallbackUrl),
+        sourceUrl: citeUrl(dataset, c.market, fallbackUrl),
       }
     );
     flows.push(
@@ -275,12 +359,12 @@ export function buildActualGraph(dataset, {quarter, entity = 'all', lens = 'nair
         id: 'upstream', col: lastCol, label: 'Paid to NBET & Market Operator', value: rec.market_remittance_ngn_billion, unit: '₦bn', tone: 'upstream',
         detail: formatPct(rec.market_remittance_performance_pct) + ' paid against ' + formatNairaBn(rec.market_invoice_ngn_billion)
           + ' in adjusted wholesale market invoices (' + formatNairaBn(rec.unpaid_market_invoice_ngn_billion) + ' unpaid).',
-        citation: citeText(c.market), sourceUrl: citeUrl(c.market, fallbackUrl),
+        citation: citeText(dataset, c.market), sourceUrl: citeUrl(dataset, c.market, fallbackUrl),
       },
       {
         id: 'retained', col: lastCol, label: 'Retained / escrow residual (not profit)', value: retained, unit: '₦bn', tone: 'residual',
         detail: dataset.cautions.retainedNotProfit,
-        citation: 'Derived: Collected − Upstream remittance', sourceUrl: citeUrl(c.market, fallbackUrl),
+        citation: 'Derived: Collected − Upstream remittance', sourceUrl: citeUrl(dataset, c.market, fallbackUrl),
       }
     );
     flows.push(
@@ -344,25 +428,85 @@ function clamp(value, min, max, fallback) {
   return Math.max(min, Math.min(max, n));
 }
 
-export function simulatePolicy(dataset, rawLevers = {}) {
-  const base = findRecord(dataset, dataset.latestQuarter, 'all');
+export function presetsForEntity(dataset, entity = 'all') {
+  const slug = entity || 'all';
+  if (slug === 'all') return policyPresets;
+  const base = findRecord(dataset, dataset.latestQuarter, slug);
+  const eko = findRecord(dataset, dataset.latestQuarter, 'eko');
+  const unmetered = Math.max(0, (base.active_registered_customers || 0) - (base.metered_active_customers || 0));
+  const targetAtcc = base.atcc_loss_target_pct || 20;
+  // Estimate collection & billing levers needed to reach the DisCo's NERC allowed ATC&C target.
+  const targetCombined = Math.max(0.5, 1 - targetAtcc / 100);
+  const targetColl = round1(Math.min(96, Math.max(base.collection_efficiency_pct, Math.sqrt(targetCombined) * 100)));
+  const neededBill = Math.min(97, (targetCombined / (targetColl / 100)) * 100);
+  const meterUpliftFull = Math.max(0, (96 - base.billing_efficiency_pct) * 0.5);
+  const extraForTarget = round1(Math.max(0, Math.min(18, neededBill - base.billing_efficiency_pct - meterUpliftFull * 0.8)));
+
+  const list = {
+    baseline: {
+      id: 'baseline',
+      label: base.entity_name + ' Q2 2026 Verified Baseline',
+      summary: 'Exact verified NERC Q2 2026 actuals for ' + base.entity_name + ' (' + formatPct(base.atcc_loss_pct) + ' ATC&C loss, ' + formatPct(base.collection_efficiency_pct) + ' collections).',
+      levers: {meteringClosurePct: 0, extraBillingGainPp: 0, collectionTargetPct: base.collection_efficiency_pct, tariffShiftPct: 0},
+    },
+    'nerc-targets': {
+      id: 'nerc-targets',
+      label: 'Hit NERC Allowed Target (' + formatPct(targetAtcc) + ' ATC&C)',
+      summary: 'Models how much quarterly cash ' + base.entity_name + ' would unlock by closing its billing and collection gaps toward NERC’s ' + formatPct(targetAtcc) + ' allowed loss target — with 0% tariff increase.',
+      levers: {meteringClosurePct: 80, extraBillingGainPp: extraForTarget, collectionTargetPct: targetColl, tariffShiftPct: 0},
+    },
+    'metering-push': {
+      id: 'metering-push',
+      label: 'Meter All ' + (unmetered ? (unmetered / 1000).toFixed(0) + 'k Unmetered' : 'Unmetered') + ' + 90% Collections',
+      summary: 'Closes 100% of ' + base.entity_name + '’s unmetered gap (' + unmetered.toLocaleString('en-NG') + ' accounts) and lifts collections to ' + Math.max(90, base.collection_efficiency_pct).toFixed(1) + '% with tariffs unchanged.',
+      levers: {meteringClosurePct: 100, extraBillingGainPp: 2.0, collectionTargetPct: Math.max(90, base.collection_efficiency_pct), tariffShiftPct: 0},
+    },
+  };
+
+  if (slug !== 'eko' && eko && base.atcc_loss_pct > eko.atcc_loss_pct + 2) {
+    const ekoColl = round1(Math.max(base.collection_efficiency_pct, eko.collection_efficiency_pct));
+    const ekoBillNeeded = Math.max(base.billing_efficiency_pct, eko.billing_efficiency_pct);
+    const ekoExtra = round1(Math.max(0, Math.min(18, ekoBillNeeded - base.billing_efficiency_pct - meterUpliftFull * 0.7)));
+    list['match-eko'] = {
+      id: 'match-eko',
+      label: 'Match Eko DisCo Efficiency (' + formatPct(eko.atcc_loss_pct) + ' ATC&C)',
+      summary: 'Benchmarks ' + base.entity_name + ' against Nigeria’s lowest-loss DisCo in Q2 2026 (Eko: ' + formatPct(eko.atcc_loss_pct) + ' ATC&C loss, ' + formatPct(eko.collection_efficiency_pct) + ' collections).',
+      levers: {meteringClosurePct: 70, extraBillingGainPp: ekoExtra, collectionTargetPct: ekoColl, tariffShiftPct: 0},
+    };
+  } else {
+    list['state-cut-tension'] = {
+      id: 'state-cut-tension',
+      label: 'Enugu-Style Tariff Cut (−23.4%) Stress Test',
+      summary: 'Tests how a −23.4% retail tariff reduction impacts ' + base.entity_name + '’s quarterly cash collected and wholesale market invoice coverage if loss rates do not improve.',
+      levers: {meteringClosurePct: 0, extraBillingGainPp: 0, collectionTargetPct: base.collection_efficiency_pct, tariffShiftPct: -23.4},
+    };
+  }
+  return list;
+}
+
+export function simulatePolicy(dataset, rawLevers = {}, entity = 'all') {
+  const slug = entity || 'all';
+  const base = findRecord(dataset, dataset.latestQuarter, slug);
+  const isNational = base.entity_slug === 'all';
+  const baseUrl = recordSourceUrl(dataset, base);
   const meteringClosurePct = clamp(rawLevers.meteringClosurePct, 0, 100, 0);
   const extraBillingGainPp = clamp(rawLevers.extraBillingGainPp, 0, 18, 0);
-  const collectionTargetPct = clamp(rawLevers.collectionTargetPct, 50, 97, base.collection_efficiency_pct);
+  const collectionTargetPct = clamp(rawLevers.collectionTargetPct, 35, 97, base.collection_efficiency_pct);
   const tariffShiftPct = clamp(rawLevers.tariffShiftPct, -30, 40, 0);
 
-  const unmeteredBase = (base.active_registered_customers || 12589486) - (base.metered_active_customers || 7743839);
+  const activeCust = base.active_registered_customers || (isNational ? 12589486 : 1);
+  const meteredCust = base.metered_active_customers || 0;
+  const unmeteredBase = Math.max(0, activeCust - meteredCust);
   const newMetersInstalled = Math.round(unmeteredBase * (meteringClosurePct / 100));
-  const newMeteringRatePct = round2(((base.metered_active_customers + newMetersInstalled) / base.active_registered_customers) * 100);
+  const newMeteringRatePct = round2(((meteredCust + newMetersInstalled) / activeCust) * 100);
 
   // Transparent modelling assumption: closing 100% of unmetered accounts recovers half the gap
-  // between current billing efficiency (78.67%) and a 96% technical ceiling (+8.67 pp max).
-  const meteringBillingUplift = round2(((96 - base.billing_efficiency_pct) * 0.5) * (meteringClosurePct / 100));
+  // between current billing efficiency and a 96% technical ceiling.
+  const meteringBillingUplift = round2(Math.max(0, (96 - base.billing_efficiency_pct) * 0.5) * (meteringClosurePct / 100));
   const billingEfficiencyPct = round2(Math.min(97, base.billing_efficiency_pct + meteringBillingUplift + extraBillingGainPp));
   const collectionEfficiencyPct = round2(collectionTargetPct);
   const atccLossPct = round2((1 - (billingEfficiencyPct / 100) * (collectionEfficiencyPct / 100)) * 100);
 
-  // Regulatory value scales with retail tariff shift; total generation cost (₦647.72bn = ₦326.46bn DisCo NBET + ₦321.26bn Federal) stays fixed.
   const atExactBaseline = meteringClosurePct === 0 && extraBillingGainPp === 0 && Math.abs(collectionTargetPct - base.collection_efficiency_pct) < 1e-6 && tariffShiftPct === 0;
   const regValueBn = atExactBaseline ? base.regulatory_value_ngn_billion : round2(base.regulatory_value_ngn_billion * (1 + tariffShiftPct / 100));
   const billedBn = atExactBaseline ? base.total_billings_ngn_billion : round2(regValueBn * (billingEfficiencyPct / 100));
@@ -371,25 +515,7 @@ export function simulatePolicy(dataset, rawLevers = {}) {
   const uncollectedBn = round2(Math.max(0, billedBn - collectedBn));
 
   const deltaCashCollectedBn = round2(collectedBn - base.revenue_collected_ngn_billion);
-
-  // DisCo wholesale invoice baseline is ₦410.38bn (₦326.46bn NBET + ₦83.92bn MO).
-  // Any retail tariff shift adjusts how much of the ₦647.72bn generation cost is carried by retail tariffs vs. public subsidy.
-  const totalGenCostBn = round2((base.nbet_invoice_ngn_billion || 326.46) + (base.federal_subsidy_obligation_ngn_billion || 321.26));
   const tariffDeltaOnBilledBn = round2((base.total_billings_ngn_billion * (tariffShiftPct / 100)) * (collectionEfficiencyPct / 100));
-  const adjustedSubsidyObligationBn = round2(Math.max(0, (base.federal_subsidy_obligation_ngn_billion || 321.26) - tariffDeltaOnBilledBn));
-  const discoNbetObligationBn = round2(Math.max(0, totalGenCostBn - adjustedSubsidyObligationBn));
-  const moObligationBn = base.mo_invoice_ngn_billion || 83.92;
-  const combinedWholesaleInvoiceBn = round2(discoNbetObligationBn + moObligationBn);
-
-  // Assume DisCo pays upstream proportionally up to 100% of combined wholesale invoice as cash improves (never exceeding collected cash).
-  const baseRemitRatio = base.market_remittance_ngn_billion / base.revenue_collected_ngn_billion;
-  const availableForUpstream = Math.min(collectedBn, Math.max(base.market_remittance_ngn_billion, round2(collectedBn * Math.min(0.85, baseRemitRatio + 0.08))));
-  const simulatedRemittanceBn = round2(Math.min(combinedWholesaleInvoiceBn, Math.min(collectedBn, deltaCashCollectedBn >= 0 ? availableForUpstream : collectedBn * baseRemitRatio)));
-  const nbetShare = combinedWholesaleInvoiceBn > 0 ? discoNbetObligationBn / combinedWholesaleInvoiceBn : 0.8;
-  const nbetPaidBn = round2(simulatedRemittanceBn * nbetShare);
-  const moPaidBn = round2(simulatedRemittanceBn - nbetPaidBn);
-  const unpaidWholesaleBn = round2(Math.max(0, combinedWholesaleInvoiceBn - simulatedRemittanceBn));
-  const retainedResidualBn = round2(Math.max(0, collectedBn - simulatedRemittanceBn));
 
   // Illustrative 200 kWh/month household bill impact (blended & Band A reference).
   const impliedBlendedRate = round2((base.regulatory_value_ngn_billion * 1000) / base.energy_offtake_gwh); // ₦/kWh
@@ -397,56 +523,183 @@ export function simulatePolicy(dataset, rawLevers = {}) {
   const new200KwhBlended = round2(base200KwhBlended * (1 + tariffShiftPct / 100));
   const bandARate = dataset.benchmarks?.nercFederalBandARate || 209.5;
   const newBandARate = round2(bandARate * (1 + tariffShiftPct / 100));
-
-  const subsidyDeltaBn = round2(adjustedSubsidyObligationBn - (base.federal_subsidy_obligation_ngn_billion || 321.26));
   const annualisedCashGainBn = round2(deltaCashCollectedBn * 4);
-  const annualisedSubsidyDeltaBn = round2(subsidyDeltaBn * 4);
+
+  const baseRemitRatio = base.revenue_collected_ngn_billion > 0
+    ? base.market_remittance_ngn_billion / base.revenue_collected_ngn_billion
+    : 0.65;
+
+  if (isNational) {
+    // National Q2 2026 baseline includes NERC's verified NBET/MO wholesale split and ₦321.26bn federal subsidy obligation.
+    const totalGenCostBn = round2((base.nbet_invoice_ngn_billion || 326.46) + (base.federal_subsidy_obligation_ngn_billion || 321.26));
+    const adjustedSubsidyObligationBn = round2(Math.max(0, (base.federal_subsidy_obligation_ngn_billion || 321.26) - tariffDeltaOnBilledBn));
+    const discoNbetObligationBn = round2(Math.max(0, totalGenCostBn - adjustedSubsidyObligationBn));
+    const moObligationBn = base.mo_invoice_ngn_billion || 83.92;
+    const combinedWholesaleInvoiceBn = round2(discoNbetObligationBn + moObligationBn);
+
+    const availableForUpstream = Math.min(collectedBn, Math.max(base.market_remittance_ngn_billion, round2(collectedBn * Math.min(0.85, baseRemitRatio + 0.08))));
+    const simulatedRemittanceBn = round2(Math.min(combinedWholesaleInvoiceBn, Math.min(collectedBn, deltaCashCollectedBn >= 0 ? availableForUpstream : collectedBn * baseRemitRatio)));
+    const nbetShare = combinedWholesaleInvoiceBn > 0 ? discoNbetObligationBn / combinedWholesaleInvoiceBn : 0.8;
+    const nbetPaidBn = round2(simulatedRemittanceBn * nbetShare);
+    const moPaidBn = round2(simulatedRemittanceBn - nbetPaidBn);
+    const unpaidWholesaleBn = round2(Math.max(0, combinedWholesaleInvoiceBn - simulatedRemittanceBn));
+    const retainedResidualBn = round2(Math.max(0, collectedBn - simulatedRemittanceBn));
+
+    const subsidyDeltaBn = round2(adjustedSubsidyObligationBn - (base.federal_subsidy_obligation_ngn_billion || 321.26));
+    const annualisedSubsidyDeltaBn = round2(subsidyDeltaBn * 4);
+
+    const nodes = [
+      {
+        id: 'reg_value', col: 0, label: 'Modelled energy value', value: regValueBn, unit: '₦bn', tone: 'value',
+        detail: 'Q2 2026 baseline (₦946.57bn) adjusted by ' + (tariffShiftPct > 0 ? '+' : '') + tariffShiftPct.toFixed(1) + '% retail tariff lever.',
+        citation: 'Modelled scenario on Q2 2026 NERC baseline', sourceUrl: baseUrl,
+      },
+      ...(adjustedSubsidyObligationBn > 0 ? [{
+        id: 'fed_subsidy', col: 0, label: 'Modelled tariff shortfall (public subsidy)', value: adjustedSubsidyObligationBn, unit: '₦bn', tone: 'subsidy',
+        detail: 'Remaining public tariff-shortfall obligation after retail tariff shift (vs. ₦321.26bn Q2 2026 actual). Would require federal or state budget funding.',
+        citation: 'Modelled from NERC Q2 2026 ₦647.72bn total generation invoice', sourceUrl: baseUrl,
+      }] : []),
+      {
+        id: 'billed', col: 1, label: 'Modelled customer bills', value: billedBn, unit: '₦bn', tone: 'billed',
+        detail: 'Billing efficiency: ' + formatPct(billingEfficiencyPct) + ' (baseline ' + formatPct(base.billing_efficiency_pct) + ', +' + meteringBillingUplift.toFixed(2) + ' pp from metering, +' + extraBillingGainPp.toFixed(1) + ' pp from loss reduction).',
+        citation: 'Modelled billing stage', sourceUrl: baseUrl,
+      },
+      ...(unbilledBn > 0 ? [{
+        id: 'unbilled', col: 1, label: 'Modelled unbilled gap', value: unbilledBn, unit: '₦bn', tone: 'loss',
+        detail: 'Remaining unbilled value gap under this scenario (vs. ₦201.90bn Q2 2026 actual).',
+        citation: 'Modelled unbilled loss', sourceUrl: baseUrl,
+      }] : []),
+      {
+        id: 'collected', col: 2, label: 'Modelled cash collected', value: collectedBn, unit: '₦bn', tone: 'cash',
+        detail: 'Collection efficiency: ' + formatPct(collectionEfficiencyPct) + ' → ' + (deltaCashCollectedBn >= 0 ? '+' : '') + formatNairaBn(deltaCashCollectedBn) + ' per quarter vs. Q2 2026 actual.',
+        citation: 'Modelled collection stage', sourceUrl: baseUrl,
+      },
+      ...(uncollectedBn > 0 ? [{
+        id: 'uncollected', col: 2, label: 'Modelled uncollected bills', value: uncollectedBn, unit: '₦bn', tone: 'loss',
+        detail: 'Remaining unpaid customer bills under this scenario (vs. ₦141.03bn Q2 2026 actual).',
+        citation: 'Modelled commercial loss', sourceUrl: baseUrl,
+      }] : []),
+      {
+        id: 'nbet_pool', col: 3, label: 'Generation pool (NBET + subsidy)', value: round2(nbetPaidBn + adjustedSubsidyObligationBn), unit: '₦bn', tone: 'upstream',
+        detail: 'DisCo cash paid to NBET (' + formatNairaBn(nbetPaidBn) + ') + modelled tariff shortfall (' + formatNairaBn(adjustedSubsidyObligationBn) + '). Unpaid DisCo wholesale invoice: ' + formatNairaBn(unpaidWholesaleBn) + '.',
+        citation: 'Modelled upstream generation funding', sourceUrl: baseUrl,
+      },
+      {
+        id: 'mo_paid', col: 3, label: 'Transmission & Market Operator', value: moPaidBn, unit: '₦bn', tone: 'upstream',
+        detail: 'Modelled remittance toward ₦' + moObligationBn.toFixed(2) + 'bn Market Operator / transmission invoice.',
+        citation: 'Modelled Market Operator payment', sourceUrl: baseUrl,
+      },
+      {
+        id: 'retained', col: 3, label: 'Retained / escrow residual (not profit)', value: retainedResidualBn, unit: '₦bn', tone: 'residual',
+        detail: dataset.cautions.retainedNotProfit,
+        citation: 'Modelled downstream escrow balance', sourceUrl: baseUrl,
+      },
+    ];
+
+    const flows = [
+      {id: 'sf_reg_billed', from: 'reg_value', to: 'billed', value: billedBn, tone: 'billed', label: 'Modelled bills'},
+      ...(unbilledBn > 0 ? [{id: 'sf_reg_unbilled', from: 'reg_value', to: 'unbilled', value: unbilledBn, tone: 'loss', label: 'Modelled unbilled gap'}] : []),
+      {id: 'sf_billed_coll', from: 'billed', to: 'collected', value: collectedBn, tone: 'cash', label: 'Modelled cash collected'},
+      ...(uncollectedBn > 0 ? [{id: 'sf_billed_uncoll', from: 'billed', to: 'uncollected', value: uncollectedBn, tone: 'loss', label: 'Modelled uncollected bills'}] : []),
+      {id: 'sf_coll_nbet', from: 'collected', to: 'nbet_pool', value: nbetPaidBn, tone: 'upstream', label: 'Modelled DisCo NBET payment'},
+      ...(adjustedSubsidyObligationBn > 0 ? [{id: 'sf_sub_nbet', from: 'fed_subsidy', to: 'nbet_pool', value: adjustedSubsidyObligationBn, tone: 'subsidy', label: 'Modelled public tariff shortfall'}] : []),
+      {id: 'sf_coll_mo', from: 'collected', to: 'mo_paid', value: moPaidBn, tone: 'upstream', label: 'Modelled MO payment'},
+      {id: 'sf_coll_ret', from: 'collected', to: 'retained', value: retainedResidualBn, tone: 'residual', label: 'Modelled escrow residual'},
+    ];
+
+    return {
+      mode: 'sandbox',
+      lens: 'naira',
+      unit: '₦bn',
+      entity: 'all',
+      isNational: true,
+      baseline: base,
+      levers: {meteringClosurePct, extraBillingGainPp, collectionTargetPct, tariffShiftPct},
+      metrics: {
+        unmeteredBase,
+        newMetersInstalled,
+        newMeteringRatePct,
+        billingEfficiencyPct,
+        collectionEfficiencyPct,
+        atccLossPct,
+        atccGapVsTargetPp: round2(atccLossPct - base.atcc_loss_target_pct),
+        regValueBn,
+        billedBn,
+        collectedBn,
+        deltaCashCollectedBn,
+        annualisedCashGainBn,
+        adjustedSubsidyObligationBn,
+        subsidyDeltaBn,
+        annualisedSubsidyDeltaBn,
+        tariffRevenueShiftBn: tariffDeltaOnBilledBn,
+        simulatedRemittanceBn,
+        remittancePerformancePct: combinedWholesaleInvoiceBn > 0 ? round2((simulatedRemittanceBn / combinedWholesaleInvoiceBn) * 100) : 0,
+        unpaidWholesaleBn,
+        retainedResidualBn,
+        impliedBlendedRate,
+        base200KwhBlended,
+        new200KwhBlended,
+        bandARate,
+        newBandARate,
+      },
+      title: 'What-If Policy Sandbox · Modelled on Q2 2026 NERC Baseline',
+      subtitle: 'ATC&C loss: ' + formatPct(base.atcc_loss_pct) + ' → ' + formatPct(atccLossPct)
+        + ' · Cash collected: ' + (deltaCashCollectedBn >= 0 ? '+' : '') + formatNairaBn(deltaCashCollectedBn) + '/qtr'
+        + ' · Public subsidy obligation: ' + formatNairaBn(adjustedSubsidyObligationBn) + '/qtr.',
+      nodes,
+      flows,
+      cautions: [
+        'MODELLED SCENARIO: Figures in this view are editable policy assumptions layered onto NERC’s verified Q2 2026 actuals, not official projections.',
+        dataset.cautions.retainedNotProfit,
+      ],
+    };
+  }
+
+  // Per-DisCo Policy Sandbox (strictly zero-fabrication: no invented per-DisCo federal subsidy split).
+  const combinedWholesaleInvoiceBn = base.market_invoice_ngn_billion || 0;
+  const availableForUpstream = Math.min(collectedBn, Math.max(base.market_remittance_ngn_billion, round2(collectedBn * Math.min(0.85, baseRemitRatio + 0.08))));
+  const simulatedRemittanceBn = atExactBaseline
+    ? base.market_remittance_ngn_billion
+    : round2(Math.min(combinedWholesaleInvoiceBn, Math.min(collectedBn, deltaCashCollectedBn >= 0 ? availableForUpstream : collectedBn * baseRemitRatio)));
+  const unpaidWholesaleBn = round2(Math.max(0, combinedWholesaleInvoiceBn - simulatedRemittanceBn));
+  const retainedResidualBn = round2(Math.max(0, collectedBn - simulatedRemittanceBn));
+  const remittancePerformancePct = combinedWholesaleInvoiceBn > 0 ? round2((simulatedRemittanceBn / combinedWholesaleInvoiceBn) * 100) : 0;
 
   const nodes = [
     {
       id: 'reg_value', col: 0, label: 'Modelled energy value', value: regValueBn, unit: '₦bn', tone: 'value',
-      detail: 'Q2 2026 baseline (₦946.57bn) adjusted by ' + (tariffShiftPct > 0 ? '+' : '') + tariffShiftPct.toFixed(1) + '% retail tariff lever.',
-      citation: 'Modelled scenario on Q2 2026 NERC baseline', sourceUrl: base.source_url,
+      detail: base.entity_name + ' Q2 2026 baseline (' + formatNairaBn(base.regulatory_value_ngn_billion) + ') adjusted by ' + (tariffShiftPct > 0 ? '+' : '') + tariffShiftPct.toFixed(1) + '% retail tariff lever.',
+      citation: 'Modelled scenario on ' + base.entity_name + ' Q2 2026 actuals', sourceUrl: baseUrl,
     },
-    ...(adjustedSubsidyObligationBn > 0 ? [{
-      id: 'fed_subsidy', col: 0, label: 'Modelled tariff shortfall (public subsidy)', value: adjustedSubsidyObligationBn, unit: '₦bn', tone: 'subsidy',
-      detail: 'Remaining public tariff-shortfall obligation after retail tariff shift (vs. ₦321.26bn Q2 2026 actual). Would require federal or state budget funding.',
-      citation: 'Modelled from NERC Q2 2026 ₦647.72bn total generation invoice', sourceUrl: base.source_url,
-    }] : []),
     {
       id: 'billed', col: 1, label: 'Modelled customer bills', value: billedBn, unit: '₦bn', tone: 'billed',
       detail: 'Billing efficiency: ' + formatPct(billingEfficiencyPct) + ' (baseline ' + formatPct(base.billing_efficiency_pct) + ', +' + meteringBillingUplift.toFixed(2) + ' pp from metering, +' + extraBillingGainPp.toFixed(1) + ' pp from loss reduction).',
-      citation: 'Modelled billing stage', sourceUrl: base.source_url,
+      citation: 'Modelled billing stage', sourceUrl: baseUrl,
     },
     ...(unbilledBn > 0 ? [{
       id: 'unbilled', col: 1, label: 'Modelled unbilled gap', value: unbilledBn, unit: '₦bn', tone: 'loss',
-      detail: 'Remaining unbilled value gap under this scenario (vs. ₦201.90bn Q2 2026 actual).',
-      citation: 'Modelled unbilled loss', sourceUrl: base.source_url,
+      detail: 'Remaining unbilled value gap (vs. ' + formatNairaBn(base.unbilled_value_gap_ngn_billion) + ' Q2 2026 actual).',
+      citation: 'Modelled unbilled loss', sourceUrl: baseUrl,
     }] : []),
     {
       id: 'collected', col: 2, label: 'Modelled cash collected', value: collectedBn, unit: '₦bn', tone: 'cash',
-      detail: 'Collection efficiency: ' + formatPct(collectionEfficiencyPct) + ' → ' + (deltaCashCollectedBn >= 0 ? '+' : '') + formatNairaBn(deltaCashCollectedBn) + ' per quarter vs. Q2 2026 actual.',
-      citation: 'Modelled collection stage', sourceUrl: base.source_url,
+      detail: 'Collection efficiency: ' + formatPct(collectionEfficiencyPct) + ' → ' + (deltaCashCollectedBn >= 0 ? '+' : '') + formatNairaBn(deltaCashCollectedBn) + '/qtr vs. ' + formatNairaBn(base.revenue_collected_ngn_billion) + ' Q2 2026 actual.',
+      citation: 'Modelled collection stage', sourceUrl: baseUrl,
     },
     ...(uncollectedBn > 0 ? [{
       id: 'uncollected', col: 2, label: 'Modelled uncollected bills', value: uncollectedBn, unit: '₦bn', tone: 'loss',
-      detail: 'Remaining unpaid customer bills under this scenario (vs. ₦141.03bn Q2 2026 actual).',
-      citation: 'Modelled commercial loss', sourceUrl: base.source_url,
+      detail: 'Remaining unpaid customer bills (vs. ' + formatNairaBn(base.uncollected_bills_gap_ngn_billion) + ' Q2 2026 actual).',
+      citation: 'Modelled commercial loss', sourceUrl: baseUrl,
     }] : []),
     {
-      id: 'nbet_pool', col: 3, label: 'Generation pool (NBET + subsidy)', value: round2(nbetPaidBn + adjustedSubsidyObligationBn), unit: '₦bn', tone: 'upstream',
-      detail: 'DisCo cash paid to NBET (' + formatNairaBn(nbetPaidBn) + ') + modelled tariff shortfall (' + formatNairaBn(adjustedSubsidyObligationBn) + '). Unpaid DisCo wholesale invoice: ' + formatNairaBn(unpaidWholesaleBn) + '.',
-      citation: 'Modelled upstream generation funding', sourceUrl: base.source_url,
-    },
-    {
-      id: 'mo_paid', col: 3, label: 'Transmission & Market Operator', value: moPaidBn, unit: '₦bn', tone: 'upstream',
-      detail: 'Modelled remittance toward ₦' + moObligationBn.toFixed(2) + 'bn Market Operator / transmission invoice.',
-      citation: 'Modelled Market Operator payment', sourceUrl: base.source_url,
+      id: 'upstream', col: 3, label: 'Modelled NBET & MO payment', value: simulatedRemittanceBn, unit: '₦bn', tone: 'upstream',
+      detail: formatPct(remittancePerformancePct) + ' of ' + formatNairaBn(combinedWholesaleInvoiceBn) + ' Q2 2026 DisCo wholesale market invoice (' + formatNairaBn(unpaidWholesaleBn) + ' unpaid).',
+      citation: 'Modelled DisCo upstream market remittance', sourceUrl: baseUrl,
     },
     {
       id: 'retained', col: 3, label: 'Retained / escrow residual (not profit)', value: retainedResidualBn, unit: '₦bn', tone: 'residual',
       detail: dataset.cautions.retainedNotProfit,
-      citation: 'Modelled downstream escrow balance', sourceUrl: base.source_url,
+      citation: 'Modelled downstream escrow balance', sourceUrl: baseUrl,
     },
   ];
 
@@ -455,9 +708,7 @@ export function simulatePolicy(dataset, rawLevers = {}) {
     ...(unbilledBn > 0 ? [{id: 'sf_reg_unbilled', from: 'reg_value', to: 'unbilled', value: unbilledBn, tone: 'loss', label: 'Modelled unbilled gap'}] : []),
     {id: 'sf_billed_coll', from: 'billed', to: 'collected', value: collectedBn, tone: 'cash', label: 'Modelled cash collected'},
     ...(uncollectedBn > 0 ? [{id: 'sf_billed_uncoll', from: 'billed', to: 'uncollected', value: uncollectedBn, tone: 'loss', label: 'Modelled uncollected bills'}] : []),
-    {id: 'sf_coll_nbet', from: 'collected', to: 'nbet_pool', value: nbetPaidBn, tone: 'upstream', label: 'Modelled DisCo NBET payment'},
-    ...(adjustedSubsidyObligationBn > 0 ? [{id: 'sf_sub_nbet', from: 'fed_subsidy', to: 'nbet_pool', value: adjustedSubsidyObligationBn, tone: 'subsidy', label: 'Modelled public tariff shortfall'}] : []),
-    {id: 'sf_coll_mo', from: 'collected', to: 'mo_paid', value: moPaidBn, tone: 'upstream', label: 'Modelled MO payment'},
+    {id: 'sf_coll_up', from: 'collected', to: 'upstream', value: simulatedRemittanceBn, tone: 'upstream', label: 'Modelled upstream market payment'},
     {id: 'sf_coll_ret', from: 'collected', to: 'retained', value: retainedResidualBn, tone: 'residual', label: 'Modelled escrow residual'},
   ];
 
@@ -465,9 +716,12 @@ export function simulatePolicy(dataset, rawLevers = {}) {
     mode: 'sandbox',
     lens: 'naira',
     unit: '₦bn',
+    entity: base.entity_slug,
+    isNational: false,
     baseline: base,
     levers: {meteringClosurePct, extraBillingGainPp, collectionTargetPct, tariffShiftPct},
     metrics: {
+      unmeteredBase,
       newMetersInstalled,
       newMeteringRatePct,
       billingEfficiencyPct,
@@ -479,10 +733,12 @@ export function simulatePolicy(dataset, rawLevers = {}) {
       collectedBn,
       deltaCashCollectedBn,
       annualisedCashGainBn,
-      adjustedSubsidyObligationBn,
-      subsidyDeltaBn,
-      annualisedSubsidyDeltaBn,
+      adjustedSubsidyObligationBn: null,
+      subsidyDeltaBn: null,
+      annualisedSubsidyDeltaBn: null,
+      tariffRevenueShiftBn: tariffDeltaOnBilledBn,
       simulatedRemittanceBn,
+      remittancePerformancePct,
       unpaidWholesaleBn,
       retainedResidualBn,
       impliedBlendedRate,
@@ -491,21 +747,21 @@ export function simulatePolicy(dataset, rawLevers = {}) {
       bandARate,
       newBandARate,
     },
-    title: 'What-If Policy Sandbox · Modelled on Q2 2026 NERC Baseline',
+    title: 'What-If Policy Sandbox · ' + base.entity_name + ' (Q2 2026 Baseline)',
     subtitle: 'ATC&C loss: ' + formatPct(base.atcc_loss_pct) + ' → ' + formatPct(atccLossPct)
       + ' · Cash collected: ' + (deltaCashCollectedBn >= 0 ? '+' : '') + formatNairaBn(deltaCashCollectedBn) + '/qtr'
-      + ' · Public subsidy obligation: ' + formatNairaBn(adjustedSubsidyObligationBn) + '/qtr.',
+      + ' · Wholesale invoice coverage: ' + formatPct(remittancePerformancePct) + '.',
     nodes,
     flows,
     cautions: [
-      'MODELLED SCENARIO: Figures in this view are editable policy assumptions layered onto NERC’s verified Q2 2026 actuals, not official projections.',
+      'MODELLED DISCO SCENARIO: Editable reform assumptions layered onto ' + base.entity_name + '’s verified NERC Q2 2026 actuals. NERC publishes federal tariff-shortfall obligations only at national level, so individual DisCo views omit federal subsidy allocation rather than estimating one.',
       dataset.cautions.retainedNotProfit,
     ],
   };
 }
 
 // =========================================================================
-// PURE ZERO-DEPENDENCY SVG SANKEY LAYOUT ENGINE
+// PURE ZERO-DEPENDENCY SVG SANKEY LAYOUT ENGINE & MOBILE WATERFALL
 // =========================================================================
 
 function escXml(value) {
@@ -517,6 +773,32 @@ function escXml(value) {
 function fmtVal(value, unit) {
   if (unit === 'GWh') return Number(value).toLocaleString('en-NG', {maximumFractionDigits: 1}) + ' GWh';
   return '₦' + Number(value).toLocaleString('en-NG', {minimumFractionDigits: 2, maximumFractionDigits: 2}) + 'bn';
+}
+
+function stageHeadersFor(graph, numCols) {
+  return graph.lens === 'energy'
+    ? (numCols === 3 ? ['Generation', 'Transmission & offtake', 'Customer billing'] : ['DisCo offtake', 'Customer billing'])
+    : (numCols === 4 ? ['Value & subsidy', 'Billing', 'Cash collections', 'Market & escrow'] : ['Billing', 'Cash collections', 'Market & escrow']);
+}
+
+// Two-pass vertical anti-collision solver so stacked thin nodes in the same column never overlap SVG labels.
+function solveColumnLabelY(colNodes, minY, maxY, minGap = 42) {
+  const ys = colNodes.map(n => Math.round(n.y + n.h / 2));
+  for (let i = 0; i < ys.length; i++) {
+    if (i === 0) ys[i] = Math.max(minY, ys[i]);
+    else ys[i] = Math.max(ys[i], ys[i - 1] + minGap);
+  }
+  if (ys.length && ys[ys.length - 1] > maxY) {
+    ys[ys.length - 1] = maxY;
+    for (let i = ys.length - 2; i >= 0; i--) {
+      ys[i] = Math.min(ys[i], ys[i + 1] - minGap);
+    }
+    if (ys[0] < minY) {
+      const shift = minY - ys[0];
+      for (let i = 0; i < ys.length; i++) ys[i] += shift;
+    }
+  }
+  return ys;
 }
 
 export function renderSankeySvg(graph, {width = 980, height = 450, selectedId = ''} = {}) {
@@ -547,15 +829,17 @@ export function renderSankeySvg(graph, {width = 980, height = 450, selectedId = 
   if (!Number.isFinite(pxPerUnit) || pxPerUnit <= 0) pxPerUnit = 1;
 
   const placed = new Map();
+  const placedByCol = new Map();
   colKeys.forEach((colKey, idx) => {
     const x = numCols === 1 ? padX : Math.round(padX + (usableW * idx) / (numCols - 1));
     const colNodes = cols.get(colKey);
     const rawHeights = colNodes.map(n => Math.max(10, Math.round(Math.max(0.01, n.value || 0) * pxPerUnit)));
     const sumH = rawHeights.reduce((a, b) => a + b, 0) + nodeGap * Math.max(0, colNodes.length - 1);
     let y = padTop + Math.max(0, Math.floor((usableH - sumH) / 2));
+    const list = [];
     colNodes.forEach((node, i) => {
       const h = rawHeights[i];
-      placed.set(node.id, {
+      const item = {
         ...node,
         x,
         y,
@@ -565,9 +849,14 @@ export function renderSankeySvg(graph, {width = 980, height = 450, selectedId = 
         inOffset: 0,
         colIndex: idx,
         isLastCol: idx === numCols - 1,
-      });
+      };
+      placed.set(node.id, item);
+      list.push(item);
       y += h + nodeGap;
     });
+    const labelYs = solveColumnLabelY(list, padTop + 16, height - padBottom - 16, 42);
+    list.forEach((item, i) => { item.labelY = labelYs[i]; });
+    placedByCol.set(colKey, list);
   });
 
   // Render smooth cubic-Bézier ribbons for each flow.
@@ -599,29 +888,30 @@ export function renderSankeySvg(graph, {width = 980, height = 450, selectedId = 
     );
   }
 
-  // Render nodes and readable labels (aligned inward on the last column so text never clips).
+  // Render nodes and collision-free labels (with subtle leader ticks if a thin node nudged its label).
   const nodeParts = [];
   for (const node of placed.values()) {
     const active = selectedId === node.id ? ' is-selected' : '';
     const labelX = node.isLastCol ? node.x - 10 : node.x + node.w + 10;
     const anchor = node.isLastCol ? 'end' : 'start';
-    const midY = Math.round(node.y + node.h / 2);
+    const barMidY = Math.round(node.y + node.h / 2);
+    const midY = Math.round(node.labelY ?? barMidY);
     const valStr = fmtVal(node.value, node.unit || graph.unit);
     const aria = `${node.label}: ${valStr}`;
+    const leader = Math.abs(midY - barMidY) > 10
+      ? `<line class="mf-leader" x1="${node.isLastCol ? node.x : node.x + node.w}" y1="${barMidY}" x2="${node.isLastCol ? labelX + 4 : labelX - 4}" y2="${midY}"/>`
+      : '';
     nodeParts.push(
       `<g class="mf-node mf-tone-${escXml(node.tone)}${active}" data-node-id="${escXml(node.id)}" tabindex="0" role="button" aria-label="${escXml(aria)}">`
       + `<rect x="${node.x}" y="${node.y}" width="${node.w}" height="${node.h}" rx="4"/>`
+      + leader
       + `<text class="mf-node-label" x="${labelX}" y="${midY - 3}" text-anchor="${anchor}">${escXml(node.label)}</text>`
       + `<text class="mf-node-val" x="${labelX}" y="${midY + 15}" text-anchor="${anchor}">${escXml(valStr)}</text>`
       + `<title>${escXml(aria)}</title></g>`
     );
   }
 
-  // Stage column headers at the top of the SVG.
-  const stageHeaders = graph.lens === 'energy'
-    ? (numCols === 3 ? ['Generation', 'Transmission & offtake', 'Customer billing'] : ['DisCo offtake', 'Customer billing'])
-    : (numCols === 4 ? ['Value & subsidy', 'Billing', 'Cash collections', 'Market & escrow'] : ['Billing', 'Cash collections', 'Market & escrow']);
-
+  const stageHeaders = stageHeadersFor(graph, numCols);
   const headerParts = colKeys.map((_, idx) => {
     const x = numCols === 1 ? padX : Math.round(padX + (usableW * idx) / (numCols - 1));
     const anchor = idx === numCols - 1 ? 'end' : 'start';
@@ -635,4 +925,34 @@ export function renderSankeySvg(graph, {width = 980, height = 450, selectedId = 
     + `<g class="mf-ribbons">${ribbonParts.join('')}</g>`
     + `<g class="mf-nodes">${nodeParts.join('')}</g>`
     + `</svg>`;
+}
+
+// Responsive zero-scroll stacked mobile waterfall for phones (<640px).
+export function renderMobileWaterfallHtml(graph, {selectedId = ''} = {}) {
+  const cols = new Map();
+  let maxVal = 0;
+  for (const node of graph.nodes) {
+    if (!cols.has(node.col)) cols.set(node.col, []);
+    cols.get(node.col).push(node);
+    if ((node.value || 0) > maxVal) maxVal = node.value;
+  }
+  const colKeys = [...cols.keys()].sort((a, b) => a - b);
+  const headers = stageHeadersFor(graph, colKeys.length);
+  const stages = colKeys.map((colKey, idx) => {
+    const list = cols.get(colKey);
+    const colSum = list.reduce((s, n) => s + Math.max(0, n.value || 0), 0);
+    const items = list.map(n => {
+      const pct = maxVal > 0 ? Math.max(3, Math.round((Math.max(0, n.value || 0) / maxVal) * 100)) : 0;
+      const share = colSum > 0 ? Math.round((Math.max(0, n.value || 0) / colSum) * 100) : 0;
+      const valStr = fmtVal(n.value, n.unit || graph.unit);
+      const active = selectedId === n.id ? ' is-selected' : '';
+      return `<button type="button" class="mf-wf-item mf-tone-${escXml(n.tone)}${active}" data-node-id="${escXml(n.id)}" aria-pressed="${selectedId === n.id ? 'true' : 'false'}">`
+        + `<span class="mf-wf-head"><strong>${escXml(n.label)}</strong><span>${escXml(valStr)}</span></span>`
+        + `<span class="mf-wf-track" aria-hidden="true"><span class="mf-wf-bar" style="width:${pct}%"></span></span>`
+        + `<span class="mf-wf-meta">${share}% of stage</span>`
+        + `</button>`;
+    }).join('');
+    return `<div class="mf-wf-stage"><h3>Stage ${idx + 1}: ${escXml(headers[idx] || 'Flow')}</h3><div class="mf-wf-list">${items}</div></div>`;
+  });
+  return stages.join('');
 }

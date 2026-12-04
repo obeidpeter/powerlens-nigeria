@@ -7,6 +7,9 @@ export const vaultSlots = Object.freeze([
   {key: 'powerlens.complaint-records.v2', label: 'Electricity complaint cases (v2)', toolHref: '/complaint-record.html'},
   {key: 'powerlens.complaint-record.v1', label: 'Latest complaint record (v1)', toolHref: '/complaint-record.html'},
   {key: 'powerlens-supply-diary-v1', label: 'Supply-hours diary', toolHref: '/supply-diary.html'},
+  {key: 'powerlens-home-feeder-v1', label: 'Pinned home feeder', toolHref: '/feeder-finder.html'},
+  {key: 'powerlens-meter-tracker-v1', label: 'MAP meter countdown & reimbursement tracker', toolHref: '/get-a-meter.html'},
+  {key: 'powerlens-household-power-v1', label: 'Household generator vs. solar plan', toolHref: '/household-power.html'},
   {key: 'powerlens-rent-checklist-v1', label: 'Before-you-rent property comparison', toolHref: '/before-you-rent.html'},
   {key: 'powerlens-market-reference-v1', label: 'Market power reference settings', toolHref: '/market-power-options.html'},
   {key: 'powerlens-guide-language', label: 'Plain-language guide preference', toolHref: '/tools.html'},
@@ -32,6 +35,19 @@ function describeSlot(key, raw) {
       const parsed = JSON.parse(raw);
       const n = Array.isArray(parsed?.entries) ? parsed.entries.length : 0;
       return n + (n === 1 ? ' diary entry' : ' diary entries') + (parsed?.band ? ' · Band ' + parsed.band : '');
+    }
+    if (key === 'powerlens-home-feeder-v1') {
+      const parsed = JSON.parse(raw);
+      return parsed?.feeder ? parsed.feeder + (parsed.supplierLabel ? ' · ' + parsed.supplierLabel : '') : 'Saved home feeder';
+    }
+    if (key === 'powerlens-meter-tracker-v1') {
+      const parsed = JSON.parse(raw);
+      return parsed?.paymentDate ? 'MAP paid ' + parsed.paymentDate + (parsed.band ? ' · Band ' + parsed.band : '') : 'Saved MAP/MAF meter check';
+    }
+    if (key === 'powerlens-household-power-v1') {
+      const parsed = JSON.parse(raw);
+      const active = Array.isArray(parsed?.appliances) ? parsed.appliances.filter(a => Number(a.count) > 0).length : 0;
+      return active + ' active appliance row' + (active === 1 ? '' : 's') + (parsed?.assumptions?.state ? ' · ' + parsed.assumptions.state : '');
     }
     if (key === 'powerlens-rent-checklist-v1') {
       return 'Saved two-property viewing checklist';

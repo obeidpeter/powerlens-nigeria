@@ -150,7 +150,7 @@ def write(source, review):
         newline="\n",
     )
     with (DIST / "data/state-tariffs.csv").open("w", encoding="utf-8-sig", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS)
+        writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(csv_rows(source, review))
 

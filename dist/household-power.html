@@ -33,25 +33,33 @@
 <form id="hp-form" autocomplete="off" novalidate>
 <section class="reader-panel" aria-labelledby="hp-app-heading">
 <h2 id="hp-app-heading">1. Pick your household appliances</h2>
-<p class="reader-note">Edit quantities, nameplate watts and daily hours to match your home. Set unused items to 0.</p>
+<p class="reader-note">Edit quantities, nameplate watts and daily hours to match your home. Tick <strong>Staggered</strong> for heavy intermittent loads (like a borehole pump or iron) that you never run at the exact same moment.</p>
 <div class="pl-report-table" role="region" aria-label="Household appliance table" tabindex="0">
-<table class="hp-table"><caption>Illustrative Nigerian household appliances and startup surge factors</caption>
-<thead><tr><th scope="col">Appliance</th><th scope="col">Quantity</th><th scope="col">Watts each</th><th scope="col">Hours/day</th></tr></thead>
+<table class="hp-table"><caption>Illustrative Nigerian household appliances, startup surge factors and simultaneity</caption>
+<thead><tr><th scope="col">Appliance</th><th scope="col">Quantity</th><th scope="col">Watts each</th><th scope="col">Hours/day</th><th scope="col">Staggered?</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
 <tbody id="hp-appliances"></tbody>
 </table>
 </div>
+<div class="hp-custom-bar">
+<button type="button" id="hp-add-custom">+ Add custom appliance (POS, microwave, blender…)</button>
+<button type="button" id="hp-reset">Reset defaults</button>
+</div>
 </section>
 <section class="reader-panel" aria-labelledby="hp-assump-heading">
-<h2 id="hp-assump-heading">2. Proposed inverter, grid hours &amp; fuel price</h2>
+<h2 id="hp-assump-heading">2. Location solar resource, inverter, battery &amp; fuel</h2>
 <div class="reader-grid">
+<label>State or FCT (verified solar PVOUT)<select id="hp-state"><option value="">National default (4.2 peak sun hrs/day)</option></select></label>
 <label>Proposed inverter rating (kVA)<select id="hp-inverter"><option value="1">1.0 kVA (~800 W continuous)</option><option value="1.5">1.5 kVA (~1,200 W continuous)</option><option value="2.5">2.5 kVA (~2,000 W continuous)</option><option value="3.5">3.5 kVA (~2,800 W continuous)</option><option value="5">5.0 kVA (~4,000 W continuous)</option><option value="7.5">7.5 kVA (~6,000 W continuous)</option><option value="10">10.0 kVA (~8,000 W continuous)</option></select></label>
-<label>Battery chemistry<select id="hp-battery-type"><option value="lifepo4">Lithium / LiFePO4 (80% usable depth of discharge)</option><option value="tubular">Tubular lead-acid (50% usable depth of discharge)</option></select></label>
+<label>Battery chemistry<select id="hp-battery-type"><option value="lifepo4">Lithium / LiFePO4 (80% usable DoD, ~8 yr life)</option><option value="tubular">Tubular lead-acid (50% usable DoD, ~2.5 yr life)</option></select></label>
+<label>Assumed battery lifespan (years)<input type="number" id="hp-battery-life" min="1" max="15" step="0.5" value="8"></label>
+<label>Battery replacement cost (₦)<input type="number" id="hp-battery-cost" min="0" step="50000" value="1450000"></label>
 <label>Average grid power (<span id="hp-grid-hours-out">8 hours/day</span>)<input type="range" id="hp-grid-hours" min="0" max="22" step="1" value="8"></label>
 <label>Generator fuel type<select id="hp-fuel-type"><option value="petrol">Petrol generator</option><option value="diesel">Diesel generator</option></select></label>
 <label>Local pump price (<span id="hp-fuel-price-out">₦1,000/litre</span>)<input type="range" id="hp-fuel-price" min="600" max="2500" step="25" value="1000"></label>
 <label>Generator monthly oil &amp; servicing (₦)<input type="number" id="hp-gen-maint" min="0" step="1000" value="12000"></label>
 <label>Solar + battery installed quote (₦)<input type="number" id="hp-solar-quote" min="100000" step="50000" value="3200000"></label>
 </div>
+<p id="hp-solar-source" class="reader-note"></p>
 <p id="hp-error" role="alert"></p>
 </form>
 <section class="reader-panel" id="hp-result" aria-labelledby="hp-result-heading" hidden>
@@ -71,4 +79,4 @@
 </div>
 <p id="reader-offline" class="pl-source" role="status"></p>
 </main>
-<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 29 · <time datetime="2026-12-04">4 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>
+<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><p>PowerLens Nigeria · Public edition 30 · <time datetime="2026-12-04">4 December 2026</time></p><nav aria-label="Publication information"><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="/corrections.html">Corrections</a><a href="/privacy.html">Privacy</a><a href="/licence.html">Licence and credits</a><a href="/how-we-use-ai.html">How we use AI</a><a href="/funding.html">Funding</a><a href="/changes.html">What changed</a><a href="/follow.html">Follow and reuse</a></nav></div></footer><!--/reader-footer--></body></html>

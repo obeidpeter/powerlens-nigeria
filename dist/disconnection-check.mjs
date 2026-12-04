@@ -134,9 +134,20 @@ el('copy').addEventListener('click', async () => {
 });
 
 const incoming = new URLSearchParams(location.search);
-if (incoming.get('state') && Object.hasOwn(directory.states, incoming.get('state'))) {
-  el('state').value = incoming.get('state');
+let initState = incoming.get('state') || '';
+let initSupplier = incoming.get('supplier') || '';
+if (!initState) {
+  try {
+    const home = JSON.parse(localStorage.getItem('powerlens-home-feeder-v1') || 'null');
+    if (home?.state && Object.hasOwn(directory.states, home.state)) {
+      initState = home.state;
+      initSupplier = home.supplier || '';
+    }
+  } catch {}
+}
+if (initState && Object.hasOwn(directory.states, initState)) {
+  el('state').value = initState;
   updateSuppliers();
-  if (incoming.get('supplier')) el('supplier').value = incoming.get('supplier');
+  if (initSupplier) el('supplier').value = initSupplier;
 }
 el('app').hidden = false;
