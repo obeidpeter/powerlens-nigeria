@@ -6,6 +6,7 @@ visual rendering and assistive technology behaviour need separate checks.
 """
 from argparse import ArgumentParser
 from collections import Counter
+import hashlib
 from html.parser import HTMLParser
 import json
 import math
@@ -247,7 +248,14 @@ class Checks:
             self.check(footer_links<=foot_urls,rel+' footer lacks '+', '.join(sorted(footer_links-foot_urls)), 'reader footer')
             self.check(len(page.footers)==1 and len(page.edition_dates)==1 and baseline and page.edition_dates==baseline.edition_dates and latest
                        and page.edition_dates==[latest[2]] and 'Public edition '+latest[1] in page.footers[0]['text'],rel+' inconsistent shared edition/date', 'reader footer')
-            self.check(page.theme_switches==1 and ('/reader-display.js','script.src') in page.links and ('/reader-display.css','link.href') in page.links,
+            if rel == 'index.html':
+                bundle = (self.root/'assets/home.css').read_bytes()
+                version = hashlib.sha256(bundle).hexdigest()[:16]
+                styles = (f'/assets/home.css?v={version}', 'link.href') in page.links
+                styles = styles and (self.root/'reader-display.css').read_bytes() in bundle
+            else:
+                styles = ('/reader-display.css','link.href') in page.links
+            self.check(page.theme_switches==1 and ('/reader-display.js','script.src') in page.links and styles,
                        rel+' missing theme switch, script or styles','reader theme')
             # Preserved original report text can use older terminology. Its navigation is checked above.
             if not (rel.startswith('reports/') and rel!='reports/index.html'):

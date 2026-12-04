@@ -238,3 +238,24 @@ body[data-page="library"] #results[aria-busy="true"] {min-block-size:min(55vh,25
 :root[data-theme=light] .pl-timecov span {color:#102a3d}
 :root[data-theme=light] .pl-timecov i {border-top-color:#61788c}
 :root[data-theme=light] .pl-timecov i::before,:root[data-theme=light] .pl-timecov i::after {background:#61788c}
+
+/* The three homepage features share a cover height. Keep the photograph in its grid track. */
+.pl-features .pl-feature {
+  min-width: 0;
+}
+/* The timeline and bar marks are shapes, so they do not need an italic font. */
+.pl-timecov i, .pl-moneycov i {
+  font-style: normal;
+}
+.pl-features img.pl-cover {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+@media (max-width: 640px) {
+  .pl-features .pl-cover {
+    height: clamp(135px, 40vw, 200px);
+  }
+}

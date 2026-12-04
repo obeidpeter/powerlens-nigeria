@@ -1,4 +1,6 @@
 import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+import {titleFromPublishedHTML} from '../worker/corrections.mjs';
 import {execFileSync} from 'node:child_process';
 import {cp, mkdir, readFile, readdir, rename, writeFile} from 'node:fs/promises';
 import path from 'node:path';
@@ -34,6 +36,7 @@ for (const command of [
   ['scripts/search_page_text.py'],
   ['scripts/build-reading-pages.py'],
   ['scripts/public_previews.py'],
+  ['scripts/build-home-styles.py'],
   ['scripts/check-reading-budgets.py', '--offline'],
   ['scripts/build-reader-sitemap.py']
 ]) {
@@ -47,7 +50,7 @@ const types = {
   '.json':'application/json', '.webmanifest':'application/manifest+json', '.geojson':'application/geo+json', '.csv':'text/csv; charset=utf-8',
   '.txt':'text/plain; charset=utf-8', '.md':'text/markdown; charset=utf-8', '.xml':'application/xml',
   '.svg':'image/svg+xml', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.png':'image/png',
-  '.webp':'image/webp', '.ico':'image/x-icon', '.woff2':'font/woff2', '.woff':'font/woff',
+  '.webp':'image/webp', '.avif':'image/avif', '.ico':'image/x-icon', '.woff2':'font/woff2', '.woff':'font/woff',
   '.pdf':'application/pdf', '.zip':'application/zip',
   '.docx':'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
   '.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
@@ -59,6 +62,9 @@ const offloadR2 = process.env.POWERLENS_R2_OFFLOAD === '1' || process.argv.inclu
 const R2_PREFIXES = ['/media/', '/reports/downloads/', '/data/source-archives/', '/data/evidence-editions/'];
 const R2_THRESHOLD_BYTES = 256 * 1024;
 const r2Candidates = [];
+// Dynamic HTML templates and API input datasets stay directly readable by the Worker.
+const dynamicTemplates = new Set(['/atlas-compare.html', '/monitor-ledger.html', '/corrections.html']);
+const clientTextTypes = new Set(['.html', '.js', '.mjs', '.css', '.geojson', '.svg', '.xml', '.md', '.txt', '.vtt']);
 const files = Object.create(null);
 async function collect(directory) {
   for (const entry of (await readdir(directory, {withFileTypes:true})).sort((a,b)=>a.name.localeCompare(b.name,'en'))) {
@@ -83,10 +89,17 @@ async function collect(directory) {
         storage: 'r2', key: 'assets/' + digest.slice(0, 16) + href
       };
     } else {
-      files[href] = {
-        type, size: bytes.length, etag: '"' + digest + '"',
-        data: bytes.toString('base64')
-      };
+      const file = {type, size: bytes.length, etag: '"' + digest + '"'};
+      const extension = path.extname(filename).toLowerCase();
+      if (bytes.length >= 1024 && clientTextTypes.has(extension) && !dynamicTemplates.has(href)) {
+        const packed = gzipSync(bytes, {level: 9});
+        file.gzipData = packed.toString('base64');
+        file.gzipSize = packed.length;
+        if (extension === '.html') file.pageTitle = titleFromPublishedHTML(bytes.toString('utf8'));
+      } else {
+        file.data = bytes.toString('base64');
+      }
+      files[href] = file;
     }
   }
 }

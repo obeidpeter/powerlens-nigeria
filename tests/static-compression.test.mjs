@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {test} from 'node:test';
-import {gunzipSync} from 'node:zlib';
+import {gzipSync,gunzipSync} from 'node:zlib';
 import {servePowerLensAsset} from '../worker/static-response.mjs';
 
 const origin='https://powerlens.example';
@@ -47,4 +47,35 @@ test('visitor preferences, identity HEAD and uncompressed byte ranges are respec
   assert.equal(get({'Accept-Encoding':'*;q=0'}).status,406);
   const media=get({'Accept-Encoding':'gzip'},'HEAD','/clip.mp3');
   assert.equal(media.headers.get('Content-Encoding'),null);assert.equal(media.headers.get('Content-Length'),'3000');
+});
+
+test('packed public text preserves identity, byte ranges and gzip on GET and HEAD', async () => {
+  const packed = gzipSync(catalogue);
+  const asset = {type: 'text/html; charset=utf-8', size: catalogue.length, etag: '"edition"', gzipData: packed.toString('base64'), gzipSize: packed.length};
+  const receive = (headers, method = 'GET') => servePowerLensAsset(new Request(origin + '/article.html', {headers, method}), {'/article.html': asset});
+  const encoded = receive({'Accept-Encoding':'gzip'});
+  assert.deepEqual(Buffer.from(await encoded.arrayBuffer()), packed);
+  assert.equal(encoded.headers.get('Content-Length'), String(packed.length));
+  const head = receive({'Accept-Encoding':'gzip'}, 'HEAD');
+  assert.equal(head.headers.get('Content-Length'), String(packed.length));
+  assert.equal((await head.arrayBuffer()).byteLength, 0);
+  assert.equal(receive({'Accept-Encoding':'gzip','If-None-Match':encoded.headers.get('ETag')}).status, 304);
+  assert.deepEqual(Buffer.from(await receive({'Accept-Encoding':'identity'}).arrayBuffer()), catalogue);
+  const range = await receive({'Range':'bytes=9-23','Accept-Encoding':'gzip'});
+  assert.equal(range.status, 206);
+  assert.equal(range.headers.get('Content-Encoding'), null);
+  assert.deepEqual(Buffer.from(await range.arrayBuffer()), catalogue.subarray(9,24));
+  assert.equal(receive({'Range':'bytes=9999999999-'}).status, 416);
+});
+
+test('only the matching version of homepage CSS gets immutable caching', () => {
+  const css = {type:'text/css', size:3, data:'YWJj', etag:'"0123456789abcdef1234"'};
+  const photo = {...css, type:'image/webp'};
+  const assets = {'/assets/home.css':css, '/assets/cover.webp':photo, '/data/map.webp':photo};
+  const policy = url => servePowerLensAsset(new Request(origin + url), assets).headers.get('Cache-Control');
+  assert.match(policy('/assets/home.css?v=0123456789abcdef'), /max-age=31536000, immutable/);
+  assert.match(policy('/assets/home.css?v=old'), /max-age=0/);
+  assert.match(policy('/assets/home.css'), /max-age=0/);
+  assert.match(policy('/assets/cover.webp'), /max-age=86400/);
+  assert.match(policy('/data/map.webp'), /max-age=0/);
 });

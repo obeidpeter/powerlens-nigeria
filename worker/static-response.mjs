@@ -62,6 +62,30 @@ async function serveR2Asset(request, file, env, status, headers, first, last, co
   return new Response(object.body, {status, headers});
 }
 
+function assetCachePolicy(url, pathname, file) {
+  if (pathname === '/assets/home.css' && url.searchParams.get('v') === file.etag.slice(1, 17)) {
+    return 'public, max-age=31536000, immutable';
+  }
+  if (/^\/(assets|history|media)\//.test(pathname) && /^(image|font)\//.test(file.type)) {
+    return 'public, max-age=86400, must-revalidate';
+  }
+  return 'private, max-age=0, must-revalidate';
+}
+
+function servePackedText(file, coding, status, headers, first, last) {
+  const packed = Uint8Array.from(atob(file.gzipData), c => c.charCodeAt(0));
+  if (coding === 'gzip') {
+    return new Response(packed, {status, headers, encodeBody: 'manual'});
+  }
+  const body = new Response(packed).body.pipeThrough(new DecompressionStream('gzip'));
+  if (status === 206) {
+    return new Response(body).arrayBuffer().then(buffer =>
+      new Response(new Uint8Array(buffer, first, last - first + 1), {status, headers})
+    );
+  }
+  return new Response(body, {status, headers});
+}
+
 // The build provides a map of public paths to immutable file bytes (or R2 keys), sizes and validators.
 export function servePowerLensAsset(request, files, env = {}) {
   const url = new URL(request.url);
@@ -118,13 +142,16 @@ export function servePowerLensAsset(request, files, env = {}) {
   const validator = coding === 'gzip' ? 'W/' + file.etag.slice(0, -1) + '-gzip"' : file.etag;
   const headers = new Headers({
     'Content-Type': file.type,
-    'Cache-Control': 'private, max-age=0, must-revalidate',
+    'Cache-Control': assetCachePolicy(url, pathname, file),
     'ETag': validator,
     'Accept-Ranges': 'bytes',
     'X-Content-Type-Options': 'nosniff'
   });
   if (compressible) headers.set('Vary', 'Accept-Encoding');
-  if (coding === 'gzip') headers.set('Content-Encoding', 'gzip');
+  if (coding === 'gzip') {
+    headers.set('Content-Encoding', 'gzip');
+    if (file.gzipData) headers.set('Content-Length', String(file.gzipSize));
+  }
   const validators = (request.headers.get('If-None-Match') || '').split(',');
   if (validators.some(tag => tag.trim() === '*' || tag.trim().replace(/^W\//, '') === validator.replace(/^W\//, ''))) {
     return new Response(null, {status: 304, headers, encodeBody: 'manual'});
@@ -148,6 +175,8 @@ export function servePowerLensAsset(request, files, env = {}) {
   if (coding === 'identity') headers.set('Content-Length', String(last - first + 1));
   if (request.method === 'HEAD') return new Response(null, {status, headers, encodeBody: 'manual'});
   if (file.storage === 'r2') return serveR2Asset(request, file, env, status, headers, first, last, coding);
+
+  if (file.gzipData) return servePackedText(file, coding, status, headers, first, last);
 
   // Read whole base64 quanta around the requested range so clients seeking in
   // a PDF or media file do not allocate the entire file for each small request.

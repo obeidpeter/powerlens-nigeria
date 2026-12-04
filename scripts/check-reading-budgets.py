@@ -48,7 +48,7 @@ def dependencies(page):
         seen.add(path);file=ROOT/path
         if not file.is_file(): raise FileNotFoundError(f'{page} depends on /{path}')
         ext=file.suffix;urls=[]
-        if path=='shell.js': urls.append('/freshness.js')
+        if path=='shell.js' and page!='index.html': urls.append('/freshness.js')
         if ext=='.html':
             parser=Assets();parser.feed(file.read_text());urls=parser.urls
         elif ext=='.css':

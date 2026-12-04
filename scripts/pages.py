@@ -1,8 +1,6 @@
 from pathlib import Path
 from html import escape
-from datetime import date
-from urllib.parse import urlencode
-from publish_chart_editions import chart_release
+from home_features import HERO_PICTURE, indicator_strip
 from flagships import LEAD_IMAGES, home_navigation, with_lead_image
 import argparse, json
 parser=argparse.ArgumentParser(description="Regenerate PowerLens pages")
@@ -35,40 +33,7 @@ ops='https://nerc.gov.ng/resources/operational-performance-factsheet-october-202
 meter='https://nerc.gov.ng/resources/metering-factsheet-for-september-and-october-2026/'
 access='https://data.worldbank.org/indicator/EG.ELC.ACCS.ZS?locations=NG'
 commercial='https://nerc.gov.ng/media/nerc-publishes-september-commercial-performance-factsheet/'
-edition = json.loads((d/'data/global.json').read_text())
-sources = {source['id']: source for source in edition['sources']}
-indicators = {row['id']: row for row in edition['indicators']}
-_, chart_manifest = chart_release(edition)
-
-def indicator_html(indicator, label, unit):
- row = indicators[indicator]
- source = sources[row['sourceId']]
- publisher = 'NERC' if source['organisation'].endswith('(NERC)') else source['organisation']
- value = f"{row['value']:,}"
- if indicator == 'collections':
-  value = '₦' + value
- reviewed = date.fromisoformat((row.get('reviewedAt') or row['updated'])[:10])
- reviewed_label = f"{reviewed.day} {reviewed:%b %Y}"
- gap = '' if unit == '%' else ' '
- trend = chart_manifest['homeTrends'][indicator]
- trend_link = ''
- if trend.get('series'):
-  params = urlencode({'series':trend['series'], 'range':'recent', 'edition':chart_manifest['revision']})
-  trend_link = f'<a href="/chart.html?{escape(params, quote=True)}" aria-label="View trend for {escape(label)}">View trend</a>'
- claim = f'{label}: {value}{gap}{unit} · {row["period"]}'
- page = '/#indicator-' + indicator
- correction = urlencode({'page':page, 'claim':claim, 'period':row['period'], 'source':source['url']})
- return (f'<div class="pl-stat" id="indicator-{indicator}"><strong>{value}{gap}<small>{unit}</small></strong><b>{label}</b>'
-         f'<p class="pl-indicator-trend"><span>{escape(trend["comparison"])}</span> {trend_link}</p>'
-         f'<a class="pl-indicator-source" href="{escape(source["url"], quote=True)}">{escape(publisher)} · {escape(row["period"])}</a>'
-         f'<details class="pl-source pl-indicator-review" data-review-indicator="{indicator}">'
-         f'<summary>Reviewed <time datetime="{reviewed.isoformat()}">{reviewed_label}</time></summary>'
-         f'<p>{escape(row["definition"])}</p><a class="pl-correct-figure" href="/corrections.html?{escape(correction, quote=True)}">Suggest a correction</a></details></div>')
-
-metrics = ''.join(indicator_html(*metric) for metric in [
- ('generation', 'Average grid generation', 'MW'), ('metered', 'Active customers metered', '%'),
- ('access', 'People with electricity access', '%'), ('collections', 'Collected by distributors', 'bn')
-])
+national = json.loads((d/'data/global.json').read_text())
 def state_options():
  options = ['<option value="">Choose a state</option>']
  for state in json.loads((d/'data/atlas-states.json').read_text())['states']:
@@ -84,7 +49,7 @@ lead_headline = '<h1 class="lead-headline">Why do the <span class="lead-ending">
 
 home=f'''<main id="content" class="pl-wrap">
 <section class="pl-hero grid-lead">
- <picture class="grid-lead-visual"><source media="(max-width: 640px)" srcset="/assets/grid-dark/hero-mobile-440.webp 440w, /assets/grid-dark/hero-mobile.webp 760w" sizes="100vw"><img src="/assets/grid-dark/hero.webp" srcset="/assets/grid-dark/hero-960.webp 960w, /assets/grid-dark/hero.webp 1536w" sizes="(max-width: 930px) 57vw, 63vw" width="1536" height="1024" fetchpriority="high" alt="Illustration of transmission pylons and power lines against a blue dusk sky."></picture>
+ {HERO_PICTURE}
  <div class="grid-lead-copy"><h1 class="lead-headline">Why do the <span>lights go</span> out?</h1>
  <p>Trace Nigeria’s electricity from the power station to the socket.</p>
  <div class="pl-actions"><a class="pl-primary" href="/investigation.html">Read the investigation</a><a class="pl-secondary" href="/blueprint.html">Explore proposed reforms</a></div></div>
@@ -94,7 +59,7 @@ home=f'''<main id="content" class="pl-wrap">
  <a href="/market-power-options.html"><strong>Electricity costs</strong><img class="grid-demand" src="/assets/grid-dark/demand.svg" alt="Illustrative market electricity demand peaks at 4.95 kW at 18:00." width="450" height="160" loading="lazy"></a>
  <a href="/tracker.html"><strong>Monitor</strong><img src="/assets/grid-dark/reform-shortcut.webp" alt="" width="800" height="450" loading="lazy"></a>
 </nav>
-<section class="pl-strip" aria-label="National indicators"><div class="pl-sectionline"><b>National indicators</b><span>Editorial review · 1 December 2026</span></div><div class="pl-statgrid">{metrics}</div></section>
+{indicator_strip(national)}
 {home_navigation()}
 <section class="reader-feature" aria-labelledby="reader-feature-title">
  <figure><img src="/assets/grid-dark/receipt-at-dusk.webp" width="900" height="600" alt="A prepaid electricity receipt beside a keypad at dusk." loading="lazy" decoding="async"><figcaption>Illustration</figcaption></figure>

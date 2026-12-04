@@ -26,7 +26,7 @@ const basis={
   grant:'Documented grant and evidence gaps',
   futures:'National projections and separate local assumptions'
 };
-const img=(src,alt,cl='')=>`<img class="${cl}" src="${esc(src)}" alt="${esc(alt)}" loading="lazy" decoding="async">`;
+const img=(src,alt,cl='')=>`<img class="${cl}" src="${esc(src)}" alt="${esc(alt)}" width="700" height="400" loading="lazy" decoding="async">`;
 function card(scene){
   return `<a class="story-card" href="${route(scene)}">
     ${scene.calculator?'':img(sceneImage(scene),scene.alt||('Illustrative 3D view for '+scene.title))}
@@ -52,7 +52,7 @@ function shell(title,description,url,body,id=''){
 function workbench(scene,story){
   return `<section class="workbench${scene.calculator?' calculator-workbench':''}" aria-label="Interactive electricity story">
     ${scene.calculator?'':`<div class="scene-frame">
-      <div class="scene-stage"><img id="poster" src="${sceneImage(scene)}" alt="${esc(scene.alt||('Illustrative model for '+scene.title))}" decoding="async">
+      <div class="scene-stage"><img id="poster" width="700" height="400" src="${sceneImage(scene)}" alt="${esc(scene.alt||('Illustrative model for '+scene.title))}" decoding="async">
         <canvas id="world" aria-label="${esc(scene.title)} interactive model" aria-describedby="scene-summary" role="img" hidden></canvas>
       </div>
       <div class="view-bar" hidden id="view-bar">

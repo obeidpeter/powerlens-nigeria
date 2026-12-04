@@ -5,6 +5,7 @@ from datetime import date
 import json
 import re
 
+from home_features import HERO_PICTURE, indicator_strip
 from offline_tools import APP_LINKS, OFFLINE_TOOLS
 from reuse_pages import dictionary_body, dictionary_head, feed_links, follow_body, licence_statement
 
@@ -130,10 +131,11 @@ def cards(options, mark_offline=False):
 def home():
     path=DIST/'index.html';text=path.read_text()
     text = text.replace('<meta name="theme-color" content="#173f34">', '<meta name="theme-color" content="#07111f">')
-    indicators_match = re.search(r'<section class="pl-strip" aria-label="National indicators">.*?</section>', text, flags=re.S)
-    indicators_html = indicators_match[0] if indicators_match else ''
+    national = json.loads((DIST/'data/global.json').read_text(encoding='utf-8'))
+    text = text.replace('<script defer src="/home.js"></script>', '')
     hero_match = re.search(r'<section class="pl-hero grid-lead">.*?</section>', text, flags=re.S)
     hero_html = hero_match[0] if hero_match else ''
+    hero_html = re.sub(r'<picture class="grid-lead-visual">.*?</picture>', lambda _: HERO_PICTURE, hero_html, count=1, flags=re.S)
     headline = '<h1 class="lead-headline"><a href="/investigation.html">Why do the <span>lights go</span> out?</a></h1>'
     hero_html = re.sub(r'(<div class="grid-lead-copy">)\s*<h1 class="lead-headline">.*?</h1>', lambda m: m[1] + headline, hero_html, count=1, flags=re.S)
     hero_html = hero_html.replace('Trace Nigeria’s electricity from the power station to the socket.',
@@ -160,13 +162,6 @@ def home():
         + '</div></section>'
     )
 
-    # Link the national pulse header straight into the full numbers & verification hub.
-    pulse_html = indicators_html.replace(
-        '<span>Editorial review · 1 December 2026</span>',
-        '<span>Editorial review · 1 Dec 2026 · <a href="/check.html">All 26 indicators &amp; sources →</a></span>',
-        1
-    ) if indicators_html else ''
-
     band_tools = (
         '<section class="pl-section" aria-label="Household and business tools">'
         '<div class="pl-sechead"><h2>Tools for your electricity</h2><a class="pl-textlink" href="/tools.html">Browse all tools →</a></div>'
@@ -180,7 +175,7 @@ def home():
         '<div class="pl-features">'
         '<a class="pl-feature" href="/money-flow.html"><div class="pl-cover pl-moneycov" aria-label="Values of energy received, billed and collected"><i style="width:100%"></i><i style="width:79.31%"></i><i style="width:65.35%"></i></div><span class="pl-cap">Intelligence</span><h3>Follow the Naira: where does the money go?</h3><p>Trace six quarters of verified NERC energy, billing, collection and subsidy flows, or test reforms.</p></a>'
         '<a class="pl-feature" href="/history.html"><div class="pl-cover pl-timecov" aria-hidden="true"><span>1999</span><i></i><span>2026</span></div><span class="pl-cap">History &amp; Learn</span><h3>How we got here</h3><p>Explore electricity decisions across five presidencies, Zungeru hydro and 8 interactive lessons.</p></a>'
-        '<a class="pl-feature" href="/media/metering-rollout.html"><img class="pl-cover" src="/assets/grid-dark/podcast-thumb.webp" alt="" width="800" height="450" loading="lazy"><span class="pl-cap">Media · Film &amp; Podcast</span><h3>Why did meter coverage rise while installations slowed?</h3><p>Watch the 1:18 captioned data film or listen to the companion podcast.</p></a>'
+        '<a class="pl-feature" href="/media/metering-rollout.html"><img class="pl-cover" src="/assets/grid-dark/podcast-thumb.webp" alt="" width="621" height="412" loading="lazy" decoding="async"><span class="pl-cap">Media · Film &amp; Podcast</span><h3>Why did meter coverage rise while installations slowed?</h3><p>Watch the 1:18 captioned data film or listen to the companion podcast.</p></a>'
         '</div></section>'
     )
 
@@ -188,13 +183,13 @@ def home():
         hero_html
         + '\n<p class="reader-image-credit">Editorial illustration of the transmission network at dusk.</p>\n'
         + band_areas + '\n'
-        + pulse_html + '\n'
+        + indicator_strip(national, compact=True) + '\n'
         + band_tools + '\n'
         + band_featured
     )
     text = re.sub(r'(<main\b[^>]*>).*?(</main>)', lambda m: m[1] + '\n' + simplified_main + '\n' + m[2], text, count=1, flags=re.S)
     path.write_text(text, encoding='utf-8', newline='\n')
-    return indicators_html
+    return indicator_strip(national)
 def phone_box():
     """Offer the offline copies and the home-screen install. /tools-install.mjs shows it where it can work."""
     pages=' '.join(sorted(OFFLINE_ROUTES))

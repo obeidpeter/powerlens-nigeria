@@ -141,7 +141,9 @@ def library_shell(src, catalogue):
     source=(DIST/'data/catalogue.json').read_bytes()
     compressed=gzip.compress(source,compresslevel=9,mtime=0)
     variant=DIST/'data/catalogue.json.gz'
-    if not variant.exists() or variant.read_bytes()!=compressed:
+    existing=variant.read_bytes() if variant.exists() else b''
+    # Platform-specific gzip OS metadata does not change the catalogue. Preserve its cache key.
+    if existing[:9]!=compressed[:9] or existing[10:]!=compressed[10:]:
         variant.write_bytes(compressed)
     old_preload='<link rel="preload" as="fetch" href="/data/catalogue.json" crossorigin="anonymous" media="(scripting: enabled)">'
     src=src.replace(old_preload,'')

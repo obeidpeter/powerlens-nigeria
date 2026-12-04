@@ -226,14 +226,17 @@ async function publishedAmendments(db,url,files) {
   const next=rows.length>25?'<p><a href="?offset='+(offset+25)+'">Earlier amendments</a></p>':'';
   return readerPage('Published corrections',changes.length?'<ol>'+changes.join('')+'</ol>'+next:'<p>No published amendments are recorded on this page of the log.</p>',200,files);
 }
+export function titleFromPublishedHTML(html) {
+  const title=html.match(/<title>([^<]*)<\/title>/i)?.[1].replace(/\s*\|\s*PowerLens Nigeria\s*$/,'').trim();
+  return title ? title.replace(/&(amp|lt|gt|quot|#39);/g,(_,name)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"}[name])) : '';
+}
 function pageTitle(files,page) {
   const path=decodeURIComponent(new URL(page,'https://powerlens.invalid').pathname);
   const asset=files[path.endsWith('/') ? path+'index.html' : path];
+  if (asset?.pageTitle !== undefined) return asset.pageTitle || path;
   if (!asset?.data) return path;
   const html=new TextDecoder().decode(Uint8Array.from(atob(asset.data),c=>c.charCodeAt(0)));
-  const title=html.match(/<title>([^<]*)<\/title>/i)?.[1].replace(/\s*\|\s*PowerLens Nigeria\s*$/,'').trim();
-  // The title comes from stored HTML, where &amp; and similar are already encoded.
-  return title ? title.replace(/&(amp|lt|gt|quot|#39);/g,(_,name)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"}[name])) : path;
+  return titleFromPublishedHTML(html) || path;
 }
 // The same public rows as the amendments page, as an Atom feed for feed readers.
 async function amendmentsFeed(db,url,files) {
