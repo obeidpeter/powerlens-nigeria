@@ -19,19 +19,24 @@
 @media(max-width:640px){.home-tasks {gap:0 .9rem;margin-top:.85rem}.home-tasks a {font-size:.88rem}.library-searchrow {align-items:stretch}.library-searchrow button {align-self:end}}
 
 /* National indicators keep the primary figure, publisher and review on separate lines. */
-.pl-statgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.pl-stat strong { font: 600 clamp(2rem, 3vw, 2.5rem)/1.15 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
-.pl-stat strong small { font-size: .875rem; }
-.pl-stat > a { display: block; width: fit-content; font-size: .875rem; color: var(--forest); text-underline-offset: .18em; }
-.pl-indicator-review { margin: .1rem 0 0; font-size: .875rem; line-height: 1.45; }
-.pl-indicator-review summary { width: fit-content; padding: .2rem 0; cursor: pointer; }
+.pl-strip { border-top: 2px solid var(--accent); border-bottom: 1px solid var(--line-subtle, var(--line)); padding: 1.25rem 0 1.45rem; }
+.pl-statgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
+.pl-stat { display: flex; flex-direction: column; border-left: 1px solid var(--line-subtle, var(--line)); padding: .25rem 6%; }
+.pl-stat:first-child { padding-left: 0; border-left: 0; }
+.pl-stat strong { font: 650 clamp(2rem, 3vw, 2.55rem)/1.1 var(--sans); font-variant-numeric: tabular-nums; letter-spacing: -.035em; }
+.pl-stat strong small { font-size: .875rem; font-weight: 600; color: var(--muted); }
+.pl-stat > b { margin: .35rem 0 .2rem; font-size: .95rem; line-height: 1.3; }
+.pl-stat > a { display: block; width: fit-content; font-size: .84rem; color: var(--forest); text-underline-offset: .18em; }
+.pl-indicator-review { margin: .35rem 0 0; font-size: .82rem; line-height: 1.45; border-top: 1px solid var(--line-subtle, var(--line)); padding-top: .35rem; }
+.pl-indicator-review summary { width: fit-content; padding: .15rem 0; cursor: pointer; }
 .pl-indicator-review summary:hover { color: var(--forest); }
 .pl-indicator-review p { margin: .35rem 0 0; }
 .pl-review-alert summary { color: var(--accent); }
-.pl-indicator-trend { margin: .45rem 0 .65rem; font-size: .875rem; line-height: 1.45; }
-.pl-indicator-trend span { display: block; }
-.pl-stat .pl-indicator-trend a, .pl-stat .pl-correct-figure { font-size: .875rem; color: var(--forest); }
-.pl-stat .pl-correct-figure { display: inline-block; margin-top: .4rem; }
+.pl-indicator-trend { margin: .3rem 0 .55rem; font-size: .84rem; line-height: 1.45; }
+.pl-indicator-trend span { display: inline-block; padding: .14rem .5rem; margin-bottom: .25rem; border-radius: var(--radius-pill, 999px); background: color-mix(in srgb, var(--accent) 12%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); font-size: .79rem; font-weight: 600; }
+.pl-stat .pl-indicator-trend a, .pl-stat .pl-correct-figure { display: inline-block; font-size: .82rem; color: var(--forest); }
+.pl-stat .pl-correct-figure { margin-top: .35rem; }
+.pl-stat > p.pl-source { margin: .2rem 0 0; font-size: .78rem; }
 
 @media (max-width: 56rem) {
   .pl-statgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem 0; }
@@ -141,7 +146,7 @@ body[data-page="index"] .grid-shortcuts {
 }
 .grid-shortcut-map img { object-fit: cover; object-position: center; }
 body[data-page="index"] .flagship-entries article { min-width: 0; border: 0; padding: 0; }
-.flagship-cover-link { display: grid; gap: .75rem; }
+.flagship-cover-link { display: grid; gap: .75rem; overflow: hidden; }
 .flagship-cover {
   display: block;
   width: 100%;
@@ -149,9 +154,11 @@ body[data-page="index"] .flagship-entries article { min-width: 0; border: 0; pad
   aspect-ratio: 12 / 5;
   object-fit: cover;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-subtle, var(--line));
+  border-radius: var(--radius-sm, 6px);
+  transition: border-color var(--ease, 160ms ease), transform var(--ease, 160ms ease);
 }
-.flagship-cover-link:is(:hover, :focus-visible) .flagship-cover { border-color: var(--accent); }
+.flagship-cover-link:is(:hover, :focus-visible) .flagship-cover { border-color: var(--accent); transform: scale(1.015); }
 .flagship-cover-link:is(:hover, :focus-visible) span { color: var(--accent); text-decoration: underline; }
 body[data-page="index"] .flagship-entries h3 { font: 650 clamp(1.25rem,2vw,1.65rem)/1.2 var(--sans); letter-spacing: -.035em; }
 body[data-page="index"] .flagship-entries h3 a { color: var(--ink); }

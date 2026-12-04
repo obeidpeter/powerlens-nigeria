@@ -3,8 +3,13 @@
 .score-sort-btn::after {content:"↕";font-size:.82em;opacity:.65}
 th[aria-sort="ascending"] .score-sort-btn::after {content:"↑";opacity:1;color:var(--accent)}
 th[aria-sort="descending"] .score-sort-btn::after {content:"↓";opacity:1;color:var(--accent)}
-.score-gap-high {font-weight:700;color:#e06c3a}
-.disco-h2h {margin-top:2rem;padding:1.15rem;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.score-gap-high {font-weight:700;color:var(--status-danger,#e06c3a)}
+.score-bar-track {display:block;width:100%;min-width:3.8rem;max-width:6.2rem;height:5px;margin-top:.3rem;border-radius:999px;background:color-mix(in srgb,var(--line) 45%,transparent);overflow:hidden}
+.score-bar-fill {display:block;height:100%;border-radius:999px}
+.score-bar-good {background:var(--status-ok,#34d399)}
+.score-bar-mid {background:var(--accent,#50e6f2)}
+.score-bar-warn {background:var(--status-danger,#f97316)}
+.disco-h2h {margin-top:2rem;padding:1.2rem;border:1px solid var(--line-subtle,var(--line));border-radius:var(--radius-md,10px);background:var(--surface);box-shadow:var(--shadow-card)}
 .disco-h2h-controls {display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:.75rem;margin:.75rem 0 1rem}
 .disco-h2h-controls label {display:grid;gap:.3rem;font-weight:600}
 .disco-h2h-controls select {min-height:42px}

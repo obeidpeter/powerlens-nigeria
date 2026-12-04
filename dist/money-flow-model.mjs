@@ -882,7 +882,7 @@ export function renderSankeySvg(graph, {width = 980, height = 450, selectedId = 
     const active = selectedId === flow.id ? ' is-selected' : '';
     const aria = `${flow.label}: ${fmtVal(flow.value, graph.unit)} (${src.label} to ${dst.label})`;
     ribbonParts.push(
-      `<g class="mf-flow mf-tone-${escXml(flow.tone)}${active}" data-flow-id="${escXml(flow.id)}" tabindex="0" role="button" aria-label="${escXml(aria)}">`
+      `<g class="mf-flow mf-tone-${escXml(flow.tone)}${active}" data-flow-id="${escXml(flow.id)}" data-from="${escXml(flow.from)}" data-to="${escXml(flow.to)}" tabindex="0" role="button" aria-label="${escXml(aria)}">`
       + `<path d="${d}"/>`
       + `<title>${escXml(aria)}</title></g>`
     );

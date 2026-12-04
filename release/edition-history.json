@@ -2,6 +2,41 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 31,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T09:15:00Z",
+      "summary": "Sitewide front-end and visual polish: three-tier Light Mode surface elevation, sticky frosted-glass navigation with desktop and mobile theme icons, decluttered National Indicators bar and refreshed homepage tool spotlight linking directly to Follow the Naira, live search and category jump pills with elevated full-clickable cards and Offline/Multilingual badges on /tools.html, custom tactile range sliders, numbered step badges, active :has(:checked) cards, global Copy-to-Copied micro-feedback, horizontal scroll-edge shadows and sticky headers on data tables, Sankey hover/selection focus dimming, and inline visual score bars on DisCo scorecards and the State Market Transition Tracker.",
+      "evidenceFiles": [
+        "dist/style.css",
+        "dist/reader-display.css",
+        "dist/reader-display.js",
+        "dist/reader-edition.css",
+        "dist/reader-tools.css",
+        "dist/discovery.css",
+        "dist/tools-install.mjs",
+        "dist/money-flow-model.mjs",
+        "dist/money-flow.mjs",
+        "dist/money-flow.css",
+        "dist/disco-compare.mjs",
+        "dist/disco-compare.css",
+        "dist/state-markets.css",
+        "scripts/build-reader-edition.py",
+        "scripts/build-state-markets.py"
+      ],
+      "readerChanges": [
+        [
+          "Refreshed Tools directory with instant keyword filter, category jump pills and capability badges",
+          "/tools.html",
+          "Filter all 24 electricity tools in real time, jump directly to any category, and spot Offline-ready and Pidgin/Hausa/Yorùbá/Igbo guides at a glance."
+        ],
+        [
+          "Light Mode elevation, sticky header, tactile controls and table scroll indicators",
+          "/",
+          "Upgraded sitewide visual hierarchy with three-tier Light Mode surface contrast, frosted-glass sticky navigation, custom range sliders, numbered tool step pills, Sankey hover/selection dimming and inline DisCo/state milestone progress bars."
+        ]
+      ]
+    },
+    {
       "edition": 30,
       "sourceRevisionDate": "2026-12-04",
       "sourceRevisionAt": "2026-12-04T09:05:00Z",

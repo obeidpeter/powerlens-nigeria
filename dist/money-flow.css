@@ -58,8 +58,11 @@
 .mf-node {cursor:pointer}
 .mf-node rect {transition:opacity .15s,stroke-width .15s}
 .mf-flow {cursor:pointer}
-.mf-flow path {fill-opacity:.34;stroke:none;transition:fill-opacity .15s}
-.mf-flow:hover path, .mf-flow:focus-visible path, .mf-flow.is-selected path {fill-opacity:.72}
+.mf-flow path {fill-opacity:.36;stroke:none;transition:fill-opacity .18s ease}
+.mf-svg:has(.mf-flow:hover) .mf-flow:not(:hover) path {fill-opacity:.14}
+.mf-svg.has-selection .mf-flow:not(.is-selected):not(.is-connected) path {fill-opacity:.14}
+.mf-svg.has-selection .mf-flow.is-connected path {fill-opacity:.66}
+.mf-flow:hover path, .mf-flow:focus-visible path, .mf-flow.is-selected path {fill-opacity:.78}
 .mf-node:hover rect, .mf-node:focus-visible rect, .mf-node.is-selected rect {stroke:var(--ink);stroke-width:2.5}
 .mf-node:focus-visible, .mf-flow:focus-visible {outline:none}
 .mf-leader {stroke:var(--muted);stroke-width:1;stroke-dasharray:2 2;opacity:.7}

@@ -77,4 +77,39 @@
       .then(() => {offline.textContent = 'Ready to reopen on this device without an internet connection.';})
       .catch(() => {offline.textContent = 'Offline access is unavailable in this browser session.';});
   }
+
+  // Progressively decorate numbered tool step headings ("1. Pick your...") with crisp pill badges.
+  for (const h2 of document.querySelectorAll('.reader-tool .reader-panel > h2')) {
+    if (h2.querySelector('.reader-step-badge') || h2.childElementCount > 0) continue;
+    const match = (h2.textContent || '').trim().match(/^(\d+)\.\s+(.+)$/);
+    if (!match) continue;
+    const num = match[1].padStart(2, '0');
+    const badge = document.createElement('span');
+    badge.className = 'reader-step-badge';
+    badge.setAttribute('aria-hidden', 'true');
+    badge.textContent = num;
+    const sr = document.createElement('span');
+    sr.className = 'sr-only';
+    sr.textContent = 'Step ' + match[1] + ': ';
+    h2.replaceChildren(badge, sr, document.createTextNode(match[2]));
+  }
+
+  // Global copy-button confirmation micro-feedback ("Copied ✓") when clipboard write updates status.
+  document.addEventListener('click', event => {
+    const btn = event.target instanceof Element ? event.target.closest('button[id*="copy"]') : null;
+    if (!btn || btn.disabled || btn.dataset.copied === '1') return;
+    const original = btn.textContent;
+    window.setTimeout(() => {
+      const scope = btn.closest('section, main') || document;
+      const statusEl = scope.querySelector('[role="status"][aria-live], [id$="-status"]');
+      if (statusEl && /copied/i.test(statusEl.textContent || '')) {
+        btn.dataset.copied = '1';
+        btn.textContent = 'Copied ✓';
+        window.setTimeout(() => {
+          delete btn.dataset.copied;
+          btn.textContent = original;
+        }, 1800);
+      }
+    }, 60);
+  });
 })();
