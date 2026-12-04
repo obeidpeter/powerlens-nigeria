@@ -11,8 +11,13 @@
 @media screen {
   body.grid-after-dark-feature { background-color: var(--feature-night); }
   body.grid-after-dark-feature .pl-head {
-    background-color: var(--feature-night);
+    background-color: rgba(7, 19, 30, .9);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--feature-rule);
+  }
+  :root[data-theme="light"] body.grid-after-dark-feature .pl-head {
+    background-color: rgba(246, 248, 248, .92);
   }
   body.grid-after-dark-feature .pl-head-inner {
     min-height: 4.25rem;

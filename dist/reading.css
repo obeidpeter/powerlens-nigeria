@@ -89,7 +89,39 @@ main.pl-article > .pl-report-table {
 /* Long source paths and code lines must stay within the reading column. */
 main.pl-article :is(pre,code,p,li) {overflow-wrap:anywhere}
 main.pl-article :is(.sourceCode,pre) {min-inline-size:0;max-inline-size:100%}
-main.pl-article pre {overflow-x:auto;white-space:pre-wrap}
+.pl-page .pl-story pre,
+main.pl-article pre {
+  overflow-x: auto;
+  white-space: pre-wrap;
+  padding: .9rem 1.05rem;
+  border: 1px solid var(--line-subtle, var(--line));
+  border-radius: var(--radius-sm, 6px);
+  background: var(--surface-raised);
+  font: .88rem/1.55 ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+.pl-code-wrap pre {
+  margin: 0;
+  padding-right: 4.75rem;
+}
+.pl-page .pl-story :not(pre) > code,
+main.pl-article :not(pre) > code {
+  padding: .1rem .35rem;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--surface-raised) 85%, transparent);
+  font-size: .9em;
+}
+.pl-page .pl-story blockquote,
+main.pl-article blockquote {
+  margin-inline: 0;
+  padding: .85rem 1.25rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius-sm, 6px) var(--radius-sm, 6px) 0;
+  background: var(--surface);
+}
+.pl-page .pl-story blockquote > :last-child,
+main.pl-article blockquote > :last-child {
+  margin-bottom: 0;
+}
 main.pl-article .pl-report-table table {
   display: table;
   width: 100%;
@@ -148,7 +180,7 @@ main.pl-article .pl-report-contents li {
 }
 main.pl-article .pl-report-heading :is(h2, h3, h4, h5, h6) {
   margin: 0;
-  scroll-margin-top: 1rem;
+  scroll-margin-top: 5.5rem;
 }
 .pl-section-copy {
   width: 2.75rem;

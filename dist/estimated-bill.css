@@ -34,7 +34,7 @@
 .bill-fill-cap {background:var(--muted)}
 .bill-fill:has(+ .bill-over) {border-radius:0}
 .bill-over {display:block;height:100%;min-width:3px;border-radius:0 4px 4px 0;
-  background:repeating-linear-gradient(135deg,var(--chart-mark) 0 3px,transparent 3px 6px);box-shadow:inset 0 0 0 1px var(--chart-mark)}
+  background:repeating-linear-gradient(135deg,var(--status-danger,#f97316) 0 3px,color-mix(in srgb,var(--status-danger,#f97316) 24%,transparent) 3px 6px);box-shadow:inset 0 0 0 1px var(--status-danger,#f97316)}
 .bill-key {margin:0;color:var(--muted);font-size:.92rem}
 
 .bill-link {display:inline-flex;align-items:center;min-height:44px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--ink);text-decoration:none}
@@ -49,7 +49,7 @@
 .bill-multi-row {display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:.5rem;align-items:end}
 .bill-multi-row label {margin:0}
 .bill-multi-summary {display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.65rem;margin:.9rem 0}
-.bill-multi-summary > div {padding:.75rem .9rem;border:1px solid var(--line);border-radius:6px;background:var(--paper)}
+.bill-multi-summary > div {padding:.75rem .9rem;border:1px solid var(--line-subtle,var(--line));border-radius:var(--radius-sm,6px);background:var(--paper)}
 .bill-multi-summary dt {color:var(--muted);font-size:.9rem}
 .bill-multi-summary dd {margin:.25rem 0 0;font-weight:700;font-size:1.15rem}
 @media(max-width:640px) {.bill-multi-row {grid-template-columns:1fr 1fr}}

@@ -81,7 +81,15 @@ def build():
     for org_key, org_name, draft_exists, items in by_org:
         org_replied = sum(1 for i in items if i["status"] == "Replied")
         org_sent = sum(1 for i in items if i["date_asked"])
-        badge = f"{org_replied} replied" if org_replied else (f"{org_sent} sent, awaiting reply" if org_sent else "Draft letter prepared · awaiting editorial dispatch")
+        if org_replied:
+            badge = f"{org_replied} replied"
+            pill_cls = "pl-pill-ok"
+        elif org_sent:
+            badge = f"{org_sent} sent, awaiting reply"
+            pill_cls = "pl-pill-warn"
+        else:
+            badge = "Draft letter prepared · awaiting editorial dispatch"
+            pill_cls = "pl-pill-muted"
         q_list = "".join(
             f'<li><strong><a href="{escape(item["record_url"], quote=True)}">{escape(item["record_title"])}</a></strong> '
             f'— {escape(item["question_requested"])} '
@@ -94,7 +102,7 @@ def build():
         cards.append(
             f'<article class="pl-entry" id="org-{escape(org_key, quote=True)}">'
             f'<h3>{escape(org_name)}</h3>'
-            f'<p class="pl-source">{len(items)} documented question{"s" if len(items) != 1 else ""} · {escape(badge)}</p>'
+            f'<p class="pl-source">{len(items)} documented question{"s" if len(items) != 1 else ""} · <span class="{pill_cls}">{escape(badge)}</span></p>'
             f'<ul>{q_list}</ul></article>'
         )
 

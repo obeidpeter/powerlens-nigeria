@@ -75,7 +75,8 @@ def write(data):
     )
     inc_rows = "".join(
         f'<tr id="{escape(r["id"], quote=True)}"><th scope="row"><time datetime="{escape(r["date"])}">{escape(r["date"])}</time></th>'
-        f'<td>{escape(r["quarter"])}</td><td><strong>{escape(r["classification"])}</strong></td>'
+        f'<td>{escape(r["quarter"])}</td>'
+        f'<td><strong class="{"pl-pill-danger" if r["classification"] == "Total collapse" else "pl-pill-warn"}">{escape(r["classification"])}</strong></td>'
         f'<td>{escape(r["time_wat"] or "Not specified")}</td>'
         f'<td>{escape(str(r["restoration_minutes"]) + " min" if r["restoration_minutes"] is not None else "Not specified in summary")}</td>'
         f'<td>{escape(r["reported_cause"])}</td>'
