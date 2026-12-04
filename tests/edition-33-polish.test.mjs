@@ -89,11 +89,11 @@ test('Homepage Light Mode, mobile drawer icon, nested-route wayfinding and two-t
   assert.ok(indexHtml.includes('class="pl-foot-edition"'));
 
   const blueprintHtml = readDist('blueprint.html');
-  assert.ok(blueprintHtml.includes('href="/learn.html" aria-current="location"'));
+  assert.ok(blueprintHtml.includes('href="/history.html" aria-current="location"'));
 
   const dictHtml = readDist('data-dictionary.html');
-  assert.ok(dictHtml.includes('href="/check.html" aria-current="location"'));
+  assert.ok(dictHtml.includes('href="/intelligence.html" aria-current="location"'));
 
   const reportsHtml = readDist('reports/index.html');
-  assert.ok(reportsHtml.includes('href="/check.html" aria-current="location"'));
+  assert.ok(reportsHtml.includes('href="/intelligence.html" aria-current="location"'));
 });

@@ -324,6 +324,11 @@ function render() {
   renderRules(current);
   renderEntries(current);
   renderShare(current,result);
+  const hasEntries = current.entries.length > 0 || Boolean(example);
+  const useSec = id('use-section');
+  if (useSec) useSec.hidden = !hasEntries;
+  const rulesSec = id('rules');
+  if (rulesSec) rulesSec.hidden = !hasEntries && !current.state && !current.band;
   id('example').hidden = Boolean(example);
 }
 

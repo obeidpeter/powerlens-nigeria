@@ -17,25 +17,32 @@ EDITION_DAY = date.fromisoformat(EDITION_ISO)
 EDITION_DATE = f"{EDITION_DAY.day} {EDITION_DAY:%B %Y}"
 EDITION_LABEL = f"Public edition {CURRENT_EDITION['edition']}"
 
-MAIN = [('Learn','/learn.html'),('State atlas','/atlas.html'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Media','/media.html')]
-# Current location uses the same six destinations on wide and narrow screens.
+MAIN = [
+    ('Atlas', '/atlas.html'),
+    ('History', '/history.html'),
+    ('Intelligence', '/intelligence.html'),
+    ('Solutions Lab', '/tools.html'),
+    ('Monitor', '/monitor-ledger.html'),
+    ('Media', '/media.html'),
+]
+# Current location uses the same six areas on wide and narrow screens.
 SECTION_ROUTES = {
-    '/learn.html': {'/investigation.html', '/stories.html', '/history.html', '/street-mystery.html', '/hydropower.html',
-                    '/blueprint.html', '/cases.html', '/future.html', '/gudu-diary.html', '/gudu-report.html'},
     '/atlas.html': {'/atlas-compare.html', '/night-lights.html', '/atlas-coverage.html', '/regulators.html', '/state-markets.html'},
+    '/history.html': {'/learn.html', '/investigation.html', '/stories.html', '/street-mystery.html', '/hydropower.html',
+                      '/blueprint.html', '/cases.html', '/future.html', '/gudu-diary.html', '/gudu-report.html'},
+    '/intelligence.html': {'/check.html', '/headlines.html', '/chart.html', '/data.html', '/figure-revisions.html',
+                           '/evidence-register.html', '/review-calendar.html', '/source-archive-coverage.html',
+                           '/grid-disturbances.html', '/money-flow.html', '/data-dictionary.html'},
     '/tools.html': {'/models.html', '/market.html', '/market-power-options.html', '/solutions.html', '/shared-meter.html',
                     '/before-you-rent.html','/solar-quotes.html','/cost-per-sale.html','/complaint-record.html','/gudu-week.html',
                     '/receipt-check.html','/service-window.html','/supply-diary.html','/estimated-bill.html',
                     '/feeder-finder.html','/get-a-meter.html','/household-power.html',
                     '/disconnection-check.html','/meter-trouble.html','/my-records.html'},
-    '/check.html': {'/headlines.html','/chart.html','/data.html','/intelligence.html','/figure-revisions.html',
-                    '/evidence-register.html','/review-calendar.html','/source-archive-coverage.html','/grid-disturbances.html','/money-flow.html',
-                    '/data-dictionary.html'},
     '/monitor-ledger.html': {'/tracker.html','/after-the-ribbon.html','/bayelsa-grant.html','/reform-effects.html','/right-of-reply.html'},
 }
 SECTION_PREFIXES = (('/states/','/atlas.html'),('/distributors/','/atlas.html'),('/media/','/media.html'),
-                    ('/history/','/learn.html'),('/stories/','/learn.html'),('/intelligence/','/check.html'),
-                    ('/reports/','/check.html'))
+                    ('/history/','/history.html'),('/stories/','/history.html'),('/intelligence/','/intelligence.html'),
+                    ('/reports/','/intelligence.html'))
 
 def section_for(route):
     for section, children in SECTION_ROUTES.items():
@@ -44,6 +51,7 @@ def section_for(route):
     return next((section for prefix, section in SECTION_PREFIXES if route.startswith(prefix)), None)
 
 FOOT = [('About','/about.html'),('Contact','/contact.html'),('Corrections','/corrections.html'),('Privacy','/privacy.html'),('Licence and credits','/licence.html'),('How we use AI','/how-we-use-ai.html'),('Funding','/funding.html'),('What changed','/changes.html'),('Follow and reuse','/follow.html')]
+QUICK_ACCESS = [('Electricity lessons','/learn.html'),('Published numbers','/check.html'),('Data centre','/data.html'),('Source register','/evidence-register.html'),('Find regulator','/regulators.html'),('My saved records','/my-records.html'),('Search library','/library.html')]
 FEATURE_PAGES = {
     '/receipt-check.html', '/service-window.html', '/atlas.html',
     '/evidence-register.html', '/history/zungeru.html', '/media/metering-rollout.html',
@@ -67,20 +75,23 @@ TOOLS = [('Check your prepaid electricity receipt','/receipt-check.html','Trace 
          ('My saved records (Local backup vault)','/my-records.html','Export, restore or clear all PowerLens complaint cases, supply diaries and checklists stored locally on this phone.')]
 # The homepage still features a short selection. The directory groups the full set by task.
 TOOL_GROUPS = [
-    ('Bills and household costs', [
-        TOOLS[0], TOOLS[10], TOOLS[11], TOOLS[13], TOOLS[2], TOOLS[3],
-        ('Estimate household power costs','/models.html?model=household','Compare annual costs for the same electricity use on grid, petrol, diesel, solar or a mix.'),
+    ('Bills, feeders & shared meters', [
+        TOOLS[0], TOOLS[10], TOOLS[11], TOOLS[2], TOOLS[3],
     ]),
-    ('Shops and markets', [
-        TOOLS[1], TOOLS[5], TOOLS[4], TOOLS[6],
-        ('Estimate the cost of business outages','/models.html?model=sme','Use working hours, backup receipts and lost trading income to assess a proposed upgrade.'),
+    ('Outages, meters & complaints', [
+        TOOLS[9], TOOLS[12], TOOLS[14], TOOLS[15], TOOLS[7], TOOLS[8], TOOLS[16],
     ]),
-    ('Supply, meters, complaints and customer support', [TOOLS[9], TOOLS[12], TOOLS[14], TOOLS[15], TOOLS[7], TOOLS[8], TOOLS[16]]),
-    ('Energy and policy scenarios', [
+    ('Household, shop & solar power', [
+        TOOLS[13], TOOLS[1], TOOLS[4], TOOLS[5], TOOLS[6],
+    ]),
+    ('Policy & classroom simulators', [
         ('Follow the Naira: money, energy & subsidy flows','/money-flow.html','Trace six quarters of verified NERC energy, billing, collection, NBET/MO and federal tariff-shortfall flows, or test metering, loss and tariff levers in the Policy Sandbox.'),
+        ('Yenagoa market power workbench','/solutions.html','Compare hourly grid, diesel and solar supply for a fictional 24-hour market day.'),
         ('Test a tariff or subsidy','/models.html?model=tariff','See how discounted electricity units change a household bill and public funding.'),
         ('Compare power plant output','/models.html?model=generation','Change the mix of gas, hydro and solar capacity to estimate annual energy.'),
         ('Test electricity market reforms','/models.html?model=reform','See how supply, metering and collections affect unpaid costs.'),
+        ('Estimate household power costs (5-source model)','/models.html?model=household','Compare annual costs for the same electricity use on grid, petrol, diesel, solar or a mix.'),
+        ('Estimate the cost of business outages','/models.html?model=sme','Use working hours, backup receipts and lost trading income to assess a proposed upgrade.'),
         ('Estimate a solar investment','/models.html?model=solar','Estimate equipment capacity, installation cost and the value of the power replaced.'),
         ('Plan a state electricity project','/models.html?model=state','Compare projected demand, delivery and funding for an example project.'),
     ]),
@@ -119,49 +130,79 @@ def cards(options, mark_offline=False):
 def home():
     path=DIST/'index.html';text=path.read_text()
     text = text.replace('<meta name="theme-color" content="#173f34">', '<meta name="theme-color" content="#07111f">')
+    indicators_match = re.search(r'<section class="pl-strip" aria-label="National indicators">.*?</section>', text, flags=re.S)
+    indicators_html = indicators_match[0] if indicators_match else ''
+    hero_match = re.search(r'<section class="pl-hero grid-lead">.*?</section>', text, flags=re.S)
+    hero_html = hero_match[0] if hero_match else ''
     headline = '<h1 class="lead-headline"><a href="/investigation.html">Why do the <span>lights go</span> out?</a></h1>'
-    text = re.sub(r'(<div class="grid-lead-copy">)\s*<h1 class="lead-headline">.*?</h1>', lambda m: m[1] + headline, text, count=1, flags=re.S)
-    actions = [('Read the explainer', '/investigation.html')]
-    text = text.replace('Trace Nigeria’s electricity from the power station to the socket.',
-                        'Follow electricity from the power station to your socket and see where supply breaks down.')
-    text = text.replace('>State atlas</strong>', '>Open the state map</strong>').replace('>Electricity costs</strong>', '>Compare power costs</strong>').replace('>Monitor</strong>', '>Track electricity promises</strong>')
-    text = re.sub(r'<a href="/atlas.html"><strong>(?:Find my state|Open the state map)</strong>', '<a href="/atlas.html#national-map"><strong>Open the state map</strong>', text)
-    text = text.replace('<a href="/states/">Find my state</a>', '<a href="/states/">Browse state profiles</a>')
-    text = text.replace('href="/learn.html?lesson=money"', 'href="/money-flow.html"')
-    text = text.replace(
-        'NERC · September 2026. Trace the value of energy received, billed and collected.',
-        'Trace verified NERC energy, billing, collection, NBET/MO and federal tariff-shortfall flows, or test reforms in the Policy Sandbox.'
+    hero_html = re.sub(r'(<div class="grid-lead-copy">)\s*<h1 class="lead-headline">.*?</h1>', lambda m: m[1] + headline, hero_html, count=1, flags=re.S)
+    hero_html = hero_html.replace('Trace Nigeria’s electricity from the power station to the socket.',
+                                  'Follow electricity from the power station to your socket and see where supply breaks down.')
+    hero_actions = '<div class="pl-actions reader-actions">' + links([('Read the explainer', '/investigation.html'), ('8 plain-language lessons', '/learn.html')]) + '</div>'
+    hero_html = re.sub(r'(<div class="grid-lead-copy">.*?)<div class="pl-actions[^"]*">.*?</div>', lambda m: m[1] + hero_actions, hero_html, count=1, flags=re.S)
+
+    areas_data = [
+        ('Atlas', '/atlas.html#national-map', 'Explore state access maps, 37 state profiles, regulators and all 11 DisCos.'),
+        ('History', '/history.html', 'Follow reforms across five presidencies since 1999, plus electricity lessons.'),
+        ('Intelligence', '/intelligence.html', 'Check published NERC numbers, Follow the Naira and quarterly finance briefs.'),
+        ('Solutions Lab', '/tools.html', 'Check a bill, log supply hours, fight unlawful disconnection or size solar.'),
+        ('Monitor', '/monitor-ledger.html', 'Track 16 public commitments, grants and site-level delivery evidence.'),
+        ('Media', '/media.html', 'Watch short captioned data films and listen to audio briefs.'),
+    ]
+    band_areas = (
+        '<section class="pl-section home-areas" aria-labelledby="home-areas-heading">'
+        '<div class="pl-sechead"><h2 id="home-areas-heading">Six areas of PowerLens</h2><a class="pl-textlink" href="/library.html">Search all 910 sources →</a></div>'
+        '<div class="home-areas-grid">'
+        + ''.join(
+            f'<a class="home-area-card" href="{href}"><strong>{escape(name)}</strong><span>{escape(desc)}</span></a>'
+            for name, href, desc in areas_data
+        )
+        + '</div></section>'
     )
-    hero = '<div class="pl-actions reader-actions">' + links(actions) + '</div>'
-    text=re.sub(r'(<div class="grid-lead-copy">.*?)<div class="pl-actions[^"]*">.*?</div>',lambda m:m[1]+hero,text,count=1,flags=re.S)
-    extras = (
+
+    # Link the national pulse header straight into the full numbers & verification hub.
+    pulse_html = indicators_html.replace(
+        '<span>Editorial review · 1 December 2026</span>',
+        '<span>Editorial review · 1 Dec 2026 · <a href="/check.html">All 26 indicators &amp; sources →</a></span>',
+        1
+    ) if indicators_html else ''
+
+    band_tools = (
         '<section class="pl-section" aria-label="Household and business tools">'
         '<div class="pl-sechead"><h2>Tools for your electricity</h2><a class="pl-textlink" href="/tools.html">Browse all tools →</a></div>'
-        + cards([TOOLS[11], TOOLS[10], TOOLS[14], TOOLS[12], TOOLS[13], TOOLS[1]], mark_offline=True)
+        + cards([TOOLS[0], TOOLS[11], TOOLS[10], TOOLS[14], TOOLS[12], TOOLS[1]], mark_offline=True)
         + '</section>'
     )
-    text=re.sub(r'<section (?:class="market-discovery"[^>]*|class="pl-section" aria-label="Household and business tools")>.*?</section>',lambda _:extras,text,count=1,flags=re.S)
-    text = text.replace('Check an Abuja prepaid receipt line by line.', 'Trace a prepaid purchase line by line. Check the approved rate for your distribution company where NERC’s tariff order names your state.')
-    text=text.replace('/models.html?model=sme','/cost-per-sale.html')
-    products = re.search(r'<section class="flagship-section"[^>]*>.*?</section>',text,flags=re.S)
-    indicators_at = text.find('<section class="pl-strip" aria-label="National indicators">')
-    if products and 0 <= indicators_at < products.start():
-        without_products = text[:products.start()] + text[products.end():]
-        text = without_products[:indicators_at] + products[0] + '\n' + without_products[indicators_at:]
-    if 'reader-image-credit' not in text:
-        text=text.replace('<nav class="grid-shortcuts"', '<p class="reader-image-credit">Editorial illustration of the transmission network at dusk.</p><nav class="grid-shortcuts"',1)
-    if 'reader-card-credit' not in text:
-        text=re.sub(r'(<img class="flagship-cover"[^>]*>)',lambda m:m[1]+'<small class="reader-card-credit">'+('Cartographic illustration · OCHA / OSGOF' if 'atlas-card' in m[1] else 'Editorial illustration')+'</small>',text)
+
+    band_featured = (
+        '<section class="pl-section pl-divider" aria-labelledby="home-featured-heading">'
+        '<div class="pl-sechead"><h2 id="home-featured-heading">Featured explorers &amp; reporting</h2></div>'
+        '<div class="pl-features">'
+        '<a class="pl-feature" href="/money-flow.html"><div class="pl-cover pl-moneycov" aria-label="Values of energy received, billed and collected"><i style="width:100%"></i><i style="width:79.31%"></i><i style="width:65.35%"></i></div><span class="pl-cap">Intelligence</span><h3>Follow the Naira: where does the money go?</h3><p>Trace six quarters of verified NERC energy, billing, collection and subsidy flows, or test reforms.</p></a>'
+        '<a class="pl-feature" href="/history.html"><div class="pl-cover pl-timecov" aria-hidden="true"><span>1999</span><i></i><span>2026</span></div><span class="pl-cap">History &amp; Learn</span><h3>How we got here</h3><p>Explore electricity decisions across five presidencies, Zungeru hydro and 8 interactive lessons.</p></a>'
+        '<a class="pl-feature" href="/media/metering-rollout.html"><img class="pl-cover" src="/assets/grid-dark/podcast-thumb.webp" alt="" width="800" height="450" loading="lazy"><span class="pl-cap">Media · Film &amp; Podcast</span><h3>Why did meter coverage rise while installations slowed?</h3><p>Watch the 1:18 captioned data film or listen to the companion podcast.</p></a>'
+        '</div></section>'
+    )
+
+    simplified_main = (
+        hero_html
+        + '\n<p class="reader-image-credit">Editorial illustration of the transmission network at dusk.</p>\n'
+        + band_areas + '\n'
+        + pulse_html + '\n'
+        + band_tools + '\n'
+        + band_featured
+    )
+    text = re.sub(r'(<main\b[^>]*>).*?(</main>)', lambda m: m[1] + '\n' + simplified_main + '\n' + m[2], text, count=1, flags=re.S)
     path.write_text(text, encoding='utf-8', newline='\n')
-    return re.search(r'<section class="pl-strip" aria-label="National indicators">.*?</section>',text,flags=re.S)[0]
+    return indicators_html
 def phone_box():
     """Offer the offline copies and the home-screen install. /tools-install.mjs shows it where it can work."""
     pages=' '.join(sorted(OFFLINE_ROUTES))
-    return ('<section id="tools-phone" class="reader-phone" hidden data-offline-pages="'+pages+'"><h2>Keep the tools on your phone</h2>'
-            '<p>Save the tools once while you have a connection. After that they open without data. What you enter stays on this phone.</p>'
-            '<p class="reader-phone-actions"><button type="button" id="tools-keep">Save every tool for offline use</button>'
-            '<button type="button" id="tools-install" hidden>Add PowerLens to the home screen</button></p>'
-            '<p id="tools-ios" hidden>On an iPhone or iPad, open the Share menu in Safari and choose Add to Home Screen.</p>'
+    return ('<section id="tools-phone" class="reader-phone reader-phone-compact" hidden data-offline-pages="'+pages+'">'
+            '<div class="reader-phone-copy"><strong>Use these tools offline:</strong> Save once while connected — everything you enter stays on your phone.</div>'
+            '<div class="reader-phone-actions"><button type="button" id="tools-keep">Save all tools for offline use</button>'
+            '<button type="button" id="tools-install" hidden>Add to home screen</button></div>'
+            '<p id="tools-ios" hidden>On iPhone or iPad, open Safari Share and choose Add to Home Screen.</p>'
             '<p id="tools-phone-status" class="pl-source" role="status"></p></section>')
 def catalogue(indicators):
     triage_items = [
@@ -182,7 +223,7 @@ def catalogue(indicators):
         )
         + '</div></section>'
     )
-    group_ids = ['tools-bills', 'tools-shops', 'tools-rights', 'tools-policy']
+    group_ids = ['tools-bills', 'tools-rights', 'tools-shops', 'tools-policy']
     jump_nav = (
         '<nav class="tools-jump-pills" aria-label="Tool categories">'
         + ''.join(
@@ -196,21 +237,35 @@ def catalogue(indicators):
         + '<p id="tools-match-count" class="reader-note" role="status" aria-live="polite"></p>'
         + '</div>'
     )
-    groups = ''.join(
-        f'<section id="{gid}" data-tool-group><h2>{escape(title)}</h2>{cards(items, mark_offline=True)}</section>'
-        for gid, (title, items) in zip(group_ids, TOOL_GROUPS)
-    )
-    page('tools.html','Electricity tools','Check a bill, log your supply, compare power costs or test an energy decision.',triage+phone_box()+jump_nav+groups,
+    group_parts = []
+    for gid, (title, items) in zip(group_ids, TOOL_GROUPS):
+        if gid == 'tools-policy':
+            group_parts.append(
+                f'<details id="{gid}" class="tools-sim-drawer" data-tool-group>'
+                f'<summary><span class="tools-sim-title">{escape(title)} ({len(items)})</span>'
+                f'<span class="tools-sim-sub">Follow the Naira, Yenagoa market workbench &amp; 7 illustrative policy/classroom models</span></summary>'
+                f'{cards(items, mark_offline=True)}</details>'
+            )
+        else:
+            group_parts.append(f'<section id="{gid}" data-tool-group><h2>{escape(title)}</h2>{cards(items, mark_offline=True)}</section>')
+    groups = ''.join(group_parts)
+    page('tools.html','Solutions Lab · Electricity tools','Practical offline calculators for bills, feeders, meters, outages and solar — plus policy and classroom simulators.',triage+phone_box()+jump_nav+groups,
          head='<script type="module" src="/tools-install.mjs"></script>')
-    records=json.loads((DIST/'data/monitor-ledger.json').read_text())['records']
-    promise_list='<ul class="reader-records">'+''.join(f'<li><a href="/monitor-ledger.html#{escape(r["id"])}">{escape(r["title"])}</a> · {escape(r["geography"])}</li>' for r in records)+'</ul>'
-    search='<form action="/library.html" class="reader-search"><label for="research-query">Find a figure, source or promise</label><div><input id="research-query" name="q" type="search" placeholder="Try metering or Abuja"><button type="submit">Search</button></div></form>'
-    ledgers = section('Money flows, reliability and institutional accountability',
-                      '<ul class="reader-records"><li><a href="/money-flow.html">Follow the Naira: electricity money, energy &amp; subsidy flow explorer</a> · Six NERC quarters (2025 Q1–2026 Q2), all 11 DisCos and What-If Policy Sandbox</li>'
+    search='<form action="/library.html" class="reader-search"><label for="research-query">Find a figure, source or report</label><div><input id="research-query" name="q" type="search" placeholder="Try metering, tariff or Abuja"><button type="submit">Search</button></div></form>'
+    ledgers = section('Interactive explorers & verification tools',
+                      '<ul class="reader-records">'
+                      '<li><a href="/intelligence.html">PowerLens Intelligence hub</a> · Quarterly billing, collections &amp; subsidy brief</li>'
+                      '<li><a href="/money-flow.html">Follow the Naira: money, energy &amp; subsidy flows</a> · Six NERC quarters (2025 Q1–2026 Q2), all 11 DisCos and Policy Sandbox</li>'
+                      '<li><a href="/data.html">26-indicator Data Centre</a> · Full observation tables, time series &amp; downloadable CSVs</li>'
+                      '<li><a href="/chart.html">Interactive national charts</a> · Generation, metering, collections &amp; electricity access trends</li>'
                       '<li><a href="/grid-disturbances.html">National grid disturbance &amp; collapse ledger</a> · NERC quarterly reports, 2025 to Q2 2026</li>'
                       '<li><a href="/state-markets.html">State electricity market transition tracker</a> · 36 states &amp; FCT post-Electricity Act 2023 milestones</li>'
-                      '<li><a href="/right-of-reply.html">Right-of-reply tracker</a> · 18 electricity institutions questioned across Monitor and investigations</li></ul>')
-    page('check.html','Check a number or a promise','See the reporting period, follow the original source and check what has happened since a commitment was made.',search+indicators+ledgers+section('Promise tracker','<p><a href="/monitor-ledger.html">Open the tracker and its evidence</a></p>'+promise_list))
+                      '<li><a href="/figure-revisions.html">Official figure revisions</a> · Track what NERC changed between quarterly reports</li>'
+                      '<li><a href="/evidence-register.html">Source register (910 records)</a> · Trace every PowerLens number to its original publication</li>'
+                      '<li><a href="/data-dictionary.html">Data dictionary &amp; CSV downloads</a> · Column definitions and open data specs</li></ul>')
+    monitor_link = section('Tracking public commitments?',
+                           '<p>All 16 dated electricity commitments, DARES/DISREP awards, site evidence and the 18-institution right-of-reply log now live in <a href="/monitor-ledger.html">PowerLens Monitor (Promise tracker)</a> and <a href="/right-of-reply.html">Right-of-reply tracker</a>.</p>')
+    page('check.html','Published electricity numbers','Check reporting periods, trace every statistic to its primary source and inspect official revisions.',search+indicators+ledgers+monitor_link)
 def information():
     article('privacy.html','Privacy','What happens to information you enter into PowerLens.',section('Calculators and diaries','<p>The bill, feeder, meter, surge and shift calculations run in your browser. A shared result includes the text you choose to copy, print or send. The rental checklist saves on this device when you select Save. Your light or dark theme choice and Nigerian Pidgin guide preference also stay on this device. On supported browsers, the offline cache stores tool pages and their calculation code. Saving every tool from the tools page also keeps the date of the last save on this device. The <a href="/supply-diary.html">supply diary</a> saves each entry on this device as you make it. It has backup, restore and delete controls, and it sends nothing to PowerLens or your distributor. The field diary stores entries locally and provides export and deletion controls. A link between tools can include the selected state, supplier, feeder, load or shift. Check a link before sharing it.</p>')+section('Electricity complaint records','<p>The <a href="/complaint-record.html">complaint worksheet</a> keeps entries in the open page and lets you store multiple separate complaint cases in this browser. Opening it from a receipt check, meter check, supply diary or estimated-bill check passes the question in this browser tab. Choose Save to keep a case on this device or Delete to remove it. The worksheet does not send a complaint to a distributor or PowerLens.</p>')+section('Editorial corrections','<p>Sending a correction sends the page, disputed claim, proposed change, evidence link and any reporting period to the editorial queue. Online intake requires a signed-in session. The queue stores its account identifier, submission reference, timestamps and review history. The form has no name, email or meter number field. Anyone with a private receipt link can check its status. Keep the link private.</p>')+section('Audience measurement','<p>This edition includes no added audience analytics or tracking pixels. Selecting an external source or a sharing service opens that service under its own privacy terms.</p>'))
     article('contact.html','Contact PowerLens','Choose a route according to what needs to be checked.',section('A claim on the site','<p><a href="/corrections.html">Send an editorial correction</a> for a claim, number or source. Keep the private status link returned by the form.</p>')+section('A bill, meter or outage','<p><a href="/regulators.html">Find the supplier and complaints route for your location</a>. The PowerLens editorial queue handles corrections to this publication. A general editorial inbox and WhatsApp number have yet to be published.</p>'))
@@ -280,8 +335,6 @@ def chrome(path):
             crumbs.append(('Research publications', '/reports/'))
         elif route.startswith('/stories/') and route != '/stories/':
             crumbs.append(('Stories', '/stories.html'))
-        elif route.startswith('/history/') and route != '/history/':
-            crumbs.append(('History', '/history.html'))
         crumb_html = (
             '<!--reader-breadcrumb--><nav class="pl-breadcrumb" aria-label="Breadcrumb"><ol>'
             + ''.join(f'<li><a href="{u}">{escape(lbl)}</a></li>' for lbl, u in crumbs)
@@ -302,7 +355,7 @@ def chrome(path):
     search_link=links([("Search","/library.html")],route)
     theme_switch='<button type="button" class="reader-theme" data-theme-switch hidden>Light theme</button>'
     banner=f'''<!--reader-nav--><a class="pl-skip" href="#{target}">Skip to content</a><header class="pl-head"><div class="pl-head-inner"><a class="pl-logo" href="/" aria-label="PowerLens Nigeria home"><img width="34" height="34" src="/assets/mark.svg" alt=""><b>PowerLens</b><span>Nigeria</span></a><nav aria-label="Main" class="pl-nav">{nav}</nav><div class="pl-utilities">{search_link}{theme_switch}<details class="pl-mobile-nav"><summary>Menu</summary><nav aria-label="Main menu">{nav}</nav></details></div></div></header><!--/reader-nav-->'''
-    foot=f'''<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><div class="pl-foot-meta"><strong class="pl-foot-brand">PowerLens Nigeria</strong><span class="pl-foot-edition">{EDITION_LABEL} · <time datetime="{EDITION_ISO}">{EDITION_DATE}</time></span></div><nav aria-label="Publication information">{links(FOOT)}</nav></div></footer><!--/reader-footer-->'''
+    foot=f'''<!--reader-footer--><footer class="pl-foot reader-footer"><div class="pl-foot-inner"><div class="pl-foot-meta"><strong class="pl-foot-brand">PowerLens Nigeria</strong><span class="pl-foot-edition">{EDITION_LABEL} · <time datetime="{EDITION_ISO}">{EDITION_DATE}</time></span></div><nav class="pl-foot-explore" aria-label="Quick access">{links(QUICK_ACCESS,route)}</nav><nav aria-label="Publication information">{links(FOOT)}</nav></div></footer><!--/reader-footer-->'''
     text=re.sub(r'(<body\b[^>]*>)',lambda m:m[1]+banner,text,count=1,flags=re.I).replace('</body>',foot+'</body>')
     if 'src="/theme-init.js"' not in text:text=text.replace('</head>','<script src="/theme-init.js"></script></head>',1)
     if '/reader-edition.css' not in text:text=text.replace('</head>','<link rel="stylesheet" href="/reader-edition.css"></head>')

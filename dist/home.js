@@ -29,7 +29,7 @@
  if (!national.ok || !charts.ok) return;
  const [data, release] = await Promise.all([national.json(), charts.json()]);
  const current=[...data.tracker].filter(t=>/^\d{4}-\d{2}-\d{2}$/.test(t.latest)).sort((a,b)=>b.latest.localeCompare(a.latest))[0];
- if(current){document.getElementById('latest-period').textContent='Monitor · '+current.latest;const link=document.getElementById('latest-title');link.textContent=current.title;const item=current.id||current.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');link.href='/tracker.html?item='+encodeURIComponent(item);link.closest('article').querySelector('p').textContent=current.status+'. '+current.summary;}
+ if(current && document.getElementById('latest-title')){document.getElementById('latest-period').textContent='Monitor · '+current.latest;const link=document.getElementById('latest-title');link.textContent=current.title;const item=current.id||current.title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');link.href='/tracker.html?item='+encodeURIComponent(item);link.closest('article').querySelector('p').textContent=current.status+'. '+current.summary;}
  for (const card of document.querySelectorAll('.pl-stat')) {
   const id = card.querySelector('[data-review-indicator]')?.dataset.reviewIndicator;
   const record = data.indicators.find(item => item.id === id);
@@ -55,10 +55,13 @@
     trendLink.textContent = 'View trend';
     trendLink.setAttribute('aria-label','View trend for '+label);
   } else trendLink?.remove();
-  card.querySelector('.pl-correct-figure').href = '/corrections.html?' + new URLSearchParams({
-    page:'/#'+card.id, claim:label+': '+card.querySelector('strong').textContent+' · '+record.period,
-    period:record.period, source:source.url
-  });
+  const corr = card.querySelector('.pl-correct-figure');
+  if (corr) {
+    corr.href = '/corrections.html?' + new URLSearchParams({
+      page:'/#'+card.id, claim:label+': '+card.querySelector('strong').textContent+' · '+record.period,
+      period:record.period, source:source.url
+    });
+  }
  }
  }catch{/* The reviewed HTML snapshot remains available. */}
 })();

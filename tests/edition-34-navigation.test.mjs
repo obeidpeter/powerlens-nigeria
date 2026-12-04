@@ -51,7 +51,7 @@ test('Nested pages include semantic breadcrumbs and Atlas tools menu links State
     ['states/lagos.html', '/states/'],
     ['distributors/ikeja.html', '/distributors/'],
     ['reports/blueprint-01-national-reform-blueprint.html', '/reports/'],
-    ['grid-disturbances.html', '/check.html'],
+    ['grid-disturbances.html', '/intelligence.html'],
     ['right-of-reply.html', '/monitor-ledger.html'],
   ]) {
     const html = readDist(page);

@@ -117,9 +117,11 @@ def render(page, title, description, content):
 
 
 def build_hub():
-    render("/intelligence.html", "PowerLens Intelligence", "Electricity statistics, quarterly finance briefs and source-linked investigations in Nigeria.", f"""
+    render("/intelligence.html", "PowerLens Intelligence", "Published electricity numbers, quarterly finance briefs, grid collapse records and state market trackers for Nigeria.", f"""
 {finance_cover(hub=True)}
-<section class="fi-paths" aria-label="Explore the evidence"><article><h2>Compare the numbers</h2><p>Check reporting dates, units and definitions for national generation, electricity access and metering.</p><a href="/data.html">Browse the data centre</a> · <a href="/chart.html">Open the charts</a></article>
+<section class="fi-pulse-bar" aria-labelledby="fi-pulse-heading"><div class="fi-pulse-bar-head"><div><h2 id="fi-pulse-heading">Published numbers, ledgers &amp; interactive data</h2><p>Check the four national indicators, follow naira flows across all 11 DisCos, or trace any figure to its primary NERC report.</p></div></div>
+<nav class="fi-pulse-links" aria-label="Intelligence destinations"><a href="/check.html">Published numbers &amp; 4 indicators →</a><a href="/money-flow.html">Follow the Naira</a><a href="/data.html">26-indicator Data Centre</a><a href="/chart.html">Interactive charts</a><a href="/grid-disturbances.html">Grid collapse ledger</a><a href="/state-markets.html">State electricity markets</a><a href="/figure-revisions.html">Figure revisions</a><a href="/headlines.html">Headline fact-checks</a><a href="/evidence-register.html">Source register</a><a href="/reports/">Research library</a></nav></section>
+<section class="fi-paths" aria-label="Explore the evidence"><article><h2>Compare the numbers</h2><p>Check reporting dates, units and definitions for national generation, electricity access and metering.</p><a href="/check.html">Published numbers</a> · <a href="/data.html">Data centre</a> · <a href="/chart.html">Charts</a></article>
 <article><h2>Check a revision</h2><p>Read earlier and later official values for the same period alongside the regulator’s notes.</p><a href="/figure-revisions.html">See which figures changed</a></article>
 <article><h2>Test a headline</h2><p>See how month-end metering coverage can rise while the pace of new installations falls.</p><a href="/headlines.html#meters">Compare the two claims</a></article>
 <article><h2>Trace a grant</h2><p>The World Bank recorded US$115.66 million disbursed on DARES credit IDA‑74660 by September 2026. A site-level payment needs its own record.</p><a href="/bayelsa-grant.html">Follow the Bayelsa award</a> · <a href="{WORLD_BANK}">World Bank, section 7.2</a></article></section>

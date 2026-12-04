@@ -224,7 +224,7 @@ class Checks:
         return not self.errors
 
     def reader_edition(self):
-        primary = [('Learn','/learn.html'),('State atlas','/atlas.html'),('Tools','/tools.html'),('Numbers','/check.html'),('Promises','/monitor-ledger.html'),('Media','/media.html')]
+        primary = [('Atlas','/atlas.html'),('History','/history.html'),('Intelligence','/intelligence.html'),('Solutions Lab','/tools.html'),('Monitor','/monitor-ledger.html'),('Media','/media.html')]
         footer_links = {'/about.html','/contact.html','/corrections.html','/privacy.html','/licence.html','/how-we-use-ai.html','/funding.html','/changes.html'}
         retired = re.compile(r'\b(?:reform tracker|programme, award and site ledger|evidence ledger|evidence register|lead investigation|research (?:reports|editions)|field edition)\b',re.I)
         chart = self.pages.get('changes.html')

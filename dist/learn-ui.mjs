@@ -1,8 +1,11 @@
 import {lessons,references,flowSteps} from './lesson-data.mjs';
 const el=(tag,attrs={},s='')=>{const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));if(s)e.textContent=s;return e};
 const qs=new URLSearchParams(location.search).get('lesson'),id=Object.hasOwn(lessons,qs)?qs:'flow',lesson=lessons[id],parent=document.getElementById('lesson');
+const readingFallback=document.getElementById('lesson-reading');
+if(readingFallback){readingFallback.hidden=true;readingFallback.remove();}
 for (const link of document.querySelectorAll('#lessons a')) {
  const lessonId = new URL(link.href).searchParams.get('lesson');
+ if (lessonId) link.setAttribute('href', '?lesson=' + lessonId);
  if (lessonId === id) link.setAttribute('aria-current','page');
 }
 const head=el('section',{class:'plm-modelhead'});head.append(el('h2',{},lesson.title),el('p',{},lesson.lede));parent.append(head);
@@ -22,8 +25,8 @@ lessonActions.append(el('a',{class:'plm-tool',href:'/models.html?model='+lesson.
 foot.append(sources,lessonActions);parent.append(foot);
 const lessonOrder=Object.keys(lessons),lessonIdx=lessonOrder.indexOf(id);
 const pager=el('nav',{class:'plm-lesson-pager','aria-label':'Lesson navigation'});
-if(lessonIdx>0){const prevId=lessonOrder[lessonIdx-1];pager.append(el('a',{class:'plm-pager-prev',href:'?lesson='+prevId+'#lesson-text-'+prevId},'← Previous: '+lessons[prevId].title));}
-if(lessonIdx>=0 && lessonIdx<lessonOrder.length-1){const nextId=lessonOrder[lessonIdx+1];pager.append(el('a',{class:'plm-pager-next',href:'?lesson='+nextId+'#lesson-text-'+nextId},'Next: '+lessons[nextId].title+' →'));}
+if(lessonIdx>0){const prevId=lessonOrder[lessonIdx-1];pager.append(el('a',{class:'plm-pager-prev',href:'?lesson='+prevId},'← Previous: '+lessons[prevId].title));}
+if(lessonIdx>=0 && lessonIdx<lessonOrder.length-1){const nextId=lessonOrder[lessonIdx+1];pager.append(el('a',{class:'plm-pager-next',href:'?lesson='+nextId},'Next: '+lessons[nextId].title+' →'));}
 parent.append(pager);
 const shell=(content,title,w=540,h=260)=>'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+title+'"><title>'+title+'</title>'+content+'</svg>';
 const text=(x,y,content,size=14,fill='#ffffff',align='start',bold=false)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'" fill="'+fill+'" font-family="system-ui,sans-serif" font-size="'+size+'" font-weight="'+(bold?'700':'400')+'">'+content+'</text>';
@@ -159,5 +162,4 @@ function bands(){
 }
 if(id==='flow')flow();else if(id==='money')money();else if(id==='tariffs')bands();else statInteraction();
 
-document.getElementById('lesson-reading')?.remove();
 head.id = 'lesson-text-' + id;

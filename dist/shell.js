@@ -23,43 +23,39 @@
     }
   } catch {}
 
-  // Clickable Quick-Jump trigger button + "/" hint on header Search link + Ctrl+K / "/" palette.
+  // Unified Search / Quick-Jump trigger on header Search link + Ctrl+K / "/" palette.
   const searchLink = document.querySelector('.pl-utilities a[href="/library.html"]');
-  if (searchLink && !searchLink.querySelector('.pl-kbd')) {
-    const kbd = document.createElement('kbd');
-    kbd.className = 'pl-kbd';
-    kbd.setAttribute('aria-hidden', 'true');
-    kbd.textContent = '/';
-    searchLink.title = 'Search PowerLens (press / or Ctrl+K)';
-    searchLink.append(kbd);
-  }
-  const utilities = document.querySelector('.pl-utilities');
-  if (utilities && !utilities.querySelector('.pl-jump-btn') && typeof HTMLDialogElement !== 'undefined') {
-    const jumpBtn = document.createElement('button');
-    jumpBtn.type = 'button';
-    jumpBtn.className = 'pl-jump-btn';
-    jumpBtn.setAttribute('aria-label', 'Quick jump to any PowerLens page (Ctrl+K)');
-    jumpBtn.title = 'Quick jump (Ctrl+K)';
-    jumpBtn.textContent = 'Jump';
-    const keyHint = document.createElement('kbd');
-    keyHint.className = 'pl-kbd';
-    keyHint.setAttribute('aria-hidden', 'true');
-    keyHint.textContent = 'K';
-    jumpBtn.append(keyHint);
-    jumpBtn.addEventListener('click', () => openQuickJump());
-    if (searchLink) searchLink.before(jumpBtn);
-    else utilities.prepend(jumpBtn);
+  if (searchLink) {
+    searchLink.dataset.quickjumpTrigger = '1';
+    if (!searchLink.querySelector('.pl-kbd')) {
+      const kbd = document.createElement('kbd');
+      kbd.className = 'pl-kbd';
+      kbd.setAttribute('aria-hidden', 'true');
+      kbd.textContent = '/';
+      searchLink.title = 'Search or jump to any PowerLens page (press / or Ctrl+K)';
+      searchLink.append(kbd);
+    }
+    if (typeof HTMLDialogElement !== 'undefined' && location.pathname !== '/library.html') {
+      searchLink.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openQuickJump();
+      });
+    }
   }
   let paletteDialog = null;
   function quickJumpItems() {
     const items = [
-      ['Learn electricity basics', '/learn.html', 'Hub', 'lessons grid tariffs bands meter solar'],
-      ['State atlas & map', '/atlas.html', 'Hub', 'map access states nigeria'],
-      ['All electricity tools', '/tools.html', 'Hub', 'calculators offline guides'],
-      ['Published numbers & indicators', '/check.html', 'Hub', 'nerc data statistics'],
-      ['Promise tracker', '/monitor-ledger.html', 'Hub', 'commitments projects delivery'],
-      ['PowerLens Media', '/media.html', 'Hub', 'podcast film documentary'],
-      ['Search full library', '/library.html', 'Hub', 'find sources figures'],
+      ['Atlas — state electricity map & profiles', '/atlas.html', 'Area', 'map access states nigeria atlas'],
+      ['History — timeline, lessons & stories', '/history.html', 'Area', 'history timeline lessons stories how we got here'],
+      ['Intelligence — market finance & published numbers', '/intelligence.html', 'Area', 'intelligence nerc numbers reports finance'],
+      ['Solutions Lab — all 24+ electricity tools', '/tools.html', 'Area', 'solutions lab tools calculators offline guides'],
+      ['Monitor — commitments, projects & reply log', '/monitor-ledger.html', 'Area', 'monitor promises tracker commitments delivery'],
+      ['Media — documentary film & podcast', '/media.html', 'Area', 'media podcast film documentary'],
+      ['Learn: 8 plain-language electricity lessons', '/learn.html', 'Learn', 'learn lessons basics grid tariffs bands meter solar'],
+      ['Published numbers & 4 national indicators', '/check.html', 'Numbers', 'numbers indicators nerc statistics'],
+      ['26-indicator Data Centre', '/data.html', 'Data', 'data centre indicators series charts csv'],
+      ['Search full evidence library', '/library.html', 'Library', 'find sources figures search'],
       ['Follow the Naira: money & subsidy flows', '/money-flow.html', 'Tool', 'sankey subsidy nbet disco policy sandbox'],
       ['Find my feeder, cap and tariff', '/feeder-finder.html', 'Tool', 'band a feeder energy cap state tariff enugu'],
       ['Check an estimated bill', '/estimated-bill.html', 'Tool', 'unmetered cap crazy bill kwh'],

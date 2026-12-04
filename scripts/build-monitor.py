@@ -233,9 +233,11 @@ def render_record(r):
             + gap_note(r) + reply_html(r['id'], reply_log) + '<div class="mon-links">' + "".join(actions) + '</div></article>')
 
 
-page("monitor-ledger.html", "Promise tracker", "Follow programme commitments into awards and site evidence. Download the full dated ledger.",
-     f'''<header class="pl-pagehead"><div class="pl-eyebrow">PowerLens Monitor</div><h1>Promise tracker</h1><p class="pl-deck">Follow a commitment through its financing, award and delivery records. Each milestone carries its own place, date and source.</p></header>
-     <div class="mon-links">{link("Read the Bayelsa trace", "/bayelsa-grant.html")} <a download href="/data/monitor-ledger.csv">Download all milestones (CSV)</a> <a download href="/data/monitor-ledger.json">Download linked records (JSON)</a> {link("Source register", "/evidence-register.html")}</div>
+page("monitor-ledger.html", "PowerLens Monitor · Promise tracker", "Follow programme commitments into awards and site evidence. Download the full dated ledger.",
+     f'''<header class="pl-pagehead"><div class="pl-eyebrow">PowerLens Monitor</div><h1>Promise tracker</h1><p class="pl-deck">Follow 16 electricity commitments through their financing, award and delivery records. Each milestone carries its own place, date and source.</p></header>
+     <aside class="mon-spotlight" aria-labelledby="mon-spotlight-heading"><div class="mon-spotlight-head"><div><h2 id="mon-spotlight-heading">Featured project traces &amp; accountability</h2><p>Inspect visual grant traces, community follow-ups and right-of-reply records alongside the full ledger below.</p></div></div>
+     <nav class="mon-spotlight-links" aria-label="Featured Monitor destinations"><a href="/bayelsa-grant.html">Bayelsa grant trace →</a><a href="/tracker.html">3-stage visual walkthrough</a><a href="/after-the-ribbon.html">Oloibiri: Six months after</a><a href="/right-of-reply.html">Right-of-reply log (18 institutions)</a><a href="/reform-effects.html">Who gains from reform?</a></nav></aside>
+     <div class="mon-links"><a download href="/data/monitor-ledger.csv">Download all milestones (CSV)</a> <a download href="/data/monitor-ledger.json">Download linked records (JSON)</a> {link("Source register", "/evidence-register.html")}</div>
      <p class="mon-reading-note">Each money figure belongs to one stage. An appropriation authorises a budget. A release makes funds available. A lender disbursement records what the lender transferred. To establish project spending, match a payment to its recipient and purpose. Adding those stages together would count some money twice.</p>
      {filters(records,sources)}'''
      + "".join(render_record(r) for r in records), '<script type="module" src="/monitor.js"></script>')
