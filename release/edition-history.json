@@ -2,6 +2,40 @@
   "dateBasis": "Dates are source revision dates from the repository, in UTC.",
   "editions": [
     {
+      "edition": 35,
+      "sourceRevisionDate": "2026-12-04",
+      "sourceRevisionAt": "2026-12-04T11:45:00Z",
+      "summary": "Usability and navigation polish: clean breadcrumb labels across all PowerLens sections with duplicate legacy back-links hidden, full Edition 27–28 consumer tool launchpads (with ?state= and ?supplier= pre-fill) on all 37 state profiles and 11 distributor profiles, clickable 'Jump' header trigger and sessionStorage 'Recently visited' pages in the Quick-Jump command palette, jurisdiction-status filter pills (State oversight / In transition / Federal NERC) on /regulators.html, live offline-connection status strip in reader-display.js, Reset and Next-Step control parity on Disconnection Check, Feeder Finder and Household Power, and section jump pills plus live keyword filtering on /reports/.",
+      "evidenceFiles": [
+        "scripts/build-reader-edition.py",
+        "scripts/publish-editorial-pages.py",
+        "atlas/consumer_directory.py",
+        "dist/shell.js",
+        "dist/reader-display.js",
+        "dist/regulators.js",
+        "dist/reports-filter.js",
+        "dist/disconnection-check.html",
+        "dist/disconnection-check.mjs",
+        "dist/feeder-finder.html",
+        "dist/feeder-finder.mjs",
+        "dist/household-power.html",
+        "dist/household-power.mjs",
+        "dist/style.css"
+      ],
+      "readerChanges": [
+        [
+          "Clickable Quick-Jump button with Recently Visited pages & live offline connection banner",
+          "/",
+          "Tap 'Jump' in the header (or press Ctrl+K) on mobile or desktop to jump across recent pages and 78 PowerLens destinations, with an automatic offline status strip when mobile data drops."
+        ],
+        [
+          "All consumer tools on every State & DisCo profile, regulator status pills & searchable Research index",
+          "/regulators.html",
+          "Every state and DisCo profile now links directly into pre-filled Feeder Finder, Disconnection Check, Meter Trouble, Get a Meter and Household Power tools; /regulators.html filters by oversight status; and /reports/ adds section jump pills and live filtering."
+        ]
+      ]
+    },
+    {
       "edition": 34,
       "sourceRevisionDate": "2026-12-04",
       "sourceRevisionAt": "2026-12-04T11:20:00Z",

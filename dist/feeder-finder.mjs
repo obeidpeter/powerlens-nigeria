@@ -326,15 +326,32 @@ function renderResults() {
       node('span', row.supplierLabel + ' · ' + row.unit + ' · ' + row.stateLabel),
       node('span', 'Cap: ' + row.caps.map(energy).join(' / '), 'ff-cap-pill')
     );
-    btn.addEventListener('click', () => renderDetail(row));
+    btn.addEventListener('click', () => { renderDetail(row); syncResetBtn(); });
     li.append(btn);
     list.append(li);
   }
 }
 
-el('state').addEventListener('change', () => { renderResults(); syncUrl(); });
-el('supplier').addEventListener('change', () => { renderResults(); syncUrl(); });
-el('query').addEventListener('input', () => { renderResults(); syncUrl(); });
+function syncResetBtn() {
+  const btn = el('reset');
+  if (!btn) return;
+  btn.hidden = !(el('state').value || el('supplier').value || el('query').value.trim() || selectedId);
+}
+
+el('state').addEventListener('change', () => { renderResults(); syncUrl(); syncResetBtn(); });
+el('supplier').addEventListener('change', () => { renderResults(); syncUrl(); syncResetBtn(); });
+el('query').addEventListener('input', () => { renderResults(); syncUrl(); syncResetBtn(); });
+el('reset')?.addEventListener('click', () => {
+  el('state').value = '';
+  el('supplier').value = '';
+  el('query').value = '';
+  selectedId = '';
+  el('detail').hidden = true;
+  renderResults();
+  syncUrl('');
+  syncResetBtn();
+  el('query').focus();
+});
 
 const params = new URLSearchParams(location.search);
 if (params.get('state') && directory.states[params.get('state')]) el('state').value = params.get('state');
@@ -349,4 +366,5 @@ if (deepFeeder) {
   const matched = findFeederById(deepFeeder);
   if (matched) renderDetail(matched, {scroll: false});
 }
+syncResetBtn();
 el('app').hidden = false;

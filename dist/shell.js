@@ -6,7 +6,24 @@
     theme.content = document.documentElement.dataset.theme === 'light' ? '#f4f7fb' : '#07111f';
     document.head.append(theme);
   }
-  // Subtle "/" keyboard shortcut hint on desktop header search link + Ctrl+K / "/" Quick-Jump palette.
+  // Record last 5 visited pages (pathname + clean title only, zero query/PII) in sessionStorage for Quick-Jump.
+  const recentKey = 'powerlens-recent-pages-v1';
+  function loadRecent() {
+    try {
+      const parsed = JSON.parse(sessionStorage.getItem(recentKey) || '[]');
+      return Array.isArray(parsed) ? parsed.filter(r => r && r.url && r.label) : [];
+    } catch { return []; }
+  }
+  try {
+    const path = location.pathname;
+    const cleanTitle = (document.title || '').replace(/\s*\|\s*PowerLens[^|]*$/i, '').trim();
+    if (path && path !== '/' && path !== '/library.html' && cleanTitle) {
+      const next = [{url: path, label: cleanTitle}, ...loadRecent().filter(r => r.url !== path)].slice(0, 6);
+      sessionStorage.setItem(recentKey, JSON.stringify(next));
+    }
+  } catch {}
+
+  // Clickable Quick-Jump trigger button + "/" hint on header Search link + Ctrl+K / "/" palette.
   const searchLink = document.querySelector('.pl-utilities a[href="/library.html"]');
   if (searchLink && !searchLink.querySelector('.pl-kbd')) {
     const kbd = document.createElement('kbd');
@@ -15,6 +32,23 @@
     kbd.textContent = '/';
     searchLink.title = 'Search PowerLens (press / or Ctrl+K)';
     searchLink.append(kbd);
+  }
+  const utilities = document.querySelector('.pl-utilities');
+  if (utilities && !utilities.querySelector('.pl-jump-btn') && typeof HTMLDialogElement !== 'undefined') {
+    const jumpBtn = document.createElement('button');
+    jumpBtn.type = 'button';
+    jumpBtn.className = 'pl-jump-btn';
+    jumpBtn.setAttribute('aria-label', 'Quick jump to any PowerLens page (Ctrl+K)');
+    jumpBtn.title = 'Quick jump (Ctrl+K)';
+    jumpBtn.textContent = 'Jump';
+    const keyHint = document.createElement('kbd');
+    keyHint.className = 'pl-kbd';
+    keyHint.setAttribute('aria-hidden', 'true');
+    keyHint.textContent = 'K';
+    jumpBtn.append(keyHint);
+    jumpBtn.addEventListener('click', () => openQuickJump());
+    if (searchLink) searchLink.before(jumpBtn);
+    else utilities.prepend(jumpBtn);
   }
   let paletteDialog = null;
   function quickJumpItems() {
@@ -114,33 +148,50 @@
       let shown = [];
       function renderList() {
         const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        shown = items.filter(([label, , kind, kw]) => {
-          const hay = (label + ' ' + kind + ' ' + kw).toLowerCase();
-          return terms.every(t => hay.includes(t));
-        }).slice(0, 12);
-        activeIndex = 0;
         list.replaceChildren();
-        for (let i = 0; i < shown.length; i++) {
-          const [label, url, kind] = shown[i];
+        activeIndex = 0;
+        const appendRow = (label, url, kind, idx) => {
           const li = document.createElement('li');
           const a = document.createElement('a');
           a.href = url;
           a.setAttribute('role', 'option');
-          a.setAttribute('aria-selected', String(i === 0));
+          a.setAttribute('aria-selected', String(idx === 0));
           const span = document.createElement('span');
           span.textContent = label;
           const badge = document.createElement('span');
           badge.className = 'pl-quickjump-kind';
           badge.textContent = kind;
           a.append(span, badge);
-          a.addEventListener('mouseenter', () => { activeIndex = i; syncSelection(); });
+          a.addEventListener('mouseenter', () => { activeIndex = idx; syncSelection(); });
           li.append(a);
           list.append(li);
+        };
+        let rowCount = 0;
+        if (!terms.length) {
+          const recent = loadRecent().filter(r => r.url !== location.pathname).slice(0, 5);
+          if (recent.length) {
+            const hdr = document.createElement('li');
+            hdr.className = 'pl-quickjump-section';
+            hdr.textContent = 'Recently visited';
+            list.append(hdr);
+            for (const r of recent) appendRow(r.label, r.url, 'Recent', rowCount++);
+            const popHdr = document.createElement('li');
+            popHdr.className = 'pl-quickjump-section';
+            popHdr.textContent = 'Key destinations';
+            list.append(popHdr);
+          }
+          shown = items.slice(0, Math.max(8, 12 - recent.length));
+        } else {
+          shown = items.filter(([label, , kind, kw]) => {
+            const hay = (label + ' ' + kind + ' ' + kw).toLowerCase();
+            return terms.every(t => hay.includes(t));
+          }).slice(0, 12);
         }
+        for (const [label, url, kind] of shown) appendRow(label, url, kind, rowCount++);
         const q = input.value.trim();
         fullLink.href = q ? '/library.html?q=' + encodeURIComponent(q) : '/library.html';
         fullLink.textContent = q ? 'Search full library for “' + q + '” →' : 'Search full evidence library →';
-        if (!shown.length) {
+        if (!rowCount) {
           const li = document.createElement('li');
           const a = document.createElement('a');
           a.href = fullLink.href;
@@ -199,7 +250,7 @@
     if (event.key !== '/' || event.ctrlKey || event.metaKey || event.altKey) return;
     const tag = event.target?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || event.target?.isContentEditable) return;
-    const localSearch = ['#tools-search', '#ff-query', '#sm-search', '#disco-dir-filter', '#state-filter', '#research-query', '#state-query', 'input[type="search"]']
+    const localSearch = ['#tools-search', '#ff-query', '#sm-search', '#disco-dir-filter', '#state-filter', '#reports-search', '#research-query', '#state-query', 'input[type="search"]']
       .map(sel => document.querySelector(sel))
       .find(el => el && !el.hidden && el.offsetParent !== null);
     event.preventDefault();

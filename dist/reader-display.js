@@ -78,6 +78,35 @@
       .catch(() => {offline.textContent = 'Offline access is unavailable in this browser session.';});
   }
 
+  // Non-intrusive offline status strip for unstable mobile connections.
+  if (root.dataset.embedded !== 'true' && typeof navigator !== 'undefined') {
+    let offlineBar = null;
+    const syncOnline = () => {
+      if (navigator.onLine === false) {
+        if (!offlineBar) {
+          offlineBar = document.createElement('div');
+          offlineBar.className = 'pl-offline-banner';
+          offlineBar.setAttribute('role', 'status');
+          const msg = document.createElement('span');
+          msg.textContent = 'You’re offline — saved PowerLens calculators continue working on this device.';
+          const link = document.createElement('a');
+          link.href = '/tools.html';
+          link.textContent = 'Open offline tools →';
+          offlineBar.append(msg, link);
+          const head = document.querySelector('.pl-head');
+          if (head) head.after(offlineBar);
+          else document.body.prepend(offlineBar);
+        }
+      } else if (offlineBar) {
+        offlineBar.remove();
+        offlineBar = null;
+      }
+    };
+    window.addEventListener('offline', syncOnline);
+    window.addEventListener('online', syncOnline);
+    syncOnline();
+  }
+
   // Show a persistent "Pinned home feeder" cross-tool switcher bar on consumer tools when a feeder is pinned.
   const toolHost = document.querySelector('main.reader-tool, main.receipt-tool, main.diary-tool, main.bill-tool, main.vault-tool, main:has(#mf-app)');
   if (toolHost && root.dataset.embedded !== 'true') {

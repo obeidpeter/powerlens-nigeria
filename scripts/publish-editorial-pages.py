@@ -32,13 +32,25 @@ def reading_lists():
     reports=[r for r in records if r['url'].startswith('/reports/') and (r['url'].endswith('.html') or r['type']=='Downloadable edition')]
     front=[r for r in reports if not is_internal(r)]
     desk=[r for r in reports if is_internal(r) and 'brand-and-naming' not in r['url']]
-    body='<h2>Start with a reader question</h2><ul>'+''.join('<li>'+anchor(t,u)+'</li>' for t,u in [
+    slugify = lambda s: 'reports-' + re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
+    groups = list(dict.fromkeys(x['topic'] for x in front))
+    jump_items = [('reports-start', 'Start with a reader question')] + [(slugify(g), g) for g in groups]
+    jump_nav = '<nav class="reports-jump-pills" aria-label="Research sections">' + ''.join(
+        f'<a href="#{gid}">{escape(lbl)}</a>' for gid, lbl in jump_items
+    ) + '</nav>'
+    filter_bar = (
+        '<div class="reports-filter-bar" id="reports-filter-bar" hidden>'
+        '<label for="reports-search">Filter research documents<input type="search" id="reports-search" placeholder="e.g. blueprint, tariff, human impact, Zungeru, international" autocomplete="off"></label>'
+        '<p id="reports-count" class="pl-source" role="status" aria-live="polite"></p></div>'
+    )
+    body = jump_nav + filter_bar
+    body += '<section id="reports-start" data-report-group><h2>Start with a reader question</h2><ul>'+''.join('<li>'+anchor(t,u)+'</li>' for t,u in [
       ('Why do the lights go out?','/investigation.html'),('Bills fell. Cash collections rose.','/intelligence/2026-q2.html'),
       ('Which mini-grid grant reached Bayelsa?','/bayelsa-grant.html'),('What changed in the official figures?','/figure-revisions.html'),
-      ('Zungeru across three presidencies','/history/zungeru.html'),('Six Months After the Ribbon','/after-the-ribbon.html'),('Which electricity reforms worked in other countries?','/cases.html')])+'</ul>'
-    for group in dict.fromkeys(x['topic'] for x in front):
-        body+='<h2>'+escape(group)+'</h2>'+list_entries([x for x in front if x['topic']==group])
-    write_page('reports/index.html','Research','Read the documents, data and methods behind Nigeria’s electricity system.',body,False)
+      ('Zungeru across three presidencies','/history/zungeru.html'),('Six Months After the Ribbon','/after-the-ribbon.html'),('Which electricity reforms worked in other countries?','/cases.html')])+'</ul></section>'
+    for group in groups:
+        body+='<section id="'+slugify(group)+'" data-report-group><h2>'+escape(group)+'</h2>'+list_entries([x for x in front if x['topic']==group])+'</section>'
+    write_page('reports/index.html','Research','Read the documents, data and methods behind Nigeria’s electricity system.',body,False,extra='<script defer src="/reports-filter.js"></script>')
     internal='<p>'+anchor('Current public edition and change log','/changes.html')+' · '+anchor('Planned field reporting and recordings','/about/working-on.html')+'</p>'
     for group in dict.fromkeys(x['topic'] for x in desk):
         internal+='<h2>'+escape(group)+'</h2>'+list_entries([x for x in desk if x['topic']==group])

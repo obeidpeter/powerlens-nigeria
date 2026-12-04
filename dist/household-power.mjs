@@ -125,11 +125,16 @@ function restoreSavedOrDefaults() {
   try { saved = loadHouseholdPlan(localStorage); } catch {}
   if (!saved || !saved.appliances?.length) {
     loadDefaults();
-    // Respect home feeder state if pinned and no saved household plan exists yet.
-    try {
-      const home = JSON.parse(localStorage.getItem('powerlens-home-feeder-v1') || 'null');
-      if (home?.state && Object.hasOwn(solarYields.states, home.state)) el('state').value = home.state;
-    } catch {}
+    // Respect ?state= URL parameter first, then pinned home feeder state.
+    const urlState = new URLSearchParams(location.search).get('state') || '';
+    if (urlState && Object.hasOwn(solarYields.states, urlState)) {
+      el('state').value = urlState;
+    } else {
+      try {
+        const home = JSON.parse(localStorage.getItem('powerlens-home-feeder-v1') || 'null');
+        if (home?.state && Object.hasOwn(solarYields.states, home.state)) el('state').value = home.state;
+      } catch {}
+    }
     return;
   }
   rows = [];
@@ -143,7 +148,10 @@ function restoreSavedOrDefaults() {
     addApplianceRow(item, true);
   }
   const a = saved.assumptions || {};
-  el('state').value = a.state && Object.hasOwn(solarYields.states, a.state) ? a.state : '';
+  const urlState = new URLSearchParams(location.search).get('state') || '';
+  el('state').value = urlState && Object.hasOwn(solarYields.states, urlState)
+    ? urlState
+    : (a.state && Object.hasOwn(solarYields.states, a.state) ? a.state : '');
   el('inverter').value = String(a.inverterKva || defaultAssumptions.inverterKva);
   el('battery-type').value = a.batteryType === 'tubular' ? 'tubular' : 'lifepo4';
   el('battery-life').value = String(a.batteryLifeYears || defaultBatteryLife(el('battery-type').value));
