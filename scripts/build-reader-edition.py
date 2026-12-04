@@ -268,7 +268,7 @@ def chrome(path):
     if current_section and 'aria-label="Breadcrumb"' not in text:
         section_names = {url: name for name, url in MAIN}
         title_match = re.search(r'<title>(.*?)</title>', text, flags=re.S | re.I)
-        page_label = unescape(re.sub(r'\s*\|\s*PowerLens Nigeria\s*$', '', title_match[1].strip())) if title_match else route.strip('/')
+        page_label = unescape(re.sub(r'\s*\|\s*PowerLens[^|]*$', '', title_match[1].strip())) if title_match else route.strip('/')
         crumbs = [('Home', '/'), (section_names[current_section], current_section)]
         if route.startswith('/states/') and route != '/states/':
             crumbs.append(('State profiles', '/states/'))

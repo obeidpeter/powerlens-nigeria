@@ -133,6 +133,15 @@ el('copy').addEventListener('click', async () => {
   }
 });
 
+el('reset')?.addEventListener('click', () => {
+  for (const box of checklist.querySelectorAll('input[type="checkbox"]')) box.checked = false;
+  for (const field of ['due-date', 'notice-date', 'disc-date', 'pay-date']) el(field).value = '';
+  el('result').hidden = true;
+  el('copy-status').textContent = '';
+  latest = null;
+  el('state').focus();
+});
+
 const incoming = new URLSearchParams(location.search);
 let initState = incoming.get('state') || '';
 let initSupplier = incoming.get('supplier') || '';

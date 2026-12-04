@@ -233,21 +233,34 @@ def everyday_tools():
 def tools_for_state(key):
     """The receipt check is offered wherever a NERC tariff order names the state."""
     codes = [row["code"] for row in TARIFFS["distributors"] if key in row["orders"][-1]["scope"]["states"]]
-    entries = []
+    entries = [link("Find my feeder, cap & tariff", f"/feeder-finder.html?state={key}")]
     if key == "fct":
         entries.append(link("Check an Abuja prepaid receipt", "/receipt-check.html"))
     elif len(codes) == 1:
         entries.append(link(("Check an " if codes[0][0] in "AEIO" else "Check a ") + codes[0] + " prepaid receipt", "/receipt-check.html"))
     elif codes:
         entries.append(link("Check a prepaid receipt", "/receipt-check.html"))
+    entries.extend([
+        link("Was my disconnection unlawful?", f"/disconnection-check.html?state={key}"),
+        link("Prepaid meter trouble & debt", f"/meter-trouble.html?state={key}"),
+        link("How to get a meter (MAP / MAF)", f"/get-a-meter.html?state={key}"),
+        link("Generator vs. solar household check", f"/household-power.html?state={key}"),
+        link("State electricity market status", "/state-markets.html"),
+    ])
     return ' · '.join(entries + everyday_tools())
 
 
 def tools_for_distributor(slug):
-    entries = []
+    entries = [link("Find my feeder, cap & tariff", f"/feeder-finder.html?supplier={slug}")]
     if slug in PRICED:
         name = PRICED[slug]["name"]
         entries.append(link(("Check an " if name[0] in "AEIO" else "Check a ") + name + " prepaid receipt", "/receipt-check.html"))
+    entries.extend([
+        link("Was my disconnection unlawful?", f"/disconnection-check.html?supplier={slug}"),
+        link("Prepaid meter trouble & debt", f"/meter-trouble.html?supplier={slug}"),
+        link("How to get a meter (MAP / MAF)", f"/get-a-meter.html?supplier={slug}"),
+        link("Generator vs. solar household check", "/household-power.html"),
+    ])
     return ' · '.join(entries + everyday_tools())
 
 
@@ -324,7 +337,7 @@ def render_directories(states, layout, sources):
         named = licensees(state)
         licensed = f'<small>State-licensed · {escape(" · ".join(named))}</small>' if named else ""
         cautions = "".join(f'<small>{escape(note)}</small>' for note in company_notes(state))
-        state_rows.append(f'''<tr id="{key}" data-place="{escape((place_name(state) + ' ' + key).lower())}"><th scope="row">{state_link}</th>
+        state_rows.append(f'''<tr id="{key}" data-place="{escape((place_name(state) + ' ' + key).lower())}" data-scope="{scope_of(key, row)}"><th scope="row">{state_link}</th>
 <td>{escape(row["name"])}<small>{escape(date_label(row))}</small><small>{link("Source", row["source"])}</small></td>
 <td>{issue}{complaint_evidence_html(row)}{licensed}<small>{operator_links(state, contacts=True)}</small>{cautions}<small>{regulator_contact(row)}</small></td></tr>''')
         export.append(dict(jurisdiction=place_name(state), distributor=" | ".join(state["distributors"]), regulator=row["name"],
@@ -340,7 +353,7 @@ def render_directories(states, layout, sources):
                       for s in states if in_transition(s["id"]))
     lookup = f'''<div class="atlas-intro"><div><div class="pl-eyebrow">State electricity markets</div><h1>Who regulates my electricity?</h1></div></div>
 <p>Find your state or the FCT, identify the supplier on your bill and keep your complaint reference. Each entry shows where to take an unresolved local complaint. {link("Keep a printable complaint record", "/complaint-record.html")}</p>
-<div class="atlas-coverage-controls" id="regulator-search" hidden><label for="state-filter">Find a state or Abuja<input type="search" id="state-filter" autocomplete="off"></label><span id="state-count" role="status"></span></div>
+<div class="atlas-coverage-controls" id="regulator-search" hidden><label for="state-filter">Find a state or Abuja<input type="search" id="state-filter" autocomplete="off"></label><span id="state-count" role="status"></span><div class="reg-scope-pills" id="reg-scope-pills" role="group" aria-label="Filter by jurisdiction status" hidden></div></div>
 <div class="atlas-table-scroll" role="region" aria-label="Regulators for 36 states and the FCT" tabindex="0"><table class="atlas-register-table"><caption>Local supply and complaint contacts · Checked {pretty_date(REVIEWED)}</caption>
 <thead><tr><th scope="col">Place</th><th scope="col">Regulator and transfer evidence</th><th scope="col">Complaint route</th></tr></thead><tbody>{''.join(state_rows)}</tbody></table></div>
 <p id="state-empty" hidden>No place matches. Try a state name or Abuja.</p>
